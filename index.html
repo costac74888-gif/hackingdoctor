@@ -270,7 +270,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap">해킹닥터 v1.6 · 모든 기록은 공식 출처와 기준일을 함께 표시하며, 법률 자문이 아닙니다. 사고 정보의 정정·이의는 <a href="#report">접수센터</a>에서 요청할 수 있습니다. · <a href="#relief">피해 구제 안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a></div></footer>
+<footer><div class="wrap">해킹닥터 v1.7 · 모든 기록은 공식 출처와 기준일을 함께 표시하며, 법률 자문이 아닙니다. 사고 정보의 정정·이의는 <a href="#report">접수센터</a>에서 요청할 수 있습니다. · <a href="#relief">피해 구제 안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a></div></footer>
 
 <script>
 (function(){
@@ -464,7 +464,7 @@ function nav(){tabbar();
 function collectorLine(){var m=S.meta||{};return '수집 1시간 간격 · 마지막 수집 '+esc(fmtTime(m.lastRunAt))+(m.nextRunAt?' · 다음 수집 '+esc(fmtTime(m.nextRunAt)):'')+(m.runs?' · 누적 '+esc(m.runs)+'회':'')}
 function officialBox(){return '<div class="card"><h3>공식 신고·상담 창구</h3><div class="muted" style="margin-bottom:6px">누르면 신고 페이지로 바로 연결돼요. 신고하셨다면 체크해 두세요. <a href="#me">나의정보</a>에 저장돼요. 해킹닥터의 접수는 공식 신고를 대신하지 않아요.</div>'+CH.map(repRow).join('')+'<div class="muted" style="margin-top:8px">어디에 신고해야 할지 모르겠다면 <a href="#report">접수센터 안내</a>를, 보상 절차가 궁금하면 <a href="#relief">피해 구제 안내</a>를 보세요.</div></div>'}
 function roomCard(i){return '<a class="card" href="#room-'+esc(i.id)+'" style="display:block;color:inherit"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="badge blue">'+(isBig(i)?'대형 사고 · 1만 명 이상':'모임방 열림')+'</span>'+redGem()+'</div><h3 style="margin-top:10px">'+esc(nameOf(i))+'</h3><div class="muted">'+esc(i.sector||'')+' · '+firstStr(i)+' '+esc(i.dateKind||'')+'</div><div style="font-weight:700;margin-top:8px;font-size:15px">'+esc(victimsLabel(i))+'</div><div class="muted" style="margin-top:6px">'+esc(i.summary||'')+'</div></a>'}
-function loadNote(){if(S.loaded)return S.static?'<div class="info" style="margin-bottom:14px">읽기 전용 공개판이에요. 글쓰기·접수·로그인은 준비 중이에요.'+(S.snapAt?' 데이터 기준 '+esc(fmtS(S.snapAt)):'')+'</div>':'';return '<div class="info" style="margin-bottom:14px">'+(S.slow?'데이터를 아직 불러오지 못했습니다. 연결을 확인해 주세요.':'사고 데이터를 불러오는 중입니다…')+'</div>'}
+function loadNote(){if(S.loaded)return S.static?'<div class="info" style="margin-bottom:14px">읽기 전용 사고 기록 공개판이에요. 글쓰기·제보는 카카오 로그인 후 쓸 수 있어요.'+(S.uid?' · <b>'+esc(S.sbNick||'회원')+'</b> 님 <a href="#login">내 계정</a>':' · <a href="#login">로그인</a>')+(S.snapAt?' 데이터 기준 '+esc(fmtS(S.snapAt)):'')+'</div>':'';return '<div class="info" style="margin-bottom:14px">'+(S.slow?'데이터를 아직 불러오지 못했습니다. 연결을 확인해 주세요.':'사고 데이터를 불러오는 중입니다…')+'</div>'}
 
 /* ---------- 홈 ---------- */
 function icon(k,sz){var P={shield:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v4.5M12 15.5v.5"/>',people:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .6 3 2.4 3 5"/>',cal:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>',clip:'<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/>',search:'<path d="M6 3h8l4 4v14H6z"/><circle cx="12" cy="14" r="3"/><path d="M14.200 16.200L17 19"/>',phone:'<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M12 8l3 1v3c0 2-1.500 3-3 3.500-1.500-.5-3-1.500-3-3.500V9z"/>',coin:'<circle cx="12" cy="12" r="9"/><path d="M8 9l2 6 2-4 2 4 2-6"/>',head:'<path d="M4 14v-2a8 8 0 0116 0v2"/><rect x="3" y="14" width="4" height="6" rx="1.500"/><rect x="17" y="14" width="4" height="6" rx="1.500"/><path d="M19 20c0 1-1.500 2-4 2"/>'};
@@ -805,6 +805,61 @@ function reliefBody(i){
 function vRelief(){
   return '<main><div class="wrap">'+loadNote()+'<h1 style="font-size:24px;margin:6px 0 4px">피해 구제 안내</h1><div class="muted" style="margin-bottom:12px">내 개인정보가 유출됐을 때, 신고·조정·보상이 어떻게 이어지는지 쉽게 정리했어요.</div>'+reliefBody(null)+'</div></main>';
 }
+/* ---------- 공개판 회원 기능 (Supabase) ---------- */
+var SB_URL='https://uvtsdamfxdrjwkuildqm.supabase.co',SB_KEY='sb_publishable_OSGe-HcxHinPfc7b46EDTQ_CfCd2P34',sb=null;
+S.sbPosts={};S.sbBusy=false;
+function initSb(){
+  if(!S.static||sb)return;
+  var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+  s.onload=function(){try{
+    sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+    sb.auth.onAuthStateChange(function(ev,ses){
+      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;
+        try{var r=sessionStorage.getItem('hd-ret');if(r){sessionStorage.removeItem('hd-ret');if(ev==='SIGNED_IN'&&r!==location.hash)location.hash=r}}catch(x){}}
+      else{S.uid=null;S.sbNick=null;S.canWrite=false}
+      render()});
+  }catch(x){sb=null}};
+  document.head.appendChild(s);
+}
+function sbLogin(){
+  if(!sb){S.msg='로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
+  try{sessionStorage.setItem('hd-ret',location.hash||'#home')}catch(x){}
+  sb.auth.signInWithOAuth({provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname'}});
+}
+function sbLoadPosts(id){
+  if(!sb||S.sbPosts[id]!==undefined)return;S.sbPosts[id]=null;
+  sb.from('posts').select('id,nick,body,created_at,user_id').eq('incident',id).order('created_at',{ascending:false}).limit(100).then(function(r){S.sbPosts[id]=r.error?[]:(r.data||[]);if(r.error)S.msg='글을 불러오지 못했어요.';render()});
+}
+var _bbsPane=bbsPane;
+bbsPane=function(id){
+  if(!S.static)return _bbsPane(id);
+  sbLoadPosts(id);var ps=S.sbPosts[id];
+  var nt='<div class="bnotice"><span class="badge red">공지</span> <strong>모임방 이용 안내</strong><div class="muted" style="margin-top:4px">주민등록번호·비밀번호·카드번호는 쓰지 마세요. 회원 의견은 공식 정보와 구분돼요. 기관·개인 비방, 근거 없는 단정은 운영자가 정리할 수 있어요.</div></div>';
+  var list=ps==null?'<div class="muted" style="padding:14px 0">불러오는 중…</div>':(ps.length?ps.map(function(p){return '<article class="bp"><div class="muted"><strong style="color:var(--ink)">'+esc(p.nick||'익명')+'</strong> · '+esc(fmtS(Date.parse(p.created_at)))+(p.user_id===S.uid?' · <button class="vb" data-act="sbdel" data-id="'+p.id+'" data-v="'+esc(id)+'">삭제</button>':'')+'</div><div class="bb">'+esc(p.body)+'</div></article>'}).join(''):'<div class="muted" style="padding:14px 0">아직 글이 없어요. 아래에서 첫 글을 남겨 주세요.</div>');
+  var form='<form id="sbpf" data-inc="'+esc(id)+'"><div class="muted" style="margin-bottom:8px">'+esc(S.sbNick||'')+' 님으로 글을 써요</div><label class="f">내용<textarea name="body" maxlength="1000" required data-keep="pbody" placeholder="주민등록번호·비밀번호·카드번호는 쓰지 마세요"></textarea></label><button class="btn" type="submit">글 등록</button></form>';
+  return '<div class="card board"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">피해자 게시판 <span class="badge">회원 의견</span> <span class="muted">글 '+(ps?ps.length:0)+'</span></h3></div><div style="margin-top:10px">'+nt+'</div>'+list+'<div class="bwrite"><h3>글쓰기</h3>'+(S.uid?form:loginCard('글을 쓰려면 로그인이 필요해요. 글은 로그인 없이도 읽을 수 있어요.'))+'</div>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'</div>';
+};
+var _vReport=vReport;
+vReport=function(){var h=_vReport();if(!S.static)return h;return h.replace('<div class="note">현재 계정은 읽기 전용이라 접수할 수 없습니다.</div>',loginCard('제보하려면 로그인이 필요해요. 제보 내용은 운영자만 볼 수 있어요.'))};
+var _loginCard=loginCard;
+loginCard=function(t){var h=_loginCard(t);return S.static?h.replace(/<div class="muted" style="margin-top:10px">카카오 로그인은[^<]*<\/div>/,''):h};
+var _vLogin=vLogin;
+vLogin=function(){var h=_vLogin();if(!S.static)return h;h=h.replace(/<div class="muted" style="margin-top:12px;line-height:1.7">카카오 로그인은[^<]*<\/div>/,'');
+  if(S.uid)h=h.replace('<a class="btn" href="#me">','<button class="btn sec" data-act="sblogout">로그아웃</button><a class="btn" href="#me">');return h};
+document.addEventListener('click',function(e){
+  if(!S.static)return;var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
+  if(a==='kakao'){e.stopImmediatePropagation();e.preventDefault();sbLogin()}
+  else if(a==='sblogout'){e.stopImmediatePropagation();if(sb)sb.auth.signOut()}
+  else if(a==='sbdel'){e.stopImmediatePropagation();var inc=t.getAttribute('data-v');if(sb&&confirm('이 글을 삭제할까요?'))sb.from('posts').delete().eq('id',t.getAttribute('data-id')).then(function(){delete S.sbPosts[inc];render()})}
+},true);
+document.addEventListener('submit',function(e){
+  if(!S.static)return;var f=e.target;
+  if(f.id==='sbpf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),body=f.body.value.trim();if(!body)return;S.sbBusy=true;
+    sb.from('posts').insert({incident:inc,body:body}).then(function(r){S.sbBusy=false;if(r.error){S.msg='글을 등록하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'}else{S.msg='';f.body.value='';delete keep.pbody;delete S.sbPosts[inc]}render()})}
+  else if(f.id==='rf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
+    var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
+    sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.':'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
+},true);
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
@@ -892,7 +947,7 @@ var SEED={"airsmedical":{"firstAt":"2026-12-03T10:38:44+09:00","firstPrec":"s","
 function toArr(snap){return snap.docs.map(function(d){var o=Object.assign({},d.data()||{});o._id=d.id;if(!o.id)o.id=d.id;var k=KNOWN[o.id];if(k)Object.keys(k).forEach(function(x){if(o[x]==null)o[x]=k[x]});var sd=SEED[o.id];if(sd)Object.keys(sd).forEach(function(x){if(o[x]==null)o[x]=sd[x]});return o})}
 function staticLoad(){fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var wrap=function(a){return {docs:(a||[]).map(function(o){return {id:o.id||o._id,data:function(){return o}}})}};
-  S.static=true;S.canWrite=false;S.snapAt=j.generatedAt||null;S.inc=toArr(wrap(j.incidents));S._ser=null;S.notices=toArr(wrap(j.notices));S.res=toArr(wrap(j.resources));S.stats=j.stats||null;S.checks=j.checks||[];S.meta=j.meta||null;S.loaded=true;render()}).catch(function(){S.slow=true;render()})}
+  S.static=true;S.canWrite=false;S.snapAt=j.generatedAt||null;S.inc=toArr(wrap(j.incidents));S._ser=null;S.notices=toArr(wrap(j.notices));S.res=toArr(wrap(j.resources));S.stats=j.stats||null;S.checks=j.checks||[];S.meta=j.meta||null;S.loaded=true;render();initSb()}).catch(function(){S.slow=true;render()})}
 function exportData(){var j={generatedAt:Date.now(),incidents:S.inc,notices:S.notices,resources:S.res,stats:S.stats,checks:S.checks,meta:S.meta},txt=JSON.stringify(j);
   if(!window.claude||!window.claude.use){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
   window.claude.use('downloads').then(function(d){if(!d){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
