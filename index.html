@@ -313,6 +313,10 @@ function victimsLabel(i){return i.victimsText||(typeof i.victims==='number'?i.vi
 function incById(id){for(var k=0;k<S.inc.length;k++)if(S.inc[k].id===id)return S.inc[k];return null}
 function sortInc(a){return a.slice().sort(function(x,y){return sortKey(y)-sortKey(x)})}
 function fmtTime(ms){if(!ms)return '아직 없음';return kp(ms).replace('|',' ')+' KST'}
+function tlTs(t){var m=t&&t.at?Date.parse(t.at):0;return isNaN(m)?0:m}
+function tlSortKey(t){return tlTs(t)||Date.parse((t.d||'')+'T00:00:00+09:00')||0}
+function tlWhen(t){var m=tlTs(t);if(!m)return esc(t.d)+' <small class="muted">시각 미확인</small>';return esc(t.ap==='m'?fmtMin(m):fmtFull(m))+(t.ak==='pub'?' <small class="muted">보도·게시 시각</small>':'')+(t.ap==='m'?' <small class="muted">초 미확인</small>':'')}
+function tlWhenTxt(t){var m=tlTs(t);return m?(t.ap==='m'?fmtMin(m):fmtFull(m)):(t.d+' · 시각 미확인')}
 function tlSrc(i,s){
   if(!s)return null;var arr=i.sources||[];
   if(typeof s==='object')return s.u?s:(function(){var m=arr.filter(function(x){return x.n===s.n&&safeUrl(x.u)})[0];if(m)return m;if(/의결서/.test(s.n||''))return {n:s.n+' (개인정보위 의결 목록)',u:'https://www.pipc.go.kr/np/default/agenda.do?mCode=E030010000',k:'공식'};return s})();
@@ -486,8 +490,8 @@ function statCard(){
 }
 function vHome(){
   var all=sortInc(S.inc),recent=all.slice(0,10);
-  var latest=[];all.forEach(function(i){(i.timeline||[]).forEach(function(t){latest.push({d:t.d,t:t.t,id:i.id,n:i.name})})});
-  latest.sort(function(a,b){return a.d<b.d?1:-1});latest=latest.slice(0,5);
+  var latest=[];all.forEach(function(i){(i.timeline||[]).forEach(function(t){latest.push({d:t.d,at:t.at,ap:t.ap,ak:t.ak,t:t.t,id:i.id,n:i.name})})});
+  latest.sort(function(a,b){return tlSortKey(b)-tlSortKey(a)});latest=latest.slice(0,5);
   var grid=[['사고 리스트','data','shield'],['모임방','rooms','people'],['오늘 할 일','today','cal'],['필수점검','hub','clip'],['털린 정보 찾기','https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=246','search'],['명의도용 조회','https://www.msafer.or.kr','phone'],['내 계좌 조회','https://www.payinfo.or.kr','coin'],['118 상담','tel:118','head']];
   var gridH='<div class="appgrid">'+grid.map(function(g){var ext=/^https:/.test(g[1]),tel=/^tel:/.test(g[1]);return '<a href="'+(ext||tel?esc(g[1]):'#'+g[1])+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span class="ib">'+icon(g[2],28)+'</span>'+esc(g[0])+'</a>'}).join('')+'</div>';
   return '<section class="hero2" style="background:#EEF6F5;padding:34px 0 10px;border-bottom:1px solid var(--line)"><div class="wrap"><div class="muted" style="font-weight:700;color:var(--teal2)">해킹 피해, 신고부터 복구·보상·예방까지</div><h1 style="font-size:40px;margin:6px 0 4px">내 정보가 유출되었나요?<br>혼자 해결하지 마세요.</h1>'
@@ -499,7 +503,7 @@ function vHome(){
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">서비스 바로가기</h2></div>'+gridH+'</div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">사이버사고센터</h2><a href="#data" style="font-weight:700">전체 보기 ›</a></div>'+tickBoxes()+'</div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 라운지</h2></div><div class="lounge"><a href="#today" style="background:#FDE8DA"><span class="tg">필수점검</span><strong style="font-size:20px">내 정보, 이번 달 점검했나요?</strong><span class="muted">쉬운 점검 8가지</span></a><a href="#hub" style="background:#E3F2F0"><span class="tg">공공 정보 허브</span><strong style="font-size:20px">어디에 물어봐야 할지 막막하다면</strong><span class="muted">신고·상담·구제 창구 모음</span></a><a href="#relief" style="background:#FFF3C4"><span class="tg">피해 구제</span><strong style="font-size:20px">신고하면 보상받나요? 얼마나요?</strong><span class="muted">구제 절차·금액·창구 안내</span></a><a href="#rooms" style="background:#E8F1F8"><span class="tg">피해자 모임방</span><strong style="font-size:20px">같은 일을 겪은 분들과 함께</strong><span class="muted">공식 타임라인·경험 나눔</span></a></div></div>'
-  +(latest.length?'<div class="blk"><div class="sechd"><h2 style="margin:0">최근 공식 업데이트</h2></div><div class="card"><div class="tl">'+latest.map(function(x){return '<div class="it"><div class="muted">'+esc(x.d)+' · <a href="#room-'+esc(x.id)+'">'+esc(x.n)+'</a></div><div>'+esc(x.t)+'</div></div>'}).join('')+'</div></div></div>':'')
+  +(latest.length?'<div class="blk"><div class="sechd"><h2 style="margin:0">최근 공식 업데이트</h2></div><div class="card"><div class="tl">'+latest.map(function(x){return '<div class="it"><div class="muted">'+tlWhen(x)+' · <a href="#room-'+esc(x.id)+'">'+esc(x.n)+'</a></div><div>'+esc(x.t)+'</div></div>'}).join('')+'</div></div></div>':'')
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">긴급 신고·상담</h2></div><div class="card" style="padding:10px 18px">'
   +[['KISA 개인정보침해 신고','118'],['경찰 사이버범죄','112'],['개인정보분쟁조정위원회','1833-6972']].map(function(c){return '<div class="callrow"><div><div class="muted">'+esc(c[0])+'</div><div class="tel">'+esc(c[1])+'</div></div><a class="callbtn" href="tel:'+esc(c[1].replace(/-/g,''))+'" aria-label="'+esc(c[0])+' 전화"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11 11 0 003.500.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.200.2 2.400.56 3.500a1 1 0 01-.25 1z"/></svg></a></div>'}).join('')
   +'<div class="muted" style="padding:6px 0 10px">'+collectorLine()+'</div></div></div></div></main>';
@@ -615,11 +619,11 @@ function ratePane(id,i){
 function vRoom(id){
   var i=incById(id);
   if(!i)return '<main><div class="wrap">'+loadNote()+(S.loaded?'<div class="note">해당 사고를 찾을 수 없습니다. <a href="#rooms">모임방 목록</a></div>':'')+'</div></main>';
-  var opened=isRoom(i),tl=(i.timeline||[]).slice().sort(function(a,b){return a.d<b.d?1:-1}),items=BASE.concat(i.extras||[]),ck=ckGet(id),joined=myRooms().indexOf(id)>=0;
+  var opened=isRoom(i),tl=(i.timeline||[]).slice().sort(function(a,b){return tlSortKey(b)-tlSortKey(a)}),items=BASE.concat(i.extras||[]),ck=ckGet(id),joined=myRooms().indexOf(id)>=0;
   var tabs='<div class="tabs" role="tablist">'+[['tl','공식 타임라인'],['off','기관 공지'],['todo','내가 해야 할 일'],['relief','피해 구제 방법'],['bbs','피해자 게시판'],['rate','GR 방패지수 평가'],['src','출처']].map(function(t){return '<button role="tab" data-act="rtab" data-v="'+t[0]+'" class="'+(S.roomTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
   var pane='';
   if(S.roomTab==='tl'){
-    pane='<div class="card"><div class="muted" style="margin-bottom:12px">공식 자료·보도 기준으로 정리합니다. '+collectorLine()+'</div>'+(tl.length?'<div class="tl">'+tl.map(function(t){var sr=tlSrc(i,t.s),u=sr&&safeUrl(sr.u);return '<div class="it"><div class="muted">'+esc(t.d)+(sr?' · '+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(sr.n)+' ↗</a>'+(sr.k?' <span class="muted">('+esc(sr.k)+')</span>':''):esc(sr.n)+' <span class="muted">(링크 없음)</span>'):' · <span class="muted">출처 미표시</span>')+'</div><div>'+(u?'<a class="tl-a" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t.t)+'</a>':esc(t.t))+'</div></div>'}).join('')+'</div>':'<div class="muted">수집된 공식 업데이트가 없습니다.</div>')+'</div>';
+    pane='<div class="card"><div class="muted" style="margin-bottom:12px">공식 자료·보도 기준으로 정리합니다. '+collectorLine()+'</div>'+(tl.length?'<div class="tl">'+tl.map(function(t){var sr=tlSrc(i,t.s),u=sr&&safeUrl(sr.u);return '<div class="it"><div class="muted">'+tlWhen(t)+(sr?' · '+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(sr.n)+' ↗</a>'+(sr.k?' <span class="muted">('+esc(sr.k)+')</span>':''):esc(sr.n)+' <span class="muted">(링크 없음)</span>'):' · <span class="muted">출처 미표시</span>')+'</div><div>'+(u?'<a class="tl-a" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t.t)+'</a>':esc(t.t))+'</div></div>'}).join('')+'</div>':'<div class="muted">수집된 공식 업데이트가 없습니다.</div>')+'</div>';
   }else if(S.roomTab==='off'){
     pane=offPane(i);
   }else if(S.roomTab==='todo'){
@@ -684,7 +688,7 @@ function tickBoxes(){
   var ev=[],m=S.meta||{};
   if(m.lastRunAt)ev.push({ts:m.lastRunAt,lab:fmtS(m.lastRunAt),t:'자동 수집 완료 · 공식 자료 확인',id:null});
   S.posts.forEach(function(p){ev.push({ts:p.at||0,lab:fmtS(p.at),t:(incById(p.incident)?nameOf(incById(p.incident))+' · ':'')+(p.body||'').slice(0,40),id:p.incident})});
-  S.inc.forEach(function(i){(i.timeline||[]).slice(0,2).forEach(function(t){var ts=Date.parse(t.d+'T00:00:00')||0;ev.push({ts:ts,lab:t.d+' · 시각 미확인',t:nameOf(i)+' · '+t.t,id:i.id})})});
+  S.inc.forEach(function(i){(i.timeline||[]).slice(0,2).forEach(function(t){var ts=tlSortKey(t);ev.push({ts:ts,lab:tlWhenTxt(t),t:nameOf(i)+' · '+t.t,id:i.id})})});
   ev.sort(function(x,y){return y.ts-x.ts});
   var b=ev.slice(0,12).map(function(e){return '<a class="tr" href="'+(e.id?'#room-'+esc(e.id):'#data')+'"><span class="t1">'+esc(e.t)+'</span><span class="t2 muted mono">'+esc(e.lab)+'</span></a>'});
   return '<div class="two2">'+tickBox('Live_해킹발생','기관명은 홈페이지, 아랫줄은 모임방으로',a,'아직 등록된 사고가 없어요')+tickBox('해킹뉴스','년·월·일·시·분·초까지 · 한국 표준시(KST)',b,'새 소식이 없어요')+'</div>';
@@ -766,7 +770,7 @@ function vHub(){
       return '<div class="card" style="margin-bottom:14px"><h3>'+esc(t.title)+'</h3>'+(t.note?'<div class="muted" style="margin-bottom:8px">'+esc(t.note)+'</div>':'')+'<div class="scroll"><table style="min-width:640px"><thead><tr>'+t.head.map(function(h){return '<th>'+esc(h)+'</th>'}).join('')+'</tr></thead><tbody>'+t.rows.map(function(r){return '<tr>'+r.map(function(c,k){return '<td'+(k>0?' style="text-align:right;white-space:nowrap"':'')+'>'+(typeof c==='number'?c.toLocaleString('ko-KR'):esc(c))+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div></div>'}).join('');
   }
   var notices=(S.stats&&S.stats.notices)||[];
-  var nb=notices.length?'<h2 style="margin-top:30px">공식 안내·주의 사항</h2><div class="grid">'+notices.map(function(n){return '<div class="card"><span class="badge '+(n.k==='주의'?'red':'blue')+'">'+esc(n.k||'안내')+'</span><h3 style="margin-top:8px">'+esc(n.t)+'</h3><div class="muted">'+esc(n.d||'')+'</div><div class="muted" style="margin-top:8px">출처: '+srcLinks([n.s||{n:'개인정보보호위원회'}])+' · '+esc(n.date||'')+'</div></div>'}).join('')+'</div>':'';
+  var nb=notices.length?'<h2 style="margin-top:30px">공식 안내·주의 사항</h2><div class="grid">'+notices.map(function(n){return '<div class="card"><span class="badge '+(n.k==='주의'?'red':'blue')+'">'+esc(n.k||'안내')+'</span><h3 style="margin-top:8px">'+esc(n.t)+'</h3><div class="muted">'+esc(n.d||'')+'</div><div class="muted" style="margin-top:8px">출처: '+srcLinks([n.s||{n:'개인정보보호위원회'}])+' · '+esc(n.at?fmtS(n.at):(n.date||''))+'</div></div>'}).join('')+'</div>':'';
   return '<main><div class="wrap"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">'+logoMark(34)+'<h1 style="margin:0">공공 정보 허브</h1></div><div class="muted" style="max-width:760px;margin-bottom:18px">어디에 물어보면 되는지 막막할 때, 여기서 골라 가세요. 공공기관의 신고·상담·점검 서비스를 쉬운 말로 모았고, 누르면 해당 기관 페이지로 바로 이동해요. 해킹닥터가 대신 신고하지는 않아요.</div>'+mustCorner()+'<h2 style="margin-bottom:10px">기관별로 찾아보기</h2>'
   +'<div class="search" style="margin:16px 0 18px"><label for="rq" style="position:absolute;left:-9999px">허브 검색</label><input id="rq" type="search" placeholder="예) 신고, 명의도용, 분쟁조정, 안내서" value="'+esc(S.resQ)+'" autocomplete="off"></div>'
   +(S.res.length?cards||'<div class="info">검색 결과가 없습니다.</div>':'<div class="info">'+(S.loaded?'등록된 항목이 없습니다.':'불러오는 중…')+'</div>')+nb+stHtml
