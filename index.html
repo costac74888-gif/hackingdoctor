@@ -270,7 +270,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap">해킹닥터 v1.8 · 모든 기록은 공식 출처와 기준일을 함께 표시하며, 법률 자문이 아닙니다. 사고 정보의 정정·이의는 <a href="#report">접수센터</a>에서 요청할 수 있습니다. · <a href="#relief">피해 구제 안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a></div></footer>
+<footer><div class="wrap">해킹닥터 v1.9 · 모든 기록은 공식 출처와 기준일을 함께 표시하며, 법률 자문이 아닙니다. 사고 정보의 정정·이의는 <a href="#report">접수센터</a>에서 요청할 수 있습니다. · <a href="#relief">피해 구제 안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a></div></footer>
 
 <script>
 (function(){
@@ -821,6 +821,7 @@ function initSb(){
   }catch(x){sb=null}};
   document.head.appendChild(s);
 }
+function sbErr(e,def){var m=String((e&&e.message)||'');if(m.indexOf('rate_limit_daily')>=0)return '오늘 쓸 수 있는 횟수를 넘었어요. 내일 다시 이용해 주세요.';if(m.indexOf('rate_limit_fast')>=0)return '너무 빨리 반복해서 등록했어요. 잠시 뒤에 다시 시도해 주세요.';return def}
 function sbLogin(){
   if(!sb){S.msg='로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
   try{sessionStorage.setItem('hd-ret',location.hash||'#home')}catch(x){}
@@ -855,10 +856,10 @@ document.addEventListener('click',function(e){
 document.addEventListener('submit',function(e){
   if(!S.static)return;var f=e.target;
   if(f.id==='sbpf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),body=f.body.value.trim();if(!body)return;S.sbBusy=true;
-    sb.from('posts').insert({incident:inc,body:body}).then(function(r){S.sbBusy=false;if(r.error){S.msg='글을 등록하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'}else{S.msg='';f.body.value='';delete keep.pbody;delete S.sbPosts[inc]}render()})}
+    sb.from('posts').insert({incident:inc,body:body}).then(function(r){S.sbBusy=false;if(r.error){S.msg=sbErr(r.error,'글을 등록하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.')}else{S.msg='';f.body.value='';delete keep.pbody;delete S.sbPosts[inc]}render()})}
   else if(f.id==='rf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
     var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
-    sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.':'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
+    sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?sbErr(r.error,'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'):'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
 },true);
 /* ---------- 공개판 운영자 화면 (Supabase) ---------- */
 S.sbAdmin=null;S.sbRep=null;S.sbAllPosts=null;
