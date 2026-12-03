@@ -270,7 +270,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap">해킹닥터 v1.5 · 모든 기록은 공식 출처와 기준일을 함께 표시하며, 법률 자문이 아닙니다. 사고 정보의 정정·이의는 <a href="#report">접수센터</a>에서 요청할 수 있습니다. · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a></div></footer>
+<footer><div class="wrap">해킹닥터 v1.6 · 모든 기록은 공식 출처와 기준일을 함께 표시하며, 법률 자문이 아닙니다. 사고 정보의 정정·이의는 <a href="#report">접수센터</a>에서 요청할 수 있습니다. · <a href="#relief">피해 구제 안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a></div></footer>
 
 <script>
 (function(){
@@ -462,7 +462,7 @@ function nav(){tabbar();
 
 /* ---------- 공통 조각 ---------- */
 function collectorLine(){var m=S.meta||{};return '수집 1시간 간격 · 마지막 수집 '+esc(fmtTime(m.lastRunAt))+(m.nextRunAt?' · 다음 수집 '+esc(fmtTime(m.nextRunAt)):'')+(m.runs?' · 누적 '+esc(m.runs)+'회':'')}
-function officialBox(){return '<div class="card"><h3>공식 신고·상담 창구</h3><div class="muted" style="margin-bottom:6px">누르면 신고 페이지로 바로 연결돼요. 신고하셨다면 체크해 두세요. <a href="#me">나의정보</a>에 저장돼요. 해킹닥터의 접수는 공식 신고를 대신하지 않아요.</div>'+CH.map(repRow).join('')+'<div class="muted" style="margin-top:8px">어디에 신고해야 할지 모르겠다면 <a href="#report">접수센터 안내</a>를 보세요.</div></div>'}
+function officialBox(){return '<div class="card"><h3>공식 신고·상담 창구</h3><div class="muted" style="margin-bottom:6px">누르면 신고 페이지로 바로 연결돼요. 신고하셨다면 체크해 두세요. <a href="#me">나의정보</a>에 저장돼요. 해킹닥터의 접수는 공식 신고를 대신하지 않아요.</div>'+CH.map(repRow).join('')+'<div class="muted" style="margin-top:8px">어디에 신고해야 할지 모르겠다면 <a href="#report">접수센터 안내</a>를, 보상 절차가 궁금하면 <a href="#relief">피해 구제 안내</a>를 보세요.</div></div>'}
 function roomCard(i){return '<a class="card" href="#room-'+esc(i.id)+'" style="display:block;color:inherit"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="badge blue">'+(isBig(i)?'대형 사고 · 1만 명 이상':'모임방 열림')+'</span>'+redGem()+'</div><h3 style="margin-top:10px">'+esc(nameOf(i))+'</h3><div class="muted">'+esc(i.sector||'')+' · '+firstStr(i)+' '+esc(i.dateKind||'')+'</div><div style="font-weight:700;margin-top:8px;font-size:15px">'+esc(victimsLabel(i))+'</div><div class="muted" style="margin-top:6px">'+esc(i.summary||'')+'</div></a>'}
 function loadNote(){if(S.loaded)return S.static?'<div class="info" style="margin-bottom:14px">읽기 전용 공개판이에요. 글쓰기·접수·로그인은 준비 중이에요.'+(S.snapAt?' 데이터 기준 '+esc(fmtS(S.snapAt)):'')+'</div>':'';return '<div class="info" style="margin-bottom:14px">'+(S.slow?'데이터를 아직 불러오지 못했습니다. 연결을 확인해 주세요.':'사고 데이터를 불러오는 중입니다…')+'</div>'}
 
@@ -489,7 +489,7 @@ function vHome(){
   +'<div class="tiles"><a class="tile red" href="#report"><span><small>피해가 의심될 때</small><strong>해킹 접수</strong></span>'+shieldSvg(34)+'</a><a class="tile" href="#today"><span><small>정기 점검</small><strong>오늘의 할 일</strong></span>'+icon('cal',34)+'</a></div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">서비스 바로가기</h2></div>'+gridH+'</div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">사이버사고센터</h2><a href="#data" style="font-weight:700">전체 보기 ›</a></div>'+tickBoxes()+'</div>'
-  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 라운지</h2></div><div class="lounge"><a href="#today" style="background:#FDE8DA"><span class="tg">필수점검</span><strong style="font-size:20px">내 정보, 이번 달 점검했나요?</strong><span class="muted">쉬운 점검 8가지</span></a><a href="#hub" style="background:#E3F2F0"><span class="tg">공공 정보 허브</span><strong style="font-size:20px">어디에 물어봐야 할지 막막하다면</strong><span class="muted">신고·상담·구제 창구 모음</span></a><a href="#rooms" style="background:#E8F1F8"><span class="tg">피해자 모임방</span><strong style="font-size:20px">같은 일을 겪은 분들과 함께</strong><span class="muted">공식 타임라인·경험 나눔</span></a></div></div>'
+  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 라운지</h2></div><div class="lounge"><a href="#today" style="background:#FDE8DA"><span class="tg">필수점검</span><strong style="font-size:20px">내 정보, 이번 달 점검했나요?</strong><span class="muted">쉬운 점검 8가지</span></a><a href="#hub" style="background:#E3F2F0"><span class="tg">공공 정보 허브</span><strong style="font-size:20px">어디에 물어봐야 할지 막막하다면</strong><span class="muted">신고·상담·구제 창구 모음</span></a><a href="#relief" style="background:#FFF3C4"><span class="tg">피해 구제</span><strong style="font-size:20px">신고하면 보상받나요? 얼마나요?</strong><span class="muted">구제 절차·금액·창구 안내</span></a><a href="#rooms" style="background:#E8F1F8"><span class="tg">피해자 모임방</span><strong style="font-size:20px">같은 일을 겪은 분들과 함께</strong><span class="muted">공식 타임라인·경험 나눔</span></a></div></div>'
   +(latest.length?'<div class="blk"><div class="sechd"><h2 style="margin:0">최근 공식 업데이트</h2></div><div class="card"><div class="tl">'+latest.map(function(x){return '<div class="it"><div class="muted">'+esc(x.d)+' · <a href="#room-'+esc(x.id)+'">'+esc(x.n)+'</a></div><div>'+esc(x.t)+'</div></div>'}).join('')+'</div></div></div>':'')
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">긴급 신고·상담</h2></div><div class="card" style="padding:10px 18px">'
   +[['KISA 개인정보침해 신고','118'],['경찰 사이버범죄','112'],['개인정보분쟁조정위원회','1833-6972']].map(function(c){return '<div class="callrow"><div><div class="muted">'+esc(c[0])+'</div><div class="tel">'+esc(c[1])+'</div></div><a class="callbtn" href="tel:'+esc(c[1].replace(/-/g,''))+'" aria-label="'+esc(c[0])+' 전화"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11 11 0 003.500.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.200.2 2.400.56 3.500a1 1 0 01-.25 1z"/></svg></a></div>'}).join('')
@@ -607,7 +607,7 @@ function vRoom(id){
   var i=incById(id);
   if(!i)return '<main><div class="wrap">'+loadNote()+(S.loaded?'<div class="note">해당 사고를 찾을 수 없습니다. <a href="#rooms">모임방 목록</a></div>':'')+'</div></main>';
   var opened=isRoom(i),tl=(i.timeline||[]).slice().sort(function(a,b){return a.d<b.d?1:-1}),items=BASE.concat(i.extras||[]),ck=ckGet(id),joined=myRooms().indexOf(id)>=0;
-  var tabs='<div class="tabs" role="tablist">'+[['tl','공식 타임라인'],['off','기관 공지'],['todo','내가 해야 할 일'],['bbs','피해자 게시판'],['rate','GR 방패지수 평가'],['src','출처']].map(function(t){return '<button role="tab" data-act="rtab" data-v="'+t[0]+'" class="'+(S.roomTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+  var tabs='<div class="tabs" role="tablist">'+[['tl','공식 타임라인'],['off','기관 공지'],['todo','내가 해야 할 일'],['relief','피해 구제 방법'],['bbs','피해자 게시판'],['rate','GR 방패지수 평가'],['src','출처']].map(function(t){return '<button role="tab" data-act="rtab" data-v="'+t[0]+'" class="'+(S.roomTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
   var pane='';
   if(S.roomTab==='tl'){
     pane='<div class="card"><div class="muted" style="margin-bottom:12px">공식 자료·보도 기준으로 정리합니다. '+collectorLine()+'</div>'+(tl.length?'<div class="tl">'+tl.map(function(t){return '<div class="it"><div class="muted">'+esc(t.d)+(t.s?' · '+srcLinks([t.s]):'')+'</div><div>'+esc(t.t)+'</div></div>'}).join('')+'</div>':'<div class="muted">수집된 공식 업데이트가 없습니다.</div>')+'</div>';
@@ -616,6 +616,8 @@ function vRoom(id){
   }else if(S.roomTab==='todo'){
     var done=items.filter(function(x,k){return ck[k]}).length;
     pane='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>지금 해야 할 일</h3><span class="muted">'+done+' / '+items.length+' 완료 (이 기기에만 저장)</span></div>'+items.map(function(x,k){return '<label class="chk'+(ck[k]?' done':'')+'"><input type="checkbox" data-act="ck" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('')+'<div class="muted" style="margin-top:10px">어디에 신고할지는 <a href="#report">접수센터</a>에서 상황별로 안내해요.</div></div>';
+  }else if(S.roomTab==='relief'){
+    pane=reliefBody(i);
   }else if(S.roomTab==='bbs'){
     pane=canUse()?bbsPane(id):loginCard('같은 사고를 겪은 분들과 글을 읽고 쓰려면 로그인이 필요해요.');
   }else if(S.roomTab==='rate'){
@@ -766,10 +768,47 @@ function vHub(){
 var keep={};
 function snap(){document.querySelectorAll('[data-keep]').forEach(function(e){keep[e.getAttribute('data-keep')]=e.value})}
 function restore(){document.querySelectorAll('[data-keep]').forEach(function(e){var v=keep[e.getAttribute('data-keep')];if(v!=null)e.value=v})}
+function reliefBody(i){
+  var nm=i?nameOf(i):'';
+  var L=function(u,t){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+' ↗</a>'};
+  var h='';
+  h+='<div class="card"><h3>먼저, 가장 중요한 세 가지</h3><div style="line-height:1.9">'
+   +'<p style="margin:0 0 8px"><b>① 신고한다고 보상이 자동으로 나오지 않아요.</b> 신고는 사고 기록과 조사의 출발점이고, 개인 보상은 따로 <b>청구</b>해야 해요(기업의 자발적 보상, 분쟁조정, 소송).</p>'
+   +'<p style="margin:0 0 8px"><b>② 눈에 보이는 피해가 없어도 청구할 수는 있어요.</b> 다만 인정은 별개예요. 유출된 정보가 민감하고 나를 식별할 수 있을수록 인정 가능성이 커져요.</p>'
+   +'<p style="margin:0"><b>③ 금액은 크지 않은 편이에요.</b> 지금까지 판결·조정은 1인당 수만 원~수십만 원 수준이 많았어요. 그래서 먼저 <b>2차 피해를 막는 것</b>이 가장 값져요.</p></div></div>';
+  h+='<div class="card"><h3>보상은 얼마나 받을 수 있나요?</h3><table class="dt" style="width:100%"><thead><tr><th>구분</th><th>내용</th></tr></thead><tbody>'
+   +'<tr><td>일반 손해배상</td><td>입은 정신적·재산상 손해를 직접 증명해야 해요. 기업이 “고의·과실 없음”을 증명하지 못하면 책임을 져요.</td></tr>'
+   +'<tr><td>법정손해배상</td><td>개인정보보호법 제39조의2. 손해액을 증명하지 않아도 <b>300만 원 이하</b>에서 청구할 수 있어요. 대법원은 2026년 1월, 기업이 “위자료로 배상할 만한 정신적 손해가 없다”고 증명하면 책임을 면한다고 판단했어요(암호화된 비밀번호·이메일만 유출됐고 2차 피해가 없던 사건).</td></tr>'
+   +'<tr><td>징벌적 손해배상</td><td>고의·중대한 과실이 있을 때 손해액의 5배까지 정할 수 있는 제도예요. 법정손해배상과는 따로 적용돼요.</td></tr>'
+   +'<tr><td>실제 사례</td><td>판결에서 1인당 대체로 10만 원 안팎으로 인정된 사례가 많아요. 개인정보분쟁조정위원회는 SK텔레콤 사고에서 신청인 약 4천 명에게 1인당 30만 원 배상을 권고했지만, 조정은 양쪽이 모두 수락해야 성립해요.</td></tr>'
+   +'</tbody></table><div class="muted" style="margin-top:8px">금액은 사고마다, 유출 항목마다 달라요. 위 숫자는 예시일 뿐 받을 수 있는 금액의 보장이 아니에요.</div></div>';
+  h+='<div class="card"><h3>어떻게 하나요? 순서대로</h3><ol style="line-height:1.9;padding-left:20px;margin:0">'
+   +'<li><b>증거 모으기</b> — 기업의 공지문·통지 문자/메일 캡처, 내 개인정보가 포함됐다는 확인, 사고 뒤 받은 스팸·피싱 전화/문자(날짜 포함), 명의도용·결제 내역을 보관하세요.</li>'
+   +'<li><b>2차 피해 막기</b> — 같은 비밀번호 바꾸기, 명의도용 가입 확인·차단('+L('https://www.msafer.or.kr','엠세이퍼')+'), 모르는 링크·첨부 열지 않기. 어느 서비스에서 내 정보가 노출됐는지는 '+L('https://pd.fss.or.kr','개인정보노출자 사고예방시스템')+'에서 등록해 둘 수 있어요.</li>'
+   +'<li><b>기업 전담 창구에 신고</b> — 본인이 신청하지 않은 이용 내역·계정 변경이 보이면 즉시 알리고, 접수 번호나 답변을 남겨 두세요.</li>'
+   +'<li><b>개인정보침해 신고센터(118)</b> — '+L('https://privacy.kisa.or.kr','privacy.kisa.or.kr')+'. 기업이 제대로 답하지 않을 때 상담·신고할 수 있어요.</li>'
+   +'<li><b>분쟁조정 신청</b> — '+L('https://www.kopico.go.kr','개인정보분쟁조정위원회')+'. 소송보다 부담이 적은 편이고, 같은 피해를 본 사람이 많으면 집단분쟁조정이 진행되기도 해요. 신청 방법과 비용은 위원회 누리집에서 확인하세요.</li>'
+   +'<li><b>소송</b> — 변호사 또는 '+L('https://www.klac.or.kr','대한법률구조공단(132)')+'에서 상담받을 수 있어요. 소송은 보통 여러 피해자가 함께 해요. 손해를 알게 된 날부터 3년 안에 청구해야 해요(민법).</li>'
+   +'<li><b>돈이 빠져나갔거나 사기를 당했다면</b> — 즉시 금융회사에 지급정지를 요청하고 경찰(112 또는 '+L('https://ecrm.police.go.kr','사이버범죄 신고시스템')+')에 신고하세요.</li></ol></div>';
+  if(i){
+    h+='<div class="card"><h3>'+esc(nm)+' 사고에 적용하면</h3><div style="line-height:1.9">이 사고의 유출 항목과 기관의 대응은 <b>공식 타임라인</b>과 <b>GR 방패지수</b> 탭에서 확인하세요. 기관이 보상 계획을 밝히지 않았다면 보상은 아직 확정된 것이 아니에요. 보상이 공식 발표되면 <b>보상 부문 방패</b>가 녹색으로 바뀌어요.</div></div>';
+  }
+  h+='<div class="card" style="background:#FFFBEB;border:1px solid #F3D9A4"><h3 style="color:#78350F">조심하세요</h3><div style="line-height:1.9;color:#78350F">“보상금을 받게 해 주겠다”며 개인정보·수수료·인증번호를 요구하는 연락은 사기일 수 있어요. 공식 창구는 직접 주소를 입력해 접속하세요. 이 안내는 일반 정보이며 법률 자문이 아니에요. 개별 사건은 변호사·분쟁조정위원회와 상담하세요.</div></div>';
+  h+='<div class="card"><h3>출처</h3><div style="line-height:2">'
+   +L('https://www.mt.co.kr/society/2026/01/14/2026011309134880435','머니투데이 — 대법 “손해 없다 증명하면 법정손배책임 없다” (2026.1.14)')+'<br>'
+   +L('https://www.newsis.com/view/NISX20251104_0003389209','뉴시스 — 개인정보분쟁조정委 SKT 1인당 30만원 권고 (2025.11.4)')+'<br>'
+   +L('https://www.scourt.go.kr/sjudge/1765429239886_140039.pdf','대법원 판결문 — 법정손해배상과 정신적 손해 판단 요소')+'<br>'
+   +L('https://domolaw.co.kr/legal-guide/bd79b729-9862-4970-b856-bce4eb083523','법률 가이드 — 법정·징벌적 손해배상과 인정액 개요')
+   +'<div class="muted" style="margin-top:6px">기준일 2026-12-03. 법과 판례는 바뀔 수 있어요. 공식 창구 주소는 접속해서 확인하세요.</div></div></div>';
+  return h;
+}
+function vRelief(){
+  return '<main><div class="wrap">'+loadNote()+'<h1 style="font-size:24px;margin:6px 0 4px">피해 구제 안내</h1><div class="muted" style="margin-bottom:12px">내 개인정보가 유출됐을 때, 신고·조정·보상이 어떻게 이어지는지 쉽게 정리했어요.</div>'+reliefBody(null)+'</div></main>';
+}
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();
   if(r==='home')searchRes();if(r==='me'&&!S.fileLoaded)filesLoad();
   if(scrollTop)window.scrollTo(0,0);
