@@ -887,6 +887,47 @@ document.addEventListener('click',function(e){
 document.addEventListener('change',function(e){
   if(!S.static)return;var t=e.target;if(t.getAttribute&&t.getAttribute('data-act')==='sbst'&&sb){e.stopImmediatePropagation();
   sb.from('reports').update({status:t.value}).eq('id',t.getAttribute('data-id')).then(function(){sbLoadAdmin()})}},true);
+/* ---------- 운영자: 문서 관리 ---------- */
+function legalHtml(s){var E=function(x){return x.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;')};
+var B=function(x){return E(x).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/\[([^\]]+)\]\(((?:https?:|mailto:)[^)\s"']+)\)/g,'<a href="$2">$1</a>')};
+var out=[],rows=null,para=[];
+function fp(){if(para.length){out.push('<p>'+para.join('<br>')+'</p>');para=[]}}
+function ft(){if(rows){out.push('<table>'+rows.map(function(r,i){return '<tr>'+r.map(function(c){return '<'+(i?'td':'th')+'>'+c+'</'+(i?'td':'th')+'>'}).join('')+'</tr>'}).join('')+'</table>');rows=null}}
+s.split('\n').forEach(function(l){l=l.replace(/\r$/,'');
+if(/^\|/.test(l)){fp();rows=rows||[];rows.push(l.replace(/^\||\|\s*$/g,'').split('|').map(function(c){return B(c.trim())}));return}
+ft();if(!l.trim()){fp();return}
+if(/^## /.test(l)){fp();out.push('<h2>'+B(l.slice(3))+'</h2>');return}
+if(/^!! /.test(l)){fp();out.push('<p class="note">'+B(l.slice(3))+'</p>');return}
+para.push(B(l))});fp();ft();return out.join('')}
+var DOCN={terms:'이용약관·면책',privacy:'개인정보처리방침',biz:'사업자 정보'};
+S.docs=null;S.docSel='terms';S.docDraft={};S.docMsg='';
+function docsLoad(){if(!sb||S.docsLoading)return;S.docsLoading=true;
+  sb.from('legal_docs').select('slug,title,body,updated_at').then(function(r){S.docsLoading=false;if(r.error){S.docs={};S.docMsg='문서 테이블이 아직 없어요. 안내받은 SQL을 먼저 실행해 주세요.'}else{S.docs={};r.data.forEach(function(d){S.docs[d.slug]=d})}render()})}
+function docsHtml(){
+  var d=S.docs&&S.docs[S.docSel];var val=S.docDraft[S.docSel]!=null?S.docDraft[S.docSel]:(d?d.body:'');
+  var page={terms:'terms.html',privacy:'privacy.html',biz:'biz.html'}[S.docSel];
+  return '<h2>사이트 문서 편집</h2><div class="card" style="margin-bottom:22px"><div class="muted" style="margin-bottom:8px">저장하면 사이트에 바로 반영돼요. 서식: <code>## 제목</code>, <code>**굵게**</code>, <code>!! 안내 상자</code>, <code>| 칸 | 칸 |</code> 표(첫 줄은 머리글), <code>[글자](https://주소)</code> 링크, 빈 줄은 문단 구분.</div>'
+   +'<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:8px"><select data-act="docsel">'+Object.keys(DOCN).map(function(k){return '<option value="'+k+'"'+(S.docSel===k?' selected':'')+'>'+DOCN[k]+'</option>'}).join('')+'</select>'
+   +(d?'<span class="muted">최종 수정 '+esc(String(d.updated_at).slice(0,16).replace('T',' '))+'</span>':'<span class="muted">저장된 내용이 없어요(기본 문구 표시 중)</span>')
+   +' <a href="'+page+'" target="_blank" rel="noopener">사이트에서 보기 ↗</a></div>'
+   +(S.docMsg?'<div class="badge'+(S.docMsg.indexOf('✓')<0?' red':'')+'" style="margin-bottom:8px;white-space:normal">'+esc(S.docMsg)+'</div>':'')
+   +'<textarea id="docbody" rows="18" style="width:100%;box-sizing:border-box;font:14px/1.6 inherit;padding:10px;border:1px solid var(--line,#DCE5E8);border-radius:8px">'+esc(val)+'</textarea>'
+   +'<div style="margin-top:8px"><button class="btn" data-act="docsave">저장</button></div></div>';
+}
+var _vAdmin2=vAdmin;
+vAdmin=function(){var h=_vAdmin2();
+  if(!S.static||!S.sbAdmin)return h;
+  if(S.docs==null)docsLoad();
+  return h.replace('<h2>접수된 제보',docsHtml()+'<h2>접수된 제보')};
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='docbody')S.docDraft[S.docSel]=e.target.value},true);
+document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-act')==='docsel'){e.stopImmediatePropagation();S.docSel=t.value;S.docMsg='';render()}},true);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="docsave"]');if(!t||!sb)return;e.stopImmediatePropagation();
+  var ta=document.getElementById('docbody');var body=ta?ta.value:'';
+  if(!body.trim()){S.docMsg='내용이 비어 있어요.';render();return}
+  sb.from('legal_docs').upsert({slug:S.docSel,title:DOCN[S.docSel]==='이용약관·면책'?'이용약관 및 면책':DOCN[S.docSel],body:body,updated_at:new Date().toISOString()}).then(function(r){
+    if(r.error){S.docMsg='저장하지 못했어요: '+r.error.message}else{delete S.docDraft[S.docSel];S.docs=null;S.docMsg='저장했어요 ✓'}render()})},true);
+var _loginCard2=loginCard;
+loginCard=function(t){var h=_loginCard2(t);return S.static?h.replace('</button>','</button><div class="muted" style="margin-top:10px;font-size:12px">로그인하면 <a href="privacy.html">개인정보처리방침</a>과 <a href="terms.html">이용약관</a>에 동의한 것으로 봅니다.</div>'):h};
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
