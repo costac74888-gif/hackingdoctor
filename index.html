@@ -456,7 +456,7 @@ function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';rende
 function tabbar(){var r=S.route,ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',data:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v4M12 15v.5"/>',today:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>',hub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',report:'<path d="M12 4v10M12 18v.5"/><circle cx="12" cy="12" r="9"/>',rooms:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .6 3 2.4 3 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'},items=[['home','홈'],['data','사고'],['rooms','모임'],['report','접수'],['me','내정보']];
  var el=$('#tabbar');if(!el)return;el.innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[x[0]]+'</svg>'+x[1]+'</a>'}).join('')}
 function nav(){tabbar();
-  var r=S.route,items=[['home','홈'],['data','해킹사고 리스트'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['report','접수센터'],['me','나의정보'],['login',S.uid?'로그인됨':'로그인']];
+  var r=S.route,items=[['home','홈'],['data','해킹사고 리스트'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['report','접수센터'],['me','나의정보'],['login',S.uid?(S.static&&S.sbNick?esc(S.sbNick.length>8?S.sbNick.slice(0,8)+'…':S.sbNick)+' 님':'내 계정'):'로그인']];
   if(S.static?S.sbAdmin===true:S.canEdit)items.push(['ops','관리자']);
   $('#nav').innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
 }
@@ -815,7 +815,7 @@ function initSb(){
   s.onload=function(){try{
     sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev,ses){
-      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;sbCheckAdmin();
+      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbProv=(ses.user.app_metadata&&ses.user.app_metadata.provider)||'';S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;sbCheckAdmin();
         try{var r=sessionStorage.getItem('hd-ret');if(r){sessionStorage.removeItem('hd-ret');if(ev==='SIGNED_IN'&&r!==location.hash)location.hash=r}}catch(x){}}
       else{S.uid=null;S.sbNick=null;S.canWrite=false;S.sbAdmin=null}
       render()});
@@ -940,6 +940,18 @@ var _loginCard3=loginCard;
 loginCard=function(t){return addG(_loginCard3(t))};
 var _vLogin3=vLogin;
 vLogin=function(){return addG(_vLogin3())};
+
+/* ---------- 나의정보 (공개판) ---------- */
+var _vMe=vMe;
+vMe=function(){var h=_vMe();if(!S.static)return h;
+  var pv={kakao:'카카오',google:'구글'}[S.sbProv]||'';
+  h=h.replace('로그인: 확인됨 (시험 계정)','로그인: <b>'+esc(S.sbNick||'회원')+'</b>'+(pv?' · '+pv+' 계정':'')+' · <a href="#login">로그아웃·계정</a>');
+  h=h.replace('로그인: 아직 로그인 전 · 카카오 로그인은 준비 중','로그인 전이에요 · <a href="#login">로그인하기</a>');
+  h=h.replace('닉네임·이메일은 이 기기에 저장돼요. 계정 연동 뒤 서버에 안전하게 옮겨요.','여기에 적은 닉네임·이메일은 이 기기 브라우저에만 저장돼요. 모임방 글에는 로그인 계정의 이름이 표시돼요.');
+  return h};
+
+var _nav2=nav;
+nav=function(){_nav2();if(S.static&&S.uid){var n=$('#nav');if(n)n.insertAdjacentHTML('beforeend','<a href="#" onclick="return false" data-act="sblogout" style="color:#4B606B">로그아웃</a>')}};
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
