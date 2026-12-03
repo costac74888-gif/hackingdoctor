@@ -814,7 +814,7 @@ function initSb(){
   s.onload=function(){try{
     sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev,ses){
-      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;
+      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;sbCheckAdmin();
         try{var r=sessionStorage.getItem('hd-ret');if(r){sessionStorage.removeItem('hd-ret');if(ev==='SIGNED_IN'&&r!==location.hash)location.hash=r}}catch(x){}}
       else{S.uid=null;S.sbNick=null;S.canWrite=false;S.sbAdmin=null}
       render()});
@@ -835,7 +835,7 @@ bbsPane=function(id){
   if(!S.static)return _bbsPane(id);
   sbLoadPosts(id);var ps=S.sbPosts[id];
   var nt='<div class="bnotice"><span class="badge red">공지</span> <strong>모임방 이용 안내</strong><div class="muted" style="margin-top:4px">주민등록번호·비밀번호·카드번호는 쓰지 마세요. 회원 의견은 공식 정보와 구분돼요. 기관·개인 비방, 근거 없는 단정은 운영자가 정리할 수 있어요.</div></div>';
-  var list=ps==null?'<div class="muted" style="padding:14px 0">불러오는 중…</div>':(ps.length?ps.map(function(p){return '<article class="bp"><div class="muted"><strong style="color:var(--ink)">'+esc(p.nick||'익명')+'</strong> · '+esc(fmtS(Date.parse(p.created_at)))+(p.user_id===S.uid?' · <button class="vb" data-act="sbdel" data-id="'+p.id+'" data-v="'+esc(id)+'">삭제</button>':'')+'</div><div class="bb">'+esc(p.body)+'</div></article>'}).join(''):'<div class="muted" style="padding:14px 0">아직 글이 없어요. 아래에서 첫 글을 남겨 주세요.</div>');
+  var list=ps==null?'<div class="muted" style="padding:14px 0">불러오는 중…</div>':(ps.length?ps.map(function(p){return '<article class="bp"><div class="muted"><strong style="color:var(--ink)">'+esc(p.nick||'익명')+'</strong> · '+esc(fmtS(Date.parse(p.created_at)))+(p.user_id===S.uid||S.sbAdmin===true?' · <button class="vb" data-act="sbdel" data-id="'+p.id+'" data-v="'+esc(id)+'">삭제</button>':'')+'</div><div class="bb">'+esc(p.body)+'</div></article>'}).join(''):'<div class="muted" style="padding:14px 0">아직 글이 없어요. 아래에서 첫 글을 남겨 주세요.</div>');
   var form='<form id="sbpf" data-inc="'+esc(id)+'"><div class="muted" style="margin-bottom:8px">'+esc(S.sbNick||'')+' 님으로 글을 써요</div><label class="f">내용<textarea name="body" maxlength="1000" required data-keep="pbody" placeholder="주민등록번호·비밀번호·카드번호는 쓰지 마세요"></textarea></label><button class="btn" type="submit">글 등록</button></form>';
   return '<div class="card board"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">피해자 게시판 <span class="badge">회원 의견</span> <span class="muted">글 '+(ps?ps.length:0)+'</span></h3></div><div style="margin-top:10px">'+nt+'</div>'+list+'<div class="bwrite"><h3>글쓰기</h3>'+(S.uid?form:loginCard('글을 쓰려면 로그인이 필요해요. 글은 로그인 없이도 읽을 수 있어요.'))+'</div>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'</div>';
 };
