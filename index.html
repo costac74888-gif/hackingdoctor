@@ -315,10 +315,12 @@ function sortInc(a){return a.slice().sort(function(x,y){return sortKey(y)-sortKe
 function fmtTime(ms){if(!ms)return '아직 없음';return kp(ms).replace('|',' ')+' KST'}
 function tlSrc(i,s){
   if(!s)return null;var arr=i.sources||[];
-  if(typeof s==='object')return s.u?s:(function(){var m=arr.filter(function(x){return x.n===s.n&&safeUrl(x.u)})[0];return m||s})();
+  if(typeof s==='object')return s.u?s:(function(){var m=arr.filter(function(x){return x.n===s.n&&safeUrl(x.u)})[0];if(m)return m;if(/의결서/.test(s.n||''))return {n:s.n+' (개인정보위 의결 목록)',u:'https://www.pipc.go.kr/np/default/agenda.do?mCode=E030010000',k:'공식'};return s})();
   s=String(s);
   if(/^https?:\/\//i.test(s)){var m=arr.filter(function(x){return x.u===s})[0];if(m)return m;var h='';try{h=new URL(s).hostname.replace(/^www\./,'')}catch(e){}return {n:h||'원문',u:s,k:''}}
-  var m2=arr.filter(function(x){return x.n===s})[0];return m2||{n:s}}
+  var m2=arr.filter(function(x){return x.n===s})[0];if(m2&&safeUrl(m2.u))return m2;
+  if(/의결서/.test(s))return {n:s+' (개인정보위 의결 목록)',u:'https://www.pipc.go.kr/np/default/agenda.do?mCode=E030010000',k:'공식'};
+  return m2||{n:s}}
 function srcLinks(arr){return (arr||[]).map(function(s){var u=safeUrl(s.u);return u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.n)+'</a>'+(s.k?' <span class="muted">('+esc(s.k)+')</span>':''):esc(s.n)}).join(' · ')}
 function statusBadge(s){return '<span class="badge '+(s==='공식 확인'?'ok':'warn')+'">'+esc(s||'확인 중')+'</span>'}
 
