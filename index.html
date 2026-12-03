@@ -456,7 +456,7 @@ function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';rende
 function tabbar(){var r=S.route,ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',data:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v4M12 15v.5"/>',today:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>',hub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',report:'<path d="M12 4v10M12 18v.5"/><circle cx="12" cy="12" r="9"/>',rooms:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .6 3 2.4 3 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'},items=[['home','홈'],['data','사고'],['rooms','모임'],['report','접수'],['me','내정보']];
  var el=$('#tabbar');if(!el)return;el.innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[x[0]]+'</svg>'+x[1]+'</a>'}).join('')}
 function nav(){tabbar();
-  var r=S.route,items=[['data','해킹사고 리스트'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['report','접수센터'],['me','나의정보'],['login',S.uid?(S.static&&S.sbNick?esc(S.sbNick.length>8?S.sbNick.slice(0,8)+'…':S.sbNick)+' 님':'내 계정'):'로그인']];
+  var r=S.route,items=[['data','해킹사고 리스트'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['report','접수센터'],['me','나의정보'],['login',S.uid?(S.static&&S.sbNick?esc(S.sbNick.length>5?S.sbNick.slice(0,5)+'…':S.sbNick)+' 님':'내 계정'):'로그인']];
   if(S.static?S.sbAdmin===true:S.canEdit)items.push(['ops','관리자']);
   $('#nav').innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
 }
@@ -920,7 +920,12 @@ var _vAdmin2=vAdmin;
 vAdmin=function(){var h=_vAdmin2();
   if(!S.static||!S.sbAdmin)return h;
   if(S.docs==null)docsLoad();
-  return h.replace('<h2>접수된 제보',docsHtml()+'<h2>접수된 제보')};
+  return h.replace('<h2>접수된 제보',docsHtml()+'<h2>접수된 제보').replace('<h2>사이트 문서 편집</h2>',dashHtml()+'<h2>사이트 문서 편집</h2>')};
+function dashHtml(){
+  var rep=S.sbRep||[],ps=S.sbAllPosts||[];var nw=rep.filter(function(r){return r.status==='new'}).length,hid=ps.filter(function(p){return p.hidden}).length;
+  var lr=S.meta&&S.meta.lastRunAt?fmtS(S.meta.lastRunAt):'-';
+  var box=function(n,l,warn){return '<div class="card" style="flex:1 1 140px;padding:12px 14px;margin:0'+(warn?';border-color:#E4A11B;background:#FFFBEB':'')+'"><div style="font-size:26px;font-weight:800;line-height:1.1">'+n+'</div><div class="muted" style="margin-top:4px">'+l+'</div></div>'};
+  return '<h2>대시보드</h2><div style="display:flex;gap:10px;flex-wrap:wrap;margin-bottom:22px">'+box(nw,'새 제보(확인 필요)',nw>0)+box(rep.length,'전체 제보')+box(ps.length-hid,'모임방 글')+box(hid,'숨긴 글')+box((S.inc||[]).length,'수집된 사고')+'</div><div class="muted" style="margin:-12px 0 22px">사고 데이터 마지막 수집: '+esc(lr)+'</div>'};
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='docbody')S.docDraft[S.docSel]=e.target.value},true);
 document.addEventListener('change',function(e){var t=e.target;if(t&&t.getAttribute&&t.getAttribute('data-act')==='docsel'){e.stopImmediatePropagation();S.docSel=t.value;S.docMsg='';render()}},true);
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="docsave"]');if(!t||!sb)return;e.stopImmediatePropagation();
