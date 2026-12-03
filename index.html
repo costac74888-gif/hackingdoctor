@@ -868,8 +868,8 @@ S.sbAdmin=null;S.sbRep=null;S.sbAllPosts=null;
 function sbCheckAdmin(){if(!sb||!S.uid){S.sbAdmin=false;return}
   sb.rpc('is_admin').then(function(r){S.sbAdmin=!!(r&&r.data===true);if(S.sbAdmin){sbLoadAdmin()}render()})}
 function sbLoadAdmin(){
-  sb.from('reports').select('id,incident,category,body,status,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbRep=r.error?[]:r.data;render()});
-  sb.from('posts').select('id,incident,nick,body,hidden,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbAllPosts=r.error?[]:r.data;render()});
+  sb.from('reports').select('id,incident,category,body,status,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbRep=r.error?[]:r.data;S.reports=S.sbRep.map(function(x){return {_id:x.id,_uid:x.id,org:x.incident||'',type:x.category||'',kind:'제보',when:'',detail:x.body||'',at:Date.parse(x.created_at),status:x.status}});render()});
+  sb.from('posts').select('id,incident,nick,body,hidden,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbAllPosts=r.error?[]:r.data;S.posts=S.sbAllPosts.filter(function(x){return !x.hidden}).map(function(x){return {_id:x.id,incident:x.incident,nick:x.nick,body:x.body,at:Date.parse(x.created_at)}});render()});
 }
 var _vAdmin=vAdmin;
 vAdmin=function(){
@@ -957,6 +957,38 @@ vMe=function(){var h=_vMe();if(!S.static)return h;
 
 var _nav2=nav;
 nav=function(){_nav2();if(S.static&&S.uid){var n=$('#nav');if(n)n.insertAdjacentHTML('beforeend','<a href="#" onclick="return false" data-act="sblogout" style="color:#4B606B">로그아웃</a>')}};
+
+/* ---------- /admin 전체 관리자 화면 (구글 운영자) ---------- */
+var _vAdmin3=vAdmin;
+vAdmin=function(){
+  if(!S.static)return _vAdmin3();
+  if(!S.uid)return '<main><div class="wrap" style="max-width:520px"><div class="card" style="text-align:center"><h1 style="font-size:24px">관리자 로그인</h1><div class="muted" style="margin:8px 0 16px;line-height:1.7">운영자 구글 계정으로만 들어갈 수 있어요.</div><button class="btn sec" data-act="google" style="width:100%;display:flex;align-items:center;justify-content:center;gap:8px">'+(gBtn().replace(/^.*?(<svg.*?<\/svg>).*$/,'$1'))+'구글로 로그인</button></div></div></main>';
+  if(S.sbAdmin===null){sbCheckAdmin();return '<main><div class="wrap"><div class="muted">확인 중…</div></div></main>'}
+  if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자 구글 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
+  if(S.docs==null)docsLoad();
+  var T=[['dash','대시보드'],['inc','사고·방패 점수'],['crit','평가 기준'],['ntc','기관 공지'],['rep','접수 큐'],['post','게시글'],['doc','사이트 문서'],['col','수집 상태']];
+  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col)$/.test(tab||''))tab='dash';
+  var tabs='<div class="tabs" style="overflow-x:auto;flex-wrap:nowrap">'+T.map(function(t){return '<button data-act="otab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'" style="white-space:nowrap">'+t[1]+'</button>'}).join('')+'</div>';
+  var head='<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">접수 검토 · 모임방 글 · 사이트 문서 · 수집 상태</div>'+tabs,pane='';
+  var ro='<div class="note" style="margin:10px 0">공개 사이트에서는 <b>읽기 전용</b>이에요. 사고·방패 점수, 평가 기준, 기관 공지 수정은 claude.ai 아티팩트의 관리자 화면에서 하고, 매시 25분에 이 사이트로 복사돼요.</div>';
+  if(tab==='rep'){
+    var rep=S.sbRep||[],st={new:'새 제보',checking:'확인 중',done:'처리 완료',reject:'반려'};
+    pane=rep.length?rep.map(function(r){return '<div class="card" style="margin-bottom:10px"><div class="muted">'+esc(fmtS(Date.parse(r.created_at)))+' · <b>'+esc(r.incident||'')+'</b> · '+esc(r.category)+'</div><div style="white-space:pre-wrap;margin:8px 0">'+esc(r.body)+'</div><select data-act="sbst" data-id="'+r.id+'">'+Object.keys(st).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+st[k]+'</option>'}).join('')+'</select></div>'}).join(''):'<div class="card muted">접수된 제보가 없어요.</div>';
+  }else if(tab==='post'){
+    var ps=S.sbAllPosts||[];
+    pane='<div class="card">'+(ps.length?ps.map(function(p){return '<div class="tr" style="gap:8px;align-items:flex-start"><span class="t1" style="white-space:normal">'+(p.hidden?'<span class="badge red">숨김</span> ':'')+'<b>'+esc(p.nick)+'</b> · '+esc(p.incident)+'<div style="white-space:pre-wrap">'+esc(p.body)+'</div></span><button class="btn sm sec" data-act="sbhide" data-id="'+p.id+'" data-v="'+(p.hidden?'0':'1')+'">'+(p.hidden?'다시 보이기':'숨기기')+'</button></div>'}).join(''):'<div class="muted">글이 없어요.</div>')+'</div>';
+  }else if(tab==='doc'){
+    pane=docsHtml().replace('<h2>사이트 문서 편집</h2>','');
+  }else{
+    var ce=S.canEdit,oo=S.opsTab;S.canEdit=true;S.opsTab=tab;var h='';try{h=_vAdmin()}finally{S.canEdit=ce;S.opsTab=oo}
+    var a=h.indexOf('</div></div>',h.indexOf('class="tabs"'));var body=h.slice(h.indexOf('</div>',h.indexOf('class="tabs"'))+6);
+    body=body.replace(/<\/div><\/main>\s*$/,'');
+    var x0=body.indexOf('<div class="card" style="margin-top:14px"><h3>공개판 데이터 내보내기'),x1=body.indexOf('<div class="card" style="margin-top:14px"><h3>최근 접수');
+    if(x0>=0&&x1>x0)body=body.slice(0,x0)+body.slice(x1);
+    if(tab==='inc'||tab==='ntc'||tab==='crit'){body=ro+body.replace(/<(input|select|textarea)(?=[\s>])/g,'<$1 disabled').replace(/<button class="btn/g,'<button disabled class="btn')}
+    pane=body;
+  }
+  return head+pane+'</div></main>'};
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
