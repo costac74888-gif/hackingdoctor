@@ -62,7 +62,13 @@ td{padding:13px 14px;border-top:1px solid #E6EDEF;vertical-align:top}
 .plab.s-auto{background:#fff;border-style:dashed;font-weight:700}
 .plabs.st{display:flex;flex-direction:column;align-items:flex-start;gap:5px}
 .plabs.st .plab{white-space:normal;border-radius:12px;text-align:left}
-.pcol{vertical-align:top}
+.pcol{vertical-align:middle}
+.plabs.sh .plab,.plab.sh{padding:2px 7px;font-size:11.5px}
+.xl table.dt td.tcell{line-height:1.3;white-space:normal;font-size:12px}
+.xl th.rcol,.xl td.rcol{position:sticky;right:0;background:#fff;z-index:1;box-shadow:-1px 0 0 #E6EDEF;text-align:center}
+.xl th.rcol{z-index:3;background:#EEF3F5}
+.xl tr:nth-child(even) td.rcol{background:#FAFCFC}
+.xl tr:hover td.rcol{background:#FFF8F7}
 .plab small{font-weight:600;opacity:.85}
 @keyframes plhl{0%,60%{box-shadow:0 0 0 4px #FFD76A;background:#FFF8DC}100%{box-shadow:none}}
 .plhl{animation:plhl 2.4s ease-out;border-radius:8px}
@@ -199,7 +205,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;font-size
 .layout{grid-template-columns:176px 1fr}
 .legstrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px}
 .xl{max-height:72vh}
-.xl table.dt{table-layout:fixed;min-width:1600px;width:100%;font-size:13px}
+.xl table.dt{table-layout:fixed;min-width:1110px;width:100%;font-size:13px}
 .xl table.dt td.pcol{height:auto;line-height:1.3;padding:6px 10px;white-space:normal;overflow:visible}
 .xl table.dt th{padding:0 10px;height:38px;white-space:nowrap}
 .xl table.dt td{padding:0 10px;height:42px;line-height:42px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;vertical-align:middle}
@@ -272,7 +278,7 @@ td.mono{color:var(--mid);font-size:12px}
 @media(max-width:760px){
  .two2{grid-template-columns:1fr}
  .xl{display:block!important;max-height:74vh;-webkit-overflow-scrolling:touch}
- .xl table.dt{min-width:1600px}
+ .xl table.dt{min-width:1110px}
  .cards{display:none!important}
  .swipehint{display:block}
  .legstrip{font-size:12px}
@@ -291,10 +297,10 @@ td.mono{color:var(--mid);font-size:12px}
 .bar2{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
 .bar2 i{display:block;height:12px;background:var(--teal);border-radius:6px;min-width:2px}
 .bar2 b{text-align:right}
-.xl table.dt{min-width:1600px}
+.xl table.dt{min-width:1110px}
 .xl input,.xl select{min-height:34px;border:1px solid #C5D5D8;border-radius:8px;padding:0 8px;font-size:13px;background:#fff}
 .xl td small{font-size:11px}
-@media(max-width:760px){.xl table.dt{min-width:1600px}}
+@media(max-width:760px){.xl table.dt{min-width:1110px}}
 
 .tl-a{color:inherit;text-decoration:none}.tl-a:hover,.tl-a:focus{text-decoration:underline;color:#0B5F58}</style>
 </head>
@@ -453,12 +459,19 @@ function procsFor(i){
   if(i.ev&&(i.ev.lit===true||i.ev.lit==='ing')&&!out.some(function(p){return p.k==='med'||p.k==='suit'}))out.unshift({k:'med',s:'auto',t:'절차 진행 중',sub:'소송·분쟁조정',tl:'',d:''});
   out.sort(function(a,b){var ra=(a.s==='ing'?0:a.s==='plan'?2:a.s==='auto'?3:a.s==='closed'?4:1),rb=(b.s==='ing'?0:b.s==='plan'?2:b.s==='auto'?3:b.s==='closed'?4:1);return ra-rb||(PK_ORD[a.k]-PK_ORD[b.k])});
   return out}
-function procChips(i,max,plain,stack){var L=procsFor(i),all=L.length;if(!all)return '';if(max)L=L.slice(0,max);var more=all-L.length;
-  return '<span class="plabs'+(stack?' st':'')+'">'+L.map(function(p){var tg=procTarget(i,p),cls='plab k-'+p.k+' s-'+p.s,
-    inner='<span aria-hidden="true">'+(PK_ICON[p.k]||'')+'</span>'+esc(p.t)+(p.sub?' <small>· '+esc(p.sub)+'</small>':''),
-    tip=(p.s==='auto'?'타임라인 기록에서 자동으로 찾은 항목이에요. ':'')+'누르면 근거 자료로 이동해요. 절차가 진행 중이라는 사실만으로 기관의 잘못이 확정된 것은 아니에요.';
+var PS_STATE={ing:' 진행',open:' 접수중',closed:' 마감',plan:' 예정',done:'',auto:''};
+function procShort(p){var t=String(p.t||''),b;
+  if(p.k==='fine')b=(t.match(/과징금|과태료|시정명령/)||['처분'])[0];
+  else if(p.k==='med')b=/추가\s*참가|접수/.test(t)?'추가접수':(/집단/.test(t)?'집단분쟁':'분쟁조정');
+  else if(p.k==='suit')b='소송';
+  else b=/고발/.test(t)?'고발':'수사';
+  return b+(PS_STATE[p.s]||'')}
+function procChips(i,max,plain,stack,short){var L=procsFor(i),all=L.length;if(!all)return '';if(max)L=L.slice(0,max);var more=all-L.length;
+  return '<span class="plabs'+(stack?' st':'')+(short?' sh':'')+'">'+L.map(function(p){var tg=procTarget(i,p),cls='plab k-'+p.k+' s-'+p.s,
+    inner=short?esc(procShort(p)):'<span aria-hidden="true">'+(PK_ICON[p.k]||'')+'</span>'+esc(p.t)+(p.sub?' <small>· '+esc(p.sub)+'</small>':''),
+    tip=(short?p.t+(p.sub?' · '+p.sub:'')+'. ':'')+(p.s==='auto'?'타임라인 기록에서 자동으로 찾은 항목이에요. ':'')+'누르면 근거 자료로 이동해요. 절차가 진행 중이라는 사실만으로 기관의 잘못이 확정된 것은 아니에요.';
     if(plain)return '<span class="'+cls+'" title="'+esc(tip)+'">'+inner+'</span>';
-    return '<a class="'+cls+'" href="#room-'+esc(i.id)+'" data-tab="'+tg.tab+'" data-el="'+esc(tg.el)+'" title="'+esc(tip)+'">'+inner+'</a>'}).join('')+(more>0?'<span class="muted" style="font-size:12px">외 '+more+'건 · 모임방에서 보기</span>':'')+'</span>'}
+    return '<a class="'+cls+'" href="#room-'+esc(i.id)+'" data-tab="'+tg.tab+'" data-el="'+esc(tg.el)+'" title="'+esc(tip)+'">'+inner+'</a>'}).join('')+(more>0?'<span class="muted" style="font-size:12px">'+(short?'+'+more:'외 '+more+'건 · 모임방에서 보기')+'</span>':'')+'</span>'}
 function medCard(i){var L=procsFor(i).filter(function(p){return p.k==='med'&&p.s!=='auto'});if(!L.length)return '';
   var ing=L.some(function(p){return p.s==='ing'}),first=L.filter(function(p){return p.s==='ing'})[0]||L[0],t=procTarget(i,first);
   var rows=(MED_INFO[i.id]||[]).map(function(r){return '<div style="display:flex;gap:10px;padding:6px 0;border-top:1px solid #E6EDEF"><div style="flex:0 0 120px;font-weight:800">'+esc(r[0])+'</div><div style="line-height:1.6">'+r[1]+'</div></div>'}).join('');
@@ -519,6 +532,7 @@ function firstTs(i){if(i.firstAt){var t=typeof i.firstAt==='number'?i.firstAt:Da
 function sortKey(i){return firstTs(i)||Date.parse((i.date||'')+'T00:00:00+09:00')||0}
 function fmtFull(ms){return kp(ms).replace('|',' ')+' KST'}
 function fmtMin(ms){return kp(ms).replace('|',' ').slice(0,16)+' KST'}
+function firstTwo(i){return firstStr(i).replace(/(\d{4}-\d{2}-\d{2}) /,'$1<br>')}
 function firstStr(i){var t=firstTs(i);if(!t)return esc(i.date||'확인 중')+' <small class="muted">시각 미확인</small>';var m=i.firstPrec==='m',sr=i.firstSrc,tt='근거 기사: '+(sr&&sr.n?sr.n:'')+(m?' · 기사에 초가 표기되지 않아 분까지만 표시':'');return '<span title="'+esc(tt)+'">'+esc(m?fmtMin(t):fmtFull(t))+'</span>'}
 function toLocalInput(ms){return ms?kp(ms).replace('|','T'):''}
 var NOTICE_SEED={coupang:[{_id:'seed-coupang-kopico-1202',at:Date.parse('2026-12-02T00:00:00+09:00'),dOnly:'2026-12-02',title:'쿠팡 주식회사 개인정보 유출 사건 집단분쟁 처리기간 연장 공고',src:'개인정보 분쟁조정위원회 공고 (위원장 명의, 2026-12-02)',state:'공식 공고',url:KOPICO_BBS,body:'■ 대상 사건\n- 사건명: 개인정보 유출에 따른 손해배상 및 제도개선 등 요구 (사건번호 25G12-00018, 25G12-00094 병합)\n\n■ 연장 결정\n- 처리기간: (기존) 2026. 12. 21. → (변경) 기존 종료 예정일로부터 60일(업무일 기준) 연장\n\n■ 연장 사유\n- 추가 참가 신청이 약 14만여 건에 달해, 신청인의 적격 여부 확인과 명단 작성에 상당한 시간이 소요됨\n- 개인정보 분쟁조정위원회 운영세칙 제5조 및 제27조 제2항에 따라 연장\n\n■ 기타\n- 추가 참가 신청인에 대한 참가인정 여부 통지는 명단 작성·적격 확인 후 순차적으로 진행\n- 본 연장 통지는 홈페이지 공고로 갈음\n\n※ 이 공고는 새 참가 신청을 받는 내용이 아닙니다. 추가 참가 접수는 2026-06-26에 마감됐습니다.'}
@@ -683,9 +697,9 @@ function vData(){
       +'<button class="btn sm sec" data-act="freset">필터 초기화</button><span class="muted">'+list.length+'건 · '+collectorLine()+'</span></div>';
     var sp=sortSpec(f.sort);var th=function(t,sort,cls){var on=sort&&sp.k===sort;return '<th class="'+(cls||'')+(sort?' sortable':'')+'"'+(sort?' data-act="fsorth" data-v="'+sort+'" tabindex="0" role="columnheader" aria-sort="'+(on?(sp.d>0?'ascending':'descending'):'none')+'" title="누르면 위·아래로 정렬돼요"':'')+'>'+t+(sort?'<span class="sa'+(on?' on':'')+'">'+(on?(sp.d>0?'▲':'▼'):'↕')+'</span>':'')+'</th>'};
     var rows=list.length?list.map(function(i){var lk=(i.leaked||''),oc=(i.outcome||'확인 중');
-      return '<tr><td class="mono">'+firstStr(i)+'</td><td class="stk"><div class="cell"><span class="nm">'+orgLink(i)+'</span></div></td><td>'+penShields(i)+'</td><td class="pcol">'+(procsFor(i).length?procChips(i,3,false,true):'<span class="muted">–</span>')+'</td><td><span class="badge">'+esc(catOf(i))+'</span></td><td class="szc" title="'+esc(victimsLabel(i))+'">'+esc(sizeStr(i))+'</td><td>'+statBtn(i)+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+srcIcon(i)+'</td><td>'+enterSm(i)+'</td></tr>'}).join(''):'<tr><td colspan="11" class="muted" style="padding:20px">'+(S.loaded?'조건에 맞는 사고가 없습니다.':'불러오는 중…')+'</td></tr>';
-    var cg='<colgroup><col style="width:196px"><col style="width:150px"><col style="width:132px"><col style="width:218px"><col style="width:96px"><col style="width:124px"><col style="width:176px"><col><col><col style="width:64px"><col style="width:84px"></colgroup>';
-    var table='<div class="xl"><table class="dt">'+cg+'<thead><tr>'+th('최초 공개 (뉴스 입력)','new')+th('기관','name','stk')+th('GRD 방패지수','count')+th('후속 절차')+th('분류','cat')+th('피해 규모','size')+th('상태','stat')+th('유출 항목')+th('처분·보상')+th('출처')+th('모임방')+'</tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
+      return '<tr><td class="mono tcell">'+firstTwo(i)+'</td><td class="stk"><div class="cell"><span class="nm">'+orgLink(i)+'</span></div></td><td>'+penShields(i)+'</td><td class="pcol">'+(procsFor(i).length?procChips(i,3,false,false,true):'<span class="muted">–</span>')+'</td><td><span class="badge">'+esc(catOf(i))+'</span></td><td class="szc" title="'+esc(victimsLabel(i))+'">'+esc(sizeStr(i))+'</td><td>'+statBtn(i)+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+srcIcon(i)+'</td><td class="rcol">'+enterSm(i)+'</td></tr>'}).join(''):'<tr><td colspan="11" class="muted" style="padding:20px">'+(S.loaded?'조건에 맞는 사고가 없습니다.':'불러오는 중…')+'</td></tr>';
+    var cg='<colgroup><col style="width:98px"><col style="width:124px"><col style="width:104px"><col style="width:138px"><col style="width:96px"><col style="width:90px"><col style="width:162px"><col><col><col style="width:58px"><col style="width:72px"></colgroup>';
+    var table='<div class="xl"><table class="dt">'+cg+'<thead><tr>'+th('최초 공개','new')+th('기관','name','stk')+th('GRD 방패지수','count')+th('후속 절차')+th('분류','cat')+th('피해 규모','size')+th('상태','stat')+th('유출 항목')+th('처분·보상')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
     body='<div class="layout">'+side+'<div style="min-width:0">'+chips+filt+table+'</div></div>';
   }
   return '<main style="padding-top:16px"><div class="wrap wide"><h1 style="font-size:26px;margin-bottom:8px">사이버사고센터 <i class="live">live</i></h1>'+tabs+(S.region==='국외'?'':legend)+loadNote()+body+'</div></main>';
