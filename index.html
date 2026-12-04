@@ -275,7 +275,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap">해킹닥터 v2.0 · <a href="#relief">피해 구제 안내</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a> · <a href="mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%82%B4%EC%9A%A9%20%EC%A0%95%EC%A0%95%20%EC%9A%94%EC%B2%AD">내용 정정 요청</a></div></footer>
+<footer><div class="wrap">해킹닥터 v2.0 · <a href="#relief">피해 구제 안내</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a></div></footer>
 
 <script>
 (function(){
@@ -632,9 +632,15 @@ function ratePane(id,i){
   var rows=GR.map(function(x){var c=a[x[0]],cur=mine[x[0]];return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+x[1]+'</strong><span class="muted">'+(c?'평가 '+c.n+'명 · 평균 '+(c.s/c.n).toFixed(1)+'점':'아직 평가 없음')+'</span></div><div class="muted" style="margin:4px 0 8px">'+x[2]+'</div><div class="seg">'+PEN.map(function(p,k){return '<button data-act="rate" data-k="'+x[0]+'" data-v="'+k+'" class="'+(cur===k?'on':'')+'">'+p+' '+k+'점</button>'}).join('')+'</div></div>'}).join('');
   return evalCard(i)+head+rows+'<div class="muted">의견은 닉네임 없이 집계에만 쓰이며, 본인 의견은 언제든 바꿀 수 있어요.</div>';
 }
+var MAIL_TO='costac74888@gmail.com';
+function mailBox(sub,body,label){
+  var e=encodeURIComponent,q='subject='+e(sub)+'&body='+e(body);
+  return '<div class="mailbox"><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm" href="mailto:'+MAIL_TO+'?'+q+'">'+label+'</a><button class="btn sm sec" type="button" data-act="mailcopy" data-s="'+esc(sub)+'" data-b="'+esc(body)+'">내용 복사</button><a class="btn sm sec" target="_blank" rel="noopener noreferrer" href="https://mail.google.com/mail/?view=cm&fs=1&to='+MAIL_TO+'&su='+e(sub)+'&body='+e(body)+'">Gmail로 쓰기 ↗</a><a class="btn sm sec" target="_blank" rel="noopener noreferrer" href="https://mail.naver.com/v2/new?to='+MAIL_TO+'&subject='+e(sub)+'&body='+e(body)+'">네이버 메일로 쓰기 ↗</a></div><div class="muted" style="margin-top:8px;line-height:1.7">메일 앱이 열리지 않으면 <b>내용 복사</b>를 누른 뒤 받는 주소 <b>'+MAIL_TO+'</b> 로 직접 보내 주세요.</div><div class="muted mailmsg" role="status" aria-live="polite"></div></div>';
+}
+function mailFromHref(h,t){var m=h.match(/subject=([^&]*)&body=(.*)$/);return m?mailBox(decodeURIComponent(m[1]),decodeURIComponent(m[2]),t):'<a class="btn" href="'+h+'">'+t+'</a>'}
 function orgFix(i){
   var nm=nameOf(i),sub='[해킹닥터] 사고 내용 정정·소명 요청 - '+nm+' ('+i.id+')',body='기관(회사)명: '+nm+'\n사고 페이지: https://hackingdoctor365.co.kr/#room-'+i.id+'\n담당자 성함·직함·연락처:\n정정·소명 요청 내용(어느 부분이 사실과 다른지, 근거 자료):\n';
-  return '<div class="card" style="margin-top:16px"><h3>이 기관의 담당자이신가요?</h3><div class="muted" style="margin-bottom:10px">사고 내용이 사실과 다르거나 새로 알려진 조치가 있다면 근거와 함께 알려 주세요. 확인 후 반영하고 정정 이력을 남겨요. 정정은 후원·구독 여부와 상관없이 같은 기준으로 처리해요.</div><a class="btn sm" href="mailto:costac74888@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)+'">정정·소명 요청 메일 보내기</a> <a class="btn sm sec" href="#support">기관 서비스 안내</a></div>';
+  return '<div class="card" style="margin-top:16px"><h3>이 기관의 담당자이신가요?</h3><div class="muted" style="margin-bottom:10px">사고 내용이 사실과 다르거나 새로 알려진 조치가 있다면 근거와 함께 알려 주세요. 확인 후 반영하고 정정 이력을 남겨요. 정정은 후원·구독 여부와 상관없이 같은 기준으로 처리해요.</div>'+mailBox(sub,body,'메일 앱으로 보내기')+'<div style="margin-top:10px"><a class="btn sm sec" href="#support">기관 서비스 안내</a></div></div>';
 }
 function vRoom(id){
   var i=incById(id);
@@ -899,17 +905,18 @@ function vDataInfo(){
    +'<div class="muted" style="margin-top:8px">사고 요약은 해킹닥터가 정리한 것이고, 원문 기사·공지의 저작권은 각 매체·기관에 있어요. 원문은 sources의 링크로 확인하세요.</div>')
   +box('출처 표기 방법','<div class="muted">데이터를 화면·글·보고서에 쓸 때 <b>아래 문구와 링크를 눈에 보이게</b> 함께 적어 주세요.</div><pre style="background:#F6F9FA;border:1px solid #D5E1E5;border-radius:10px;padding:12px;overflow-x:auto;font-size:13px;margin:10px 0 0">'+esc('출처: 해킹닥터 (https://hackingdoctor365.co.kr)')+'</pre><ul style="margin:10px 0 0;padding-left:18px"><li>사고 하나를 보여 줄 때는 해당 사고 페이지(<b>/#room-사고id</b>)로 링크하면 더 좋아요.</li><li>가져온 시점(generatedAt)을 함께 적으면 정정 전 정보를 오해하지 않아요.</li><li>내용을 바꿨다면 "해킹닥터 자료를 바탕으로 가공"이라고 밝혀 주세요.</li></ul>')
   +box('그 밖의 안내','<ul style="margin:6px 0 0;padding-left:18px"><li>제공 시점의 정보이며 정정될 수 있어요. 중요한 판단은 출처 원문과 기관 공지를 확인하세요.</li><li>받은 내용은 저장해 두고 쓰세요. 과도한 호출은 차단할 수 있어요.</li><li>항목 추가·변경, 서비스 중단은 미리 알리지 못할 수 있어요.</li></ul>')
-  +'<div class="card"><h3>문의</h3><div class="muted" style="margin-bottom:10px">이용 목적과 예상 이용량을 알려 주세요. 후원·기관 서비스는 <a href="#support">후원·기관 문의</a>에서 안내해요.</div><a class="btn" href="mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%9D%B4%EC%9A%A9%20%EB%B0%A9%EC%8B%9D%28RSS/data.json/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%97%B0%EB%8F%99%20%EB%93%B1%29%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A">데이터 이용 문의 메일 보내기</a></div>'
+  +'<div class="card"><h3>문의</h3><div class="muted" style="margin-bottom:10px">이용 목적과 예상 이용량을 알려 주세요. 후원·기관 서비스는 <a href="#support">후원·기관 문의</a>에서 안내해요.</div>'+mailFromHref('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%9D%B4%EC%9A%A9%20%EB%B0%A9%EC%8B%9D%28RSS/data.json/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%97%B0%EB%8F%99%20%EB%93%B1%29%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A','데이터 이용 문의 메일 보내기')+'</div>'
   +'</div></main>';
 }
 function vSupport(){
-  function btn(h,t){return '<a class="btn" href="'+h+'">'+t+'</a>'}
+  function btn(h,t){return mailFromHref(h,t)}
   function box(t,d,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3><div class="muted" style="margin-bottom:12px">'+d+'</div>'+b+'</div>'}
   return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">후원·기관 문의</h1></div>'
   +'<div class="note" style="margin:16px 0">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 사고 정보와 점검 도구는 누구나 무료로 쓰고, 운영은 후원과 기관·기업 서비스로 꾸려 가려고 해요.</div>'
   +box('후원하기','도움이 되셨다면 운영을 도와주세요. <b>후원 방법과 계좌는 문의해 주신 분께 개별로 안내</b>해 드려요. 사이트에 계좌를 공개하지 않아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98&body=%ED%9B%84%EC%9B%90%20%EB%B0%A9%EB%B2%95%28%EA%B3%84%EC%A2%8C%20%EB%93%B1%29%EC%9D%84%20%EC%95%88%EB%82%B4%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%EC%84%B1%ED%95%A8/%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A','후원 문의 메일 보내기')+'<div class="muted" style="margin-top:10px">후원금은 회사 수입으로 처리되며 기부금 영수증은 발급하지 않아요.</div>')
   +box('기관·기업 문의','우리 기관 사고 내용의 정정·소명 요청, 사고 모니터링·대응 안내 구독, 제휴 문의를 받아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B8%B0%EA%B4%80%C2%B7%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98&body=%EA%B8%B0%EA%B4%80%28%ED%9A%8C%EC%82%AC%29%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%84%B1%ED%95%A8%C2%B7%EC%A7%81%ED%95%A8%3A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%28%EC%82%AC%EA%B3%A0%20%EC%A0%95%EC%A0%95%C2%B7%EC%86%8C%EB%AA%85%20/%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B5%AC%EB%8F%85%20/%20%EC%A0%9C%ED%9C%B4%29%3A%0A','기관 문의 메일 보내기'))
   +box('데이터·RSS·API','새 사고 목록은 <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS(feed.xml)</a>로 무료로 받을 수 있어요. 언론·연구·보안 기관의 대량 이용이나 연동은 문의해 주세요. 받을 수 있는 자료와 이용 조건은 <a href="#datainfo">데이터·RSS 이용안내</a>에서 볼 수 있어요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A','데이터 이용 문의 메일 보내기'))
+  +box('내용 정정 요청','사이트의 사고 내용이 사실과 다르거나 새로 알려진 사실이 있다면 알려 주세요. 사고 페이지 주소와 근거 링크를 함께 적어 주시면 빨리 확인해요. 확인 후 반영하고 정정 이력을 남겨요.',mailBox('[해킹닥터] 내용 정정 요청','사고 페이지 주소(또는 기관명):\n어느 부분이 사실과 다른지:\n근거 자료(링크·공지 등):\n회신받을 연락처(선택):\n','메일 앱으로 보내기'))
   +'<div class="card" style="margin-bottom:14px"><h3>운영 원칙</h3><ul style="margin:6px 0 0;padding-left:18px"><li>후원·제휴는 사고 정보의 내용과 순서에 영향을 주지 않아요.</li><li>공식 발표, AI 요약, 회원 의견, 광고성 정보는 구분해 표시해요.</li><li>정정 요청은 확인 후 반영하고, 이력을 남겨요.</li></ul></div>'
   +'<div class="card" style="border:2px solid var(--red)"><h3 style="color:#7F1D1D">사칭에 주의하세요</h3><div class="muted">해킹닥터는 먼저 연락해 후원이나 송금을 요구하지 않아요. 계좌는 위 문의 메일로 먼저 문의하신 분께만 안내해요. 그 밖의 문자·전화·메신저로 계좌를 알려 주면 사칭이니 응하지 마세요.</div></div>'
   +'</div></main>';
@@ -1143,6 +1150,7 @@ document.addEventListener('click',function(e){
   else if(a==='ck'){var id=S.route.slice(5),c=ckGet(id),k=t.getAttribute('data-k');c[k]=t.checked;ckSet(id,c);render()}
   else if(a==='done'){var did=t.getAttribute('data-id'),dc=checkList().filter(function(c){return c.id===did})[0];S.done[did]=today0();LSset('hd07-done',S.done);if(dc)histAdd({id:did,t:dc.t,w:chkWhere(dc),r:'확인함'});render()}
   else if(a==='undo'){var uid=t.getAttribute('data-id');delete S.done[uid];LSset('hd07-done',S.done);var hh=histGet(),ix=-1;hh.some(function(x,k){if(x.id===uid&&kp(x.at).slice(0,10)===today0()){ix=k;return true}});if(ix>=0){hh.splice(ix,1);LSset(HK,hh)}render()}
+  else if(a==='mailcopy'){var mb=t.closest('.mailbox'),mm=mb&&mb.querySelector('.mailmsg'),tx='받는 사람: '+MAIL_TO+'\n제목: '+t.getAttribute('data-s')+'\n\n'+t.getAttribute('data-b'),okk=function(){if(mm)mm.textContent='복사했어요. 메일 앱에 붙여 넣어 보내 주세요.'},nn=function(){var ta=document.createElement('textarea');ta.value=tx;ta.style.cssText='position:fixed;opacity:0';document.body.appendChild(ta);ta.select();var r=false;try{r=document.execCommand('copy')}catch(x){}document.body.removeChild(ta);if(mm)mm.textContent=r?'복사했어요. 메일 앱에 붙여 넣어 보내 주세요.':'복사하지 못했어요. 위 주소로 직접 보내 주세요.'};try{navigator.clipboard.writeText(tx).then(okk,nn)}catch(x){nn()}}
   else if(a==='feedcopy'){var fi=document.getElementById('feedurl'),fm=document.getElementById('feedmsg'),ok=function(){if(fm)fm.textContent='복사했어요. 뉴스 리더 앱에 붙여 넣으세요.'},no=function(){if(fi){fi.focus();fi.select()}if(fm)fm.textContent='주소를 길게 눌러 복사하세요.'};try{navigator.clipboard.writeText(fi.value).then(ok,no)}catch(x){no()}}
   else if(a==='histclear'){if(confirm('점검 기록을 모두 지울까요? 되돌릴 수 없어요.')){LSset(HK,[]);render()}}
   else if(a==='svcdel'){S.svc.splice(+t.getAttribute('data-k'),1);LSset('hd07-svc',S.svc);render()}
