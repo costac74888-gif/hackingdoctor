@@ -1,0 +1,192 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 04 Dec 2026 10:35:24 +0900</lastBuildDate><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
+
+해야 할 일: 협의회 홈페이지에서 새 비밀번호를 설정하고, 같은 비밀번호를 쓰는 다른 사이트도 바꾸세요 / 협의회·연구기관을 사칭한 이메일·문자에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nanotech_council</description></item><item><title>[새 사고] 골프존카운티</title><link>https://hackingdoctor365.co.kr/#room-golfzoncounty</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-golfzoncounty</guid><pubDate>Fri, 04 Dec 2026 07:53:55 +0900</pubDate><category>레저·플랫폼</category><category>확인 중</category><description>골프장 운영사 골프존카운티 서버에 외부의 비정상 접근이 있어 일부 고객의 골프장 예약정보와 이름·연락처가 유출됐을 가능성이 있다고 회사가 12월 3일 공지했습니다. 비밀번호·결제정보는 포함되지 않았다고 밝혔습니다.
+
+해야 할 일: 골프장 예약 확인·환불을 사칭한 문자·전화의 링크를 누르지 마세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-golfzoncounty</description></item><item><title>[새 사고] 법무부</title><link>https://hackingdoctor365.co.kr/#room-moj_parole</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-moj_parole</guid><pubDate>Fri, 04 Dec 2026 07:41:56 +0900</pubDate><category>공공·법무</category><category>확인 중</category><description>법무부가 홈페이지에 공개한 2020년 가석방심사위원회 회의록에서 가림 처리가 미흡해 수형자 507명의 민감정보가 약 1년 8개월간 노출됐습니다. 법무부는 12월 2일 홈페이지에 안내문을 올려 사과했습니다. 외부 해킹이 아닌 공개 문서 처리 과실입니다.
+
+해야 할 일: 교정기관·법무부를 사칭해 금품이나 개인정보를 요구하는 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_parole</description></item><item><title>[새 사고] 중앙청과</title><link>https://hackingdoctor365.co.kr/#room-joongang_cg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-joongang_cg</guid><pubDate>Thu, 03 Dec 2026 23:01:29 +0900</pubDate><category>유통</category><category>공식 확인</category><description>가락시장 도매시장법인 중앙청과의 업무시스템에 외부 비인가 접근이 발생해 홈페이지 회원 약 4천여 건의 정보가 유출됐습니다. 비밀번호는 유출 항목에 없다고 회사는 밝혔습니다.
+
+해야 할 일: 중앙청과 홈페이지 비밀번호를 바꾸고 사칭 문자·전화에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-joongang_cg</description></item><item><title>[새 사고] 아발론교육</title><link>https://hackingdoctor365.co.kr/#room-avalon</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-avalon</guid><pubDate>Thu, 03 Dec 2026 22:07:33 +0900</pubDate><category>교육</category><category>확인 중</category><description>영어교육 업체 아발론교육 홈페이지 일부에서 외부 불법 접속 흔적이 확인돼, 운영이 끝난 캠퍼스와 퇴사자 등 오래된 계정 정보와 과거 채용 관련 정보 일부가 유출됐습니다. 현재 재원생·학부모 정보는 유출되지 않았다고 회사는 밝혔습니다.
+
+해야 할 일: 예전에 아발론교육 계정을 쓴 적이 있다면 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-avalon</description></item><item><title>[새 사고] 스펙트라</title><link>https://hackingdoctor365.co.kr/#room-spectra</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-spectra</guid><pubDate>Thu, 03 Dec 2026 21:29:23 +0900</pubDate><category>IT·위탁</category><category>확인 중</category><description>기업용 채팅·AI 상담 솔루션 업체 스펙트라의 내부 서버와 고객사 구독 서비스 일부 서버에 외부 무단 접근이 확인됐습니다. 상담 서비스 이용자의 이메일 등 연락처 정보가 노출됐을 가능성이 있으며, 실제 유출 여부와 규모는 조사 중입니다.
+
+해야 할 일: 스펙트라 상담 솔루션을 쓰는 기업의 고객센터를 사칭한 메일·문자를 조심하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-spectra</description></item><item><title>[새 사고] 원주경찰서</title><link>https://hackingdoctor365.co.kr/#room-wonju_police</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-wonju_police</guid><pubDate>Thu, 03 Dec 2026 17:04:07 +0900</pubDate><category>공공·치안</category><category>확인 중</category><description>강원 원주경찰서가 112 신고자의 이름이 직원을 통해 외부로 새어 나간 사실을 사고 약 1년 4개월 뒤 홈페이지에 공지했습니다. 외부 해킹이 아닌 내부 누설입니다.
+
+해야 할 일: 경찰서를 사칭한 연락에 주의하고, 악용이 의심되면 원주경찰서 형사과에 문의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-wonju_police</description></item><item><title>[새 사고] 바른컴퍼니</title><link>https://hackingdoctor365.co.kr/#room-barunson</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-barunson</guid><pubDate>Thu, 03 Dec 2026 16:30:00 +0900</pubDate><category>플랫폼·서비스</category><category>확인 중</category><description>바른손카드 운영사 바른컴퍼니의 모바일 청첩장 서비스에서 11월 말 제3자가 자동화 도구로 청첩장 페이지를 대량 수집해 신랑·신부·혼주 정보가 노출됐습니다. 10월에도 모바일 청첩장 DB 무단 접근이 뒤늦게 확인된 바 있어 두 달 새 두 번째 사고입니다.
+
+해야 할 일: 청첩장 정보를 이용한 낯선 메신저·문자 연락(텔레그램 유도 등)에 응하지 마세요 / 축의금 계좌로 송금을 요구하는 연락은 당사자에게 직접 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-barunson</description></item><item><title>[새 사고] KT텔레캅</title><link>https://hackingdoctor365.co.kr/#room-kttelecop</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kttelecop</guid><pubDate>Thu, 03 Dec 2026 16:19:00 +0900</pubDate><category>통신·보안</category><category>공식 확인</category><description>KT그룹 보안 계열사 KT텔레캅에서 내부 시스템 오류로 고객 전자계약서에 다른 고객의 서류가 첨부돼 발송됐습니다. 회사는 11월 20일 개인정보위에 신고했으며 외부 해킹은 아닌 것으로 전해졌습니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kttelecop</description></item><item><title>[새 사고] 뒤끝</title><link>https://hackingdoctor365.co.kr/#room-backnd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-backnd</guid><pubDate>Thu, 03 Dec 2026 10:53:43 +0900</pubDate><category>게임·IT</category><category>확인 중</category><description>게임 서버 플랫폼 뒤끝이 취약점을 악용한 공격으로 콘솔·서브 관리자 계정 정보가 조회됐다고 12월 1일 공지하고 KISA에 신고했습니다. 일반 이용자 데이터 영향 여부는 확인되지 않았습니다.
+
+해야 할 일: 2차 인증을 다시 등록하고 콘솔·서브 관리자 비밀번호를 변경하세요 / 12월 8일부터 콘솔 로그인이 이메일 인증 방식으로 바뀔 예정입니다
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-backnd</description></item><item><title>[새 사고] 레진코믹스</title><link>https://hackingdoctor365.co.kr/#room-lezhin</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lezhin</guid><pubDate>Thu, 03 Dec 2026 10:45:22 +0900</pubDate><category>콘텐츠·플랫폼</category><category>공식 확인</category><description>레진엔터테인먼트가 과거 시스템 이전 과정에서 옛 저장소의 회원 데이터가 노출됐다고 밝혔습니다. 2024년 6월 이전 가입자 기록 약 324만 건과 고객 문의 내역 약 4만 9천 건이 포함됐고, 회사는 12월 3일 개인정보위에 신고했습니다.
+
+해야 할 일: 레진코믹스를 사칭한 전화·문자·이메일과 의심 링크에 주의하세요 / 생년월일을 비밀번호·보안 질문에 쓴다면 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lezhin</description></item><item><title>[새 사고] 에어스메디컬</title><link>https://hackingdoctor365.co.kr/#room-airsmedical</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-airsmedical</guid><pubDate>Thu, 03 Dec 2026 10:38:44 +0900</pubDate><category>의료 AI</category><category>공식 확인</category><description>의료 AI 업체 에어스메디컬이 원격지원 경로를 통한 침입으로 고객·협력사 담당자, 채용 지원자, 일부 환자 정보가 유출됐다고 밝혔습니다. 12월 3일부터 피해자와 의료기관에 개별 통지를 시작했습니다.
+
+해야 할 일: 유출 정보를 악용한 사칭 연락에 주의하세요 / 조사가 진행 중이라 피해 인원·항목이 추가로 늘 수 있습니다
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-airsmedical</description></item><item><title>[새 사고] 대학 18곳</title><link>https://hackingdoctor365.co.kr/#room-univ18</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-univ18</guid><pubDate>Thu, 03 Dec 2026 08:08:36 +0900</pubDate><category>교육</category><category>확인 중</category><description>교육부가 해킹 피해를 조사한 대학 31곳 중 18곳에서 개인정보 유출이 확인됐고, 노출 계정은 6만 8천여 개라는 자료가 2026-12-02 국회에서 공개됐습니다.
+
+해야 할 일: 학교 포털과 같은 비밀번호를 쓰는 다른 계정도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-univ18</description></item><item><title>[새 사고] NC 다이노스</title><link>https://hackingdoctor365.co.kr/#room-ncdinos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ncdinos</guid><pubDate>Thu, 03 Dec 2026 07:21:10 +0900</pubDate><category>스포츠·플랫폼</category><category>확인 중</category><description>프로야구 NC 다이노스가 공식 홈페이지 회원정보 유출 사실을 12월 2일 공지했습니다. 유출된 접속 키가 악용된 것으로 전해졌으며 피해 규모는 공개되지 않았습니다.
+
+해야 할 일: 명의도용·보이스피싱·스미싱·티켓 환불 사칭 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호도 변경하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ncdinos</description></item><item><title>[새 사고] 서브원</title><link>https://hackingdoctor365.co.kr/#room-serveone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-serveone</guid><pubDate>Thu, 03 Dec 2026 06:54:29 +0900</pubDate><category>B2B 구매대행(MRO)</category><category>확인 중</category><description>MRO 업체 서브원의 경영지원 시스템이 해킹돼 임직원과 일부 고객사·협력사 임직원 정보가 유출됐다고 보도됐습니다. 피해 규모는 공개되지 않았습니다.
+
+해야 할 일: 서브원을 사칭한 이메일·문자의 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-serveone</description></item><item><title>[새 사고] 티오더</title><link>https://hackingdoctor365.co.kr/#room-torder</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-torder</guid><pubDate>Wed, 02 Dec 2026 18:52:00 +0900</pubDate><category>IT·외식</category><category>확인 중</category><description>테이블오더 업체 티오더가 외부 공격자의 시스템 접근으로 점주 정보와 고객 휴대전화번호 등이 유출됐다고 2026-12-02 공지했습니다. 피해 규모는 공개되지 않았습니다.
+
+해야 할 일: 같은 비밀번호를 쓰는 다른 서비스 계정도 함께 변경하세요 / 티오더·카드사·금융기관을 사칭한 문자·전화의 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-torder</description></item><item><title>[새 사고] 민병철유폰</title><link>https://hackingdoctor365.co.kr/#room-uphone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-uphone</guid><pubDate>Wed, 02 Dec 2026 14:09:59 +0900</pubDate><category>교육</category><category>확인 중</category><description>전화·화상 영어교육 서비스 민병철유폰이 외부 해킹으로 수강 회원과 과거 무료수업 신청자 정보가 유출됐다고 2026-11-30 홈페이지에 안내했습니다. 피해 인원은 공개되지 않았습니다.
+
+해야 할 일: 유폰을 사칭해 결제·계좌 정보를 묻는 문자·전화에 주의하세요 / 같은 비밀번호를 쓰는 다른 서비스 계정도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-uphone</description></item><item><title>[새 사고] 아만다</title><link>https://hackingdoctor365.co.kr/#room-amanda</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-amanda</guid><pubDate>Wed, 02 Dec 2026 13:17:53 +0900</pubDate><category>플랫폼</category><category>확인 중</category><description>소개팅 앱 아만다(운영사 링크허브)에 11월 25~29일 관리자 기능 취약점을 노린 침입이 있었고, 회원 연락처·프로필과 익명 게시글·위치 기반 활동 기록 등이 유출됐습니다. 회사는 12월 1일 사고를 공개했습니다.
+
+해야 할 일: 익명 게시글·위치 기록까지 유출 대상이라 지인 사칭·협박성 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-amanda</description></item><item><title>[새 사고] 카카오VX</title><link>https://hackingdoctor365.co.kr/#room-kakaovx</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kakaovx</guid><pubDate>Wed, 02 Dec 2026 07:57:07 +0900</pubDate><category>유통·쇼핑</category><category>확인 중</category><description>카카오VX가 운영하는 골프용품 쇼핑몰 브이엑스몰에 외부 무단 접속이 발생해 일부 고객의 주문·배송 정보가 유출됐다고 2026-12-01 통지했습니다. 피해 규모는 조사 중입니다.
+
+해야 할 일: 주문·배송 안내를 사칭한 스미싱 문자의 링크를 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kakaovx</description></item><item><title>[새 사고] 굿닥</title><link>https://hackingdoctor365.co.kr/#room-goodoc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-goodoc</guid><pubDate>Wed, 02 Dec 2026 07:53:33 +0900</pubDate><category>의료·IT</category><category>공식 확인</category><description>병원 예약·접수 앱 굿닥의 예약관리 시스템이 API 인증 취약점을 통해 외부에서 무단 접근당해 이용자 9만 3천여 명의 정보가 유출됐다고 2026-12-03 보도됐습니다.
+
+해야 할 일: 병원·굿닥을 사칭한 예약 확인·결제 문자의 링크는 누르지 마세요 / 자녀 정보가 함께 등록됐다면 법정대리인 연락처로 오는 피싱에도 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-goodoc</description></item><item><title>[새 사고] 보람상조리더스</title><link>https://hackingdoctor365.co.kr/#room-boramleaders</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-boramleaders</guid><pubDate>Wed, 02 Dec 2026 00:06:21 +0900</pubDate><category>상조·서비스</category><category>확인 중</category><description>보람상조리더스 업무시스템이 11월 26일 새벽 외부 해킹을 당해 사원번호·이름·생년월일·연락처와 급여 계좌 정보가 유출됐다고 회사가 11월 29일 통지문을 공지했습니다.
+
+해야 할 일: 보람상조를 사칭한 전화·문자에 인증번호나 금융정보를 알려주지 마세요 / 급여 계좌로 들어오는 이상 거래 알림을 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-boramleaders</description></item><item><title>[새 사고] 동신대학교</title><link>https://hackingdoctor365.co.kr/#room-dongsin_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-dongsin_univ</guid><pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate><category>교육</category><category>공식 확인</category><description>개인정보위가 2026-12-02 공표한 행정처분 결과입니다. 안전조치의무 위반(보호법 제29조)으로 2026-11-11 과징금 2,970만 원, 시정명령, 공표명령이 내려졌습니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dongsin_univ</description></item><item><title>[새 사고] 경기도평생교육진흥원</title><link>https://hackingdoctor365.co.kr/#room-gyeonggi_edu</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gyeonggi_edu</guid><pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate><category>공공·교육</category><category>공식 확인</category><description>개인정보위가 2026-12-02 공표한 행정처분 결과입니다. 안전조치의무 위반(보호법 제29조)으로 2026-11-11 과징금 4,280만 원과 공표명령이 내려졌습니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gyeonggi_edu</description></item><item><title>[새 사고] 동아대학교</title><link>https://hackingdoctor365.co.kr/#room-donga_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-donga_univ</guid><pubDate>Tue, 01 Dec 2026 20:02:58 +0900</pubDate><category>교육</category><category>공식 확인</category><description>동아대학교 도서관 전자책 대여 시스템이 해킹돼 학번·교직원 번호, 이름, 접속 기록 등 6만 5천여 건이 유출됐다고 대학이 11월 26일 홈페이지에 공지했습니다. 원인은 대학과 전자책 서비스 업체가 조사 중입니다.
+
+해야 할 일: 학교 계정과 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 바꾸세요 / 대학·도서관을 사칭한 문자·메일의 링크를 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-donga_univ</description></item><item><title>[새 사고] 망고페이</title><link>https://hackingdoctor365.co.kr/#room-mangopay</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mangopay</guid><pubDate>Tue, 01 Dec 2026 19:55:15 +0900</pubDate><category>IT·결제</category><category>공식 확인</category><description>결제대행 서비스 망고페이가 11월 두 차례 해킹으로 결제·청구 고객 정보가 유출됐다고 밝히고 12월 1일 피해자 안내를 마쳤습니다. 11월 28일 개인정보위와 KISA에 신고했습니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mangopay</description></item><item><title>[새 사고] 엔터인</title><link>https://hackingdoctor365.co.kr/#room-enterin</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-enterin</guid><pubDate>Tue, 01 Dec 2026 18:54:44 +0900</pubDate><category>IT·소프트웨어</category><category>공식 확인</category><description>기업용 ERP 소프트웨어 개발사 엔터인의 데모 웹사이트에 악성코드가 삽입돼 임직원·거래처 등의 개인정보 약 7천 건이 유출됐습니다. 회사는 이메일로 개별 통지하고 KISA에 신고했습니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-enterin</description></item><item><title>[새 사고] 한화생명</title><link>https://hackingdoctor365.co.kr/#room-hanwhalife</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hanwhalife</guid><pubDate>Tue, 01 Dec 2026 17:48:53 +0900</pubDate><category>보험</category><category>공식 확인</category><description>외부 비인가자가 다이렉트 홈페이지에 접근해 고객·설계사 정보가 유출된 사실을 12월 1일 공표했습니다. 회사는 공격 IP를 차단하고 홈페이지 서비스를 중단했으며 KISA와 금융당국에 신고했습니다.
+
+해야 할 일: 한화생명을 사칭한 문자·전화의 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanwhalife</description></item><item><title>[새 사고] 옵스나우</title><link>https://hackingdoctor365.co.kr/#room-opsnow</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-opsnow</guid><pubDate>Tue, 01 Dec 2026 13:39:14 +0900</pubDate><category>클라우드 관리(SaaS)</category><category>확인 중</category><description>멀티 클라우드 관리 플랫폼 옵스나우에 외부 공격자가 관리자로 가장해 접근해 일부 고객의 이름·이메일·회사명과 AWS·애저·GCP 연동 정보 일부가 유출됐습니다. 피해 고객 수는 공개되지 않았습니다.
+
+해야 할 일: 연동한 AWS·Azure·GCP 계정의 접근 권한과 접속 기록을 점검하고, 노출됐을 수 있는 키는 교체하세요 / 옵스나우를 사칭한 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-opsnow</description></item><item><title>[새 사고] NH투자증권</title><link>https://hackingdoctor365.co.kr/#room-nhinvest</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhinvest</guid><pubDate>Tue, 01 Dec 2026 13:32:33 +0900</pubDate><category>금융</category><category>공식 확인</category><description>11월 28~30일 외부의 비정상 접근으로 임직원·협력사 직원과 일부 고객 정보가 빠져나간 사실이 12월 1일 알려졌습니다. 회사는 접근을 차단하고 관계기관에 신고했다고 밝혔습니다.
+
+해야 할 일: NH투자증권을 사칭한 문자·전화 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhinvest</description></item><item><title>[새 사고] 에프앤가이드</title><link>https://hackingdoctor365.co.kr/#room-fnguide</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-fnguide</guid><pubDate>Mon, 30 Nov 2026 17:33:01 +0900</pubDate><category>금융</category><category>확인 중</category><description>금융 정보 서비스 업체 에프앤가이드가 11월 29일 일부 개인 고객용 웹서비스에 대한 외부의 비정상 접근을 확인하고, 이튿날 안내문으로 회원 개인정보 유출 사실을 알렸습니다. 피해 규모와 유출 항목은 조사 중입니다.
+
+해야 할 일: 와이즈리포트·퀀티와이즈 등 이용 계정의 비밀번호를 바꾸세요 / 에프앤가이드를 사칭한 이메일·문자·전화에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-fnguide</description></item><item><title>[새 사고] 금융투자협회</title><link>https://hackingdoctor365.co.kr/#room-kofia</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kofia</guid><pubDate>Mon, 30 Nov 2026 16:11:05 +0900</pubDate><category>금융</category><category>확인 중</category><description>금융투자협회의 회원사 업무 관리 시스템이 11월 27일부터 주말 사이 외부 해킹 공격을 받아 회원사 직원 16명의 연락처 등이 유출됐습니다. 협회는 금융감독원에 보고했으며, 한국거래소에 이은 금융투자업계 기관의 잇단 해킹 사례입니다.
+
+해야 할 일: 금융투자협회를 사칭한 이메일·문자의 링크와 첨부파일을 열지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kofia</description></item><item><title>[새 사고] 퍼블로그</title><link>https://hackingdoctor365.co.kr/#room-publog</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-publog</guid><pubDate>Mon, 30 Nov 2026 12:31:14 +0900</pubDate><category>커머스</category><category>확인 중</category><description>온라인 포토북·사진 인화 서비스 퍼블로그의 회원 DB에 외부 공격자가 불법 접근해 회원 정보가 유출됐습니다. 회사는 DB 점검 중 이를 확인해 개인정보위와 KISA에 신고하고 11월 30일 공지했습니다.
+
+해야 할 일: 같은 비밀번호를 다른 사이트에서 쓰고 있다면 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-publog</description></item><item><title>[새 사고] KT스카이라이프</title><link>https://hackingdoctor365.co.kr/#room-ktskylife</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ktskylife</guid><pubDate>Mon, 30 Nov 2026 12:08:00 +0900</pubDate><category>통신·방송</category><category>확인 중</category><description>위성방송 사업자 KT스카이라이프의 업무시스템에 11월 27일 외부의 비인가 접근이 있었고, 일부 고객 개인정보가 유출된 사실이 확인됐습니다. 회사는 11월 30일 공지했으며 유출 규모는 아직 파악 중입니다.
+
+해야 할 일: KT스카이라이프를 사칭한 문자·전화에 주의하고, 링크는 열지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ktskylife</description></item><item><title>[새 사고] 한국거래소</title><link>https://hackingdoctor365.co.kr/#room-krx</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-krx</guid><pubDate>Mon, 30 Nov 2026 10:06:34 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국거래소 상장공시시스템에 악성코드가 심겨 시스템에 저장된 일부 개인정보가 유출됐습니다. 거래소는 11월 27일 유출을 확인하고 29일 홈페이지에 사과문을 올린 뒤 대상자에게 이메일 등으로 개별 통지했습니다.
+
+해야 할 일: 거래소를 사칭한 전화·문자·이메일의 링크를 누르지 마세요 / 공시시스템 계정 비밀번호를 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-krx</description></item><item><title>[새 사고] 인터넷우체국</title><link>https://hackingdoctor365.co.kr/#room-epost</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-epost</guid><pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate><category>공공</category><category>공식 확인</category><description>해외 IP를 이용한 해킹으로 등기우편물 고객의 성명·주소·전화번호가 조회됐습니다. 우정사업본부는 2026-11-30 총 73만여 건으로 집계했다고 밝혔습니다.
+
+해야 할 일: 우체국이 보낸 우편물이라는 문자도 링크를 누르지 말고 등기번호를 인터넷우체국에서 직접 조회하세요 / 주소·전화번호가 유출됐으므로 택배 사칭 스미싱에 특히 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-epost</description></item><item><title>[새 사고] 한국도서관협회</title><link>https://hackingdoctor365.co.kr/#room-kla</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kla</guid><pubDate>Sun, 29 Nov 2026 04:51:22 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>사단법인 한국도서관협회 홈페이지에 외부의 불법 접근이 있었던 사실이 확인돼, 회원 정보 3,283건이 유출된 것으로 추정됩니다. 협회는 회원에게 이메일·문자로 개별 안내했고, 침입 경로와 공격 수법은 공개되지 않았습니다.
+
+해야 할 일: 협회나 소속 도서관을 사칭한 이메일·문자, 회비 납부 요청에 주의하세요 / 다른 서비스와 같은 비밀번호를 쓰고 있다면 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kla</description></item><item><title>[새 사고] 다나와</title><link>https://hackingdoctor365.co.kr/#room-danawa</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-danawa</guid><pubDate>Sat, 28 Nov 2026 16:07:51 +0900</pubDate><category>유통·플랫폼</category><category>확인 중</category><description>다나와가 외부 침입으로 일부 회원 정보가 유출됐다고 사과했습니다. 11월 26일 새벽부터 서비스를 멈추고 보안 점검을 했으며, 기능별로 단계적으로 재개하고 있습니다.
+
+해야 할 일: 다나와를 사칭한 전화·문자·이메일과 출처 모를 링크에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danawa</description></item><item><title>[새 사고] Sh수협은행</title><link>https://hackingdoctor365.co.kr/#room-suhyup</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-suhyup</guid><pubDate>Fri, 27 Nov 2026 16:17:41 +0900</pubDate><category>금융</category><category>공식 확인</category><description>해커가 미리 확보한 실명번호를 홈페이지 본인정보 조회 서비스에 반복 입력해 고객 54명의 연락처 정보를 빼낸 사고입니다. 은행은 26일 새벽 이를 인지하고 금융감독원에 보고했습니다.
+
+해야 할 일: 실명번호(주민번호)가 이미 해커 손에 있었던 정황이므로 명의도용 방지서비스 가입을 권합니다
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-suhyup</description></item><item><title>[새 사고] 과학기술인공제회</title><link>https://hackingdoctor365.co.kr/#room-ksta</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksta</guid><pubDate>Fri, 27 Nov 2026 12:30:00 +0900</pubDate><category>공공·금융</category><category>확인 중</category><description>과기정통부 산하 과학기술인공제회 서버가 취약점 공격을 받아 전·현 회원 개인정보가 유출됐습니다. 외부 보안업체 조사로 유출이 확인됐고, 공제회는 추가 결과를 단계적으로 알리겠다고 했습니다.
+
+해야 할 일: 직장·직위 정보가 함께 유출돼 공제회를 사칭한 맞춤형 피싱 위험이 큽니다 / 공제회 홈페이지 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 다른 사이트도 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ksta</description></item><item><title>[새 사고] CJ올리브영</title><link>https://hackingdoctor365.co.kr/#room-oliveyoung</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-oliveyoung</guid><pubDate>Thu, 26 Nov 2026 21:25:00 +0900</pubDate><category>유통·커머스</category><category>공식 확인</category><description>11월 23일 외부에서 사내 업무시스템에 비인가 접근이 있었고, 회사는 26일 홈페이지에 유출 사실을 알리고 사과했습니다. 이름·연락처가 노출된 인원은 790명이며, 결제정보와 비밀번호는 포함되지 않았다고 밝혔습니다.
+
+해야 할 일: 올리브영을 사칭한 문자·전화의 링크는 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-oliveyoung</description></item><item><title>[새 사고] 한국투자저축은행</title><link>https://hackingdoctor365.co.kr/#room-kisb</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kisb</guid><pubDate>Wed, 25 Nov 2026 19:17:08 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국투자저축은행이 시스템 점검 중 외부의 비정상 접근으로 고객 정보가 빠져나간 사실을 확인했습니다. 11월 22일 밤부터 이튿날 새벽까지 약 5시간 동안 접근이 이어졌고, 지금까지 확인된 피해 고객은 8만 6천여 명으로 저축은행 해킹 가운데 가장 큰 규모입니다.
+
+해야 할 일: 저축은행을 사칭한 대출·보이스피싱 전화와 문자의 링크를 누르지 마세요 / CI가 포함돼 명의도용 여부를 수시로 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kisb</description></item><item><title>[새 사고] 다크에덴</title><link>https://hackingdoctor365.co.kr/#room-darkeden</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-darkeden</guid><pubDate>Wed, 25 Nov 2026 17:49:13 +0900</pubDate><category>게임</category><category>확인 중</category><description>MMORPG 다크에덴 운영사가 홈페이지 취약점 공격으로 일부 회원 정보가 유출됐다고 알렸습니다. 회사는 정확한 범위와 대상자를 확인 중입니다.
+
+해야 할 일: 비밀번호 찾기 질문·답변이 유출됐을 수 있으니 다른 서비스에서 같은 질문·답변을 쓰고 있다면 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-darkeden</description></item><item><title>[새 사고] 삼성증권</title><link>https://hackingdoctor365.co.kr/#room-samsungsec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-samsungsec</guid><pubDate>Mon, 23 Nov 2026 11:43:00 +0900</pubDate><category>금융</category><category>공식 확인</category><description>홈페이지 '고객의 소리' 시스템에서 외부 침입 흔적이 발견돼, 고객이 민원에 첨부했던 파일 일부가 빠져나갔습니다. 회사는 방화벽으로 침입을 차단하고 관계기관에 신고했습니다.
+
+해야 할 일: 일부 보도(머니투데이 12-01)는 12,168명으로 언급했으나 회사 공식 수치로는 확인되지 않아 8,241명을 유지합니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-samsungsec</description></item><item><title>[새 사고] 한국전력공사</title><link>https://hackingdoctor365.co.kr/#room-kepco</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kepco</guid><pubDate>Sun, 22 Nov 2026 22:03:30 +0900</pubDate><category>공공·에너지</category><category>공식 확인</category><description>한국전력이 고객 서비스 플랫폼 한전ON과 전자조달시스템이 외부 공격을 받아 약 152만 명의 개인정보가 유출됐다고 2026-11-22 공지했습니다. 개인정보위는 11월 23일 조사에 착수했습니다.
+
+해야 할 일: 낯선 본인확인 요구·출처 불명 URL·앱 설치 요구에 응하지 마세요 / 계좌·카드번호가 포함된 한전ON 이용자는 카드사·은행에 이상 거래 모니터링을 요청하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kepco</description></item><item><title>[새 사고] 컬리</title><link>https://hackingdoctor365.co.kr/#room-kurly</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kurly</guid><pubDate>Fri, 20 Nov 2026 19:13:19 +0900</pubDate><category>커머스</category><category>공식 확인</category><description>컬리 업무 시스템에 외부 공격자가 탈취한 인증정보로 침입해 큐레이터 프로그램 참여자 1만 699명의 정보가 유출됐습니다. 이후 자체 조사에서 임직원 199명과 고객 2명이 추가로 확인됐습니다.
+
+해야 할 일: 계좌번호·주민번호가 유출된 큐레이터는 명의도용 방지 서비스(엠세이퍼) 가입을 고려하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kurly</description></item><item><title>[새 사고] 노란우산</title><link>https://hackingdoctor365.co.kr/#room-yellowumbrella</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-yellowumbrella</guid><pubDate>Wed, 18 Nov 2026 14:56:42 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>중소기업중앙회가 운영하는 소기업·소상공인 공제 노란우산에서 비정상적 접근으로 가입자 정보가 조회된 정황이 확인됐습니다. 개인정보위 신고서 기준 약 20만 5천 명 규모로 보도됐습니다.
+
+해야 할 일: 공제 해지·대출 안내를 사칭한 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-yellowumbrella</description></item><item><title>[새 사고] 메타엠</title><link>https://hackingdoctor365.co.kr/#room-metam</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-metam</guid><pubDate>Tue, 17 Nov 2026 09:31:00 +0900</pubDate><category>보험·위탁</category><category>확인 중</category><description>상담 위탁업체 메타엠의 상담 시스템이 해킹돼 삼성화재 고객 휴대전화번호가 유출된 것으로 확인됐습니다. 메타엠은 코인원·번개장터 등 다른 고객사에도 영향이 있는 것으로 보도됐으며 전체 피해 규모는 확인 중입니다.
+
+해야 할 일: 고객사별 피해는 별도 확인 중입니다. 앞서 기재된 미래에셋생명 1만 418명 등 수치는 출처 미확인이라 사용하지 않았고, 미래에셋생명은 별도 사고로 추가했습니다.
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-metam</description></item><item><title>[새 사고] 아미쿠스렉스</title><link>https://hackingdoctor365.co.kr/#room-amicusrex</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-amicusrex</guid><pubDate>Sun, 15 Nov 2026 14:20:04 +0900</pubDate><category>법률·AI 서비스</category><category>공식 확인</category><description>AI 법률문서 솔루션 '로폼' 운영사 아미쿠스렉스가 외부 해킹을 당해 이용자 2만여 명의 연락처 정보가 유출됐습니다. 정부 창업지원사업 '모두의 창업' 2차 참가자도 포함돼 중기부가 공급기업 선정을 취소했습니다.
+
+해야 할 일: 로폼·모두의 창업·창업진흥원을 사칭한 문자와 이메일(스미싱)에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-amicusrex</description></item><item><title>[새 사고] 금융보안원</title><link>https://hackingdoctor365.co.kr/#room-fsec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-fsec</guid><pubDate>Sun, 15 Nov 2026 12:00:07 +0900</pubDate><category>금융</category><category>확인 중</category><description>금융보안원의 정보보호 상시평가 사이트가 11월 9일 비정상 접근을 받아 금융회사 48곳 관련 파일 약 130개와 금융사 임직원 개인정보 수백 건이 유출된 것으로 추정됩니다.
+
+해야 할 일: 금융보안원·금융사를 사칭한 이메일 첨부파일을 열지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-fsec</description></item><item><title>[새 사고] 인제대학교</title><link>https://hackingdoctor365.co.kr/#room-inje_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-inje_univ</guid><pubDate>Sun, 15 Nov 2026 12:00:07 +0900</pubDate><category>교육</category><category>확인 중</category><description>인제대학교에서 학생·교직원 개인정보 2만 4,011건이 유출된 사실이 11월 14일 알려졌습니다. 유출 경위는 공개되지 않았습니다.
+
+해야 할 일: 학교를 사칭한 문자·이메일의 링크를 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-inje_univ</description></item></channel></rss>

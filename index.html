@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0F766E">
 <meta name="apple-mobile-web-app-capable" content="yes">
-<title>해킹닥터 — 사이버사고센터</title><meta name="description" content="공개 자료로 정리한 해킹·개인정보 유출 사고 기록과 기관 대응 평가(GR 방패지수)"><meta property="og:title" content="해킹닥터 — 사이버사고센터"><meta property="og:description" content="해킹·개인정보 유출 사고를 공식 출처와 기준일로 기록합니다."><meta property="og:type" content="website"><meta property="og:site_name" content="해킹닥터"><meta property="og:url" content="https://hackingdoctor365.co.kr/"><meta property="og:image" content="https://hackingdoctor365.co.kr/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="해킹닥터 365 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hackingdoctor365.co.kr/og.png"><link rel="canonical" href="https://hackingdoctor365.co.kr/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<title>해킹닥터 — 사이버사고센터</title><meta name="description" content="공개 자료로 정리한 해킹·개인정보 유출 사고 기록과 기관 대응 평가(GR 방패지수)"><meta property="og:title" content="해킹닥터 — 사이버사고센터"><meta property="og:description" content="해킹·개인정보 유출 사고를 공식 출처와 기준일로 기록합니다."><meta property="og:type" content="website"><meta property="og:site_name" content="해킹닥터"><meta property="og:url" content="https://hackingdoctor365.co.kr/"><meta property="og:image" content="https://hackingdoctor365.co.kr/og.png"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:image:alt" content="해킹닥터 365 로고"><meta name="twitter:card" content="summary_large_image"><meta name="twitter:image" content="https://hackingdoctor365.co.kr/og.png"><link rel="alternate" type="application/rss+xml" title="해킹닥터 새 사고" href="https://hackingdoctor365.co.kr/feed.xml">
+<link rel="canonical" href="https://hackingdoctor365.co.kr/"><link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg?v=2" type="image/svg+xml"><link rel="icon" href="icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
 <style>
@@ -511,7 +512,7 @@ function vHome(){
   +'<form class="search" id="sf" role="search" style="margin:14px 0 8px"><label for="q" style="position:absolute;left:-9999px">사고 검색</label><input id="q" type="search" placeholder="기업명·서비스명·사고명 검색" value="'+esc(S.q)+'" autocomplete="off"></form><div id="sres" style="max-width:760px"></div>'
   +'<div style="max-width:560px;margin:14px 0 18px">'+statCard()+'</div></div></section>'
   +'<main style="padding-top:18px"><div class="wrap">'+loadNote()
-  +'<div class="tags" aria-label="인기 바로가기"><span class="muted" style="font-weight:700;color:var(--teal2)">인기</span><a href="#report"><b>#</b> 해킹 피해 접수</a><a href="#today" data-el="pwbox"><b>#</b> 비밀번호 유출 확인</a><a href="#today" data-el="mc-m1"><b>#</b> 다크웹 털린 정보</a><a href="#today" data-el="mc-g1"><b>#</b> 해외 유출 확인</a><a href="#today" data-el="mc-g2"><b>#</b> 스미싱 링크 확인</a><a href="#today" data-el="mc-g3"><b>#</b> 사기 조회</a><a href="#hub"><b>#</b> 명의도용 확인</a><a href="#data"><b>#</b> 사고 검색</a></div>'
+  +'<div class="tags" aria-label="인기 바로가기"><span class="muted" style="font-weight:700;color:var(--teal2)">인기</span><a href="#report"><b>#</b> 해킹 피해 접수</a><a href="#today" data-el="pwbox"><b>#</b> 비밀번호 유출 확인</a><a href="#today" data-el="mc-m1"><b>#</b> 다크웹 털린 정보</a><a href="#today" data-el="mc-g1"><b>#</b> 해외 유출 확인</a><a href="#today" data-el="mc-g2"><b>#</b> 스미싱 링크 확인</a><a href="#today" data-el="mc-g3"><b>#</b> 사기 조회</a><a href="#hub"><b>#</b> 명의도용 확인</a><a href="#me" data-el="alerts"><b>#</b> 알림 받기</a><a href="#data"><b>#</b> 사고 검색</a></div>'
   +'<div class="tiles"><a class="tile red" href="#report"><span><small>피해가 의심될 때</small><strong>해킹 접수</strong></span>'+shieldSvg(34)+'</a><a class="tile" href="#today"><span><small>정기 점검</small><strong>오늘의 할 일</strong></span>'+icon('cal',34)+'</a></div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">서비스 바로가기</h2></div>'+gridH+'</div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">사이버사고센터</h2><a href="#data" style="font-weight:700">전체 보기 ›</a></div>'+tickBoxes()+'</div>'
@@ -683,7 +684,7 @@ function vMe(){
    +(S.fileErr?'<div class="note">이 브라우저에서는 보관함을 쓸 수 없어요.</div>':'<label class="btn" style="cursor:pointer;display:inline-flex">+ 파일 추가<input id="fup" type="file" multiple style="display:none"></label>')
    +((S.files||[]).length?'<div style="margin-top:10px">'+S.files.map(function(f){var i=f.inc?incById(f.inc):null;return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center;gap:8px"><span style="min-width:0"><strong style="word-break:break-all">'+esc(f.name)+'</strong><div class="muted">'+fmtSize(f.size)+' · '+esc(fmtS(f.at))+(i?' · '+esc(nameOf(i)):'')+'</div></span><span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn sm sec" data-act="fget" data-id="'+f.id+'">열기</button><button class="btn sm sec" data-act="fdel" data-id="'+f.id+'">삭제</button></span></div>'}).join('')+'</div>':'<div class="muted" style="margin-top:10px">'+(S.fileLoaded?'보관된 파일이 없어요.':'불러오는 중…')+'</div>')+'<div class="note" style="margin-top:12px">공용 PC에서는 사용하지 마세요. 브라우저 데이터를 지우면 파일도 사라져요.</div></div>';
   var svc='<div class="card"><h3>내 점검 서비스</h3><div class="muted">내 서비스 등록과 점검 기록은 <a href="#today">오늘의 할 일</a>에서 관리해요 ('+S.svc.length+'개 등록).</div></div>';
-  return '<main><div class="wrap" style="max-width:860px"><h1>나의정보</h1><div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+rp+fl+histCard()+svc+'</div></div></main>';
+  return '<main><div class="wrap" style="max-width:860px"><h1>나의정보</h1><div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+alertCard()+rp+fl+histCard()+svc+'</div></div></main>';
 }
 
 /* ---------- 홈: 두 박스 티커 ---------- */
@@ -747,6 +748,13 @@ var HK='hd09-hist',HRES=['확인함','이상 없음','문제 발견','조치 완
 function histGet(){var h=LS(HK,[]);return Array.isArray(h)?h:[]}
 function histAdd(o){var h=histGet();o.at=Date.now();h.unshift(o);LSset(HK,h.slice(0,300))}
 function chkWhere(c){if(c.links)return c.links.map(function(l){return l[0].replace(/ 열기.*$/,'')}).join(' · ');if(c.u){try{return new URL(c.u).hostname.replace(/^www\./,'')}catch(e){}}return c.hash?'해킹닥터 안에서':'직접 확인'}
+function alertCard(){
+  var feed='https://hackingdoctor365.co.kr/feed.xml';
+  return '<div class="card" id="alerts"><h3>새 사고 알림 받기</h3><div class="muted" style="margin-bottom:8px">알림은 모두 선택 사항이에요. 어떤 방식이든 내가 가입한 사이트 목록은 서버로 보내지 않아요.</div>'
+  +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>앱 안 알림</strong> <span class="badge">기본</span><div class="muted">"오늘의 할 일"에 서비스를 등록하면, 해당 기관 사고가 올라올 때 홈과 오늘의 할 일 맨 위에 알려 드려요.</div></div>'
+  +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>RSS 구독</strong><div class="muted">뉴스 리더 앱(Feedly 등)에 아래 주소를 등록하면 새 사고가 올라올 때 받아볼 수 있어요. 개인정보 없이 쓸 수 있어요.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="feedurl" readonly value="'+feed+'" aria-label="RSS 주소" style="flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid #9FB3BB;border-radius:10px;background:#F6F9FA"><button class="btn sm" type="button" data-act="feedcopy">주소 복사</button><a class="btn sm sec" href="feed.xml" target="_blank" rel="noopener noreferrer">미리 보기 ↗</a></div><div id="feedmsg" class="muted" role="status" aria-live="polite" style="margin-top:6px"></div></div>'
+  +'</div>';
+}
 function histCard(){
   var h=histGet(),order=[],by={};
   h.forEach(function(x,k){if(!by[x.id]){by[x.id]=[];order.push(x.id)}by[x.id].push({x:x,k:k})});
@@ -1089,6 +1097,7 @@ document.addEventListener('click',function(e){
   else if(a==='ck'){var id=S.route.slice(5),c=ckGet(id),k=t.getAttribute('data-k');c[k]=t.checked;ckSet(id,c);render()}
   else if(a==='done'){var did=t.getAttribute('data-id'),dc=checkList().filter(function(c){return c.id===did})[0];S.done[did]=today0();LSset('hd07-done',S.done);if(dc)histAdd({id:did,t:dc.t,w:chkWhere(dc),r:'확인함'});render()}
   else if(a==='undo'){var uid=t.getAttribute('data-id');delete S.done[uid];LSset('hd07-done',S.done);var hh=histGet(),ix=-1;hh.some(function(x,k){if(x.id===uid&&kp(x.at).slice(0,10)===today0()){ix=k;return true}});if(ix>=0){hh.splice(ix,1);LSset(HK,hh)}render()}
+  else if(a==='feedcopy'){var fi=document.getElementById('feedurl'),fm=document.getElementById('feedmsg'),ok=function(){if(fm)fm.textContent='복사했어요. 뉴스 리더 앱에 붙여 넣으세요.'},no=function(){if(fi){fi.focus();fi.select()}if(fm)fm.textContent='주소를 길게 눌러 복사하세요.'};try{navigator.clipboard.writeText(fi.value).then(ok,no)}catch(x){no()}}
   else if(a==='histclear'){if(confirm('점검 기록을 모두 지울까요? 되돌릴 수 없어요.')){LSset(HK,[]);render()}}
   else if(a==='svcdel'){S.svc.splice(+t.getAttribute('data-k'),1);LSset('hd07-svc',S.svc);render()}
   else if(a==='svcadd'){if(S.svc.indexOf(v)<0)S.svc.push(v);LSset('hd07-svc',S.svc);render()}
