@@ -5,7 +5,7 @@
 create table if not exists public.post_reports(
   id bigint generated always as identity primary key,
   post_id text not null,
-  reporter uuid not null default auth.uid() references auth.users(id) on delete cascade,
+  reporter uuid default auth.uid() references auth.users(id) on delete set null,
   reason text not null check (char_length(reason) between 1 and 40),
   created_at timestamptz not null default now(),
   unique (post_id, reporter)
@@ -45,9 +45,14 @@ begin
   begin delete from public.posts where user_id = uid; exception when undefined_column or undefined_table then null; end;
   begin delete from public.group_interest where user_id = uid; exception when undefined_column or undefined_table then null; end;
   begin delete from public.reports where user_id = uid; exception when undefined_column or undefined_table then null; end;
-  begin delete from public.post_reports where reporter = uid; exception when undefined_table then null; end;
+  begin update public.post_reports set reporter = null where reporter = uid; exception when undefined_table then null; end;  -- 신고 기록은 익명으로 남겨 운영 검토를 유지
   delete from auth.users where id = uid;
   return true;
 end $$;
 revoke all on function public.delete_my_account() from public;
 grant execute on function public.delete_my_account() to authenticated;
+
+-- [패치 1] 이미 위 내용을 실행한 경우: 계정 삭제 시 신고 기록이 함께 지워지지 않도록 변경
+alter table public.post_reports alter column reporter drop not null;
+alter table public.post_reports drop constraint if exists post_reports_reporter_fkey;
+alter table public.post_reports add constraint post_reports_reporter_fkey foreign key (reporter) references auth.users(id) on delete set null;
