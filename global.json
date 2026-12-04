@@ -1,7 +1,7 @@
 {
- "generatedAt": 1796327602643,
- "lastRunAt": 1796327602643,
- "runs": 1,
+ "generatedAt": 1796343495290,
+ "lastRunAt": 1796343495290,
+ "runs": 2,
  "incidents": [
   {
    "id": "1password-202611",
@@ -68,7 +68,7 @@
   },
   {
    "id": "uber-202611",
-   "date": "2026-11-16",
+   "date": "2026-11-17",
    "company": "Uber",
    "sector": "Ride-hailing",
    "country": "US",
@@ -85,7 +85,10 @@
      "n": "BleepingComputer",
      "u": "https://www.bleepingcomputer.com/news/security/uber-notifies-drivers-of-data-breach-affecting-nearly-150-000-people/"
     }
-   ]
+   ],
+   "at": "2026-11-17T04:53:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "notion-202611",
@@ -269,6 +272,30 @@
    ]
   },
   {
+   "id": "booking-202604",
+   "date": "2026-04-14",
+   "at": "2026-04-14T04:01:59+09:00",
+   "ak": "pub",
+   "ap": "s",
+   "company": "Booking.com",
+   "sector": "Travel",
+   "country": "NL",
+   "what": "Booking.com emailed customers that unauthorized parties may have accessed information tied to some reservations after it noticed suspicious activity; it said the issue was contained and reset the PINs of affected bookings.",
+   "data": "Names, emails, addresses, phone numbers, booking details and messages shared with properties; no financial data per reports",
+   "scale": "Not disclosed",
+   "status": "confirmed",
+   "sources": [
+    {
+     "n": "Skift",
+     "u": "https://skift.com/2026/04/13/booking-com-hacked-data-breach-reservations/"
+    },
+    {
+     "n": "Help Net Security",
+     "u": "https://www.helpnetsecurity.com/2026/04/14/booking-com-data-breach-customer-reservation-data-exposed/"
+    }
+   ]
+  },
+  {
    "id": "kraken-202604",
    "date": "2026-04-14",
    "company": "Kraken",
@@ -283,7 +310,10 @@
      "n": "Protos",
      "u": "https://protos.com/kraken-confirms-extortion-attempt-after-2000-clients-data-stolen/"
     }
-   ]
+   ],
+   "at": "2026-04-14T03:34:11+09:00",
+   "ak": "pub",
+   "ap": "s"
   },
   {
    "id": "paypal-202602",
@@ -308,7 +338,7 @@
   },
   {
    "id": "coinbase-202602",
-   "date": "2026-02-03",
+   "date": "2026-02-04",
    "company": "Coinbase",
    "sector": "Crypto exchange",
    "country": "US",
@@ -325,7 +355,10 @@
      "n": "TechRadar",
      "u": "https://www.techradar.com/pro/security/coinbase-reveals-insider-breach-did-take-place-customer-info-compromised"
     }
-   ]
+   ],
+   "at": "2026-02-04T23:10:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "instagram-202601",
@@ -350,7 +383,7 @@
   },
   {
    "id": "ubisoft-202512",
-   "date": "2025-12-28",
+   "date": "2025-12-29",
    "company": "Ubisoft (Rainbow Six Siege)",
    "sector": "Gaming",
    "country": "FR",
@@ -367,7 +400,10 @@
      "n": "Tom's Hardware",
      "u": "https://www.tomshardware.com/video-games/pc-gaming/rainbow-six-siege-x-servers-are-back-online-after-a-hack-completely-shut-down-the-game-ubisoft-rolling-back-free-ultra-rare-skins-and-billions-of-credits"
     }
-   ]
+   ],
+   "at": "2025-12-29T08:00:36+09:00",
+   "ak": "pub",
+   "ap": "s"
   }
  ]
 }
