@@ -1,5 +1,21 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 04 Dec 2026 15:40:48 +0900</lastBuildDate><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 05 Dec 2026 00:40:53 +0900</lastBuildDate><item><title>[새 사고] 절세로봇</title><link>https://hackingdoctor365.co.kr/#room-jeolsebot</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-jeolsebot</guid><pubDate>Fri, 04 Dec 2026 23:39:00 +0900</pubDate><category>세무·핀테크</category><category>확인 중</category><description>세무관리 서비스 절세로봇 운영 서버가 2025년 12월경부터 약 11개월간 외부 공격자에게 접근 가능한 상태였던 것으로 확인됐습니다. 회사는 반출 흔적은 확인하지 못했지만 접속 기록이 없어 유출 가능성을 배제할 수 없다며 12월 4일 회원에게 개별 통지했습니다.
+
+해야 할 일: 통신사·홈택스 비밀번호를 바꾸세요 / 사업용 카드·계좌 거래내역을 확인하고 명의도용 방지서비스 가입을 검토하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-jeolsebot</description></item><item><title>[새 사고] 그레이트북스</title><link>https://hackingdoctor365.co.kr/#room-greatbooks</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-greatbooks</guid><pubDate>Fri, 04 Dec 2026 23:18:29 +0900</pubDate><category>출판·교육</category><category>확인 중</category><description>어린이 전문 출판사 그레이트북스가 12월 3일 회원 정보 유출을 확인하고 4일 홈페이지에 안내와 사과문을 게시했습니다. 유출 시점과 규모는 조사 중입니다.
+
+해야 할 일: 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요 / 출판사·금융기관을 사칭한 전화·문자·이메일에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-greatbooks</description></item><item><title>[새 사고] 프리텔레콤</title><link>https://hackingdoctor365.co.kr/#room-freetelecom</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-freetelecom</guid><pubDate>Fri, 04 Dec 2026 22:37:48 +0900</pubDate><category>통신</category><category>확인 중</category><description>알뜰폰 '프리티' 운영사 프리텔레콤이 12월 4일 홈페이지 회원정보 등 5만 7,731명의 개인정보 유출을 안내했습니다. 일부 고객은 암호화된 주민등록번호·계좌번호·카드번호도 포함됐습니다.
+
+해야 할 일: 통신사·알뜰폰을 사칭한 요금 미납·개통 안내 문자의 링크를 누르지 마세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-freetelecom</description></item><item><title>[새 사고] 트로스트</title><link>https://hackingdoctor365.co.kr/#room-trost</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-trost</guid><pubDate>Fri, 04 Dec 2026 18:01:27 +0900</pubDate><category>의료·심리상담 플랫폼</category><category>확인 중</category><description>심리상담 플랫폼 트로스트(운영사 다인)에 11월 26~30일 외부 공격자의 불법 접근이 있어 회원·상담사·기업 고객 정보가 조회·반출됐습니다. 회사는 12월 4일 홈페이지에 유출 안내와 사과문을 게시했습니다.
+
+해야 할 일: 상담 내용이 포함됐을 수 있으므로 상담 이력을 아는 척하는 연락이나 협박성 메시지에 주의하세요 / 같은 비밀번호를 쓰는 다른 서비스 비밀번호를 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-trost</description></item><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
 
 해야 할 일: 협의회 홈페이지에서 새 비밀번호를 설정하고, 같은 비밀번호를 쓰는 다른 사이트도 바꾸세요 / 협의회·연구기관을 사칭한 이메일·문자에 주의하세요
 
@@ -173,20 +189,4 @@
 
 해야 할 일: 일부 보도(머니투데이 12-01)는 12,168명으로 언급했으나 회사 공식 수치로는 확인되지 않아 8,241명을 유지합니다.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-samsungsec</description></item><item><title>[새 사고] 한국전력공사</title><link>https://hackingdoctor365.co.kr/#room-kepco</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kepco</guid><pubDate>Sun, 22 Nov 2026 22:03:30 +0900</pubDate><category>공공·에너지</category><category>공식 확인</category><description>한국전력이 고객 서비스 플랫폼 한전ON과 전자조달시스템이 외부 공격을 받아 약 152만 명의 개인정보가 유출됐다고 2026-11-22 공지했습니다. 개인정보위는 11월 23일 조사에 착수했습니다.
-
-해야 할 일: 낯선 본인확인 요구·출처 불명 URL·앱 설치 요구에 응하지 마세요 / 계좌·카드번호가 포함된 한전ON 이용자는 카드사·은행에 이상 거래 모니터링을 요청하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kepco</description></item><item><title>[새 사고] 컬리</title><link>https://hackingdoctor365.co.kr/#room-kurly</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kurly</guid><pubDate>Fri, 20 Nov 2026 19:13:19 +0900</pubDate><category>커머스</category><category>공식 확인</category><description>컬리 업무 시스템에 외부 공격자가 탈취한 인증정보로 침입해 큐레이터 프로그램 참여자 1만 699명의 정보가 유출됐습니다. 이후 자체 조사에서 임직원 199명과 고객 2명이 추가로 확인됐습니다.
-
-해야 할 일: 계좌번호·주민번호가 유출된 큐레이터는 명의도용 방지 서비스(엠세이퍼) 가입을 고려하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kurly</description></item><item><title>[새 사고] 노란우산</title><link>https://hackingdoctor365.co.kr/#room-yellowumbrella</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-yellowumbrella</guid><pubDate>Wed, 18 Nov 2026 14:56:42 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>중소기업중앙회가 운영하는 소기업·소상공인 공제 노란우산에서 비정상적 접근으로 가입자 정보가 조회된 정황이 확인됐습니다. 개인정보위 신고서 기준 약 20만 5천 명 규모로 보도됐습니다.
-
-해야 할 일: 공제 해지·대출 안내를 사칭한 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-yellowumbrella</description></item><item><title>[새 사고] 메타엠</title><link>https://hackingdoctor365.co.kr/#room-metam</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-metam</guid><pubDate>Tue, 17 Nov 2026 09:31:00 +0900</pubDate><category>보험·위탁</category><category>확인 중</category><description>상담 위탁업체 메타엠의 상담 시스템이 해킹돼 삼성화재 고객 휴대전화번호가 유출된 것으로 확인됐습니다. 메타엠은 코인원·번개장터 등 다른 고객사에도 영향이 있는 것으로 보도됐으며 전체 피해 규모는 확인 중입니다.
-
-해야 할 일: 고객사별 피해는 별도 확인 중입니다. 앞서 기재된 미래에셋생명 1만 418명 등 수치는 출처 미확인이라 사용하지 않았고, 미래에셋생명은 별도 사고로 추가했습니다.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-metam</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-samsungsec</description></item></channel></rss>
