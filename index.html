@@ -683,7 +683,7 @@ function vMe(){
    +(S.fileErr?'<div class="note">이 브라우저에서는 보관함을 쓸 수 없어요.</div>':'<label class="btn" style="cursor:pointer;display:inline-flex">+ 파일 추가<input id="fup" type="file" multiple style="display:none"></label>')
    +((S.files||[]).length?'<div style="margin-top:10px">'+S.files.map(function(f){var i=f.inc?incById(f.inc):null;return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center;gap:8px"><span style="min-width:0"><strong style="word-break:break-all">'+esc(f.name)+'</strong><div class="muted">'+fmtSize(f.size)+' · '+esc(fmtS(f.at))+(i?' · '+esc(nameOf(i)):'')+'</div></span><span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn sm sec" data-act="fget" data-id="'+f.id+'">열기</button><button class="btn sm sec" data-act="fdel" data-id="'+f.id+'">삭제</button></span></div>'}).join('')+'</div>':'<div class="muted" style="margin-top:10px">'+(S.fileLoaded?'보관된 파일이 없어요.':'불러오는 중…')+'</div>')+'<div class="note" style="margin-top:12px">공용 PC에서는 사용하지 마세요. 브라우저 데이터를 지우면 파일도 사라져요.</div></div>';
   var svc='<div class="card"><h3>내 점검 서비스</h3><div class="muted">내 서비스 등록과 점검 기록은 <a href="#today">오늘의 할 일</a>에서 관리해요 ('+S.svc.length+'개 등록).</div></div>';
-  return '<main><div class="wrap" style="max-width:860px"><h1>나의정보</h1><div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+rp+fl+svc+'</div></div></main>';
+  return '<main><div class="wrap" style="max-width:860px"><h1>나의정보</h1><div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+rp+fl+histCard()+svc+'</div></div></main>';
 }
 
 /* ---------- 홈: 두 박스 티커 ---------- */
@@ -743,6 +743,16 @@ function isDue(c){return dueIn(c)===0}
 function perLabel(c){var n=c.days||30;return n<=1?'매일':n<=7?'매주':n<=31?'매월':n<=100?'분기':'반기'}
 var CHK_EXTRA={h1:{why:['최근 1년 동안 로그인한 적이 없는 서비스','무슨 서비스인지 기억나지 않는 서비스','가입만 해 두고 쓰지 않는 쇼핑몰·이벤트·커뮤니티'],links:[['엠세이퍼 · 내 명의 가입 사이트 조회·탈퇴','https://www.msafer.or.kr'],['구글 · 로그인에 연결한 서비스','https://myaccount.google.com/connections']],tips:['카카오·네이버는 계정 설정의 "연결된 서비스" 메뉴에서 확인해요.','포인트·구독·결제수단이 남아 있는지 먼저 확인하고 탈퇴해요.','탈퇴가 안 되면 해당 서비스에 개인정보 삭제를 요청해요.']}};
 function chkExtra(c){var x=CHK_EXTRA[c.id];if(!x)return '';return '<details style="margin-top:2px"><summary style="cursor:pointer;font-weight:700;color:var(--brand,#0D6E63)">어떻게 알아보나요?</summary><div class="muted" style="margin-top:6px"><div><b>'+'이런 서비스를 정리해요'+'</b></div><ul style="margin:4px 0 8px;padding-left:18px">'+x.why.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+x.links.map(function(l){return '<a class="btn sm sec" href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>'}).join('')+'</div><ul style="margin:0;padding-left:18px">'+x.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></details>'}
+var HK='hd09-hist',HRES=['확인함','이상 없음','문제 발견','조치 완료'];
+function histGet(){var h=LS(HK,[]);return Array.isArray(h)?h:[]}
+function histAdd(o){var h=histGet();o.at=Date.now();h.unshift(o);LSset(HK,h.slice(0,300))}
+function chkWhere(c){if(c.links)return c.links.map(function(l){return l[0].replace(/ 열기.*$/,'')}).join(' · ');if(c.u){try{return new URL(c.u).hostname.replace(/^www\./,'')}catch(e){}}return c.hash?'해킹닥터 안에서':'직접 확인'}
+function histCard(){
+  var h=histGet(),order=[],by={};
+  h.forEach(function(x,k){if(!by[x.id]){by[x.id]=[];order.push(x.id)}by[x.id].push({x:x,k:k})});
+  var body=order.length?order.map(function(id){var g=by[id];return '<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>'+esc(g[0].x.t)+'</strong> <span class="muted">· '+g.length+'회</span>'+g.slice(0,5).map(function(e){return '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-top:6px"><span class="muted" style="min-width:0">'+esc(fmtFull(e.x.at))+' · '+esc(e.x.w||'')+'</span><select data-act="hres" data-k="'+e.k+'" aria-label="결과" style="min-height:36px;border:1px solid #9FB3BB;border-radius:8px;padding:0 8px">'+HRES.map(function(r){return '<option'+(r===e.x.r?' selected':'')+'>'+esc(r)+'</option>'}).join('')+'</select></div>'}).join('')+(g.length>5?'<div class="muted" style="margin-top:4px">이전 기록 '+(g.length-5)+'건</div>':'')+'</div>'}).join(''):'<div class="muted">아직 점검 기록이 없어요. "오늘의 할 일"에서 점검하고 "했어요"를 누르면 여기에 쌓여요.</div>';
+  return '<div class="card"><h3>내가 한 점검 기록 <span class="badge">'+h.length+'</span></h3><div class="muted" style="margin-bottom:6px">어디에서, 언제 점검했고 결과가 어땠는지 모아 둬요. 결과는 직접 바꿀 수 있어요. 이 기기의 브라우저에만 저장되고 서버로 보내지 않아요.</div>'+body+(order.length?'<div style="margin-top:10px"><button class="btn sm sec" data-act="histclear">기록 모두 지우기</button></div>':'')+'</div>';
+}
 function pwCheck(f){
   var inp=f.querySelector('#pwi'),out=document.getElementById('pwr'),pw=String(inp&&inp.value||'');
   if(!pw){out.innerHTML='<div class="muted">비밀번호를 입력해 주세요.</div>';return}
@@ -753,6 +763,7 @@ function pwCheck(f){
     var h=Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('').toUpperCase(),pre=h.slice(0,5),suf=h.slice(5);
     return fetch('https://api.pwnedpasswords.com/range/'+pre,{headers:{'Add-Padding':'true'}}).then(function(r){if(!r.ok)throw new Error('http');return r.text()}).then(function(t){
       var n=0;t.split(/\r?\n/).forEach(function(l){var p=l.split(':');if(p[0]===suf)n=parseInt(p[1],10)||0});
+      histAdd({id:'pw',t:'내 비밀번호 유출 확인',w:'Have I Been Pwned (이 기기에서 확인)',r:n>0?'문제 발견':'이상 없음'});
       out.innerHTML=n>0?'<div class="card" style="border:2px solid var(--red);margin:0"><strong style="color:#7F1D1D">이 비밀번호는 유출 목록에서 '+n.toLocaleString('ko-KR')+'번 발견됐어요.</strong><div class="muted" style="margin-top:6px">이미 공개된 비밀번호라 어디에서도 쓰면 안 돼요. 쓰는 곳이 있다면 지금 바꿔 주세요.</div></div>':'<div class="card" style="border:2px solid #0D6E63;margin:0"><strong style="color:#0D6E63">아직 유출 목록에서 발견되지 않았어요.</strong><div class="muted" style="margin-top:6px">안전하다는 뜻은 아니에요. 아직 모인 목록에 없다는 뜻이라서, 길고 고유한 비밀번호를 쓰고 같은 비밀번호를 여러 곳에 쓰지 마세요.</div></div>'
     })
   }).catch(function(){out.innerHTML='<div class="muted">확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'})
@@ -1076,8 +1087,9 @@ document.addEventListener('click',function(e){
   else if(a==='rtab'){S.roomTab=v;S.msg='';render()}
   else if(a==='otab'){S.opsTab=v;render()}
   else if(a==='ck'){var id=S.route.slice(5),c=ckGet(id),k=t.getAttribute('data-k');c[k]=t.checked;ckSet(id,c);render()}
-  else if(a==='done'){S.done[t.getAttribute('data-id')]=today0();LSset('hd07-done',S.done);render()}
-  else if(a==='undo'){delete S.done[t.getAttribute('data-id')];LSset('hd07-done',S.done);render()}
+  else if(a==='done'){var did=t.getAttribute('data-id'),dc=checkList().filter(function(c){return c.id===did})[0];S.done[did]=today0();LSset('hd07-done',S.done);if(dc)histAdd({id:did,t:dc.t,w:chkWhere(dc),r:'확인함'});render()}
+  else if(a==='undo'){var uid=t.getAttribute('data-id');delete S.done[uid];LSset('hd07-done',S.done);var hh=histGet(),ix=-1;hh.some(function(x,k){if(x.id===uid&&kp(x.at).slice(0,10)===today0()){ix=k;return true}});if(ix>=0){hh.splice(ix,1);LSset(HK,hh)}render()}
+  else if(a==='histclear'){if(confirm('점검 기록을 모두 지울까요? 되돌릴 수 없어요.')){LSset(HK,[]);render()}}
   else if(a==='svcdel'){S.svc.splice(+t.getAttribute('data-k'),1);LSset('hd07-svc',S.svc);render()}
   else if(a==='svcadd'){if(S.svc.indexOf(v)<0)S.svc.push(v);LSset('hd07-svc',S.svc);render()}
   else if(a==='bsort'){S.bsort=v;render()}
@@ -1095,7 +1107,7 @@ document.addEventListener('click',function(e){
     var ref=S.db.doc('incidents/'+iid);ref.get().then(function(sn){var cur=Object.assign({},sn.data()||{});delete cur._id;if(site)cur.site=site.slice(0,200);else delete cur.site;if(fa){cur.firstAt=(fa.length===16?fa+':00':fa)+'+09:00';cur.firstPrec='s'}else{delete cur.firstAt;delete cur.firstPrec}var ev=Object.assign({},cur.ev||{});['rep','nt'].forEach(function(f){var v=gv(f);if(v===''||isNaN(+v))delete ev[f];else ev[f]=Math.max(0,Math.min(99,Math.round(+v)))});var c=gv('cp');if(c)ev.cp=c;else delete ev.cp;var r=gv('rc');if(r!=='')ev.rc=+r;else delete ev.rc;cur.ev=ev;delete cur.grade;return ref.set(cur)}).then(function(){['site','firstAt','rep','nt','cp','rc'].forEach(function(f){delete keep['i-'+iid+'-'+f]});S.msg='저장했어요 · '+iid;render()}).catch(function(){S.msg='저장하지 못했어요. 관리자 권한을 확인해 주세요.';render()})}
   else if(a==='pdel'&&S.db){S.db.doc('posts/'+t.getAttribute('data-id')).delete().catch(function(){})}
 });
-document.addEventListener('change',function(e){
+document.addEventListener('change',function(e){var hs=e.target&&e.target.getAttribute&&e.target.getAttribute('data-act')==='hres';if(hs){var hh=histGet(),k=+e.target.getAttribute('data-k');if(hh[k]){hh[k].r=e.target.value;LSset(HK,hh)}return}
   if(e.target&&e.target.id==='fup'){fileAdd(e.target.files,'');e.target.value='';return}
   var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
   if(a==='frange'){S.f.range=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsize'){S.f.size=t.value;LSset('hd08-f',S.f);render()}else if(a==='fstatus'){S.f.status=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsort'){S.f.sort=t.value;LSset('hd08-f',S.f);render()}
