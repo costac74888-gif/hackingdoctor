@@ -740,6 +740,20 @@ function isDue(c){return dueIn(c)===0}
 function perLabel(c){var n=c.days||30;return n<=1?'매일':n<=7?'매주':n<=31?'매월':n<=100?'분기':'반기'}
 var CHK_EXTRA={h1:{why:['최근 1년 동안 로그인한 적이 없는 서비스','무슨 서비스인지 기억나지 않는 서비스','가입만 해 두고 쓰지 않는 쇼핑몰·이벤트·커뮤니티'],links:[['엠세이퍼 · 내 명의 가입 사이트 조회·탈퇴','https://www.msafer.or.kr'],['구글 · 로그인에 연결한 서비스','https://myaccount.google.com/connections']],tips:['카카오·네이버는 계정 설정의 "연결된 서비스" 메뉴에서 확인해요.','포인트·구독·결제수단이 남아 있는지 먼저 확인하고 탈퇴해요.','탈퇴가 안 되면 해당 서비스에 개인정보 삭제를 요청해요.']}};
 function chkExtra(c){var x=CHK_EXTRA[c.id];if(!x)return '';return '<details style="margin-top:2px"><summary style="cursor:pointer;font-weight:700;color:var(--brand,#0D6E63)">어떻게 알아보나요?</summary><div class="muted" style="margin-top:6px"><div><b>'+'이런 서비스를 정리해요'+'</b></div><ul style="margin:4px 0 8px;padding-left:18px">'+x.why.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px">'+x.links.map(function(l){return '<a class="btn sm sec" href="'+esc(l[1])+'" target="_blank" rel="noopener noreferrer">'+esc(l[0])+' ↗</a>'}).join('')+'</div><ul style="margin:0;padding-left:18px">'+x.tips.map(function(t){return '<li>'+esc(t)+'</li>'}).join('')+'</ul></div></details>'}
+function pwCheck(f){
+  var inp=f.querySelector('#pwi'),out=document.getElementById('pwr'),pw=String(inp&&inp.value||'');
+  if(!pw){out.innerHTML='<div class="muted">비밀번호를 입력해 주세요.</div>';return}
+  if(!(window.crypto&&crypto.subtle)){out.innerHTML='<div class="muted">이 브라우저에서는 확인할 수 없어요.</div>';return}
+  out.innerHTML='<div class="muted">확인 중…</div>';
+  crypto.subtle.digest('SHA-1',new TextEncoder().encode(pw)).then(function(b){
+    pw='';inp.value='';
+    var h=Array.from(new Uint8Array(b)).map(function(x){return ('0'+x.toString(16)).slice(-2)}).join('').toUpperCase(),pre=h.slice(0,5),suf=h.slice(5);
+    return fetch('https://api.pwnedpasswords.com/range/'+pre,{headers:{'Add-Padding':'true'}}).then(function(r){if(!r.ok)throw new Error('http');return r.text()}).then(function(t){
+      var n=0;t.split(/\r?\n/).forEach(function(l){var p=l.split(':');if(p[0]===suf)n=parseInt(p[1],10)||0});
+      out.innerHTML=n>0?'<div class="card" style="border:2px solid var(--red);margin:0"><strong style="color:#7F1D1D">이 비밀번호는 유출 목록에서 '+n.toLocaleString('ko-KR')+'번 발견됐어요.</strong><div class="muted" style="margin-top:6px">이미 공개된 비밀번호라 어디에서도 쓰면 안 돼요. 쓰는 곳이 있다면 지금 바꿔 주세요.</div></div>':'<div class="card" style="border:2px solid #0D6E63;margin:0"><strong style="color:#0D6E63">아직 유출 목록에서 발견되지 않았어요.</strong><div class="muted" style="margin-top:6px">안전하다는 뜻은 아니에요. 아직 모인 목록에 없다는 뜻이라서, 길고 고유한 비밀번호를 쓰고 같은 비밀번호를 여러 곳에 쓰지 마세요.</div></div>'
+    })
+  }).catch(function(){out.innerHTML='<div class="muted">확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.</div>'})
+}
 function mustCard(c,mode){
   var u=safeUrl(c.u),due=isDue(c),inTodo=mode==='today';
   var act='';
@@ -766,6 +780,7 @@ function vToday(){
   +(hits.length?'<div class="card" style="border:2px solid var(--red);margin-bottom:16px"><h3 style="color:#7F1D1D">내가 쓰는 서비스에서 사고가 보도됐어요</h3>'+hits.map(function(i){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+esc(nameOf(i))+'</strong><a class="btn sm" href="#room-'+esc(i.id)+'">모임방·해야 할 일 보기</a></div><div class="muted">'+firstStr(i)+' · '+esc(i.summary||'')+'</div>'+((i.extras||[]).length?'<ul style="margin:6px 0 0;padding-left:18px;font-size:14px">'+i.extras.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div>'}).join('')+'</div>':'')
   +'<h2>오늘 해볼 점검</h2>'+loadNote()+(due.length?'<div class="must" style="margin-bottom:22px">'+due.map(function(c){return mustCard(c,'today')}).join('')+'</div>':'<div class="card" style="margin-bottom:22px">오늘 할 점검을 모두 마쳤어요. 다음 점검 시기가 되면 여기에 다시 나타나요.</div>')
   +(later.length?'<h2>다음에 할 점검</h2><div class="must" style="margin-bottom:22px">'+later.map(function(c){return mustCard(c,'today')}).join('')+'</div>':'')
+  +'<h2>내 비밀번호 유출 확인</h2><div class="card"><div class="muted" style="margin-bottom:10px">비밀번호를 입력하면 <b>이 기기 안에서</b> 암호화(SHA-1 지문)한 뒤, <b>앞 5글자만</b> Have I Been Pwned에 보내 유출 목록과 대조해요. 비밀번호 전체와 입력 내용은 해킹닥터 서버에도, HIBP에도 전달되지 않아요. 그래도 불안하면 실제 비밀번호 대신 비슷한 형태로 확인해 보세요.</div><form id="pwf" autocomplete="off" style="display:flex;gap:8px;flex-wrap:wrap"><label for="pwi" style="position:absolute;left:-9999px">확인할 비밀번호</label><input id="pwi" type="password" autocomplete="new-password" maxlength="100" placeholder="확인할 비밀번호" style="flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #9FB3BB;border-radius:10px"><button class="btn" type="submit">확인</button></form><div id="pwr" role="status" aria-live="polite" style="margin-top:12px"></div></div>'
   +'<h2>내가 쓰는 서비스</h2><div class="card"><div class="muted" style="margin-bottom:10px">등록해 두면 해당 기관 사고가 올라올 때 위에 알려 드려요. 이 기기에만 저장되고 서버로 보내지 않습니다. 브라우저 데이터를 지우거나 기기를 바꾸면 사라져요.</div><form id="svf" style="display:flex;gap:8px;flex-wrap:wrap"><label for="svi" style="position:absolute;left:-9999px">서비스 이름</label><input id="svi" maxlength="40" placeholder="예) 쿠팡, 티빙, 신한은행" style="flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #9FB3BB;border-radius:10px"><button class="btn" type="submit">추가</button></form>'
   +'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+(S.svc.length?S.svc.map(function(x,k){return '<span class="chip">'+esc(x)+'<button data-act="svcdel" data-k="'+k+'" aria-label="'+esc(x)+' 삭제">×</button></span>'}).join(''):'<span class="muted">아직 등록한 서비스가 없어요.</span>')+'</div>'
   +(sugg.length?'<div style="margin-top:12px" class="muted">최근 사고 기관에서 고르기</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'+sugg.map(function(n){return '<button class="btn sm sec" data-act="svcadd" data-v="'+esc(n)+'">+ '+esc(n)+'</button>'}).join('')+'</div>':'')+'</div></div></main>';
@@ -1091,6 +1106,7 @@ document.addEventListener('submit',function(e){
   if(f.id==='sf'){return}
   if(f.id==='nf'){if(!S.db||!S.canEdit){S.msg='관리자 권한이 필요해요.';render();return}var dn=new FormData(f),au=String(dn.get('url')||'').trim(),at=String(dn.get('at')||'');S.db.collection('notices').add({incident:String(dn.get('incident')),title:String(dn.get('title')||'').trim().slice(0,120),body:String(dn.get('body')||'').trim().slice(0,3000),url:/^https:\/\//.test(au)?au.slice(0,300):'',src:String(dn.get('src')||'').trim().slice(0,80),at:at?(Date.parse(at+(at.length===16?':00':'')+'+09:00')||Date.now()):Date.now(),by:'관리자'}).then(function(){['n-title','n-body','n-url','n-src','n-at'].forEach(function(k){keep[k]=''});S.msg='등록했어요.';render()}).catch(function(){S.msg='등록하지 못했어요.';render()});return}
   if(f.id==='mef'){var dm=new FormData(f);LSset(MEKEY,{nick:String(dm.get('nick')||'').trim().slice(0,30),email:String(dm.get('email')||'').trim().slice(0,120)});S.msg='저장했어요.';render();return}
+  if(f.id==='pwf'){pwCheck(f);return}
   if(f.id==='svf'){var v=String((f.querySelector('#svi')||{}).value||'').trim().slice(0,40);if(v&&S.svc.indexOf(v)<0&&S.svc.length<30){S.svc.push(v);LSset('hd07-svc',S.svc)}render();return}
   if(!S.db){S.msg='저장소에 연결되지 않아 지금은 등록할 수 없습니다.';render();return}
   var d=new FormData(f);
