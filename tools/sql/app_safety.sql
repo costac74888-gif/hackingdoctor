@@ -56,3 +56,6 @@ grant execute on function public.delete_my_account() to authenticated;
 alter table public.post_reports alter column reporter drop not null;
 alter table public.post_reports drop constraint if exists post_reports_reporter_fkey;
 alter table public.post_reports add constraint post_reports_reporter_fkey foreign key (reporter) references auth.users(id) on delete set null;
+
+-- [패치 2] 관리자 화면에서 신고 기록을 읽을 수 있도록 표 권한 부여 (RLS 정책은 운영자에게만 허용)
+grant select, delete on public.post_reports to authenticated;
