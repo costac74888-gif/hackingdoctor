@@ -292,7 +292,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#relief">피해 구제 안내</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a></div></footer>
+<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a></div></footer>
 
 <script>
 (function(){
@@ -553,7 +553,7 @@ function vHome(){
   +'<div class="tiles"><a class="tile red" href="#report"><span><small>피해가 의심될 때</small><strong>해킹 접수</strong></span>'+shieldSvg(34)+'</a><a class="tile" href="#today"><span><small>정기 점검</small><strong>오늘의 할 일</strong></span>'+icon('cal',34)+'</a></div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">서비스 바로가기</h2></div>'+gridH+'</div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">사이버사고센터</h2><a href="#data" style="font-weight:700">전체 보기 ›</a></div>'+tickBoxes()+'</div>'
-  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 라운지</h2></div><div class="lounge"><a href="#today" style="background:#FDE8DA"><span class="tg">필수점검</span><strong style="font-size:20px">내 정보, 이번 달 점검했나요?</strong><span class="muted">쉬운 점검 8가지</span></a><a href="#hub" style="background:#E3F2F0"><span class="tg">공공 정보 허브</span><strong style="font-size:20px">어디에 물어봐야 할지 막막하다면</strong><span class="muted">신고·상담·구제 창구 모음</span></a><a href="#relief" style="background:#FFF3C4"><span class="tg">피해 구제</span><strong style="font-size:20px">신고하면 보상받나요? 얼마나요?</strong><span class="muted">구제 절차·금액·창구 안내</span></a><a href="#rooms" style="background:#E8F1F8"><span class="tg">피해자 모임방</span><strong style="font-size:20px">같은 일을 겪은 분들과 함께</strong><span class="muted">공식 타임라인·경험 나눔</span></a></div></div>'
+  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 라운지</h2></div><div class="lounge"><a href="#today" style="background:#FDE8DA"><span class="tg">필수점검</span><strong style="font-size:20px">내 정보, 이번 달 점검했나요?</strong><span class="muted">쉬운 점검 8가지</span></a><a href="#hub" style="background:#E3F2F0"><span class="tg">공공 정보 허브</span><strong style="font-size:20px">어디에 물어봐야 할지 막막하다면</strong><span class="muted">신고·상담·구제 창구 모음</span></a><a href="#relief" style="background:#FFF3C4"><span class="tg">피해 구제</span><strong style="font-size:20px">신고하면 보상받나요? 얼마나요?</strong><span class="muted">구제 절차·금액·창구 안내</span></a><a href="#safe" style="background:#F3E8F8"><span class="tg">피싱 예방</span><strong style="font-size:20px">수상한 문자, 눌렀다면?</strong><span class="muted">미리 할 설정·눌렀을 때 할 일</span></a><a href="#rooms" style="background:#E8F1F8"><span class="tg">피해자 모임방</span><strong style="font-size:20px">같은 일을 겪은 분들과 함께</strong><span class="muted">공식 타임라인·경험 나눔</span></a></div></div>'
   +(latest.length?'<div class="blk"><div class="sechd"><h2 style="margin:0">최근 공식 업데이트</h2></div><div class="card"><div class="tl">'+latest.map(function(x){return '<div class="it"><div class="muted">'+tlWhen(x)+' · <a href="#room-'+esc(x.id)+'">'+esc(x.n)+'</a></div><div>'+esc(x.t)+'</div></div>'}).join('')+'</div></div></div>':'')
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">긴급 신고·상담</h2></div><div class="card" style="padding:10px 18px">'
   +[['KISA 개인정보침해 신고','118'],['경찰 사이버범죄','112'],['개인정보분쟁조정위원회','1833-6972']].map(function(c){return '<div class="callrow"><div><div class="muted">'+esc(c[0])+'</div><div class="tel">'+esc(c[1])+'</div></div><a class="callbtn" href="tel:'+esc(c[1].replace(/-/g,''))+'" aria-label="'+esc(c[0])+' 전화"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11 11 0 003.500.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.200.2 2.400.56 3.500a1 1 0 01-.25 1z"/></svg></a></div>'}).join('')
@@ -627,7 +627,7 @@ function drawerHtml(){
    +acct
    +'<button class="mi" data-act="bell"><span>알림</span>'+(n?'<span class="nbadge">'+(n>9?'9+':n)+'</span>':'<span class="muted" style="font-size:13px">새 사고 없음</span>')+'</button>'
    +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
-   +'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
+   +'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
    +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
    +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'
    +(isAdm?'<h4>운영</h4>'+mi('#ops','관리자','ops'):'')
@@ -1021,6 +1021,31 @@ function vSupport(){
   +'<div class="card" style="border:2px solid var(--red)"><h3 style="color:#7F1D1D">사칭에 주의하세요</h3><div class="muted">해킹닥터는 먼저 연락해 후원이나 송금을 요구하지 않아요. 계좌는 위 문의 메일로 먼저 문의하신 분께만 안내해요. 그 밖의 문자·전화·메신저로 계좌를 알려 주면 사칭이니 응하지 마세요.</div></div>'
   +'</div></main>';
 }
+function vSafe(){
+  var ph=function(n){return '<a href="tel:'+n+'" style="font-weight:900">'+n+'</a>'};
+  var st=function(n,t,d){return '<div style="display:flex;gap:10px;margin:10px 0"><div style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal2);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">'+n+'</div><div><strong>'+t+'</strong><div class="muted">'+d+'</div></div></div>'};
+  return '<main><div class="wrap"><h1 style="font-size:24px;margin:6px 0 4px">피싱 문자 예방 안내</h1><div class="muted" style="margin-bottom:12px">수상한 문자의 링크를 눌러도 피해가 나지 않게, 미리 해 둘 것과 누른 뒤 할 일을 정리했어요. 링크를 열어 보고 판정해 주는 기능이 아니라 예방 안내예요.</div>'
+  +'<div class="card" style="border:2px solid var(--red);margin-bottom:14px"><h3 style="color:#7F1D1D">클릭 전 3초 점검</h3><ul style="margin:6px 0 0;padding-left:18px"><li>택배·건강검진·과태료·지인 사칭·청첩장·부고 문자는 가장 흔한 미끼예요. 급하게 누르라는 문구일수록 의심하세요.</li><li>링크 주소가 줄임 주소(bit.ly 등)이거나 공식 주소와 한 글자라도 다르면 누르지 마세요.</li><li>문자로 받은 <b>.apk 파일, 앱 설치, 원격 지원 프로그램</b>은 무조건 거절하세요. 공공기관·은행·택배사는 문자로 앱 설치를 요구하지 않아요.</li><li>확인이 필요하면 문자 링크가 아니라 <b>공식 앱이나 직접 검색한 공식 번호</b>로 문의하세요.</li></ul></div>'
+  +'<div class="card" style="margin-bottom:14px"><h3>미리 해 두면 가장 효과 큰 설정 (무료, 5분)</h3>'
+  +st(1,'알 수 없는 앱 설치 끄기 (안드로이드)','문자로 받은 설치 파일이 설치되지 않게 막는 가장 확실한 방법이에요. 설정 → 앱 → 특별한 앱 액세스 → 알 수 없는 앱 설치에서 모든 앱을 “허용 안 함”으로 두세요. 기종마다 이름이 조금 달라요. 설정 검색창에 “알 수 없는 앱”을 입력하면 찾을 수 있어요.')
+  +st(2,'삼성 갤럭시는 “자동 차단” 켜기','설정 → 보안 및 개인정보 보호 → 자동 차단. 공식 스토어 밖의 앱 설치와 위험 명령을 막아 줘요(기종·버전에 따라 메뉴가 없을 수 있어요).')
+  +st(3,'앱은 공식 스토어에서만 설치','구글 플레이·앱 스토어에서만 설치하고, 플레이 프로텍트(안드로이드)와 OS 최신 업데이트를 켜 두세요. 아이폰은 기본적으로 스토어 밖 설치가 막혀 있고, 위험이 크다면 “잠금 모드”를 쓸 수 있어요.')
+  +st(4,'통신사 명의도용 방지 서비스 가입','내 명의로 휴대폰이 몰래 개통되는 것을 막아요. 본인 명의 회선 조회·가입 제한은 한국정보통신진흥협회 엠세이퍼(msafer.or.kr)에서 할 수 있어요.')
+  +st(5,'은행 앱 보호 설정','이체 한도 낮추기, 지연 이체 서비스, 해외 IP 차단, 추가 인증을 켜 두세요. 은행 앱이나 영업점에서 신청할 수 있어요.')
+  +st(6,'가능하면 패스키·보안키 사용','문자 인증번호를 가로채도 로그인이 되지 않아요. 구글·네이버 등 지원하는 계정부터 바꿔 보세요.')
+  +'</div>'
+  +'<div class="card" style="border:2px solid var(--teal2);margin-bottom:14px"><h3>이미 눌렀거나 앱을 설치했다면 (바로 할 일)</h3>'
+  +st(1,'비행기 모드를 켜거나 와이파이·데이터를 끄세요','악성 앱이 정보를 보내거나 원격 조종하는 것을 우선 끊어요.')
+  +st(2,'다른 기기로 금융기관과 112에 연락하세요','돈이 빠져나갔거나 의심되면 즉시 은행·카드사에 지급정지를 요청하고, 통합신고대응센터 '+ph('112')+'(경찰청)에 신고하세요. 금융감독원 '+ph('1332')+'에서도 상담할 수 있어요.')
+  +st(3,'설치한 앱은 삭제하고 초기화를 고려하세요','앱이 삭제되지 않거나 보안 앱이 막히면 휴대폰을 초기화해야 할 수 있어요. 가까운 통신사 매장이나 제조사 서비스센터에서 도움을 받으세요. 초기화 전 필요한 사진과 자료는 안전한 곳에 백업하세요.')
+  +st(4,'다른 기기에서 비밀번호를 바꾸고 2단계 인증을 확인하세요','구글·네이버·카카오·은행·쇼핑몰 순으로 바꾸세요. 감염된 휴대폰에서 바꾸면 소용없어요.')
+  +st(5,'명의도용·신용 점검','엠세이퍼로 내 명의 회선을 확인하고, 신용정보사의 신용정보 조회 서비스에서 낯선 대출·카드 개설이 없는지 확인하세요.')
+  +st(6,'한국인터넷진흥원 '+ph('118')+'에 신고하세요','악성 문자와 앱 정보를 신고하면 차단과 분석에 쓰여요. 인터넷 주소 보호나라(boho.or.kr)에서도 신고·상담할 수 있어요.')
+  +'</div>'
+  +'<div class="card" style="margin-bottom:14px"><h3>이 안내가 못 막는 것</h3><div class="muted">어떤 설정도 100%는 아니에요. 공격자는 계속 수법을 바꿔요. 그래서 설정(막기), 습관(누르기 전 확인), 사고 후 빠른 대응(지급정지·신고)을 함께 쓰는 게 안전해요. 이 안내는 일반 정보이고, 개별 사건의 법률·금융 자문이 아니에요. 번호와 주소는 바뀔 수 있으니 신고 전 공식 사이트에서 확인하세요.</div></div>'
+  +'<div class="card"><h3>내 개인정보가 유출된 건 아닌지 궁금하다면</h3><div class="muted" style="margin-bottom:8px">문자 피싱은 유출된 정보로 더 정교해지기도 해요. 알려진 사고와 내가 겹치는지 확인해 보세요.</div><a class="btn" href="#today">내 정보 점검하기</a> <a class="btn" href="#relief">피해 구제 안내</a></div>'
+  +'</div></main>';
+}
 function vRelief(){
   return '<main><div class="wrap">'+loadNote()+'<h1 style="font-size:24px;margin:6px 0 4px">피해 구제 안내</h1><div class="muted" style="margin-bottom:12px">내 개인정보가 유출됐을 때, 신고·조정·보상이 어떻게 이어지는지 쉽게 정리했어요.</div>'+reliefBody(null)+'</div></main>';
 }
@@ -1231,7 +1256,7 @@ function globBody(){
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='me'&&!S.fileLoaded)filesLoad();
   if(scrollTop)window.scrollTo(0,0);
