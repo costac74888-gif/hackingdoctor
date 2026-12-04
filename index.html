@@ -513,7 +513,7 @@ function vAdmin(){
 }
 
 /* ---------- 라우팅·내비 ---------- */
-function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';if(S.modal==='menu'||S.modal==='bell')S.modal=null;render(true);if(S.goEl){var id=S.goEl;S.goEl=null;setTimeout(function(){var x=document.getElementById(id);if(x&&x.scrollIntoView)x.scrollIntoView({block:'start'})},60)}}
+function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';if(S.route!=='today')S.mt=null;if(S.modal==='menu'||S.modal==='bell')S.modal=null;render(true);if(S.goEl){var id=S.goEl;S.goEl=null;setTimeout(function(){var x=document.getElementById(id);if(x&&x.scrollIntoView)x.scrollIntoView({block:'start'})},60)}}
 function tabbar(){var r=S.route,ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',data:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v4M12 15v.5"/>',today:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>',hub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',report:'<path d="M12 4v10M12 18v.5"/><circle cx="12" cy="12" r="9"/>',rooms:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .6 3 2.4 3 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'},items=[['home','홈'],['data','사고'],['rooms','모임'],['report','접수'],['me','내정보']];
  var el=$('#tabbar');if(!el)return;el.innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[x[0]]+'</svg>'+x[1]+'</a>'}).join('')}
 function nav(){tabbar();
@@ -903,6 +903,49 @@ function mustCorner(){
   return '<section class="hubhero"><div style="flex:0 0 auto;background:#fff;border-radius:18px;padding:14px">'+logoMark(54)+'</div><div style="flex:1 1 320px"><div style="font-weight:900;font-size:24px;letter-spacing:-.5px">필수점검 코너</div><div style="margin-top:4px">누구나 쉽게 해볼 수 있는 점검만 모았어요. 눌러서 직접 확인하고, 했으면 오늘의 할 일에서 체크하세요. 정기 점검을 하면 피해를 일찍 알아챌 수 있어요.</div></div><a class="btn" href="#today">오늘의 할 일 열기</a></section>'
   +(L.length?'<div class="must" style="margin-bottom:26px">'+L.map(function(c){return mustCard(c,'hub')}).join('')+'</div>':'<div class="info" style="margin-bottom:26px">'+(S.loaded?'등록된 필수점검이 없습니다.':'불러오는 중…')+'</div>');
 }
+/* ---------- 가입 목록 한꺼번에 대조 (이 기기 안에서만 처리, 원본은 대조 직후 폐기) ---------- */
+var MTK='hd12-match',MT_SKIP=/^(name|url|username|user|login|note|notes|memo|title|site|website|origin|folder|type|group|grouping|favorite|extra|이름|주소|메모|사이트|아이디|사용자|제목|폴더|비고)$/i,MT_PW=/^(password|passwd|pass|pw|pwd|secret|totp|otp|otpauth|login_password|비밀번호|암호|패스워드|비번)$/i;
+function mtNorm(x){return String(x||'').toLowerCase().replace(/\(주\)|㈜|주식회사|\(.*?\)|（.*?）/g,'').replace(/[\s\-_.·,'"’“”\/\\:;|]+/g,'')}
+function mtHost(x){var m=String(x).trim().toLowerCase().match(/^(?:https?:\/\/)?(?:[^@\/\s]*@)?((?:[a-z0-9\-]+\.)+[a-z]{2,})(?::\d+)?(?:[\/?#]|$)/);if(!m)return '';var h=m[1].replace(/^(www|m|login|accounts|member|account|auth)\./,''),q=h.split('.'),n=q.length;if(n>=3&&/^(co|or|go|ne|ac|re|pe|com|net|org)$/.test(q[n-2]))return q[n-3];return q[n-2]}
+function mtParse(text){
+  var out={items:[],warn:[],block:''};text=String(text||'');
+  if(text.length>2000000){out.block='파일이 너무 커요(2MB 이하). 사이트 이름 열만 따로 복사해 붙여넣어 주세요.';return out}
+  var lines=text.split(/\r?\n/).filter(function(l){return l.trim()}).slice(0,5000);if(!lines.length)return out;
+  var dl=/\t/.test(lines[0])?'\t':(lines[0].split(';').length>lines[0].split(',').length?';':','),head=lines[0].split(dl).map(function(c){return c.replace(/^["']|["']$/g,'').trim()});
+  var hasHead=head.some(function(c){return MT_SKIP.test(c)||MT_PW.test(c)}),pwCols={},useCols=null;
+  if(hasHead){head.forEach(function(c,k){if(MT_PW.test(c))pwCols[k]=1});if(Object.keys(pwCols).length)out.warn.push('비밀번호 열은 읽지 않고 버렸어요.');
+    var pri=[];head.forEach(function(c,k){if(/^(name|url|site|website|origin|title|이름|주소|사이트|제목)$/i.test(c))pri.push(k)});if(pri.length)useCols=pri;lines=lines.slice(1)}
+  else if(/(password|passwd|비밀번호|패스워드)\s*[:=]/i.test(text)){out.block='비밀번호가 들어 있는 것 같아요. 해킹닥터는 비밀번호를 받지 않아요. 사이트 이름 열만 복사해서 다시 붙여넣어 주세요.';return out}
+  out.rows=hasHead?lines.length:0;var seen={};
+  lines.forEach(function(l){var cells=hasHead?l.split(dl):l.split(/[,\t;]/);
+    cells.forEach(function(c,k){if(hasHead&&(pwCols[k]||(useCols&&useCols.indexOf(k)<0)))return;
+      c=c.replace(/^["'\s]+|["'\s]+$/g,'');if(c.length<2||c.length>120||/^\d+$/.test(c)||/^[^@\s]+@[^@\s]+$/.test(c)||MT_SKIP.test(c)||MT_PW.test(c))return;
+      var h=mtHost(c),key=h||mtNorm(c);if(!key||key.length<2||seen[key])return;seen[key]=1;out.items.push({k:key,t:c.slice(0,60),dom:!!h})})});
+  return out}
+function mtKeys(i){var ks=[],a=mtNorm(nameOf(i));if(a)ks.push(a);var m=String(i.name||'').match(/[\(（]([^)）]+)[\)）]/);if(m){var b=mtNorm(m[1]);if(b&&ks.indexOf(b)<0)ks.push(b)}var h=mtHost(i.site||'');if(h&&ks.indexOf(h)<0)ks.push(h);return ks}
+function mtRun(text){
+  var r=mtParse(text);if(r.block){S.mt={block:r.block};return}
+  var hits={};
+  r.items.forEach(function(e){S.inc.forEach(function(i){var best=0;mtKeys(i).forEach(function(k){if(k===e.k)best=Math.max(best,2);else{var lat=/^[a-z0-9]+$/.test(e.k)||/^[a-z0-9]+$/.test(k),min=lat?4:3;if(e.k.length>=min&&k.length>=min&&(k.indexOf(e.k)>=0||e.k.indexOf(k)>=0))best=Math.max(best,1)}});
+    if(best&&(!hits[i.id]||hits[i.id].lv<best))hits[i.id]={id:i.id,lv:best,src:e.t}})});
+  var arr=Object.keys(hits).map(function(k){return hits[k]}).sort(function(a,b){return b.lv-a.lv||sortKey(incById(b.id))-sortKey(incById(a.id))});
+  S.mt={n:r.rows||r.items.length,hits:arr,warn:r.warn,at:Date.now(),asof:(S.meta&&S.meta.lastRunAt)||''}}
+function mtCard(){
+  var saved=LS(MTK,null),m=S.mt,res='';
+  if(m&&m.block)res='<div class="note" style="margin-top:12px;border-color:var(--red)">'+esc(m.block)+'</div>';
+  else if(m){
+    res='<div style="margin-top:14px"><div style="font-size:17px;font-weight:900">입력 '+m.n+'곳 중 사고 기관 '+m.hits.length+'곳</div>'+(m.warn||[]).map(function(w){return '<div class="muted">'+esc(w)+'</div>'}).join('')
+     +'<div class="muted" style="margin:2px 0 8px">입력한 목록은 대조 직후 지웠어요. 아래 결과는 이 화면에만 있어요.</div>'
+     +(m.hits.length?m.hits.map(function(h){var i=incById(h.id);if(!i)return '';return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center;gap:8px"><span style="min-width:0"><a href="#room-'+esc(i.id)+'"><strong>'+esc(nameOf(i))+'</strong></a> <span class="badge'+(h.lv===2?' blue':'')+'">'+(h.lv===2?'일치':'확인 필요')+'</span> '+penShields(i)+'<div class="muted">'+firstStr(i)+' · 입력한 이름: '+esc(h.src)+'</div><div class="muted" style="word-break:keep-all">유출 항목: '+esc(String(i.leaked||'확인 중').slice(0,80))+'</div></span><span style="display:flex;gap:6px;flex:0 0 auto;flex-wrap:wrap"><a class="btn sm" href="#room-'+esc(i.id)+'">할 일 보기</a><button class="btn sm sec" data-act="svcadd" data-v="'+esc(nameOf(i))+'">내 서비스에 등록</button></span></div>'}).join(''):'<div class="card" style="background:#F4FAF9">겹치는 사고 기관을 찾지 못했어요. 기관 이름이 다르게 적혔거나, 해킹닥터가 아직 수집하지 못한 사고일 수 있어요. <b>목록에 없다고 안전하다는 뜻은 아니에요.</b></div>')
+     +'<div class="muted" style="margin-top:8px">"확인 필요"는 이름이 일부만 겹친 경우라서 같은 기관인지 직접 확인해 주세요.'+(m.asof?' · 사고 데이터 기준 '+esc(fmtTime(m.asof)):'')+'</div>'
+     +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap">'+(m.hits.length?'<button class="btn sm" data-act="mtsave">결과 요약 이 기기에 저장</button>':'')+'<button class="btn sm sec" data-act="mtclose">결과 닫기</button></div></div>'}
+  return '<details class="card" id="mtbox" style="margin-bottom:12px"'+((m||0)?' open':'')+'><summary style="cursor:pointer;font-weight:900;color:var(--teal2)">가입 목록 한꺼번에 대조하기 (붙여넣기·CSV)</summary>'
+   +'<div class="muted" style="margin:8px 0;line-height:1.7">가입한 사이트 이름이나 주소를 붙여 넣거나 파일(CSV·TXT)로 올리면, 해킹닥터가 수집한 사고 기관과 <b>이 기기 안에서만</b> 맞춰 봐요. 서버로 아무것도 보내지 않고, <b>입력한 목록은 대조가 끝나면 바로 지워요.</b> 결과 요약은 직접 "저장"을 누를 때만 이 기기에 남아요.</div>'
+   +'<div class="note" style="margin-bottom:8px"><b>비밀번호는 넣지 마세요.</b> 비밀번호 관리자에서 내보낸 파일은 이름·주소 열만 읽고 비밀번호 열은 버려요. 비밀번호가 섞여 있으면 처리를 거절해요.</div>'
+   +'<label for="mtin" style="position:absolute;left:-9999px">가입 사이트 목록</label><textarea id="mtin" rows="6" style="width:100%;box-sizing:border-box;padding:10px;border:1px solid #C5D5D8;border-radius:12px;font:inherit" placeholder="한 줄에 하나씩 입력하세요&#10;예) 쿠팡&#10;롯데카드&#10;https://www.gabia.com"></textarea>'
+   +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="btn" data-act="mtrun">대조하기</button><label class="btn sec" style="cursor:pointer;display:inline-flex">파일 불러오기<input id="mtf" type="file" accept=".csv,.txt,text/csv,text/plain" style="display:none"></label><button class="btn sm sec" data-act="mtwipe">입력 지우기</button></div>'
+   +(saved&&saved.hits&&saved.hits.length?'<div class="muted" style="margin-top:10px">지난 저장: '+esc(new Date(saved.at).toLocaleDateString('ko-KR'))+' · 사고 기관 '+saved.hits.length+'곳 ('+esc(saved.hits.slice(0,4).map(function(h){return h.name}).join(', '))+(saved.hits.length>4?' 외':'')+') <button class="btn sm sec" data-act="mtdel">저장 삭제</button></div>':'')
+   +res+'</details>'}
 function vToday(){
   var L=checkList(),due=L.filter(isDue),later=L.filter(function(c){return !isDue(c)});
   var mine=S.svc.map(function(x){return x.toLowerCase()});
@@ -915,7 +958,7 @@ function vToday(){
   +'<h2>오늘 해볼 점검</h2>'+loadNote()+(due.length?'<div class="must" style="margin-bottom:22px">'+due.map(function(c){return mustCard(c,'today')}).join('')+'</div>':'<div class="card" style="margin-bottom:22px">오늘 할 점검을 모두 마쳤어요. 다음 점검 시기가 되면 여기에 다시 나타나요.</div>')
   +(later.length?'<h2>다음에 할 점검</h2><div class="must" style="margin-bottom:22px">'+later.map(function(c){return mustCard(c,'today')}).join('')+'</div>':'')
   +'<h2 id="pwbox">내 비밀번호 유출 확인</h2><div class="card"><div class="muted" style="margin-bottom:10px">비밀번호를 입력하면 <b>이 기기 안에서</b> 암호화(SHA-1 지문)한 뒤, <b>앞 5글자만</b> Have I Been Pwned에 보내 유출 목록과 대조해요. 비밀번호 전체와 입력 내용은 해킹닥터 서버에도, HIBP에도 전달되지 않아요. 그래도 불안하면 실제 비밀번호 대신 비슷한 형태로 확인해 보세요.</div><form id="pwf" autocomplete="off" style="display:flex;gap:8px;flex-wrap:wrap"><label for="pwi" style="position:absolute;left:-9999px">확인할 비밀번호</label><input id="pwi" type="password" autocomplete="new-password" maxlength="100" placeholder="확인할 비밀번호" style="flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #9FB3BB;border-radius:10px"><button class="btn" type="submit">확인</button></form><div id="pwr" role="status" aria-live="polite" style="margin-top:12px"></div></div>'
-  +'<h2>내가 쓰는 서비스</h2><details class="card" style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:900;color:var(--teal2)">내가 어디에 가입했는지 모르겠다면 (찾는 방법)</summary><div class="muted" style="margin-top:8px;line-height:1.7"><div><b>1. 정부 서비스 · e프라이버시 클린서비스</b> (개인정보보호위원회·한국인터넷진흥원)<br>본인확인(휴대폰·아이핀·주민등록번호) 기록으로 가입한 사이트를 한 번에 찾고 탈퇴 신청까지 도와요. 이메일·비밀번호만으로 가입한 곳은 안 나올 수 있고, 인증만 하고 실제 가입하지 않은 사이트도 섞일 수 있어요.</div><div style="margin:6px 0"><a class="btn sm" href="https://www.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">e프라이버시 클린서비스 ↗</a> <a class="btn sm sec" href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">털린 내 정보 찾기 ↗</a></div><div><b>2. 내 명의 휴대폰·인터넷 회선 · 엠세이퍼</b><br>웹사이트가 아니라 내 명의로 개통된 통신 회선을 확인해요. <a href="https://www.msafer.or.kr" target="_blank" rel="noopener noreferrer">msafer.or.kr ↗</a></div><div style="margin-top:6px"><b>3. 계정에서 직접 찾기</b></div><ul style="margin:2px 0 6px;padding-left:18px"><li>구글·네이버·카카오 계정의 "연결된 앱·서비스" 목록(소셜 로그인으로 가입한 곳)</li><li>이메일에서 "가입을 환영합니다", "회원가입 완료" 검색</li><li>브라우저·비밀번호 관리자에 저장된 사이트 이름(비밀번호는 보지 않아도 돼요)</li><li>카드·통장 결제 내역의 정기결제·구독</li></ul><div>찾은 이름은 아래에 하나씩 등록해 두면, 그 기관의 사고가 올라올 때 알려 드려요. 이 안내는 해킹닥터의 조회가 아니라 공공·계정 서비스로 가는 길 안내예요.</div></div></details><div class="card"><div class="muted" style="margin-bottom:10px">등록해 두면 해당 기관 사고가 올라올 때 위에 알려 드려요. 이 기기에만 저장되고 서버로 보내지 않습니다. 브라우저 데이터를 지우거나 기기를 바꾸면 사라져요.</div><form id="svf" style="display:flex;gap:8px;flex-wrap:wrap"><label for="svi" style="position:absolute;left:-9999px">서비스 이름</label><input id="svi" maxlength="40" placeholder="예) 쿠팡, 티빙, 신한은행" style="flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #9FB3BB;border-radius:10px"><button class="btn" type="submit">추가</button></form>'
+  +'<h2>내가 쓰는 서비스</h2>'+mtCard()+'<details class="card" style="margin-bottom:12px"><summary style="cursor:pointer;font-weight:900;color:var(--teal2)">내가 어디에 가입했는지 모르겠다면 (찾는 방법)</summary><div class="muted" style="margin-top:8px;line-height:1.7"><div><b>1. 정부 서비스 · e프라이버시 클린서비스</b> (개인정보보호위원회·한국인터넷진흥원)<br>본인확인(휴대폰·아이핀·주민등록번호) 기록으로 가입한 사이트를 한 번에 찾고 탈퇴 신청까지 도와요. 이메일·비밀번호만으로 가입한 곳은 안 나올 수 있고, 인증만 하고 실제 가입하지 않은 사이트도 섞일 수 있어요.</div><div style="margin:6px 0"><a class="btn sm" href="https://www.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">e프라이버시 클린서비스 ↗</a> <a class="btn sm sec" href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">털린 내 정보 찾기 ↗</a></div><div><b>2. 내 명의 휴대폰·인터넷 회선 · 엠세이퍼</b><br>웹사이트가 아니라 내 명의로 개통된 통신 회선을 확인해요. <a href="https://www.msafer.or.kr" target="_blank" rel="noopener noreferrer">msafer.or.kr ↗</a></div><div style="margin-top:6px"><b>3. 계정에서 직접 찾기</b></div><ul style="margin:2px 0 6px;padding-left:18px"><li>구글·네이버·카카오 계정의 "연결된 앱·서비스" 목록(소셜 로그인으로 가입한 곳)</li><li>이메일에서 "가입을 환영합니다", "회원가입 완료" 검색</li><li>브라우저·비밀번호 관리자에 저장된 사이트 이름(비밀번호는 보지 않아도 돼요)</li><li>카드·통장 결제 내역의 정기결제·구독</li></ul><div>찾은 이름은 아래에 하나씩 등록해 두면, 그 기관의 사고가 올라올 때 알려 드려요. 이 안내는 해킹닥터의 조회가 아니라 공공·계정 서비스로 가는 길 안내예요.</div></div></details><div class="card"><div class="muted" style="margin-bottom:10px">등록해 두면 해당 기관 사고가 올라올 때 위에 알려 드려요. 이 기기에만 저장되고 서버로 보내지 않습니다. 브라우저 데이터를 지우거나 기기를 바꾸면 사라져요.</div><form id="svf" style="display:flex;gap:8px;flex-wrap:wrap"><label for="svi" style="position:absolute;left:-9999px">서비스 이름</label><input id="svi" maxlength="40" placeholder="예) 쿠팡, 티빙, 신한은행" style="flex:1 1 220px;min-height:46px;padding:0 14px;border:1px solid #9FB3BB;border-radius:10px"><button class="btn" type="submit">추가</button></form>'
   +'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">'+(S.svc.length?S.svc.map(function(x,k){return '<span class="chip">'+esc(x)+'<button data-act="svcdel" data-k="'+k+'" aria-label="'+esc(x)+' 삭제">×</button></span>'}).join(''):'<span class="muted">아직 등록한 서비스가 없어요.</span>')+'</div>'
   +(sugg.length?'<div style="margin-top:12px" class="muted">최근 사고 기관에서 고르기</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">'+sugg.map(function(n){return '<button class="btn sm sec" data-act="svcadd" data-v="'+esc(n)+'">+ '+esc(n)+'</button>'}).join('')+'</div>':'')+'</div></div></main>';
 }
@@ -1289,6 +1332,11 @@ document.addEventListener('click',function(e){
   else if(a==='feedcopy'){var fi=document.getElementById('feedurl'),fm=document.getElementById('feedmsg'),ok=function(){if(fm)fm.textContent='복사했어요. 뉴스 리더 앱에 붙여 넣으세요.'},no=function(){if(fi){fi.focus();fi.select()}if(fm)fm.textContent='주소를 길게 눌러 복사하세요.'};try{navigator.clipboard.writeText(fi.value).then(ok,no)}catch(x){no()}}
   else if(a==='histclear'){if(confirm('점검 기록을 모두 지울까요? 되돌릴 수 없어요.')){LSset(HK,[]);render()}}
   else if(a==='svcdel'){S.svc.splice(+t.getAttribute('data-k'),1);LSset('hd07-svc',S.svc);render()}
+  else if(a==='mtrun'){var ta=document.getElementById('mtin');mtRun(ta?ta.value:'');if(ta)ta.value='';S.goEl='mtbox';render()}
+  else if(a==='mtwipe'){var tb=document.getElementById('mtin');if(tb)tb.value=''}
+  else if(a==='mtclose'){S.mt=null;render()}
+  else if(a==='mtsave'&&S.mt&&S.mt.hits){LSset(MTK,{at:Date.now(),hits:S.mt.hits.map(function(h){var i=incById(h.id);return {id:h.id,name:i?nameOf(i):h.id}})});S.msg='';render()}
+  else if(a==='mtdel'){try{localStorage.removeItem(MTK)}catch(x){}render()}
   else if(a==='svcadd'){if(S.svc.indexOf(v)<0)S.svc.push(v);LSset('hd07-svc',S.svc);render()}
   else if(a==='bsort'){S.bsort=v;render()}
   else if(a==='copen'){var cid=t.getAttribute('data-id');S.open[cid]=!S.open[cid];render()}
@@ -1306,6 +1354,7 @@ document.addEventListener('click',function(e){
   else if(a==='pdel'&&S.db){S.db.doc('posts/'+t.getAttribute('data-id')).delete().catch(function(){})}
 });
 document.addEventListener('change',function(e){var hs=e.target&&e.target.getAttribute&&e.target.getAttribute('data-act')==='hres';if(hs){var hh=histGet(),k=+e.target.getAttribute('data-k');if(hh[k]){hh[k].r=e.target.value;LSset(HK,hh)}return}
+  if(e.target&&e.target.id==='mtf'){var mf=e.target.files&&e.target.files[0];e.target.value='';if(mf){if(mf.size>2000000){alert('파일이 너무 커요(2MB 이하).');return}var fr=new FileReader();fr.onload=function(){var ta=document.getElementById('mtin');if(ta)ta.value=String(fr.result||'')};fr.readAsText(mf)}return}
   if(e.target&&e.target.id==='fup'){fileAdd(e.target.files,'');e.target.value='';return}
   var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
   if(a==='frange'){S.f.range=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsize'){S.f.size=t.value;LSset('hd08-f',S.f);render()}else if(a==='fstatus'){S.f.status=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsort'){S.f.sort=t.value;LSset('hd08-f',S.f);render()}
