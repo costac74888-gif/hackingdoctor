@@ -354,16 +354,16 @@ var SH_BLACK=10000000,SH_SIZE=1000,SH_DAYS=3,SH_RC_YEARS=3;
 function rcCount(i){var k=orgKey(i),t=Date.parse(i.date||i.firstAt||''),n=0;if(k&&t)S.inc.forEach(function(x){if(x.id===i.id||orgKey(x)!==k)return;var u=Date.parse(x.date||x.firstAt||'');if(u&&u<t&&t-u<=SH_RC_YEARS*365.25*864e5)n++});return n}
 function rcYears(i){var k=orgKey(i),t=Date.parse(i.date||i.firstAt||''),y=[];if(k&&t)S.inc.forEach(function(x){if(x.id===i.id||orgKey(x)!==k)return;var u=Date.parse(x.date||x.firstAt||'');if(u&&u<t&&t-u<=SH_RC_YEARS*365.25*864e5)y.push(new Date(u).getFullYear())});return y.sort()}
 function rcNum(i){var e=i.ev||{},r=e.rc,known=!(r==null||r===''||isNaN(+r));return Math.max(known?+r:0,rcCount(i))}
-function scFlags(i){var e=i.ev||{},neg=/않았|않은|않는|제외|미유출|아니/,parts=String(i.leaked||'').split(/\s*[\/;]\s*|\s*,\s*(?![^()]*\))/).filter(function(x){return x&&!neg.test(x)}).join(' ');
+function scFlags(i){var e=i.ev||{},neg=/않았|않은|않는|제외|미유출|아니/,parts=String(i.leaked||'').split(/\s*[\/;]\s*|\.\s+|\s*,\s*(?![^()]*\))/).filter(function(x){return x&&!neg.test(x)}).join(' ');
   var uid=/주민(등록)?번호|여권번호|운전면허|외국인등록/.test(parts),sen=/건강|진료|진단|질병|환자|의료|처방|검사 소견|병력|유전|생체|지문|홍채|정당|노동조합|성생활|성적 지향|범죄경력/.test(parts);
   var cs=String(i.cause||''),ext=/해킹|침입|탈취|무단 ?접근|불법 ?접근|악성|랜섬|크리덴셜|취약점|외부 ?공격|침투|접근 권한|피싱|DDoS|디도스|불법 ?접속|비인가|비정상 ?(경로|접근|접속)|무작위 ?대입|공격자|외부[^,]{0,12}(접속|접근)|침해/.test(cs)&&!/업무 ?과실|오발송|오기재|내부자|직원 ?실수/.test(cs);
   var v=+i.victims,big=v>=SH_SIZE;
   if(e.sens===true||e.sens==='y'){uid=true}else if(e.sens===false||e.sens==='n'){uid=false;sen=false}
   if(e.ext===true||e.ext==='y')ext=true;else if(e.ext===false||e.ext==='n')ext=false;
-  var r=[];if(v>=SH_BLACK)r.push('1천만 명 이상 (검정 방패)');else if(big)r.push('1천 명 이상');if(uid||sen)r.push((uid?'고유식별정보':'')+(uid&&sen?'·':'')+(sen?'민감정보':'')+' 유출');if(ext)r.push('외부 불법 접근');
-  return {r:r,known:!!(v>0||parts||cs)}}
+  var r=[];if(v>=SH_BLACK)r.push('1천만 명 이상 (검정 방패)');else if(big)r.push('1천 명 이상');if(uid||sen)r.push((uid?'고유식별정보':'')+(uid&&sen?'·':'')+(sen?'민감정보':'')+' 유출'+(sen?' (검정 방패)':''));if(ext)r.push('외부 불법 접근');
+  return {sen:sen,r:r,known:!!(v>0||parts||cs)}}
 function colOf(i,k){var e=i.ev||{},ov=e.ov||{};if(ov[k]==='g'||ov[k]==='r')return ov[k];
-  if(k==='sc'){if(e.so!=null&&e.so!==''&&!isNaN(+e.so))return +e.so>=1?'r':'g';var f=scFlags(i);if(+i.victims>=SH_BLACK&&!(e.so!=null&&e.so!==''))return 'k';if(f.r.length)return 'r';var v=+i.victims;if(!v||v<0)return 'n';return 'g'}
+  if(k==='sc'){if(e.so!=null&&e.so!==''&&!isNaN(+e.so))return +e.so>=1?'r':'g';var f=scFlags(i);if(!(e.so!=null&&e.so!=='')&&(+i.victims>=SH_BLACK||f.sen))return 'k';if(f.r.length)return 'r';var v=+i.victims;if(!v||v<0)return 'n';return 'g'}
   if(k==='rep'||k==='nt'){var d=e[k];if(d==null||d===''||isNaN(+d))return 'n';return +d<=SH_DAYS?'g':'r'}
   if(k==='cp')return (e.cp==='yes'||e.cp==='plan')?'g':'r';
   if(k==='rc'){var r=e.rc,known=!(r==null||r===''||isNaN(+r)),cnt=Math.max(known?+r:0,rcCount(i));if(!known&&cnt===0)return 'n';return cnt===0?'g':'r'}
@@ -380,7 +380,7 @@ function orgKey(i){return String(i.org||i.name||'').replace(/\(.*?\)|주식회�
 function recurN(i){if(i.status!=='공식 확인')return 0;var k=orgKey(i),t=Date.parse(i.date||i.firstAt||'');if(!k||!t)return 0;var n=0;S.inc.forEach(function(x){if(x.status!=='공식 확인'||orgKey(x)!==k)return;var u=Date.parse(x.date||x.firstAt||'');if(u&&Math.abs(u-t)<=SH_YEARS*365.25*864e5)n++});return n>=2?n:0}
 function recurBadge(i){var n=recurN(i);return n?'<span class="badge warn" title="같은 기관의 공식 확인 사고를 최초 공개일 기준 3년 안에서 센 값이에요.">3년 내 공식 확인 사고 '+n+'회</span>':''}
 function penShields(i){if(!shieldLive(i))return '<span class="muted" style="font-size:12px" title="최초 공개 후 3년이 지나 방패지수를 표시하지 않아요. 사실 이력은 타임라인에서 볼 수 있어요.">과거 사고</span>';var g=gradeOf(i),sz=15,out='';
-  SECS.forEach(function(x){var c=g.col[x[0]];var rn=x[0]==='rc'?rcNum(i):0,ry=x[0]==='rc'?rcYears(i):[];out+=gShield(sz,c,x[1]+': '+(c==='g'?'기준 충족 (녹색방패)':c==='r'?'기준 미충족 (레드방패)':c==='k'?'피해 1천만 명 이상 (검정방패)':'공개 자료로 확인되지 않음')+(x[0]==='rc'&&rn?' · 3년 내 앞선 사고 '+rn+'회'+(ry.length?' ('+ry.join('·')+'년)':''):''),(x[0]==='rc'&&c==='r'&&rn>0)?(rn>9?'9+':rn):'')});
+  SECS.forEach(function(x){var c=g.col[x[0]];var rn=x[0]==='rc'?rcNum(i):0,ry=x[0]==='rc'?rcYears(i):[];out+=gShield(sz,c,x[1]+': '+(c==='g'?'기준 충족 (녹색방패)':c==='r'?'기준 미충족 (레드방패)':c==='k'?'피해 1천만 명 이상 또는 민감정보 유출 (검정방패)':'공개 자료로 확인되지 않음')+(x[0]==='rc'&&rn?' · 3년 내 앞선 사고 '+rn+'회'+(ry.length?' ('+ry.join('·')+'년)':''):''),(x[0]==='rc'&&c==='r'&&rn>0)?(rn>9?'9+':rn):'')});
   return '<span class="pen" title="GR 방패지수 · 레드 '+g.red+' · 녹색 '+g.grn+(g.gry?' · 미확인 '+g.gry:'')+'">'+out+'</span>'}
 function penPts(i){return gradeOf(i).pts}
 function srcIcon(i){var s=(i.sources||[]).filter(function(x){return safeUrl(x.u)})[0];return s?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.n)+'">출처 ↗</a>':'<span class="muted">–</span>'}
@@ -448,7 +448,7 @@ function vLogin(){
 var CRIT=[
 ['nt','고객 통지 (72시간)','유출을 안 날부터 이용자 통지·공지까지 3일(72시간) 이내','3일 초과, 또는 통지하지 않음','개인정보 보호법 제34조·시행령: 유출을 알게 된 때부터 72시간 이내에 정보주체에게 통지(2023.9.15 시행, 규모 무관). 일 단위로만 확인되면 3일 이내를 72시간 이내로 보며, 긴급 조치 등 예외 사유가 공개돼 있으면 레드 대신 회색으로 둡니다. 법 위반 여부를 판단하는 것이 아니라 경과 시간을 비교하는 것입니다.'],
 ['rep','기관 신고 (72시간)','유출을 안 날부터 개인정보위·KISA(금융사는 금융당국) 신고까지 3일(72시간) 이내','3일 초과','시행령 제40조: 1천 명 이상, 민감·고유식별정보, 외부 불법 접근 중 하나면 알게 된 때부터 72시간 이내 신고. 신고 의무 대상이 아닌 사고도 같은 기준으로 비교합니다. 신고일을 확인하지 못하면 회색입니다.'],
-['sc','규모·민감·외부침입 (신고 기준)','세 가지에 모두 해당하지 않음: 피해 1천 명 미만, 민감·고유식별정보 유출 없음, 외부 불법 접근 아님','셋 중 하나라도 해당: ① 피해 1천 명 이상 ② 민감정보·고유식별정보(주민등록번호 등) 유출 ③ 외부의 불법적 접근으로 유출. 피해 1천만 명 이상이면 레드 대신 검정 방패(과징금 가중 요건과 같은 규모)','개인정보 보호법 시행령 제40조 제1항의 72시간 신고 대상 요건을 그대로 따랐어요. 유출 항목과 원인은 공개 자료 기준이고, 관리자가 고칠 수 있어요.'],
+['sc','규모·민감·외부침입 (신고 기준)','세 가지에 모두 해당하지 않음: 피해 1천 명 미만, 민감·고유식별정보 유출 없음, 외부 불법 접근 아님','셋 중 하나라도 해당: ① 피해 1천 명 이상 ② 민감정보·고유식별정보(주민등록번호 등) 유출 ③ 외부의 불법적 접근으로 유출. 피해 1천만 명 이상이거나 민감정보(건강·의료·범죄경력 등)가 유출되면 레드 대신 검정 방패','개인정보 보호법 시행령 제40조 제1항의 72시간 신고 대상 요건을 그대로 따랐어요. 유출 항목과 원인은 공개 자료 기준이고, 관리자가 고칠 수 있어요.'],
 ['cp','피해 보상 공지','보상을 제공했거나 보상 방침을 공식 공지함','예방·구제 서비스만 공지했거나, 보상 공지를 확인하지 못함','공지·보도로 확인된 것만 반영합니다. 보상이 공지되면 이 부문만 녹색으로 바뀝니다. 보상 범위나 금액의 적정성은 평가하지 않습니다.'],
 ['rc','재발 (3년)','최초 공개일 기준 3년 안에 같은 기관의 앞선 사고가 없음','3년 안에 앞선 사고가 1회 이상 확인됨','같은 기관의 앞선 사고만 셉니다. 3년보다 오래된 사고는 반영하지 않습니다.']
 ];
@@ -574,7 +574,7 @@ function vData(){
   var counts={'전체':base.length};CATS.forEach(function(c){counts[c]=0});base.forEach(function(i){var c=catOf(i);counts[c]=(counts[c]||0)+1});
   var cats=['전체'].concat(CATS);
   var tabs='<div class="tabs" role="tablist" style="margin:8px 0">'+['국내','국외'].map(function(r){return '<button role="tab" data-act="region" data-v="'+r+'" class="'+(S.region===r?'on':'')+'" style="min-height:40px">'+r+'</button>'}).join('')+'</div>';
-  var legend='<div class="legstrip gl"><div class="l1"><strong style="color:#B42318">GR 방패지수:</strong> 사고발생시 기관의 대응을 해킹닥터가 공개 자료로 자체 평가한 점수입니다. <b>방패지수는 정보 업데이트 시 수정됩니다.</b> <button class="btn sm sec" data-act="legend">자세히 ⓘ</button></div><div class="l2">① 고객 통지 72시간 이내 ② 기관 신고 72시간 이내 ③ 피해 1천 명 미만·민감정보 유출 없음·외부 침입 아님 (1천만 명 이상은 검정 방패) ④ 피해 보상 공지 ⑤ 최근 3년 내 재발 없음, 다섯 가지 기준을 충족하면 '+gShield(15,'g','')+' 녹색방패, 충족하지 못하면 '+gShield(15,'r','')+' 레드방패, 공개 자료로 확인되지 않은 부문은 '+gShield(15,'n','')+' 회색으로 보입니다.</div></div>';
+  var legend='<div class="legstrip gl"><div class="l1"><strong style="color:#B42318">GR 방패지수:</strong> 사고발생시 기관의 대응을 해킹닥터가 공개 자료로 자체 평가한 점수입니다. <b>방패지수는 정보 업데이트 시 수정됩니다.</b> <button class="btn sm sec" data-act="legend">자세히 ⓘ</button></div><div class="l2">① 고객 통지 72시간 이내 ② 기관 신고 72시간 이내 ③ 피해 1천 명 미만·민감정보 유출 없음·외부 침입 아님 (1천만 명 이상이거나 민감정보 유출이면 검정 방패) ④ 피해 보상 공지 ⑤ 최근 3년 내 재발 없음, 다섯 가지 기준을 충족하면 '+gShield(15,'g','')+' 녹색방패, 충족하지 못하면 '+gShield(15,'r','')+' 레드방패, 공개 자료로 확인되지 않은 부문은 '+gShield(15,'n','')+' 회색으로 보입니다.</div></div>';
   var body;
   if(S.region==='국외'){
     body=globBody();
@@ -643,7 +643,7 @@ function evalCard(i){
   var day=function(d){return d==null||d===''?'공개 자료 없음':(+d>=99?'통지하지 않음':(+d===0?'같은 날':d+'일 걸림'))};
   var cpk=(e.cp==='yes'||e.cp==='part'||e.cp==='plan')?e.cp:'none',cpTxt={yes:'보상 제공이 공지됨',part:'예방·구제 서비스만 공지 (보상 공지 아님)',plan:'보상 방침이 공지됨',none:'확인된 보상 공지 없음'}[cpk];
   var facts={sc:esc(victimsLabel(i))+(scFlags(i).r.length?'<div class="muted" style="margin-top:2px">해당: '+esc(scFlags(i).r.join(' · '))+'</div>':''),rep:day(e.rep),nt:day(e.nt),cp:cpTxt,rc:(function(){var kn=!(e.rc==null||e.rc===''||isNaN(+e.rc)),c=Math.max(kn?+e.rc:0,rcCount(i));return !kn&&c===0?'공개 자료 없음':(c===0?'최근 3년 내 앞선 사고 없음':'최근 3년 내 앞선 사고 '+c+'회'+(rcYears(i).length?' ('+rcYears(i).join('·')+'년 수집)':''))})()};
-  var lab={k:'<b style="color:#111">기준 미충족 (1천만 명 이상)</b>',g:'<b style="color:#1E7B34">기준 충족</b>',r:'<b style="color:#B42318">기준 미충족</b>',n:'<span class="muted">미확인</span>'};
+  var lab={k:'<b style="color:#111">기준 미충족 (검정 방패)</b>',g:'<b style="color:#1E7B34">기준 충족</b>',r:'<b style="color:#B42318">기준 미충족</b>',n:'<span class="muted">미확인</span>'};
   var sr=i.firstSrc,cu=safeUrl(e.cu);
   return '<div class="card" style="margin-bottom:12px"><h3>GR 방패지수 평가 <span style="font-weight:400">'+penShields(i)+'</span></h3><div class="muted" style="margin:2px 0 10px">해킹닥터가 공개 자료로 매긴 자체 평가예요 · 레드 '+g.red+' · 녹색 '+g.grn+(g.gry?' · 미확인 '+g.gry:'')+' · 기관의 대응에 따라 바뀔 수 있어요.</div><div class="xl" style="max-height:none"><table style="min-width:420px"><tbody>'+SECS.map(function(x,k){var c=g.col[x[0]];return '<tr><td style="white-space:nowrap"><b>'+(k+1)+'. '+x[1]+'</b></td><td style="white-space:normal;height:auto;line-height:1.5;padding:8px;vertical-align:middle">'+facts[x[0]]+'</td><td style="white-space:nowrap">'+gShield(x[0]==='rc'&&c==='r'?20:16,c,'',x[0]==='rc'&&c==='r'&&rcNum(i)>0?(rcNum(i)>9?'9+':rcNum(i)):'')+' '+lab[c]+'</td></tr>'}).join('')+'</tbody></table></div><details open style="margin-top:10px"><summary style="cursor:pointer;font-weight:700">평가 기준</summary><div style="margin-top:8px">'+critTable()+'</div></details>'+(e.b?'<div class="muted" style="margin-top:8px;line-height:1.7">근거: '+esc(e.b)+'</div>':'')+(cu?'<div style="margin-top:6px"><a href="'+esc(cu)+'" target="_blank" rel="noopener noreferrer">보상 안내 보도 ↗</a></div>':'')+(sr&&safeUrl(sr.u)?'<div class="muted" style="margin-top:6px">최초 공개 시각 근거: <a href="'+esc(sr.u)+'" target="_blank" rel="noopener noreferrer">'+esc(sr.n||'기사')+' ↗</a></div>':'')+'</div>';
 }
