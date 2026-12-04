@@ -1257,6 +1257,7 @@ function render(scrollTop){
   snap();nav();
   var r=S.route,h;
   if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='me'&&!S.fileLoaded)filesLoad();
   if(scrollTop)window.scrollTo(0,0);
@@ -1313,8 +1314,25 @@ document.addEventListener('change',function(e){var hs=e.target&&e.target.getAttr
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='q'){S.q=e.target.value;searchRes()}
   if(e.target&&e.target.id==='dq'){S.f.q=e.target.value;LSset('hd08-f',S.f);keepRender(e.target)}
   if(e.target&&e.target.id==='rq'){S.resQ=e.target.value;keepRender(e.target)}});
-/* 한글 IME 조합 중에는 입력칸을 새로 만들면 글자가 깨지므로, 다시 그린 뒤 기존 입력칸을 그대로 되돌려 놓는다 */
-function keepRender(old){var id=old.id,pos=old.selectionStart;render();var n=$('#'+id);if(n&&n!==old&&n.parentNode){n.parentNode.replaceChild(old,n);try{old.focus();old.setSelectionRange(pos,pos)}catch(x){}}}
+/* 한글 IME 조합 중에는 입력칸 DOM을 건드리면 글자가 깨진다(천지인 등). 검색 입력 때는 화면 전체를 새로 만들지 않고 바뀐 부분만 제자리에서 고친다. 입력 중인 칸은 손대지 않는다 */
+function morphKids(o,n){
+  var oc=Array.prototype.slice.call(o.childNodes),nc=Array.prototype.slice.call(n.childNodes),k;
+  for(k=0;k<nc.length;k++){
+    var a=oc[k],b=nc[k];
+    if(!a){o.appendChild(b.cloneNode(true));continue}
+    if(a.nodeType!==b.nodeType||a.nodeName!==b.nodeName){o.replaceChild(b.cloneNode(true),a);continue}
+    if(a.nodeType===3||a.nodeType===8){if(a.nodeValue!==b.nodeValue)a.nodeValue=b.nodeValue;continue}
+    if(a===document.activeElement&&/^(INPUT|TEXTAREA)$/.test(a.nodeName))continue;
+    var x,names={};
+    for(x=0;x<b.attributes.length;x++){names[b.attributes[x].name]=1;if(a.getAttribute(b.attributes[x].name)!==b.attributes[x].value)a.setAttribute(b.attributes[x].name,b.attributes[x].value)}
+    for(x=a.attributes.length-1;x>=0;x--){if(!names[a.attributes[x].name])a.removeAttribute(a.attributes[x].name)}
+    if(a.nodeName==='INPUT'||a.nodeName==='TEXTAREA'){if(a.value!==b.value)a.value=b.value}
+    else{morphKids(a,b);if(a.nodeName==='SELECT'&&a.value!==b.value)a.value=b.value}
+  }
+  while(o.childNodes.length>nc.length)o.removeChild(o.lastChild)
+}
+function morphInto(root,html){var t=document.createElement('div');t.innerHTML=html;morphKids(root,t)}
+function keepRender(old){S._morph=true;render()}
 document.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
   if(f.id==='sf'){return}
