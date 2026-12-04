@@ -292,6 +292,31 @@ td.mono{color:var(--mid);font-size:12px}
  .wrap.wide>h1+.muted{display:none}
 }
 
+/* 폰(앱) 화면: 표를 카드 한 장씩으로 보여줌 */
+@media(max-width:560px){
+ .xl{max-height:none!important;border:0!important;background:transparent!important;overflow:visible!important}
+ .swipehint{display:none!important}
+ .xl table.dt{min-width:0!important;width:100%!important;display:block;table-layout:auto}
+ .xl table.dt colgroup,.xl table.dt thead{display:none}
+ .xl table.dt tbody{display:block}
+ .xl table.dt tr{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;background:#fff!important;border:1px solid #D5E0E3;border-radius:14px;padding:12px 14px;margin-bottom:10px;box-shadow:0 1px 2px rgba(11,31,42,.04)}
+ .xl table.dt td{display:block;height:auto!important;line-height:1.4!important;white-space:normal!important;padding:0!important;border:0!important;background:none!important;overflow:visible!important;text-overflow:clip!important;position:static!important;box-shadow:none!important;width:auto!important}
+ .xl table.dt td:nth-child(2){order:1;flex:1 1 0;min-width:0;font-size:16px;font-weight:800}
+ .xl table.dt td:nth-child(2) .cell,.xl table.dt td:nth-child(2) .nm{height:auto;white-space:normal;overflow:visible}
+ .xl table.dt td:nth-child(11){order:2;flex:0 0 auto}
+ .xl table.dt td:nth-child(1){order:3;flex:0 0 100%;font-size:12px;color:#5b707a}
+ .xl table.dt td:nth-child(1) br{display:none}
+ .xl table.dt td:nth-child(3){order:4;flex:0 0 100%}
+ .xl table.dt td:nth-child(4){order:5;flex:0 0 100%}
+ .xl table.dt td.pnone{display:none!important}
+ .xl table.dt td:nth-child(5){order:6}
+ .xl table.dt td:nth-child(7){order:7}
+ .xl table.dt td:nth-child(6){order:8;font-size:12px;color:#5b707a}
+ .xl table.dt td:nth-child(8){order:9;flex:0 0 100%;font-size:12px;color:#3d535c;display:-webkit-box!important;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden!important}
+ .xl table.dt td:nth-child(8):before{content:'유출 항목 · ';color:#8a9aa1}
+ .xl table.dt td:nth-child(9),.xl table.dt td:nth-child(10){display:none!important}
+ .xl table.dt td[colspan]{display:block!important;flex:1 1 100%}
+}
 .kgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .kpi .kv{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
 .bar2{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
@@ -313,7 +338,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a></div></footer>
+<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a></div></footer>
 
 <script>
 (function(){
@@ -532,7 +557,7 @@ function firstTs(i){if(i.firstAt){var t=typeof i.firstAt==='number'?i.firstAt:Da
 function sortKey(i){return firstTs(i)||Date.parse((i.date||'')+'T00:00:00+09:00')||0}
 function fmtFull(ms){return kp(ms).replace('|',' ')+' KST'}
 function fmtMin(ms){return kp(ms).replace('|',' ').slice(0,16)+' KST'}
-function firstTwo(i){return firstStr(i).replace(/(\d{4}-\d{2}-\d{2}) /,'$1<br>')}
+function firstTwo(i){return firstStr(i).replace(/(\d{4}-\d{2}-\d{2}) /,'$1<br> ')}
 function firstStr(i){var t=firstTs(i);if(!t)return esc(i.date||'확인 중')+' <small class="muted">시각 미확인</small>';var m=i.firstPrec==='m',sr=i.firstSrc,tt='근거 기사: '+(sr&&sr.n?sr.n:'')+(m?' · 기사에 초가 표기되지 않아 분까지만 표시':'');return '<span title="'+esc(tt)+'">'+esc(m?fmtMin(t):fmtFull(t))+'</span>'}
 function toLocalInput(ms){return ms?kp(ms).replace('|','T'):''}
 var NOTICE_SEED={coupang:[{_id:'seed-coupang-kopico-1202',at:Date.parse('2026-12-02T00:00:00+09:00'),dOnly:'2026-12-02',title:'쿠팡 주식회사 개인정보 유출 사건 집단분쟁 처리기간 연장 공고',src:'개인정보 분쟁조정위원회 공고 (위원장 명의, 2026-12-02)',state:'공식 공고',url:KOPICO_BBS,body:'■ 대상 사건\n- 사건명: 개인정보 유출에 따른 손해배상 및 제도개선 등 요구 (사건번호 25G12-00018, 25G12-00094 병합)\n\n■ 연장 결정\n- 처리기간: (기존) 2026. 12. 21. → (변경) 기존 종료 예정일로부터 60일(업무일 기준) 연장\n\n■ 연장 사유\n- 추가 참가 신청이 약 14만여 건에 달해, 신청인의 적격 여부 확인과 명단 작성에 상당한 시간이 소요됨\n- 개인정보 분쟁조정위원회 운영세칙 제5조 및 제27조 제2항에 따라 연장\n\n■ 기타\n- 추가 참가 신청인에 대한 참가인정 여부 통지는 명단 작성·적격 확인 후 순차적으로 진행\n- 본 연장 통지는 홈페이지 공고로 갈음\n\n※ 이 공고는 새 참가 신청을 받는 내용이 아닙니다. 추가 참가 접수는 2026-06-26에 마감됐습니다.'}
@@ -697,7 +722,7 @@ function vData(){
       +'<button class="btn sm sec" data-act="freset">필터 초기화</button><span class="muted">'+list.length+'건 · '+collectorLine()+'</span></div>';
     var sp=sortSpec(f.sort);var th=function(t,sort,cls){var on=sort&&sp.k===sort;return '<th class="'+(cls||'')+(sort?' sortable':'')+'"'+(sort?' data-act="fsorth" data-v="'+sort+'" tabindex="0" role="columnheader" aria-sort="'+(on?(sp.d>0?'ascending':'descending'):'none')+'" title="누르면 위·아래로 정렬돼요"':'')+'>'+t+(sort?'<span class="sa'+(on?' on':'')+'">'+(on?(sp.d>0?'▲':'▼'):'↕')+'</span>':'')+'</th>'};
     var rows=list.length?list.map(function(i){var lk=(i.leaked||''),oc=(i.outcome||'확인 중');
-      return '<tr><td class="mono tcell">'+firstTwo(i)+'</td><td class="stk"><div class="cell"><span class="nm">'+orgLink(i)+'</span></div></td><td>'+penShields(i)+'</td><td class="pcol">'+(procsFor(i).length?procChips(i,3,false,false,true):'<span class="muted">–</span>')+'</td><td><span class="badge">'+esc(catOf(i))+'</span></td><td class="szc" title="'+esc(victimsLabel(i))+'">'+esc(sizeStr(i))+'</td><td>'+statBtn(i)+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+srcIcon(i)+'</td><td class="rcol">'+enterSm(i)+'</td></tr>'}).join(''):'<tr><td colspan="11" class="muted" style="padding:20px">'+(S.loaded?'조건에 맞는 사고가 없습니다.':'불러오는 중…')+'</td></tr>';
+      return '<tr><td class="mono tcell">'+firstTwo(i)+'</td><td class="stk"><div class="cell"><span class="nm">'+orgLink(i)+'</span></div></td><td>'+penShields(i)+'</td><td class="pcol'+(procsFor(i).length?'':' pnone')+'">'+(procsFor(i).length?procChips(i,3,false,false,true):'<span class="muted">–</span>')+'</td><td><span class="badge">'+esc(catOf(i))+'</span></td><td class="szc" title="'+esc(victimsLabel(i))+'">'+esc(sizeStr(i))+'</td><td>'+statBtn(i)+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+srcIcon(i)+'</td><td class="rcol">'+enterSm(i)+'</td></tr>'}).join(''):'<tr><td colspan="11" class="muted" style="padding:20px">'+(S.loaded?'조건에 맞는 사고가 없습니다.':'불러오는 중…')+'</td></tr>';
     var cg='<colgroup><col style="width:98px"><col style="width:124px"><col style="width:104px"><col style="width:138px"><col style="width:96px"><col style="width:90px"><col style="width:162px"><col><col><col style="width:58px"><col style="width:72px"></colgroup>';
     var table='<div class="xl"><table class="dt">'+cg+'<thead><tr>'+th('최초 공개','new')+th('기관','name','stk')+th('GRD 방패지수','count')+th('후속 절차')+th('분류','cat')+th('피해 규모','size')+th('상태','stat')+th('유출 항목')+th('처분·보상')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
     body='<div class="layout">'+side+'<div style="min-width:0">'+chips+filt+table+'</div></div>';
@@ -722,7 +747,7 @@ function drawerHtml(){
    +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
    +(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'':'<h4>앱</h4><button class="mi" data-act="install"><span>앱으로 설치하기</span><span class="muted">›</span></button>')+'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
    +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
-   +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'
+   +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'+mi('#delete','계정·데이터 삭제 안내','delete')
    +(isAdm?'<h4>운영</h4>'+mi('#ops','관리자','ops'):'')
    +'<div class="muted" style="font-size:12px;margin:16px 8px 0">해킹닥터 · 제이앤제이프로퍼티 주식회사</div></aside></div>'}
 function bellInner(){var o=newInc(),t=seenTs(),list=o.all.slice(0,10);
@@ -764,7 +789,7 @@ function bbsPane(id){
   var all=S.posts.filter(function(p){return p.incident===id}),notices=all.filter(function(p){return p.kind==='공지'}),ps=all.filter(function(p){return p.kind!=='공지'});
   if(S.bsort==='hot')ps.sort(function(a,b){return (votesN(b._id)-votesN(a._id))||((b.at||0)-(a.at||0))});else ps.sort(function(a,b){return (b.at||0)-(a.at||0)});
   var seg='<div class="seg"><button data-act="bsort" data-v="hot" class="'+(S.bsort==='hot'?'on':'')+'">추천순</button><button data-act="bsort" data-v="new" class="'+(S.bsort!=='hot'?'on':'')+'">새글순</button></div>';
-  var nt='<div class="bnotice"><span class="badge red">공지</span> <strong>모임방 이용 안내</strong><div class="muted" style="margin-top:4px">주민등록번호·비밀번호·카드번호는 쓰지 마세요. 회원 의견은 공식 정보와 구분돼요. 기관·개인 비방, 근거 없는 단정은 운영자가 정리할 수 있어요.</div></div>'
+  var nt='<div class="bnotice"><span class="badge red">공지</span> <strong>모임방 이용 안내</strong><div class="muted" style="margin-top:4px">주민등록번호·비밀번호·카드번호는 쓰지 마세요. 회원 의견은 공식 정보와 구분돼요. 기관·개인 비방, 근거 없는 단정은 운영자가 정리할 수 있어요. 불편한 글은 <b>신고</b>하거나 <b>차단</b>할 수 있어요.</div></div>'
     +notices.map(function(p){return '<div class="bnotice"><span class="badge red">공지</span> <strong>'+esc(p.nick||'운영자')+'</strong> <span class="muted">'+esc(fmtS(p.at))+'</span><div style="white-space:pre-wrap;margin-top:4px">'+esc(p.body)+'</div></div>'}).join('');
   var list=ps.length?ps.map(function(p){var cs=S.comments.filter(function(c){return c.post===p._id}).sort(function(a,b){return (a.at||0)-(b.at||0)}),op=!!S.open[p._id];
     return '<article class="bp"><div class="muted"><strong style="color:var(--ink)">'+esc(p.nick||'익명')+'</strong> · <span class="badge">'+esc(p.kind||'')+'</span> · '+esc(fmtS(p.at))+'</div><div class="bb">'+esc(p.body)+'</div><div class="ba">'+voteBtn(p._id)+'<button class="vb" data-act="copen" data-id="'+esc(p._id)+'">댓글 <b>'+cs.length+'</b> '+(op?'▴':'▾')+'</button></div>'
@@ -1215,14 +1240,14 @@ function sbLogin(prov){
 }
 function sbLoadPosts(id){
   if(!sb||S.sbPosts[id]!==undefined)return;S.sbPosts[id]=null;
-  sb.from('posts').select('id,nick,body,created_at,user_id').eq('incident',id).order('created_at',{ascending:false}).limit(100).then(function(r){S.sbPosts[id]=r.error?[]:(r.data||[]);if(r.error)S.msg='글을 불러오지 못했어요.';render()});
+  sb.from('posts').select('id,nick,body,created_at,user_id,hidden').eq('incident',id).order('created_at',{ascending:false}).limit(100).then(function(r){S.sbPosts[id]=r.error?[]:(r.data||[]).filter(function(x){return !x.hidden});if(r.error)S.msg='글을 불러오지 못했어요.';render()});
 }
 var _bbsPane=bbsPane;
 bbsPane=function(id){
   if(!S.static)return _bbsPane(id);
-  sbLoadPosts(id);var ps=S.sbPosts[id];
+  sbLoadPosts(id);var ps=S.sbPosts[id];if(ps){var _bk=blkMap();ps=ps.filter(function(p){return !_bk[p.user_id]})}
   var nt='<div class="bnotice"><span class="badge red">공지</span> <strong>모임방 이용 안내</strong><div class="muted" style="margin-top:4px">주민등록번호·비밀번호·카드번호는 쓰지 마세요. 회원 의견은 공식 정보와 구분돼요. 기관·개인 비방, 근거 없는 단정은 운영자가 정리할 수 있어요.</div></div>';
-  var list=ps==null?'<div class="muted" style="padding:14px 0">불러오는 중…</div>':(ps.length?ps.map(function(p){return '<article class="bp"><div class="muted"><strong style="color:var(--ink)">'+esc(p.nick||'익명')+'</strong> · '+esc(fmtS(Date.parse(p.created_at)))+(p.user_id===S.uid||S.sbAdmin===true?' · <button class="vb" data-act="sbdel" data-id="'+p.id+'" data-v="'+esc(id)+'">삭제</button>':'')+'</div><div class="bb">'+esc(p.body)+'</div></article>'}).join(''):'<div class="muted" style="padding:14px 0">아직 글이 없어요. 아래에서 첫 글을 남겨 주세요.</div>');
+  var list=ps==null?'<div class="muted" style="padding:14px 0">불러오는 중…</div>':(ps.length?ps.map(function(p){return '<article class="bp"><div class="muted"><strong style="color:var(--ink)">'+esc(p.nick||'익명')+'</strong> · '+esc(fmtS(Date.parse(p.created_at)))+(p.user_id===S.uid||S.sbAdmin===true?' · <button class="vb" data-act="sbdel" data-id="'+p.id+'" data-v="'+esc(id)+'">삭제</button>':'')+(p.user_id!==S.uid?' · <button class="vb" data-act="sbrep" data-id="'+p.id+'">신고</button> <button class="vb" data-act="sbblk" data-u="'+esc(p.user_id||'')+'" data-n="'+esc(p.nick||'익명')+'">차단</button>':'')+'</div>'+(S.repFor===String(p.id)?'<div class="note" style="margin:8px 0"><label class="f" style="margin:0">신고 사유<select id="rs-'+p.id+'"><option>욕설·비방·혐오</option><option>개인정보 노출</option><option>광고·스팸</option><option>허위·불법 내용</option><option>기타</option></select></label><div style="display:flex;gap:8px;margin-top:8px"><button class="btn sm" data-act="sbrepgo" data-id="'+p.id+'">신고하기</button><button class="btn sm sec" data-act="sbrepx">취소</button></div><div class="muted" style="margin-top:6px">운영자가 확인해 조치해요. 서로 다른 3명이 신고하면 먼저 숨겨져요.</div></div>':'')+'<div class="bb">'+esc(p.body)+'</div></article>'}).join(''):'<div class="muted" style="padding:14px 0">아직 글이 없어요. 아래에서 첫 글을 남겨 주세요.</div>');
   var form='<form id="sbpf" data-inc="'+esc(id)+'"><div class="muted" style="margin-bottom:8px">'+esc(S.sbNick||'')+' 님으로 글을 써요</div><label class="f">내용<textarea name="body" maxlength="1000" required data-keep="pbody" placeholder="주민등록번호·비밀번호·카드번호는 쓰지 마세요"></textarea></label><button class="btn" type="submit">글 등록</button></form>';
   return '<div class="card board"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><h3 style="margin:0">피해자 게시판 <span class="badge">회원 의견</span> <span class="muted">글 '+(ps?ps.length:0)+'</span></h3></div><div style="margin-top:10px">'+nt+'</div>'+list+'<div class="bwrite"><h3>글쓰기</h3>'+(S.uid?form:loginCard('글을 쓰려면 로그인이 필요해요. 글은 로그인 없이도 읽을 수 있어요.'))+'</div>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'</div>';
 };
@@ -1260,6 +1285,7 @@ S.sbAdmin=null;S.sbRep=null;S.sbAllPosts=null;
 function sbCheckAdmin(){if(!sb||!S.uid){S.sbAdmin=false;return}
   sb.rpc('is_admin').then(function(r){S.sbAdmin=!!(r&&r.data===true);if(S.sbAdmin){sbLoadAdmin()}render()})}
 function sbLoadAdmin(){
+  sb.from('post_reports').select('post_id,reason').limit(1000).then(function(r){var m={};(r.data||[]).forEach(function(x){var o=m[x.post_id]=m[x.post_id]||{n:0,r:x.reason};o.n++});S.sbPR=m;render()});
   sb.from('reports').select('id,incident,category,body,status,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbRep=r.error?[]:r.data;S.reports=S.sbRep.map(function(x){return {_id:x.id,_uid:x.id,org:x.incident||'',type:x.category||'',kind:'제보',when:'',detail:x.body||'',at:Date.parse(x.created_at),status:x.status}});render()});
   sb.from('posts').select('id,incident,nick,body,hidden,created_at').order('created_at',{ascending:false}).limit(100).then(function(r){S.sbAllPosts=r.error?[]:r.data;S.posts=S.sbAllPosts.filter(function(x){return !x.hidden}).map(function(x){return {_id:x.id,incident:x.incident,nick:x.nick,body:x.body,at:Date.parse(x.created_at)}});render()});
 }
@@ -1272,9 +1298,42 @@ vAdmin=function(){
   var rep=S.sbRep||[],ps=S.sbAllPosts||[];
   var st={new:'새 제보',checking:'확인 중',done:'처리 완료',reject:'반려'};
   var rh=rep.length?rep.map(function(r){return '<div class="card" style="margin-bottom:10px"><div class="muted">'+esc(fmtS(Date.parse(r.created_at)))+' · <b>'+esc(r.incident||'')+'</b> · '+esc(r.category)+'</div><div style="white-space:pre-wrap;margin:8px 0">'+esc(r.body)+'</div><select data-act="sbst" data-id="'+r.id+'">'+Object.keys(st).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+st[k]+'</option>'}).join('')+'</select></div>'}).join(''):'<div class="muted">제보가 없어요.</div>';
-  var ph=ps.length?ps.map(function(p){return '<div class="tr" style="gap:8px;align-items:flex-start"><span class="t1" style="white-space:normal">'+(p.hidden?'<span class="badge red">숨김</span> ':'')+'<b>'+esc(p.nick)+'</b> · '+esc(p.incident)+'<div style="white-space:pre-wrap">'+esc(p.body)+'</div></span><button class="btn sm sec" data-act="sbhide" data-id="'+p.id+'" data-v="'+(p.hidden?'0':'1')+'">'+(p.hidden?'다시 보이기':'숨기기')+'</button></div>'}).join(''):'<div class="muted">글이 없어요.</div>';
+  var ph=ps.length?ps.map(function(p){return '<div class="tr" style="gap:8px;align-items:flex-start"><span class="t1" style="white-space:normal">'+(p.hidden?'<span class="badge red">숨김</span> ':'')+(S.sbPR&&S.sbPR[p.id]?'<span class="badge red">신고 '+S.sbPR[p.id].n+'건 · '+esc(S.sbPR[p.id].r)+'</span> ':'')+'<b>'+esc(p.nick)+'</b> · '+esc(p.incident)+'<div style="white-space:pre-wrap">'+esc(p.body)+'</div></span><button class="btn sm sec" data-act="sbhide" data-id="'+p.id+'" data-v="'+(p.hidden?'0':'1')+'">'+(p.hidden?'다시 보이기':'숨기기')+'</button></div>'}).join(''):'<div class="muted">글이 없어요.</div>';
   return '<main><div class="wrap" style="max-width:900px"><h1>운영자 (공개판)</h1><div class="muted" style="margin-bottom:12px">제보와 모임방 글을 관리해요. 제보는 본인과 운영자만 볼 수 있어요. 개인정보는 필요한 만큼만 확인하세요.</div><h2>접수된 제보 <span class="badge">'+rep.length+'</span></h2>'+rh+'<h2 style="margin-top:22px">모임방 글 <span class="badge">'+ps.length+'</span></h2><div class="card">'+ph+'</div></div></main>';
 };
+
+/* ---------- 신고·차단·계정 삭제 (구글 플레이 사용자 콘텐츠·계정 정책) ---------- */
+var BLK_K='hd12-block';
+function blkMap(){return LS(BLK_K,{})}
+document.addEventListener('click',function(e){
+  if(!S.static)return;var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
+  if(a==='sbrep'){e.stopImmediatePropagation();e.preventDefault();if(!S.uid){S.msg='신고하려면 로그인이 필요해요.';render();return}S.repFor=t.getAttribute('data-id');S.msg='';render()}
+  else if(a==='sbrepx'){e.stopImmediatePropagation();S.repFor=null;render()}
+  else if(a==='sbrepgo'){e.stopImmediatePropagation();var id=t.getAttribute('data-id'),sel=document.getElementById('rs-'+id);if(!sb||!sel)return;
+    sb.rpc('report_post',{p_post:String(id),p_reason:sel.value}).then(function(r){S.repFor=null;var v=r&&r.data;
+      S.msg=r.error?'신고를 접수하지 못했어요. 잠시 뒤 다시 시도해 주세요.':v==='dup'?'이미 신고한 글이에요. 운영자가 확인 중이에요.':v==='login'?'신고하려면 로그인이 필요해요.':'신고가 접수됐어요. 운영자가 확인해 조치해요.';S.sbPosts={};render()})}
+  else if(a==='sbblk'){e.stopImmediatePropagation();e.preventDefault();var u=t.getAttribute('data-u'),n=t.getAttribute('data-n');
+    if(!u){S.msg='이 글 작성자는 차단할 수 없어요. 신고를 이용해 주세요.';render();return}
+    if(confirm('"'+n+'" 님의 글을 이 기기에서 보이지 않게 할까요?\n나의정보에서 언제든 해제할 수 있어요.')){var m=blkMap();m[u]=n;LSset(BLK_K,m);S.msg='차단했어요. 나의정보에서 해제할 수 있어요.';render()}}
+  else if(a==='sbunblk'){e.stopImmediatePropagation();var m2=blkMap();delete m2[t.getAttribute('data-u')];LSset(BLK_K,m2);render()}
+  else if(a==='acctdel'){e.stopImmediatePropagation();e.preventDefault();var f=document.getElementById('delc');
+    if(!f||f.value.trim()!=='삭제'){S.msg='확인 칸에 "삭제"라고 입력해 주세요.';render();return}
+    if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;
+    sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도하거나 '+'costac74888@gmail.com'+'으로 요청해 주세요.';render();return}
+      try{localStorage.removeItem(BLK_K)}catch(x){}sb.auth.signOut().finally(function(){S.msg='';S.accDeleted=true;location.hash='#deleted';render()})})}
+},true);
+var _vMe2=vMe;
+vMe=function(){var h=_vMe2();if(!S.static)return h;
+  var bm=blkMap(),ks=Object.keys(bm);
+  var blk='<div class="card"><h3>차단한 사용자 <span class="badge">'+ks.length+'</span></h3>'+(ks.length?ks.map(function(k){return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span>'+esc(bm[k])+'</span><button class="btn sm sec" data-act="sbunblk" data-u="'+esc(k)+'">차단 해제</button></div>'}).join(''):'<div class="muted">차단한 사용자가 없어요. 모임방 글의 "차단"을 누르면 이 기기에서 그 사용자의 글이 보이지 않아요.</div>')+'</div>';
+  var del=S.uid?'<div class="card" style="border-color:#e7b4ad"><h3>계정 삭제</h3><div class="muted" style="margin:6px 0 10px">로그인 계정과 내가 쓴 모임방 글, 집단분쟁조정 참여 의사, 제보 기록이 서버에서 모두 삭제돼요. 되돌릴 수 없어요. 이 기기에만 저장된 점검 기록은 <b>브라우저 데이터 삭제</b>로 지워요. 자세한 안내: <a href="#delete">계정·데이터 삭제 안내</a></div><label class="f" style="max-width:320px">확인을 위해 <b>삭제</b>를 입력하세요<input id="delc" autocomplete="off" placeholder="삭제"></label><button class="btn sec" data-act="acctdel" style="color:#b42318">계정 삭제</button>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'</div>':'';
+  return h+blk+del};
+function vDelete(){return '<main><div class="wrap" style="max-width:760px"><h1>계정·데이터 삭제 안내</h1><div class="muted" style="margin-bottom:14px">해킹닥터(제이앤제이프로퍼티 주식회사)는 이용자가 직접 계정과 데이터를 삭제할 수 있게 하고 있어요. 로그인 없이도 요청할 수 있는 방법을 함께 안내해요.</div>'
+ +'<div class="card"><h3>1. 직접 삭제 (가장 빠름)</h3><ol style="line-height:1.8;padding-left:20px"><li><a href="#login">로그인</a>하세요 (카카오 또는 구글).</li><li><a href="#me">나의정보</a> 화면 아래 <b>계정 삭제</b>에서 "삭제"를 입력하고 누르세요.</li></ol><div class="muted">삭제되는 것: 로그인 계정, 모임방에 쓴 글, 집단분쟁조정 참여 의사(연락처), 제보 기록.</div></div>'
+ +'<div class="card" style="margin-top:12px"><h3>2. 로그인이 안 될 때 (이메일 요청)</h3><div style="line-height:1.7"><a href="mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">costac74888@gmail.com</a> 으로 가입한 방식(카카오/구글)과 닉네임을 보내 주세요. 본인 확인 후 영업일 기준 7일 안에 삭제하고 알려드려요.</div></div>'
+ +'<div class="card" style="margin-top:12px"><h3>3. 이 기기에만 저장된 정보</h3><div style="line-height:1.7">가입 사이트 목록, 점검 기록, 차단 목록은 서버로 보내지 않고 이 기기 브라우저에만 있어요. 앱·브라우저의 <b>사이트 데이터 삭제</b>를 하거나 앱을 지우면 함께 사라져요.</div></div>'
+ +'<div class="muted" style="margin-top:12px">법령상 보관이 필요한 기록이 있으면 해당 기간 동안만 분리해 보관해요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 보세요.</div></div></main>'}
+function vDeleted(){return '<main><div class="wrap" style="max-width:560px"><div class="card" style="text-align:center"><h2>계정이 삭제됐어요</h2><div class="muted" style="margin:8px 0 14px">이용해 주셔서 고맙습니다. 사고 기록은 로그인 없이 계속 볼 수 있어요.</div><a class="btn" href="#home">홈으로</a></div></div></main>'}
 document.addEventListener('click',function(e){
   if(!S.static)return;var t=e.target.closest('[data-act="sbhide"]');if(!t||!sb)return;e.stopImmediatePropagation();
   sb.from('posts').update({hidden:t.getAttribute('data-v')==='1'}).eq('id',t.getAttribute('data-id')).then(function(){sbLoadAdmin();S.sbPosts={}})},true);
@@ -1398,7 +1457,7 @@ function globBody(){
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='me'&&!S.fileLoaded)filesLoad();
