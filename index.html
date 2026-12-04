@@ -520,7 +520,9 @@ function vHome(){
   +(latest.length?'<div class="blk"><div class="sechd"><h2 style="margin:0">최근 공식 업데이트</h2></div><div class="card"><div class="tl">'+latest.map(function(x){return '<div class="it"><div class="muted">'+tlWhen(x)+' · <a href="#room-'+esc(x.id)+'">'+esc(x.n)+'</a></div><div>'+esc(x.t)+'</div></div>'}).join('')+'</div></div></div>':'')
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">긴급 신고·상담</h2></div><div class="card" style="padding:10px 18px">'
   +[['KISA 개인정보침해 신고','118'],['경찰 사이버범죄','112'],['개인정보분쟁조정위원회','1833-6972']].map(function(c){return '<div class="callrow"><div><div class="muted">'+esc(c[0])+'</div><div class="tel">'+esc(c[1])+'</div></div><a class="callbtn" href="tel:'+esc(c[1].replace(/-/g,''))+'" aria-label="'+esc(c[0])+' 전화"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11 11 0 003.500.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.200.2 2.400.56 3.500a1 1 0 01-.25 1z"/></svg></a></div>'}).join('')
-  +'<div class="muted" style="padding:6px 0 10px">'+collectorLine()+'</div></div></div></div></main>';
+  +'<div class="muted" style="padding:6px 0 10px">'+collectorLine()+'</div></div></div>'
+  +'<div class="blk"><div class="sechd"><h2 style="margin:0">운영·후원</h2></div><div class="card"><div class="muted" style="margin-bottom:12px">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 후원과 기관·기업 서비스로 꾸려 가요.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#support">후원·기관 문의</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></div>'
+  +'</div></main>';
 }
 
 /* ---------- 데이터센터 ---------- */
@@ -630,6 +632,10 @@ function ratePane(id,i){
   var rows=GR.map(function(x){var c=a[x[0]],cur=mine[x[0]];return '<div class="card" style="margin-bottom:10px"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+x[1]+'</strong><span class="muted">'+(c?'평가 '+c.n+'명 · 평균 '+(c.s/c.n).toFixed(1)+'점':'아직 평가 없음')+'</span></div><div class="muted" style="margin:4px 0 8px">'+x[2]+'</div><div class="seg">'+PEN.map(function(p,k){return '<button data-act="rate" data-k="'+x[0]+'" data-v="'+k+'" class="'+(cur===k?'on':'')+'">'+p+' '+k+'점</button>'}).join('')+'</div></div>'}).join('');
   return evalCard(i)+head+rows+'<div class="muted">의견은 닉네임 없이 집계에만 쓰이며, 본인 의견은 언제든 바꿀 수 있어요.</div>';
 }
+function orgFix(i){
+  var nm=nameOf(i),sub='[해킹닥터] 사고 내용 정정·소명 요청 - '+nm+' ('+i.id+')',body='기관(회사)명: '+nm+'\n사고 페이지: https://hackingdoctor365.co.kr/#room-'+i.id+'\n담당자 성함·직함·연락처:\n정정·소명 요청 내용(어느 부분이 사실과 다른지, 근거 자료):\n';
+  return '<div class="card" style="margin-top:16px"><h3>이 기관의 담당자이신가요?</h3><div class="muted" style="margin-bottom:10px">사고 내용이 사실과 다르거나 새로 알려진 조치가 있다면 근거와 함께 알려 주세요. 확인 후 반영하고 정정 이력을 남겨요. 정정은 후원·구독 여부와 상관없이 같은 기준으로 처리해요.</div><a class="btn sm" href="mailto:costac74888@gmail.com?subject='+encodeURIComponent(sub)+'&body='+encodeURIComponent(body)+'">정정·소명 요청 메일 보내기</a> <a class="btn sm sec" href="#support">기관 서비스 안내</a></div>';
+}
 function vRoom(id){
   var i=incById(id);
   if(!i)return '<main><div class="wrap">'+loadNote()+(S.loaded?'<div class="note">해당 사고를 찾을 수 없습니다. <a href="#rooms">모임방 목록</a></div>':'')+'</div></main>';
@@ -654,7 +660,7 @@ function vRoom(id){
   }
   return '<main><div class="wrap"><div class="muted"><a href="#rooms">모임방</a> › '+esc(nameOf(i))+'</div><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:8px"><div style="flex:1 1 400px"><div class="muted mono">최초 공개 '+firstStr(i)+'</div><h1 style="margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+esc(nameOf(i))+penShields(i)+'</h1><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+statusBadge(i.status)+(opened?'<span class="badge blue">모임방 열림</span>':'<span class="badge warn">규모 확정 대기</span>')+'<span class="muted">'+esc(i.sector||'')+' · '+firstStr(i)+' '+esc(i.dateKind||'')+'</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="'+esc(homeUrl(i).u)+'" target="_blank" rel="noopener noreferrer">'+(homeUrl(i).ok?'기관 홈페이지 ↗':'홈페이지 검색 ↗')+'</a><button class="btn '+(joined?'sec':'')+'" data-act="join" data-id="'+esc(id)+'">'+(joined?'참여 중 ✓ (나의정보에 저장)':'이 모임에 참여하기')+'</button></div></div>'
   +'<div class="grid" style="margin-top:16px"><div class="card"><div class="muted">피해 규모</div><div style="font-weight:700">'+esc(victimsLabel(i))+'</div></div><div class="card"><div class="muted">유출 항목</div><div>'+esc(i.leaked||'확인 중')+'</div></div><div class="card"><div class="muted">처분·보상</div><div>'+esc(i.outcome||'확인 중')+'</div></div></div>'
-  +'<div class="note" style="margin-top:14px">'+esc(i.summary||'')+(i.windowNote?' · '+esc(i.windowNote):'')+'</div>'+tabs+pane+'<div style="margin-top:16px">'+officialBox()+'</div></div></main>';
+  +'<div class="note" style="margin-top:14px">'+esc(i.summary||'')+(i.windowNote?' · '+esc(i.windowNote):'')+'</div>'+tabs+pane+'<div style="margin-top:16px">'+officialBox()+'</div>'+orgFix(i)+'</div></main>';
 }
 
 /* ---------- 접수센터 ---------- */
