@@ -132,6 +132,7 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;font-size
 .statrow>*+*{border-left:1px solid var(--line)}
 .alertbar{border-radius:0 0 22px 22px;display:flex;align-items:center;gap:10px;background:var(--teal);color:#fff;padding:14px 18px;font-weight:700;font-size:15px;min-height:52px}
 .alertbar:hover{text-decoration:none;filter:brightness(1.06)}
+.srow{padding:6px 0;border-bottom:1px solid var(--line);line-height:1.6}.srow:last-child{border-bottom:0}.stime{display:block;font-size:13px}
 .glist{display:grid;gap:10px}.gitem{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}.gtop{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.gco{font-size:17px}.gtop .badge{white-space:nowrap;flex:none}.gtop .muted{display:block;font-size:13px}.gwhen{font-size:13px;margin-top:2px}.gwhat{margin:8px 0 6px;line-height:1.65}.gfacts{margin:0 0 8px;display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}.gfacts dt{color:var(--soft);font-weight:700}.gfacts dd{margin:0;overflow-wrap:anywhere}.gsrc{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:14px}.gsrc a{font-weight:700}
 .tkbar{overflow:hidden}.tkwrap{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}.tktrack{display:flex;width:max-content;animation:tkmove linear infinite}.tkbar:hover .tktrack,.tkbar:focus-within .tktrack{animation-play-state:paused}.tkitem{color:#fff;white-space:nowrap;padding-right:44px;font-weight:700}.tkitem:hover{text-decoration:underline}.tkd{font-weight:500;opacity:.85}@keyframes tkmove{from{transform:translateX(0)}to{transform:translateX(-50%)}}@media (prefers-reduced-motion:reduce){.tktrack{animation:none}.tkwrap{overflow-x:auto}}
 .mascot{position:absolute;right:10px;top:-52px;pointer-events:none}
@@ -319,6 +320,13 @@ function tlTs(t){var m=t&&t.at?Date.parse(t.at):0;return isNaN(m)?0:m}
 function tlSortKey(t){return tlTs(t)||Date.parse((t.d||'')+'T00:00:00+09:00')||0}
 function tlWhen(t){var m=tlTs(t);if(!m)return esc(t.d)+' <small class="muted">시각 미확인</small>';return esc(t.ap==='m'?fmtMin(m):fmtFull(m))+(t.ak==='pub'?' <small class="muted">보도·게시 시각</small>':'')+(t.ap==='m'?' <small class="muted">초 미확인</small>':'')}
 function tlWhenTxt(t){var m=tlTs(t);return m?(t.ap==='m'?fmtMin(m):fmtFull(m)):(t.d+' · 시각 미확인')}
+function srcTime(i,s){
+  var m=s&&s.at?Date.parse(s.at):0,ap=s&&s.ap;
+  if(isNaN(m)||!m){m=0;ap='';var u=s&&s.u;
+    if(u){(i.timeline||[]).some(function(t){var x=tlSrc(i,t.s),ts=tlTs(t);if(x&&x.u===u&&ts&&t.ak!=='ev'){m=ts;ap=t.ap;return true}return false});
+      if(!m&&i.firstSrc&&i.firstSrc.u===u&&i.firstAt){var f=Date.parse(i.firstAt);if(!isNaN(f)){m=f;ap=i.firstPrec}}}}
+  if(!m)return '<span class="muted stime">게시 시각 미확인</span>';
+  return '<span class="muted stime">'+esc(ap==='m'?fmtMin(m):fmtFull(m))+(ap==='m'?' · 초 미확인':'')+' <small>게시</small></span>'}
 function tlSrc(i,s){
   if(!s)return null;var arr=i.sources||[];
   if(typeof s==='object')return s.u?s:(function(){var m=arr.filter(function(x){return x.n===s.n&&safeUrl(x.u)})[0];if(m)return m;if(/의결서/.test(s.n||''))return {n:s.n+' (개인정보위 의결 목록)',u:'https://www.pipc.go.kr/np/default/agenda.do?mCode=E030010000',k:'공식'};return s})();
@@ -640,7 +648,7 @@ function vRoom(id){
   }else if(S.roomTab==='rate'){
     pane=canUse()?ratePane(id,i):loginCard('대응 평가에 참여하려면 로그인이 필요해요.');
   }else{
-    pane='<div class="card"><h3>출처</h3><div style="line-height:2">'+((i.sources||[]).map(function(s){return '<div>'+srcLinks([s])+'</div>'}).join('')||'<span class="muted">출처 없음</span>')+'</div><div class="muted" style="margin-top:10px">오류가 있으면 <a href="#report">접수센터</a>에서 정정을 요청해 주세요.</div></div>';
+    pane='<div class="card"><h3>출처</h3><div style="line-height:2">'+((i.sources||[]).map(function(s){return '<div class="srow">'+srcLinks([s])+srcTime(i,s)+'</div>'}).join('')||'<span class="muted">출처 없음</span>')+'</div><div class="muted" style="margin-top:10px">오류가 있으면 <a href="#report">접수센터</a>에서 정정을 요청해 주세요.</div></div>';
   }
   return '<main><div class="wrap"><div class="muted"><a href="#rooms">모임방</a> › '+esc(nameOf(i))+'</div><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:8px"><div style="flex:1 1 400px"><div class="muted mono">최초 공개 '+firstStr(i)+'</div><h1 style="margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+esc(nameOf(i))+penShields(i)+'</h1><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+statusBadge(i.status)+(opened?'<span class="badge blue">모임방 열림</span>':'<span class="badge warn">규모 확정 대기</span>')+'<span class="muted">'+esc(i.sector||'')+' · '+firstStr(i)+' '+esc(i.dateKind||'')+'</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="'+esc(homeUrl(i).u)+'" target="_blank" rel="noopener noreferrer">'+(homeUrl(i).ok?'기관 홈페이지 ↗':'홈페이지 검색 ↗')+'</a><button class="btn '+(joined?'sec':'')+'" data-act="join" data-id="'+esc(id)+'">'+(joined?'참여 중 ✓ (나의정보에 저장)':'이 모임에 참여하기')+'</button></div></div>'
   +'<div class="grid" style="margin-top:16px"><div class="card"><div class="muted">피해 규모</div><div style="font-weight:700">'+esc(victimsLabel(i))+'</div></div><div class="card"><div class="muted">유출 항목</div><div>'+esc(i.leaked||'확인 중')+'</div></div><div class="card"><div class="muted">처분·보상</div><div>'+esc(i.outcome||'확인 중')+'</div></div></div>'
