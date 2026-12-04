@@ -287,7 +287,8 @@ var ROOM_MIN=10000;
 var TH=3; /* 교차 확인 기준: 독립 접수 건수 (제안값) */
 function LS(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
 function LSset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
-var S={route:'home',inc:[],posts:[],reports:[],meta:null,db:null,canWrite:null,canEdit:false,uid:null,triage:{},res:[],stats:null,resQ:'',checks:[],svc:LS('hd07-svc',[]),done:LS('hd07-done',{}),loaded:false,slow:false,q:'',region:'국내',view:'date',roomTab:'tl',f:LS('hd08-f',{cat:'전체',range:'1y',size:'all',status:'all',sort:'new',q:''}),modal:null,msg:'',opsTab:'dash',notices:[],votes:[],comments:[],ratings:[],agg:{},rep:LS('hd10-rep',{}),rooms:LS('hd10-rooms',[]),bsort:'hot',open:{},files:[],fileLoaded:false,fileErr:false};
+var S={route:'home',inc:[],posts:[],reports:[],meta:null,db:null,canWrite:null,canEdit:false,uid:null,triage:{},res:[],stats:null,resQ:'',checks:[],svc:LS('hd07-svc',[]),done:LS('hd07-done',{}),loaded:false,slow:false,q:'',region:'국내',view:'date',roomTab:'tl',f:LS('hd08-f',{cat:'전체',range:'3y',size:'all',status:'all',sort:'new',q:''}),modal:null,msg:'',opsTab:'dash',notices:[],votes:[],comments:[],ratings:[],agg:{},rep:LS('hd10-rep',{}),rooms:LS('hd10-rooms',[]),bsort:'hot',open:{},files:[],fileLoaded:false,fileErr:false};
+if(S.f&&S.f.range==='1y'){S.f.range='3y';LSset('hd08-f',S.f)}
 var gem=function(c,sz,txt){return '<svg width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" role="img" aria-label="'+esc(txt||'')+'"><path d="M6 3h12l4 6-10 12L2 9z" fill="'+c+'"/><path d="M2 9h20M9 3l3 6 3-6M12 9v12" stroke="#fff" stroke-opacity=".55" stroke-width="1" fill="none"/></svg>'};
 var shieldSvg=function(sz,txt){return '<svg class="shield" width="'+sz+'" height="'+sz+'" viewBox="0 0 24 24" role="img" aria-label="'+esc(txt||'붉은 방패: 해킹 사고 1건')+'"><path d="M12 2.5l8.5 3.2v6.3c0 4.7-3.4 8.4-8.5 9.5-5.1-1.1-8.5-4.8-8.5-9.5V5.7z" fill="#B42318"/><path d="M12 7v6.2M12 16.2v.6" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/></svg>'};
 var redGem=function(){return shieldSvg(22,'붉은 방패: 해킹 사고 기록')};
@@ -310,7 +311,7 @@ function enterBtn(i,full){return '<a class="enter" href="#room-'+esc(i.id)+'" st
 
 
 /* ---------- 데이터 도우미 ---------- */
-function winStart(){var n=new Date();return new Date(n.getFullYear()-1,n.getMonth(),n.getDate()).toISOString().slice(0,10)}
+function winStart(){var n=new Date();return new Date(n.getFullYear()-3,n.getMonth(),n.getDate()).toISOString().slice(0,10)}
 function isRoom(i){return true}
 function isBig(i){return typeof i.victims==='number'&&i.victims>=ROOM_MIN}
 function inWindow(i){return i.date&&i.date>=winStart()}
@@ -506,7 +507,7 @@ function statCard(){
   var lat=all[0],tk=all.slice(0,10),bell='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>',
     items=tk.map(function(i){return '<a class="tkitem" href="#room-'+esc(i.id)+'"><b>새 사고</b> · '+esc((i.name||'').split(' (')[0])+' <span class="tkd">'+esc(i.date||'')+'</span></a>'}).join(''),
     bar=lat?'<div class="alertbar tkbar" aria-label="최근 새 사고">'+bell+'<div class="tkwrap"><div class="tktrack" style="animation-duration:'+Math.max(14,tk.length*6)+'s">'+items+items+'</div></div></div>':'<div class="alertbar">'+(S.loaded?'등록된 사고가 없습니다':'불러오는 중…')+'</div>';
-  return '<div class="statcard">'+mascot()+'<div class="statrow"><a href="#data"><span class="u">사고</span><span class="num">'+(S.loaded?yr:'–')+'</span><span class="s">최근 1년 건</span></a><a href="#rooms"><span class="u">모임</span><span class="num">'+(S.loaded?rooms:'–')+'</span><span class="s">열린 방 개</span></a><a href="#rooms"><span class="u">참여</span><span class="num">'+part+'</span><span class="s">모임방 글 개</span></a></div>'+bar+'</div>';
+  return '<div class="statcard">'+mascot()+'<div class="statrow"><a href="#data"><span class="u">사고</span><span class="num">'+(S.loaded?yr:'–')+'</span><span class="s">최근 3년 건</span></a><a href="#rooms"><span class="u">모임</span><span class="num">'+(S.loaded?rooms:'–')+'</span><span class="s">열린 방 개</span></a><a href="#rooms"><span class="u">참여</span><span class="num">'+part+'</span><span class="s">모임방 글 개</span></a></div>'+bar+'</div>';
 }
 function vHome(){
   var all=sortInc(S.inc),recent=all.slice(0,10);
@@ -534,7 +535,7 @@ function vHome(){
 /* ---------- 데이터센터 ---------- */
 function filtered(){
   var f=S.f,list=sortInc(S.inc);
-  if(f.range==='1y')list=list.filter(inWindow);
+  if(f.range==='3y'||f.range==='1y')list=list.filter(inWindow);
   if(f.size==='big')list=list.filter(isBig);
   if(f.status==='ok')list=list.filter(function(i){return i.status==='공식 확인'});
   if(f.status==='pend')list=list.filter(function(i){return i.status!=='공식 확인'});
@@ -569,7 +570,7 @@ function vData(){
     var chips='<div class="catchips" role="tablist" aria-label="분류">'+cats.map(function(c){return '<button data-act="fcat" data-v="'+esc(c)+'" class="'+(f.cat===c?'on':'')+'">'+esc(c)+' '+(counts[c]||0)+'</button>'}).join('')+'</div>';
     var sel=function(act,label,opts,cur){return '<select data-act="'+act+'" aria-label="'+label+'">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'};
     var filt='<div class="filters" style="margin:0 0 8px"><label for="dq" style="position:absolute;left:-9999px">검색</label><input id="dq" type="search" placeholder="기관·항목 검색" value="'+esc(f.q||'')+'" style="min-height:38px;padding:0 14px;border:1px solid #C5D5D8;border-radius:999px;flex:1 1 160px;max-width:240px">'
-      +sel('frange','기간',[['1y','최근 1년'],['all','전체 기간']],f.range)+sel('fsize','규모',[['all','규모 전체'],['big','1만 명 이상']],f.size)+sel('fstatus','상태',[['all','상태 전체'],['ok','공식 확인'],['pend','확인 중']],f.status)
+      +sel('frange','기간',[['3y','최근 3년'],['all','전체 기간']],f.range)+sel('fsize','규모',[['all','규모 전체'],['big','1만 명 이상']],f.size)+sel('fstatus','상태',[['all','상태 전체'],['ok','공식 확인'],['pend','확인 중']],f.status)
       +'<button class="btn sm sec" data-act="freset">필터 초기화</button><span class="muted">'+list.length+'건 · '+collectorLine()+'</span></div>';
     var sp=sortSpec(f.sort);var th=function(t,sort,cls){var on=sort&&sp.k===sort;return '<th class="'+(cls||'')+(sort?' sortable':'')+'"'+(sort?' data-act="fsorth" data-v="'+sort+'" tabindex="0" role="columnheader" aria-sort="'+(on?(sp.d>0?'ascending':'descending'):'none')+'" title="누르면 위·아래로 정렬돼요"':'')+'>'+t+(sort?'<span class="sa'+(on?' on':'')+'">'+(on?(sp.d>0?'▲':'▼'):'↕')+'</span>':'')+'</th>'};
     var rows=list.length?list.map(function(i){var lk=(i.leaked||''),oc=(i.outcome||'확인 중');
@@ -1191,7 +1192,7 @@ document.addEventListener('click',function(e){
   if(a==='region'){S.region=v;render()}
   else if(a==='fcat'){S.f.cat=v;LSset('hd08-f',S.f);render()}
   else if(a==='fsorth'){var cs=sortSpec(S.f.sort);S.f.sort=cs.k===v?v+':'+(cs.d>0?'desc':'asc'):v;LSset('hd08-f',S.f);render()}
-  else if(a==='freset'){S.f={cat:'전체',range:'1y',size:'all',status:'all',sort:'new',q:''};LSset('hd08-f',S.f);render()}
+  else if(a==='freset'){S.f={cat:'전체',range:'3y',size:'all',status:'all',sort:'new',q:''};LSset('hd08-f',S.f);render()}
   else if(a==='legend'){S.modal='legend';render()}else if(a==='export'){exportData()}
   else if(a==='stat'){S.modal='stat:'+t.getAttribute('data-id');render()}
   else if(a==='mclose'){if(t.tagName==='BUTTON'||e.target===t){S.modal=null;render()}}
