@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 04 Dec 2026 14:40:57 +0900</lastBuildDate><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 04 Dec 2026 15:40:48 +0900</lastBuildDate><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
 
 해야 할 일: 협의회 홈페이지에서 새 비밀번호를 설정하고, 같은 비밀번호를 쓰는 다른 사이트도 바꾸세요 / 협의회·연구기관을 사칭한 이메일·문자에 주의하세요
 
@@ -53,7 +53,7 @@
 
 해야 할 일: 학교 포털과 같은 비밀번호를 쓰는 다른 계정도 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-univ18</description></item><item><title>[새 사고] NC 다이노스</title><link>https://hackingdoctor365.co.kr/#room-ncdinos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ncdinos</guid><pubDate>Thu, 03 Dec 2026 07:21:10 +0900</pubDate><category>스포츠·플랫폼</category><category>확인 중</category><description>프로야구 NC 다이노스가 공식 홈페이지 회원정보 유출 사실을 12월 2일 공지했습니다. 유출된 접속 키가 악용된 것으로 전해졌으며 피해 규모는 공개되지 않았습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-univ18</description></item><item><title>[새 사고] NC 다이노스</title><link>https://hackingdoctor365.co.kr/#room-ncdinos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ncdinos</guid><pubDate>Thu, 03 Dec 2026 07:21:10 +0900</pubDate><category>스포츠·플랫폼</category><category>공식 확인</category><description>프로야구 NC 다이노스가 공식 홈페이지 회원정보 유출 사실을 12월 2일 공지했습니다. 유출된 접속 키가 악용된 것으로 전해졌으며 피해 규모는 공개되지 않았습니다.
 
 해야 할 일: 명의도용·보이스피싱·스미싱·티켓 환불 사칭 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호도 변경하세요
 
@@ -161,7 +161,15 @@
 
 해야 할 일: 비밀번호 찾기 질문·답변이 유출됐을 수 있으니 다른 서비스에서 같은 질문·답변을 쓰고 있다면 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-darkeden</description></item><item><title>[새 사고] 삼성증권</title><link>https://hackingdoctor365.co.kr/#room-samsungsec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-samsungsec</guid><pubDate>Mon, 23 Nov 2026 11:43:00 +0900</pubDate><category>금융</category><category>공식 확인</category><description>홈페이지 '고객의 소리' 시스템에서 외부 침입 흔적이 발견돼, 고객이 민원에 첨부했던 파일 일부가 빠져나갔습니다. 회사는 방화벽으로 침입을 차단하고 관계기관에 신고했습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-darkeden</description></item><item><title>[새 사고] NHN KCP</title><link>https://hackingdoctor365.co.kr/#room-nhnkcp</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhnkcp</guid><pubDate>Tue, 24 Nov 2026 21:55:32 +0900</pubDate><category>금융</category><category>확인 중</category><description>전자지급결제대행(PG) 업체 NHN KCP의 고객 문의 서비스 페이지에 11월 17일 오후 외부의 비정상 접근이 있어 매출전표 160건이 조회됐다고 보도됐습니다. 회사는 조회 대상자에게 통지하고 관계기관에 신고했습니다.
+
+해야 할 일: 결제·현금영수증을 사칭한 문자의 링크를 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhnkcp</description></item><item><title>[새 사고] 웰컴페이먼츠</title><link>https://hackingdoctor365.co.kr/#room-welcomepayments</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-welcomepayments</guid><pubDate>Tue, 24 Nov 2026 21:55:32 +0900</pubDate><category>금융</category><category>공식 확인</category><description>전자지급결제대행(PG) 업체 웰컴페이먼츠의 가맹점 관리자 페이지에 11월 4~6일 비정상 접근이 있어 결제 이용자 정보가 유출됐습니다. 회사는 11월 20일 첫 공지 후 규모를 정정했고, 12월 3일 4차 공지에서 35명의 일부 카드번호 유출을 추가로 알렸습니다.
+
+해야 할 일: 결제 내역·금액을 아는 척하며 환불·취소를 안내하는 전화·문자에 주의하세요 / 카드번호 일부 유출 안내를 받았다면 카드사 이상거래 알림을 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-welcomepayments</description></item><item><title>[새 사고] 삼성증권</title><link>https://hackingdoctor365.co.kr/#room-samsungsec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-samsungsec</guid><pubDate>Mon, 23 Nov 2026 11:43:00 +0900</pubDate><category>금융</category><category>공식 확인</category><description>홈페이지 '고객의 소리' 시스템에서 외부 침입 흔적이 발견돼, 고객이 민원에 첨부했던 파일 일부가 빠져나갔습니다. 회사는 방화벽으로 침입을 차단하고 관계기관에 신고했습니다.
 
 해야 할 일: 일부 보도(머니투데이 12-01)는 12,168명으로 언급했으나 회사 공식 수치로는 확인되지 않아 8,241명을 유지합니다.
 
@@ -181,12 +189,4 @@
 
 해야 할 일: 고객사별 피해는 별도 확인 중입니다. 앞서 기재된 미래에셋생명 1만 418명 등 수치는 출처 미확인이라 사용하지 않았고, 미래에셋생명은 별도 사고로 추가했습니다.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-metam</description></item><item><title>[새 사고] 아미쿠스렉스</title><link>https://hackingdoctor365.co.kr/#room-amicusrex</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-amicusrex</guid><pubDate>Sun, 15 Nov 2026 14:20:04 +0900</pubDate><category>법률·AI 서비스</category><category>공식 확인</category><description>AI 법률문서 솔루션 '로폼' 운영사 아미쿠스렉스가 외부 해킹을 당해 이용자 2만여 명의 연락처 정보가 유출됐습니다. 정부 창업지원사업 '모두의 창업' 2차 참가자도 포함돼 중기부가 공급기업 선정을 취소했습니다.
-
-해야 할 일: 로폼·모두의 창업·창업진흥원을 사칭한 문자와 이메일(스미싱)에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-amicusrex</description></item><item><title>[새 사고] 금융보안원</title><link>https://hackingdoctor365.co.kr/#room-fsec</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-fsec</guid><pubDate>Sun, 15 Nov 2026 12:00:07 +0900</pubDate><category>금융</category><category>확인 중</category><description>금융보안원의 정보보호 상시평가 사이트가 11월 9일 비정상 접근을 받아 금융회사 48곳 관련 파일 약 130개와 금융사 임직원 개인정보 수백 건이 유출된 것으로 추정됩니다.
-
-해야 할 일: 금융보안원·금융사를 사칭한 이메일 첨부파일을 열지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-fsec</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-metam</description></item></channel></rss>
