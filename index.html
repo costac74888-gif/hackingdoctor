@@ -478,7 +478,7 @@ function penShields(i){if(!shieldLive(i))return '<span class="muted" style="font
   return '<span class="pen" title="GRD 방패지수 · 레드 '+g.red+' · 녹색 '+g.grn+(g.gry?' · 미확인 '+g.gry:'')+'">'+out+'</span>'}
 function penPts(i){return gradeOf(i).pts}
 function srcIcon(i){var s=(i.sources||[]).filter(function(x){return safeUrl(x.u)})[0];return s?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer" title="'+esc(s.n)+'">출처 ↗</a>':'<span class="muted">–</span>'}
-function enterSm(i){var n=S.posts.filter(function(p){return p.incident===i.id}).length;return '<a class="enter sm" href="#room-'+esc(i.id)+'">입장'+(n?' <span>'+n+'</span>':'')+'</a>'}
+function enterSm(i){var n=S.posts.filter(function(p){return p.incident===i.id}).length;return '<a class="enter sm" href="#room-'+esc(i.id)+'" target="_blank" rel="noopener" title="새 창에서 모임방이 열려요" aria-label="'+esc(nameOf(i))+' 모임방 입장 (새 창)">입장'+(n?' <span>'+n+'</span>':'')+'</a>'}
 
 /* ---------- 공식 신고 창구 ---------- */
 var CH=[
