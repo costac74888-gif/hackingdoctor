@@ -642,11 +642,46 @@ function orgFix(i){
   var nm=nameOf(i),sub='[해킹닥터] 사고 내용 정정·소명 요청 - '+nm+' ('+i.id+')',body='기관(회사)명: '+nm+'\n사고 페이지: https://hackingdoctor365.co.kr/#room-'+i.id+'\n담당자 성함·직함·연락처:\n정정·소명 요청 내용(어느 부분이 사실과 다른지, 근거 자료):\n';
   return '<div class="card" style="margin-top:16px"><h3>이 기관의 담당자이신가요?</h3><div class="muted" style="margin-bottom:10px">사고 내용이 사실과 다르거나 새로 알려진 조치가 있다면 근거와 함께 알려 주세요. 확인 후 반영하고 정정 이력을 남겨요. 정정은 후원·구독 여부와 상관없이 같은 기준으로 처리해요.</div>'+mailBox(sub,body,'메일 앱으로 보내기')+'<div style="margin-top:10px"><a class="btn sm sec" href="#support">기관 서비스 안내</a></div></div>';
 }
+/* ---------- 집단분쟁조정 탭 ---------- */
+var GM_NEED=50,GMK='hd10-gm';
+var GM_Q=[['a1','이 사고로 내 개인정보가 유출됐다는 통지를 받았거나, 내 정보가 포함된 것을 확인했어요.','y'],['a2','이 회사와 이미 합의하거나 보상을 받았어요.','n'],['a3','같은 사안으로 다른 분쟁조정(예: 소비자원)을 진행 중이에요.','n'],['a4','이 피해에 대해 법원에 소송을 냈어요.','n']];
+var GM_CK=['유출 통지 메일·문자(받은 날짜가 보이게 캡처)','이 서비스에 가입한 내역(가입 메일, 앱 설치 화면, 결제 내역)','피해 정황 메모(스팸·피싱 연락 받은 날짜와 내용, 불안·시간 손해 등)','본인 확인이 가능한 연락처(이메일)','회사에 한 문의·민원 내역과 답변','이미 받은 보상이 있다면 그 내용']; 
+function gmGet(id){var a=LS(GMK,{});return a[id]||{}}
+function gmSet(id,k,v){var a=LS(GMK,{});a[id]=a[id]||{};if(v==null)delete a[id][k];else a[id][k]=v;LSset(GMK,a)}
+function gmLoad(){
+  if(!sb)return;
+  if(!S.gmCnt&&!S.gmCntBusy){S.gmCntBusy=true;sb.rpc('gm_counts').then(function(r){S.gmCntBusy=false;if(r.error){S.gmCnt={};S.gmErr=true}else{S.gmCnt={};(r.data||[]).forEach(function(x){S.gmCnt[x.incident]=+x.n||0})}render()})}
+  if(S.uid&&S.gmMineFor!==S.uid&&!S.gmMineBusy){S.gmMineBusy=true;sb.from('group_interest').select('incident').then(function(r){S.gmMineBusy=false;S.gmMineFor=S.uid;S.gmMine={};if(!r.error)(r.data||[]).forEach(function(x){S.gmMine[x.incident]=1});render()})}
+}
+function gmPane(id,i){
+  gmLoad();
+  var st=gmGet(id),nm=esc(nameOf(i)),yn=function(k,v,cur){return '<button type="button" data-act="gmq" data-id="'+esc(id)+'" data-k="'+k+'" data-v="'+v+'" class="'+(cur===v?'on':'')+'">'+(v==='y'?'예':'아니오')+'</button>'};
+  var qs=GM_Q.map(function(q){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF"><div style="line-height:1.6">'+q[1]+'</div><div class="seg" style="margin-top:6px">'+yn(q[0],'y',st[q[0]])+yn(q[0],'n',st[q[0]])+'</div></div>'}).join('');
+  var ans=GM_Q.every(function(q){return st[q[0]]}),excl=['a2','a3','a4'].some(function(k){return st[k]==='y'}),res;
+  if(!ans)res='<span class="muted">모두 답하면 결과가 나와요. 답은 이 기기에만 저장돼요.</span>';
+  else if(excl)res='<b style="color:#B42318">집단분쟁조정 인원(50명)에서 빠지는 대상일 수 있어요.</b> 합의·다른 조정·소송을 한 사람은 인원 계산에서 제외돼요. 본인에게 맞는 절차는 개인정보분쟁조정위원회에 확인하세요.';
+  else if(st.a1==='n')res='<b>먼저 내 정보가 포함됐는지 확인하세요.</b> 회사 통지와 <a href="#today">오늘의 점검</a>을 확인한 뒤 다시 진단해 보세요.';
+  else res='<b style="color:#1E7B34">참여 요건에 해당할 가능성이 있어요.</b> 아래 준비물을 챙기고, 참여 의사를 남겨 주세요.';
+  var ck=st.ck||{},cks=GM_CK.map(function(x,k){return '<label class="chk'+(ck[k]?' done':'')+'"><input type="checkbox" data-act="gmck" data-id="'+esc(id)+'" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');
+  var n=S.gmCnt&&S.gmCnt[id]||0,pct=Math.min(100,Math.round(n*100/GM_NEED)),mine=S.gmMine&&S.gmMine[id];
+  var cnt=S.gmErr?'<div class="note">참여 접수 기능을 준비하고 있어요. 곧 열릴 예정이에요.</div>':(S.gmCnt?'<div style="margin:8px 0"><b>'+n+'명</b>이 참여 의사를 남겼어요 <span class="muted">(집단분쟁조정 요건 '+GM_NEED+'명)</span><div style="height:10px;background:#E6EDEF;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:10px;width:'+pct+'%;background:var(--brand,#0F766E)"></div></div></div>':'<div class="muted">불러오는 중…</div>');
+  var form;
+  if(S.gmErr)form='';
+  else if(!canUse())form=loginCard('참여 의사를 남기려면 로그인이 필요해요.');
+  else if(mine)form='<div class="note">참여 의사를 남기셨어요. 50명이 모이고 연결할 기관이 정해지면 입력하신 이메일로 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(id)+'">참여 의사 철회(삭제)</button>';
+  else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok1" required><span>'+nm+' 사고의 피해자이고, 위 자가진단상 제외 대상(합의·다른 조정·소송)이 아니라고 생각해요.</span></label><label class="chk"><input type="checkbox" name="ok2" required><span>개인정보 수집·이용에 동의해요. 항목: 로그인 계정 식별자, 이메일 · 목적: 집단분쟁조정 참여 의사 집계와 안내 연락 · 보유: 철회하거나 안내가 끝날 때까지. <b>제3자(변호사·단체)에게는 지금 전달하지 않아요.</b></span></label><button class="btn" type="submit">참여 의사 남기기</button></form>';
+  var link=i.gmUrl&&safeUrl(i.gmUrl)?'<div style="margin-top:8px"><a href="'+esc(i.gmUrl)+'" target="_blank" rel="noopener noreferrer">진행 중인 집단분쟁조정 공고 ↗</a></div>':'';
+  return '<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'
+   +'<div class="card" style="margin-top:12px"><h3>1. 나도 해당될까? (자가진단)</h3>'+qs+'<div style="padding:12px 0 0;border-top:1px solid #E6EDEF;line-height:1.7">'+res+'</div></div>'
+   +'<div class="card" style="margin-top:12px"><h3>2. 준비물 체크리스트</h3><div class="muted" style="margin-bottom:6px">체크 표시는 이 기기에만 저장돼요. 파일은 사이트에 올리지 않고 직접 보관하세요.</div>'+cks+'</div>'
+   +'<div class="card" style="margin-top:12px"><h3>3. 절차와 공식 안내</h3><ol style="margin:6px 0 0;padding-left:20px;line-height:1.8"><li>요건 심사(부족하면 보정 요구)</li><li>위원회가 절차 개시를 의결하고 14일 이상 공고</li><li>공고 기간 안에 <b>문서로 참가 신청</b>(기간을 놓치면 참가할 수 없어요)</li><li>조정안 제시, 받은 날부터 15일 안에 수락 여부 통지</li><li>성립하면 재판상 화해와 같은 효력</li></ol><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=48" target="_blank" rel="noopener noreferrer">개인정보 포털 안내 ↗</a><a class="btn sm sec" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">분쟁조정위원회 ↗</a></div><div class="muted" style="margin-top:8px">대리인 신청 가능 여부와 비용은 공식 페이지에 나와 있지 않아요. 위원회에 확인하세요.</div></div>'
+   +'<div class="card" style="margin-top:12px"><h3>4. 참여 의사 남기기</h3><div class="muted" style="line-height:1.7;margin-bottom:6px">참여 의사는 <b>인원 집계와 안내</b>에만 써요. 참여 인원이 50명 이상이 되고 함께할 공익 변호사·소비자단체가 정해지면, 남기신 분께 <b>기관 이름과 전달 항목을 먼저 알리고 동의하신 분만</b> 연락처를 전달해요. 참여 의사가 신청이나 선임을 뜻하지는 않아요.</div>'+cnt+form+'</div>';
+}
 function vRoom(id){
   var i=incById(id);
   if(!i)return '<main><div class="wrap">'+loadNote()+(S.loaded?'<div class="note">해당 사고를 찾을 수 없습니다. <a href="#rooms">모임방 목록</a></div>':'')+'</div></main>';
   var opened=isRoom(i),tl=(i.timeline||[]).slice().sort(function(a,b){return tlSortKey(b)-tlSortKey(a)}),items=BASE.concat(i.extras||[]),ck=ckGet(id),joined=myRooms().indexOf(id)>=0;
-  var tabs='<div class="tabs" role="tablist">'+[['tl','공식 타임라인'],['off','기관 공지'],['todo','내가 해야 할 일'],['relief','피해 구제 방법'],['bbs','피해자 게시판'],['rate','GR 방패지수 평가'],['src','출처']].map(function(t){return '<button role="tab" data-act="rtab" data-v="'+t[0]+'" class="'+(S.roomTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
+  var tabs='<div class="tabs" role="tablist">'+[['tl','공식 타임라인'],['off','기관 공지'],['todo','내가 해야 할 일'],['relief','피해 구제 방법'],['gm','집단분쟁조정'],['bbs','피해자 게시판'],['rate','GR 방패지수 평가'],['src','출처']].map(function(t){return '<button role="tab" data-act="rtab" data-v="'+t[0]+'" class="'+(S.roomTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
   var pane='';
   if(S.roomTab==='tl'){
     pane='<div class="card"><div class="muted" style="margin-bottom:12px">공식 자료·보도 기준으로 정리합니다. '+collectorLine()+'</div>'+(tl.length?'<div class="tl">'+tl.map(function(t){var sr=tlSrc(i,t.s),u=sr&&safeUrl(sr.u);return '<div class="it"><div class="muted">'+tlWhen(t)+(sr?' · '+(u?'<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(sr.n)+' ↗</a>'+(sr.k?' <span class="muted">('+esc(sr.k)+')</span>':''):esc(sr.n)+' <span class="muted">(링크 없음)</span>'):' · <span class="muted">출처 미표시</span>')+'</div><div>'+(u?'<a class="tl-a" href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t.t)+'</a>':esc(t.t))+'</div></div>'}).join('')+'</div>':'<div class="muted">수집된 공식 업데이트가 없습니다.</div>')+'</div>';
@@ -657,6 +692,8 @@ function vRoom(id){
     pane='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>지금 해야 할 일</h3><span class="muted">'+done+' / '+items.length+' 완료 (이 기기에만 저장)</span></div>'+items.map(function(x,k){return '<label class="chk'+(ck[k]?' done':'')+'"><input type="checkbox" data-act="ck" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('')+'<div class="muted" style="margin-top:10px">어디에 신고할지는 <a href="#report">접수센터</a>에서 상황별로 안내해요.</div></div>';
   }else if(S.roomTab==='relief'){
     pane=reliefBody(i);
+  }else if(S.roomTab==='gm'){
+    pane=gmPane(id,i);
   }else if(S.roomTab==='bbs'){
     pane=canUse()?bbsPane(id):loginCard('같은 사고를 겪은 분들과 글을 읽고 쓰려면 로그인이 필요해요.');
   }else if(S.roomTab==='rate'){
@@ -981,6 +1018,13 @@ document.addEventListener('submit',function(e){
     var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
     sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?sbErr(r.error,'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'):'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
 },true);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="gmq"],[data-act="gmck"],[data-act="gmdel"]');if(!t)return;var a=t.getAttribute('data-act'),id=t.getAttribute('data-id');
+  if(a==='gmq'){gmSet(id,t.getAttribute('data-k'),t.getAttribute('data-v'));render()}
+  else if(a==='gmck'){var st=gmGet(id),c=st.ck||{},k=t.getAttribute('data-k');if(t.checked)c[k]=1;else delete c[k];gmSet(id,'ck',c);render()}
+  else if(a==='gmdel'){if(!sb||!confirm('참여 의사를 철회하고 입력한 이메일을 삭제할까요?'))return;sb.from('group_interest').delete().eq('incident',id).then(function(r){if(r.error){S.msg='철회하지 못했어요. 잠시 뒤 다시 시도해 주세요.'}else{S.gmMine=S.gmMine||{};delete S.gmMine[id];S.gmCnt=null;S.msg='철회했어요. 입력하신 이메일을 삭제했어요.'}render()})}
+});
+document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='gmf')return;e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),c=String(f.contact.value||'').trim();if(!c)return;S.sbBusy=true;
+  sb.from('group_interest').insert({incident:inc,contact:c.slice(0,120)}).then(function(r){S.sbBusy=false;if(r.error){S.msg=String(r.error.code)==='23505'?'이미 참여 의사를 남기셨어요.':'접수하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'}else{S.msg='참여 의사를 남겼어요. 연결할 기관이 정해지면 먼저 안내드려요.';delete keep.gmcontact;S.gmMine=S.gmMine||{};S.gmMine[inc]=1;S.gmCnt=null}render()})},true);
 /* ---------- 공개판 운영자 화면 (Supabase) ---------- */
 S.sbAdmin=null;S.sbRep=null;S.sbAllPosts=null;
 function sbCheckAdmin(){if(!sb||!S.uid){S.sbAdmin=false;return}
