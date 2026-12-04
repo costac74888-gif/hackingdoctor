@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 04 Dec 2026 10:35:24 +0900</lastBuildDate><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Fri, 04 Dec 2026 14:40:57 +0900</lastBuildDate><item><title>[새 사고] 나노기술연구협의회</title><link>https://hackingdoctor365.co.kr/#room-nanotech_council</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nanotech_council</guid><pubDate>Fri, 04 Dec 2026 07:58:57 +0900</pubDate><category>공공·협회</category><category>확인 중</category><description>나노기술연구협의회 홈페이지가 파일 다운로드 기능 취약점 공격으로 관리자 계정을 탈취당해 회원 정보 19개 항목이 유출됐습니다. 협의회는 12월 3일 홈페이지에 알리고 전체 회원 비밀번호를 초기화했습니다.
 
 해야 할 일: 협의회 홈페이지에서 새 비밀번호를 설정하고, 같은 비밀번호를 쓰는 다른 사이트도 바꾸세요 / 협의회·연구기관을 사칭한 이메일·문자에 주의하세요
 
@@ -23,7 +23,11 @@
 
 해야 할 일: 스펙트라 상담 솔루션을 쓰는 기업의 고객센터를 사칭한 메일·문자를 조심하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-spectra</description></item><item><title>[새 사고] 원주경찰서</title><link>https://hackingdoctor365.co.kr/#room-wonju_police</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-wonju_police</guid><pubDate>Thu, 03 Dec 2026 17:04:07 +0900</pubDate><category>공공·치안</category><category>확인 중</category><description>강원 원주경찰서가 112 신고자의 이름이 직원을 통해 외부로 새어 나간 사실을 사고 약 1년 4개월 뒤 홈페이지에 공지했습니다. 외부 해킹이 아닌 내부 누설입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-spectra</description></item><item><title>[새 사고] 솔트웨어</title><link>https://hackingdoctor365.co.kr/#room-saltware</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-saltware</guid><pubDate>Thu, 03 Dec 2026 18:20:21 +0900</pubDate><category>클라우드 관리(MSP)</category><category>확인 중</category><description>클라우드 관리 서비스 업체 솔트웨어의 자사 플랫폼 FitCloud 계정이 탈취돼 내부 시스템이 침입당했고, 일부 고객사 AWS 계정에 무단 접근이 확인됐습니다. 회사는 고객사가 맡긴 AWS 접근 키가 유출됐을 가능성이 높다며 12월 3일 고객사에 알렸습니다.
+
+해야 할 일: 솔트웨어에 AWS 키를 맡긴 적이 있다면 키를 비활성화·삭제하고 12월 2일 오후 6시 이후 생성된 리소스와 비용 변화를 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-saltware</description></item><item><title>[새 사고] 원주경찰서</title><link>https://hackingdoctor365.co.kr/#room-wonju_police</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-wonju_police</guid><pubDate>Thu, 03 Dec 2026 17:04:07 +0900</pubDate><category>공공·치안</category><category>확인 중</category><description>강원 원주경찰서가 112 신고자의 이름이 직원을 통해 외부로 새어 나간 사실을 사고 약 1년 4개월 뒤 홈페이지에 공지했습니다. 외부 해킹이 아닌 내부 누설입니다.
 
 해야 할 일: 경찰서를 사칭한 연락에 주의하고, 악용이 의심되면 원주경찰서 형사과에 문의하세요
 
@@ -185,8 +189,4 @@
 
 해야 할 일: 금융보안원·금융사를 사칭한 이메일 첨부파일을 열지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-fsec</description></item><item><title>[새 사고] 인제대학교</title><link>https://hackingdoctor365.co.kr/#room-inje_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-inje_univ</guid><pubDate>Sun, 15 Nov 2026 12:00:07 +0900</pubDate><category>교육</category><category>확인 중</category><description>인제대학교에서 학생·교직원 개인정보 2만 4,011건이 유출된 사실이 11월 14일 알려졌습니다. 유출 경위는 공개되지 않았습니다.
-
-해야 할 일: 학교를 사칭한 문자·이메일의 링크를 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-inje_univ</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-fsec</description></item></channel></rss>
