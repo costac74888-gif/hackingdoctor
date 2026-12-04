@@ -720,7 +720,7 @@ function drawerHtml(){
    +acct
    +'<button class="mi" data-act="bell"><span>알림</span>'+(n?'<span class="nbadge">'+(n>9?'9+':n)+'</span>':'<span class="muted" style="font-size:13px">새 사고 없음</span>')+'</button>'
    +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
-   +'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
+   +(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'':'<h4>앱</h4><button class="mi" data-act="install"><span>앱으로 설치하기</span><span class="muted">›</span></button>')+'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
    +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
    +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'
    +(isAdm?'<h4>운영</h4>'+mi('#ops','관리자','ops'):'')
@@ -1547,6 +1547,13 @@ function boot(){
 setInterval(function(){var t=clockStr();document.querySelectorAll('.clk').forEach(function(e){e.textContent=t})},1000);
 boot();
 })();
+</script>
+<script>
+/* PWA: 서비스워커 등록 + 앱 설치 버튼 */
+if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js').catch(function(){})})}
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();window._ip=e;try{render()}catch(x){}});
+window.addEventListener('appinstalled',function(){window._ip=null;try{render()}catch(x){}});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="install"]');if(!b)return;e.preventDefault();if(window._ip){window._ip.prompt();window._ip.userChoice.finally(function(){window._ip=null;try{render()}catch(x){}})}else{alert('크롬 메뉴(⋮)에서 "홈 화면에 추가" 또는 "앱 설치"를 눌러 주세요. 아이폰은 공유 버튼 → "홈 화면에 추가"입니다.')}},true);
 </script>
 </body>
 </html>
