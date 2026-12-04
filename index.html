@@ -733,7 +733,7 @@ function vOps(){
 function logoMark(sz,c){return '<svg width="'+Math.round(sz*0.77)+'" height="'+sz+'" aria-hidden="true"><use href="#hdmark"/></svg>'}
 function today0(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 function dayDiff(a,b){return Math.floor((new Date(b+'T00:00:00')-new Date(a+'T00:00:00'))/86400000)}
-var G_CHECK={id:'g1',order:2.5,days:30,t:'해외 사이트로도 내 이메일 유출 확인하기',d:'국내 조회로는 해외 서비스에서 새 나간 정보가 안 잡힐 수 있어요. Have I Been Pwned는 이메일 주소만 넣으면 돼요(비밀번호 입력 없음). 결과 화면을 아래로 내리면 어느 서비스에서 언제 유출됐는지 목록이 나와요. Mozilla Monitor는 계정을 새로 만들어야 해서 새 비밀번호를 정하게 돼요. 이때 내 이메일·금융 계정과 같은 비밀번호는 절대 쓰지 마세요. 부담되면 Have I Been Pwned만 쓰셔도 충분해요.',links:[['Have I Been Pwned 열기','https://haveibeenpwned.com'],['Mozilla Monitor 열기 (무료 알림)','https://monitor.mozilla.org']]};
+var G_CHECK={id:'g1',order:2.5,days:30,t:'해외 사이트로도 내 이메일 유출 확인하기',d:'국내 조회로는 해외 서비스에서 새 나간 정보가 안 잡힐 수 있어요. Have I Been Pwned는 이메일 주소만 넣으면 돼요(비밀번호 입력 없음). 결과 화면을 아래로 내리면 어느 서비스에서 언제 유출됐는지 목록이 나와요. 비밀번호가 유출된 서비스는 비밀번호를 바꾸고, 같은 비밀번호를 쓰는 곳도 함께 바꾸세요.',links:[['Have I Been Pwned 열기','https://haveibeenpwned.com']]};
 function checkList(){var base=S.checks.slice();if(!base.some(function(c){return c.id===G_CHECK.id}))base.push(G_CHECK);return base.sort(function(a,b){return (a.order||99)-(b.order||99)})}
 function dueIn(c){var d=S.done[c.id];if(!d)return 0;return Math.max(0,(c.days||30)-dayDiff(d,today0()))}
 function isDue(c){return dueIn(c)===0}
