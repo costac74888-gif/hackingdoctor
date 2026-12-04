@@ -886,7 +886,13 @@ function vDataInfo(){
     ['firstAt · firstSrc','가장 먼저 공개된 기사와 시각(KST, ISO 형식)'],['timeline','시간순 공식 업데이트 (d 날짜, at 시각, t 내용, s 출처)'],
     ['sources','출처 목록 (n 이름, u 주소, k 종류, at 게시 시각)'],['site','기관 홈페이지 주소(확인된 경우만)']])
    +'<div class="muted" style="margin-top:8px">시각이 비어 있는 항목은 출처에서 시각을 확인하지 못한 것이에요. 항목은 추가될 수 있고, 삭제·이름 변경은 가능하면 미리 알릴게요. 위에 없는 항목(meta, stats 등)은 내부용이라 쓰지 마세요.</div>')
-  +box('이용 조건 (무료 이용)','<ul style="margin:6px 0 0;padding-left:18px"><li><b>출처를 표시</b>해 주세요. 예: "출처: 해킹닥터(hackingdoctor365.co.kr)" 와 사고 페이지 링크.</li><li>사고 요약은 해킹닥터가 정리한 것이고, 원문 기사·공지의 저작권은 각 매체·기관에 있어요. 원문은 sources의 링크를 통해 확인하세요.</li><li>불러오는 횟수는 <b>시간당 1회 이하</b>를 권해요. 받은 내용은 저장해 두고 쓰세요.</li><li>제공 시점의 정보이며 정정될 수 있어요. 중요한 판단은 출처 원문과 기관 공지를 확인하세요.</li><li>내용을 바꿔서 해킹닥터가 제공한 것처럼 보이게 하거나, 사칭하는 용도로 쓰지 마세요.</li><li>언론·연구·보안 기관의 <b>대량 이용, 상업 서비스 연동, 실시간 연동</b>은 아래로 문의해 주세요.</li></ul>')
+  +box('이용 범위',tbl(['구분','이용','조건'],[
+    ['무료','개인·비영리·연구·학습, 언론 보도 인용, 내부 업무 참고','출처 표기 필수 · 시간당 1회 이하'],
+    ['사전 문의','영리 서비스·제품·앱에 표시, 재배포·재판매, 자동 수집(시간당 1회 초과), 실시간 연동','문의 후 별도 안내(유료일 수 있어요)'],
+    ['금지','출처 삭제·변조, 해킹닥터를 사칭, 데이터로 개인을 찾아내거나 스팸·피싱에 쓰는 일','어떤 경우에도 불가']])
+   +'<div class="muted" style="margin-top:8px">사고 요약은 해킹닥터가 정리한 것이고, 원문 기사·공지의 저작권은 각 매체·기관에 있어요. 원문은 sources의 링크로 확인하세요.</div>')
+  +box('출처 표기 방법','<div class="muted">데이터를 화면·글·보고서에 쓸 때 <b>아래 문구와 링크를 눈에 보이게</b> 함께 적어 주세요.</div><pre style="background:#F6F9FA;border:1px solid #D5E1E5;border-radius:10px;padding:12px;overflow-x:auto;font-size:13px;margin:10px 0 0">'+esc('출처: 해킹닥터 (https://hackingdoctor365.co.kr)')+'</pre><ul style="margin:10px 0 0;padding-left:18px"><li>사고 하나를 보여 줄 때는 해당 사고 페이지(<b>/#room-사고id</b>)로 링크하면 더 좋아요.</li><li>가져온 시점(generatedAt)을 함께 적으면 정정 전 정보를 오해하지 않아요.</li><li>내용을 바꿨다면 "해킹닥터 자료를 바탕으로 가공"이라고 밝혀 주세요.</li></ul>')
+  +box('그 밖의 안내','<ul style="margin:6px 0 0;padding-left:18px"><li>제공 시점의 정보이며 정정될 수 있어요. 중요한 판단은 출처 원문과 기관 공지를 확인하세요.</li><li>받은 내용은 저장해 두고 쓰세요. 과도한 호출은 차단할 수 있어요.</li><li>항목 추가·변경, 서비스 중단은 미리 알리지 못할 수 있어요.</li></ul>')
   +'<div class="card"><h3>문의</h3><div class="muted" style="margin-bottom:10px">이용 목적과 예상 이용량을 알려 주세요. 후원·기관 서비스는 <a href="#support">후원·기관 문의</a>에서 안내해요.</div><a class="btn" href="mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%9D%B4%EC%9A%A9%20%EB%B0%A9%EC%8B%9D%28RSS/data.json/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%97%B0%EB%8F%99%20%EB%93%B1%29%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A">데이터 이용 문의 메일 보내기</a></div>'
   +'</div></main>';
 }
