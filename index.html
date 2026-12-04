@@ -104,9 +104,25 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;font-size
 .tabbar a{white-space:nowrap;flex:1;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:52px;justify-content:center;font-size:11px;font-weight:500;color:var(--soft);border-radius:12px}
 .tabbar a.on{color:var(--teal2);font-weight:900}
 .tabbar a:hover{text-decoration:none}
+.hdr-r{margin-left:auto;display:flex;align-items:center;gap:2px}
+.ib{position:relative;width:44px;height:44px;border:0;background:transparent;border-radius:12px;display:flex;align-items:center;justify-content:center;cursor:pointer;color:var(--ink)}
+.ib:hover,.ib:focus-visible{background:#EEF6F5}
+.ib .dot{position:absolute;top:4px;right:3px;min-width:18px;height:18px;border-radius:9px;background:#D92D20;color:#fff;font-size:11px;font-weight:800;display:none;align-items:center;justify-content:center;padding:0 4px;border:2px solid #fff;box-sizing:content-box}
+.ib .dot.on{display:flex}
+#menubtn{display:none}
+.drawerbg{position:fixed;inset:0;background:rgba(11,31,42,.55);z-index:60;display:flex;justify-content:flex-end}
+.drawer{width:min(88vw,340px);height:100%;background:#fff;overflow:auto;padding:14px 14px calc(20px + env(safe-area-inset-bottom));animation:dslide .18s ease-out}
+@keyframes dslide{from{transform:translateX(30px);opacity:.4}to{transform:none;opacity:1}}
+.drawer h4{margin:16px 6px 4px;font-size:12px;color:var(--soft);font-weight:700;letter-spacing:.3px}
+.drawer a.mi,.drawer button.mi{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:46px;padding:0 10px;border:0;background:transparent;border-radius:10px;font:inherit;font-size:16px;color:var(--ink);text-align:left;cursor:pointer}
+.drawer a.mi:hover,.drawer button.mi:hover{background:#EEF6F5;text-decoration:none}
+.drawer a.mi.on{background:#E3F2F0;font-weight:900}
+.drawer .acct{background:#EEF6F5;border-radius:14px;padding:12px 14px;margin:8px 0 4px}
+.nbadge{display:inline-block;min-width:20px;padding:0 6px;border-radius:10px;background:#D92D20;color:#fff;font-size:12px;font-weight:800;text-align:center;line-height:20px}
 .kakao{display:flex;align-items:center;justify-content:center;gap:10px;min-height:52px;width:100%;border:0;border-radius:14px;background:#FEE500;color:#191919;font-weight:700;font-size:16px;cursor:pointer}
 .kakao:disabled{opacity:.6;cursor:not-allowed}
 @media(max-width:760px){
+ #menubtn{display:flex}
  header.top nav{display:none}
  .bar{padding:8px 0}
  .logo{font-size:18px}
@@ -271,6 +287,7 @@ td.mono{color:var(--mid);font-size:12px}
 <header class="top"><div class="wrap"><div class="bar">
 <a class="logo" href="#home"><svg width="30" height="38" aria-hidden="true"><use href="#hdmark"/></svg>해킹닥터</a>
 <nav id="nav" aria-label="주 메뉴"></nav>
+<div class="hdr-r"><button class="ib" id="bellbtn" data-act="bell" aria-label="알림"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 9a6 6 0 0112 0c0 6 2 7.5 2 7.5H4S6 15 6 9z"/><path d="M10 20a2 2 0 004 0"/></svg><span class="dot" id="belln"></span></button><button class="ib" id="menubtn" data-act="menu" aria-label="메뉴" aria-haspopup="dialog"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button></div>
 </div></div></header>
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
@@ -496,7 +513,7 @@ function vAdmin(){
 }
 
 /* ---------- 라우팅·내비 ---------- */
-function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';render(true);if(S.goEl){var id=S.goEl;S.goEl=null;setTimeout(function(){var x=document.getElementById(id);if(x&&x.scrollIntoView)x.scrollIntoView({block:'start'})},60)}}
+function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';if(S.modal==='menu'||S.modal==='bell')S.modal=null;render(true);if(S.goEl){var id=S.goEl;S.goEl=null;setTimeout(function(){var x=document.getElementById(id);if(x&&x.scrollIntoView)x.scrollIntoView({block:'start'})},60)}}
 function tabbar(){var r=S.route,ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',data:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v4M12 15v.5"/>',today:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>',hub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',report:'<path d="M12 4v10M12 18v.5"/><circle cx="12" cy="12" r="9"/>',rooms:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .6 3 2.4 3 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'},items=[['home','홈'],['data','사고'],['rooms','모임'],['report','접수'],['me','내정보']];
  var el=$('#tabbar');if(!el)return;el.innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[x[0]]+'</svg>'+x[1]+'</a>'}).join('')}
 function nav(){tabbar();
@@ -595,8 +612,33 @@ function vData(){
   return '<main style="padding-top:16px"><div class="wrap wide"><h1 style="font-size:26px;margin-bottom:8px">사이버사고센터 <i class="live">live</i></h1>'+tabs+(S.region==='국외'?'':legend)+loadNote()+body+'</div></main>';
 }
 
+var SEENK='hd11-seen';
+function seenTs(){var v=LS(SEENK,null);return v==null?0:+v}
+function newInc(){var t=seenTs(),all=sortInc(S.inc.filter(function(i){return i.status==='공식 확인'||true}));return {all:all,n:t?all.filter(function(i){return firstTs(i)>t}).length:0}}
+function bellUpdate(){var d=$('#belln');if(!d)return;if(!S.loaded&&!S.inc.length){d.className='dot';return}
+  if(!LS(SEENK,null)&&S.inc.length){var mx=0;S.inc.forEach(function(i){var u=firstTs(i);if(u>mx)mx=u});LSset(SEENK,mx||Date.now())}
+  var n=newInc().n;d.textContent=n>9?'9+':String(n||'');d.className='dot'+(n?' on':'');var b=$('#bellbtn');if(b)b.setAttribute('aria-label','알림'+(n?' '+n+'건':''))}
+function drawerHtml(){
+  var r=S.route,logged=!!S.uid,nick=S.sbNick||'회원',n=newInc().n,isAdm=S.static?S.sbAdmin===true:S.canEdit;
+  var mi=function(h,t,k){var on=r===k||(k==='rooms'&&r.indexOf('room-')===0);return '<a class="mi'+(on?' on':'')+'" href="'+h+'"'+(on?' aria-current="page"':'')+'>'+t+'</a>'};
+  var acct=logged?'<div class="acct"><div style="font-weight:900;font-size:16px">'+esc(nick)+' 님</div><div class="muted" style="font-size:13px;margin:2px 0 8px">로그인됨'+(isAdm?' · 관리자':'')+'</div><div style="display:flex;gap:8px"><a class="btn sm sec" href="#me" style="flex:1;text-align:center">나의정보</a><button class="btn sm sec" data-act="sblogout" style="flex:1">로그아웃</button></div></div>'
+   :'<div class="acct"><div style="font-weight:900;font-size:16px">로그인하면 더 많이 쓸 수 있어요</div><div class="muted" style="font-size:13px;margin:2px 0 8px">모임방 글쓰기·추천·평가, 해킹 제보, 집단분쟁조정 참여 의사</div><a class="btn" href="#login" style="display:block;text-align:center">로그인 · 회원가입</a></div>';
+  return '<div class="drawerbg" data-act="mclose"><aside class="drawer" role="dialog" aria-modal="true" aria-label="메뉴"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:18px">메뉴</strong><button class="ib" data-act="mclose" aria-label="메뉴 닫기" style="width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>'
+   +acct
+   +'<button class="mi" data-act="bell"><span>알림</span>'+(n?'<span class="nbadge">'+(n>9?'9+':n)+'</span>':'<span class="muted" style="font-size:13px">새 사고 없음</span>')+'</button>'
+   +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
+   +'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
+   +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
+   +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'
+   +(isAdm?'<h4>운영</h4>'+mi('#ops','관리자','ops'):'')
+   +'<div class="muted" style="font-size:12px;margin:16px 8px 0">해킹닥터 · 제이앤제이프로퍼티 주식회사</div></aside></div>'}
+function bellInner(){var o=newInc(),t=seenTs(),list=o.all.slice(0,10);
+  return '<h2 style="margin:0 0 4px">새 사고 알림</h2><div class="muted" style="margin-bottom:10px">최근 올라온 사고예요. 알림 설정은 <a href="#me">나의정보</a>에서 하고, RSS는 <a href="feed.xml">feed.xml</a>로 구독할 수 있어요.</div>'
+   +(list.length?list.map(function(i){var nw=t&&firstTs(i)>t;return '<a href="'+(isRoom(i)?'#room-'+esc(i.id):'#data')+'" style="display:block;color:inherit;padding:10px 0;border-top:1px solid #E6EDEF"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+esc(nameOf(i))+'</strong>'+(nw?'<span class="badge red">NEW</span>':'')+'</div><div class="muted" style="font-size:13px">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</div></a>'}).join(''):'<div class="info">아직 불러온 사고가 없어요.</div>')}
 function modalHtml(){
   var m=S.modal;if(!m)return '';var inner='';
+  if(m==='menu')return drawerHtml();
+  if(m==='bell')inner=bellInner();else
   if(m==='legend'){
     inner='<h2 style="display:flex;gap:8px;align-items:center">'+gShield(26,'g','')+gShield(26,'r','')+'GRD 방패지수 제도</h2><p>사고가 났을 때 기관이 어떻게 대응했는지를 <strong>해킹닥터가 공개 자료로 자체 평가한 점수</strong>예요.</p><p>① 고객 통지 72시간 이내 ② 기관 신고 72시간 이내 ③ 피해 1천 명 미만·민감정보 유출 없음·외부 침입 아님 ④ 피해 보상 공지 ⑤ 최근 3년 내 재발 없음, 다섯 가지 기준으로 평가해요.</p><p>'+gShield(18,'g','')+' <b>녹색 방패</b> 기준 충족 &nbsp; '+gShield(18,'r','')+' <b>레드 방패</b> 기준 미충족 &nbsp; '+gShield(18,'n','')+' <b>회색</b> 공개 자료로 확인되지 않은 부문 &nbsp; '+gShield(18,'k','')+' <b>다크 방패</b> 가장 무거운 단계</p><p><b>GRD는 Green(녹색)·Red(레드)·Dark(다크)의 약자예요.</b> 다크 방패는 ③번 부문에서만 나타나요. 피해 인원이 <b>1천만 명 이상</b>이거나 건강·의료·범죄경력 같은 <b>민감정보가 유출</b>된 사고예요. 규모가 가장 크거나 유출된 정보의 위험이 가장 큰 경우라서, 일반 레드와 구분해 표시해요. 다크 방패도 레드 방패 개수에 포함해서 세요. 법 위반 여부를 판단하는 표시가 아니에요.</p><p>피해 보상 부문은 보상(또는 보상 방침)이 공지되면 녹색으로 바뀌어요.</p><p><b>방패지수는 정보가 업데이트될 때 수정됩니다.</b></p><p class="muted">기관의 대응에 따라 방패 색은 바뀔 수 있어요. 기관이 정정 자료를 내면 다시 평가해요. 평가 기준은 아래와 같아요.</p>'+critTable()+'<h3 style="margin-top:14px">최초 공개 시각</h3><p>등재된 기사 중 가장 이른 기사의 입력 시각(한국 시간)이에요. 기사에 초가 표기되지 않은 건은 분까지만 보여요. 시각을 확인하지 못한 건은 날짜와 “시각 미확인”으로 보여요.</p>'
     +'<h3 style="margin-top:14px">상태 버튼</h3><p><span class="sb ok">공식 확인 · 기관명</span><br>정부·감독기관이 발표하거나 의결한 사실이에요. 버튼에 확인한 기관이 표시돼요.</p><p><span class="sb pend">확인 중</span><br>언론 보도 등은 있지만 정부기관의 공식 발표는 아직 확인되지 않았어요.</p><div class="note">GRD 방패지수는 대응에 대한 평가일 뿐 기관의 안전·위험을 단정하지 않아요.</div>';
@@ -1028,7 +1070,7 @@ document.addEventListener('click',function(e){
   if(!S.static)return;var t=e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
   if(a==='kakao'){e.stopImmediatePropagation();e.preventDefault();sbLogin()}
   else if(a==='google'){e.stopImmediatePropagation();e.preventDefault();sbLogin('google')}
-  else if(a==='sblogout'){e.stopImmediatePropagation();if(sb)sb.auth.signOut()}
+  else if(a==='sblogout'){e.stopImmediatePropagation();S.modal=null;if(sb)sb.auth.signOut()}
   else if(a==='sbdel'){e.stopImmediatePropagation();var inc=t.getAttribute('data-v');if(sb&&confirm('이 글을 삭제할까요?'))sb.from('posts').delete().eq('id',t.getAttribute('data-id')).then(function(){delete S.sbPosts[inc];render()})}
 },true);
 document.addEventListener('submit',function(e){
@@ -1190,7 +1232,7 @@ function render(scrollTop){
   snap();nav();
   var r=S.route,h;
   if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
-  $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();
+  $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='me'&&!S.fileLoaded)filesLoad();
   if(scrollTop)window.scrollTo(0,0);
 }
@@ -1208,6 +1250,8 @@ document.addEventListener('click',function(e){
   else if(a==='freset'){S.f={cat:'전체',range:'3y',size:'all',status:'all',sort:'new',q:''};LSset('hd08-f',S.f);render()}
   else if(a==='legend'){S.modal='legend';render()}else if(a==='export'){exportData()}
   else if(a==='stat'){S.modal='stat:'+t.getAttribute('data-id');render()}
+  else if(a==='menu'){S.modal='menu';render()}
+  else if(a==='bell'){S.modal='bell';render();var mx=0;S.inc.forEach(function(i){var u=firstTs(i);if(u>mx)mx=u});LSset(SEENK,Math.max(mx,Date.now()-1));bellUpdate()}
   else if(a==='mclose'){if(t.tagName==='BUTTON'||e.target===t){S.modal=null;render()}}
   else if(a==='kakao'){S.modal='kakaoinfo';render()}
   else if(a==='rtab'){S.roomTab=v;S.msg='';render()}
