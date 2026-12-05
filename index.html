@@ -430,7 +430,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#corp">기업·기관 거래처 확인</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a></div></footer>
+<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#corp">기업·기관 거래처 확인</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a><div style="margin-top:8px">운영: 제이앤제이프로퍼티 주식회사 · 일러스트는 AI로 생성한 이미지를 포함합니다.</div></div></footer>
 
 <script>
 (function(){
@@ -1068,7 +1068,7 @@ function vRoom(id){
     pane=offPane(i);
   }else if(S.roomTab==='todo'){
     var done=items.filter(function(x,k){return ck[k]}).length;
-    pane='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>지금 해야 할 일</h3><span class="muted">'+done+' / '+items.length+' 완료 (이 기기에만 저장)</span></div>'+items.map(function(x,k){return '<label class="chk'+(ck[k]?' done':'')+'"><input type="checkbox" data-act="ck" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('')+'<div class="muted" style="margin-top:10px">어디에 신고할지는 <a href="#report">접수센터</a>에서 상황별로 안내해요.</div></div>';
+    pane='<div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><h3>지금 해야 할 일</h3><span class="muted">'+done+' / '+items.length+' 완료 (이 기기에만 저장)</span></div>'+(done&&done===items.length?'<div style="text-align:center"><img class="mimg" src="img/m-yay.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><div style="font-weight:800">모두 완료했어요. 수고하셨어요!</div></div>':'')+items.map(function(x,k){return '<label class="chk'+(ck[k]?' done':'')+'"><input type="checkbox" data-act="ck" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('')+'<div class="muted" style="margin-top:10px">어디에 신고할지는 <a href="#report">접수센터</a>에서 상황별로 안내해요.</div></div>';
   }else if(S.roomTab==='relief'){
     pane=reliefBody(i);
   }else if(S.roomTab==='gm'){
@@ -1303,7 +1303,7 @@ function vHub(){
   var nb=notices.length?'<h2 style="margin-top:30px">공식 안내·주의 사항</h2><div class="grid">'+notices.map(function(n){return '<div class="card"><span class="badge '+(n.k==='주의'?'red':'blue')+'">'+esc(n.k||'안내')+'</span><h3 style="margin-top:8px">'+esc(n.t)+'</h3><div class="muted">'+esc(n.d||'')+'</div><div class="muted" style="margin-top:8px">출처: '+srcLinks([n.s||{n:'개인정보보호위원회'}])+' · '+esc(n.at?fmtS(n.at):(n.date||''))+'</div></div>'}).join('')+'</div>':'';
   return '<main><div class="wrap"><div style="display:flex;gap:10px;align-items:center;margin-bottom:6px">'+logoMark(34)+'<h1 style="margin:0">공공 정보 허브</h1></div><div class="muted" style="max-width:760px;margin-bottom:18px">어디에 물어보면 되는지 막막할 때, 여기서 골라 가세요. 공공기관의 신고·상담·점검 서비스를 쉬운 말로 모았고, 누르면 해당 기관 페이지로 바로 이동해요. 해킹닥터가 대신 신고하지는 않아요.</div>'+mustCorner()+'<h2 style="margin-bottom:10px">기관별로 찾아보기</h2>'
   +'<div class="search" style="margin:16px 0 18px"><label for="rq" style="position:absolute;left:-9999px">허브 검색</label><input id="rq" type="search" placeholder="예) 신고, 명의도용, 분쟁조정, 안내서" value="'+esc(S.resQ)+'" autocomplete="off"></div>'
-  +(S.res.length?cards||'<div class="info">검색 결과가 없습니다.</div>':'<div class="info">'+(S.loaded?'등록된 항목이 없습니다.':'불러오는 중…')+'</div>')+nb+stHtml
+  +(S.res.length?cards||'<div class="info" style="text-align:center"><img class="mimg" src="img/m-worry.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>검색 결과가 없습니다.</div>':'<div class="info">'+(S.loaded?'등록된 항목이 없습니다.':'불러오는 중…')+'</div>')+nb+stHtml
   +'<div class="info" style="margin-top:18px">링크는 시간별 수집 작업이 주기적으로 점검합니다. 주소가 바뀌었거나 열리지 않으면 <a href="#report">접수센터</a>에서 알려 주세요. 마지막 점검 '+esc(fmtTime((S.meta||{}).lastRunAt))+'</div></div></main>';
 }
 
@@ -1666,7 +1666,7 @@ function render(scrollTop){
 }
 function searchRes(){var el=$('#sres');if(!el)return;var q=S.q.trim().toLowerCase();if(!q){el.innerHTML='';return}
   var m=sortInc(S.inc).filter(function(i){return (i.name+' '+(i.org||'')+' '+(i.sector||'')).toLowerCase().indexOf(q)>=0}).slice(0,6);
-  el.innerHTML=m.length?'<div class="card" style="padding:8px 16px">'+m.map(function(i){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+(isRoom(i)?'<a href="#room-'+esc(i.id)+'">모임방 입장</a>':'<a href="#data">목록에서 보기</a>')+'</div>'}).join('')+'</div>':'<div class="info">검색 결과가 없습니다. 피해가 의심되면 <a href="#report">접수센터</a>에 알려 주세요.</div>';
+  el.innerHTML=m.length?'<div class="card" style="padding:8px 16px">'+m.map(function(i){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+(isRoom(i)?'<a href="#room-'+esc(i.id)+'">모임방 입장</a>':'<a href="#data">목록에서 보기</a>')+'</div>'}).join('')+'</div>':'<div class="info" style="text-align:center"><img class="mimg" src="img/m-worry.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>검색 결과가 없습니다. 피해가 의심되면 <a href="#report">접수센터</a>에 알려 주세요.</div>';
 }
 
 /* ---------- 나의정보: 내 서비스(개인) · 내 거래처(기업) ---------- */
