@@ -1017,7 +1017,6 @@ function vCorp(){
   +'<form class="cform" id="cf" role="search"><label for="cq" style="position:absolute;left:-9999px">회사명 검색</label><input id="cq" type="search" placeholder="거래처 회사명을 입력하세요" value="'+esc(S.cq||'')+'" autocomplete="off"></form></div></section>'
   +'<main style="padding-top:18px"><div class="wrap" style="max-width:900px">'+loadNote()+'<div id="cres"></div>'
   +'<div class="card" style="margin-top:18px"><h3>내 거래처 목록</h3><div class="muted" style="margin-bottom:6px">목록은 이 기기에만 저장돼요(서버로 보내지 않아요). 새 사고가 등록되면 홈에 표시해 드려요. <a href="#me">나의정보</a>에서도 관리할 수 있어요.</div>'+wlH+'</div>'+incListAll(true)
-  +'<div class="grid" style="margin-top:14px"><div class="card"><h3>사고 근거 자료</h3><div class="muted" style="line-height:1.7">내부 보고·감사 대응에 쓸 수 있도록 사고 개요, 타임라인, 공식 공지와 처분 원문 링크를 정리해 드려요. 기관 서비스 문의로 신청하세요.</div></div></div>'
   +'<div class="note" style="margin-top:14px"><b>이용 원칙</b> 사실과 출처만 보여 드려요. 기업을 위험 등급으로 평가하거나 점수를 매기지 않아요. 내용이 사실과 다르면 <a href="#support">정정 요청</a>을 해 주세요. 근거를 확인해 반영하고 이력을 남겨요. 이용 요금은 개별 계약으로 안내해요.</div>'
   +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#biz">기업·기관 서비스 보기</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></main>';
 }
@@ -1589,7 +1588,7 @@ function vAbout(){
 }
 function keepv(k){try{return keep[k]||''}catch(e){return ''}}
 /* ---------- 기업·기관 서비스 (#biz) ---------- */
-var BZ_SV=[['evid','근거 자료(감사·내부 보고)'],['fix','우리 사고 정정·소명'],['data','데이터 이용(RSS·data.json)'],['etc','기타 상담']];
+var BZ_SV=[['fix','우리 사고 정정·소명'],['data','데이터 이용(RSS·data.json)'],['etc','기타 상담']];
 function vBiz(){
   var mail=keepv('bzmail')||S.sbEmail||'';
   function row(t,d,st){return '<div class="bzr"><div><b>'+t+'</b><div class="muted">'+d+'</div></div><span class="bzs '+(st==='지금'?'on':'')+'">'+st+'</span></div>'}
@@ -1608,13 +1607,12 @@ function vBiz(){
   +'<div class="card"><h3>언론·연구·보안업체</h3><div class="muted">사고 목록을 서비스나 보고서에 안정적으로 쓰고 싶을 때 이용해요.</div></div></div>'
   +'<h2>해 주는 일</h2><div class="card bzl">'
   +row('거래처 확인·내 거래처 목록','회사명으로 사고 이력·처분·출처 링크 확인. 목록은 이 기기에만 저장돼요.','지금')
-  +row('앱 안·RSS 알림','등록한 거래처에 새 사고가 올라오면 홈에 표시해요.','지금')
+  +row('앱 안·폰·RSS 알림','등록한 거래처에 새 사고가 올라오면 홈에 표시하고, 폰 알림이나 RSS로도 받아볼 수 있어요.','지금')
   +row('사고 대응 가이드','거래처가 사고를 냈을 때 해야 할 일을 24시간·72시간 순서로 안내하고, 고객 안내문 틀을 드려요.','지금')
-  +row('근거 자료','개요·타임라인·공식 공지·처분 링크를 감사·내부 보고용으로 정리해 드려요.','신청 시 제공')
   +row('우리 사고 정정·소명','사이트에 올라온 우리 기관 사고 내용이 사실과 다르면 근거와 함께 알려 주세요. 구독과 상관없이 무료예요.','지금')
   +'</div>'
   +''+'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><div class="grid" style="margin-bottom:10px"><div><b>개인정보 책임</b><div class="muted">맡긴 고객·직원 정보가 있으면 통지·신고 의무와 손해배상 책임이 우리에게도 생길 수 있어요.</div></div><div><b>연쇄 침해</b><div class="muted">준 계정·API 키가 같이 노출되면 우리 시스템으로 번질 수 있어요.</div></div><div><b>사칭 사기</b><div class="muted">거래처를 사칭한 청구서·계좌 변경 요청이 와요.</div></div><div><b>서비스 중단</b><div class="muted">그 서비스가 멈추면 우리 서비스도 멈춰요.</div></div></div><a class="btn" href="#resp">대응 가이드 열기</a><div class="muted" style="margin-top:8px">맡긴 것을 고르면 24시간·72시간·그 뒤에 할 일과 고객 안내문 틀을 보여 드려요. 법률 자문이나 침해사고 분석은 하지 않아요.</div></div>'
-  +'<h2 style="margin-top:22px">비용</h2><div class="card"><div>위 기능은 <b>무료</b>로 쓸 수 있어요. 근거 자료 정리처럼 사람이 직접 하는 지원은 내용을 들은 뒤 안내해 드려요.</div><div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 비용과 상관없이 같아요.</div></div>'
+  +'<h2 style="margin-top:22px">비용</h2><div class="card"><div>위 기능은 모두 <b>무료</b>예요.</div><div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 비용과 상관없이 같아요.</div></div>'
   +'<h2 style="margin-top:22px">도입 상담 신청</h2>'+form
   +'<div class="muted" style="margin-top:12px">후원이나 다른 문의는 <a href="#support">후원·문의</a>에서 받아요.</div></div></main>';
 }
@@ -1654,7 +1652,7 @@ function vSupport(){
   return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">후원·문의</h1></div>'
   +'<div class="note" style="margin:16px 0">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 사고 정보와 점검 도구는 누구나 무료로 쓰고, 운영은 후원과 <a href="#biz">기업·기관 서비스</a>로 꾸려 가려고 해요.</div>'
   +box('후원하기','도움이 되셨다면 운영을 도와주세요. <b>후원 방법과 계좌는 문의해 주신 분께 개별로 안내</b>해 드려요. 사이트에 계좌를 공개하지 않아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98&body=%ED%9B%84%EC%9B%90%20%EB%B0%A9%EB%B2%95%28%EA%B3%84%EC%A2%8C%20%EB%93%B1%29%EC%9D%84%20%EC%95%88%EB%82%B4%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%EC%84%B1%ED%95%A8/%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A','후원 문의 메일 보내기')+'<div class="muted" style="margin-top:10px">후원금은 회사 수입으로 처리되며 기부금 영수증은 발급하지 않아요.</div>')
-  +box('기업·기관 서비스','근거 자료, 정정·소명, 데이터 이용은 전용 페이지에서 신청해요.','<a class="btn" href="#biz">기업·기관 서비스 보기</a>')
+  +box('기업·기관 서비스','정정·소명, 데이터 이용은 전용 페이지에서 신청해요.','<a class="btn" href="#biz">기업·기관 서비스 보기</a>')
   +box('제휴·기타 문의','제휴나 위에 없는 문의를 받아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B8%B0%EA%B4%80%C2%B7%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98&body=%EA%B8%B0%EA%B4%80%28%ED%9A%8C%EC%82%AC%29%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%84%B1%ED%95%A8%C2%B7%EC%A7%81%ED%95%A8%3A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%28%EC%82%AC%EA%B3%A0%20%EC%A0%95%EC%A0%95%C2%B7%EC%86%8C%EB%AA%85%20/%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B5%AC%EB%8F%85%20/%20%EC%A0%9C%ED%9C%B4%29%3A%0A','기관 문의 메일 보내기'))
   +box('데이터·RSS·API','새 사고 목록은 <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS(feed.xml)</a>로 무료로 받을 수 있어요. 언론·연구·보안 기관의 대량 이용이나 연동은 문의해 주세요. 받을 수 있는 자료와 이용 조건은 <a href="#datainfo">데이터·RSS 이용안내</a>에서 볼 수 있어요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A','데이터 이용 문의 메일 보내기'))
   +box('내용 정정 요청','사이트의 사고 내용이 사실과 다르거나 새로 알려진 사실이 있다면 알려 주세요. 사고 페이지 주소와 근거 링크를 함께 적어 주시면 빨리 확인해요. 확인 후 반영하고 정정 이력을 남겨요.',mailBox('[해킹닥터] 내용 정정 요청','사고 페이지 주소(또는 기관명):\n어느 부분이 사실과 다른지:\n근거 자료(링크·공지 등):\n회신받을 연락처(선택):\n','메일 앱으로 보내기'))
