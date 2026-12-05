@@ -1,0 +1,27 @@
+name: feed
+# data.json 이 갱신되면 RSS(feed.xml)를 바로 다시 만든다.
+on:
+  push:
+    branches: [main]
+    paths: [data.json]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: feed
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 tools/build_feed.py
+      - name: commit if items changed
+        run: |
+          if git diff --quiet -I'lastBuildDate' -- feed.xml; then echo "no item change"; exit 0; fi
+          git config user.name "hackingdoctor-bot"
+          git config user.email "noreply@hackingdoctor365.co.kr"
+          git add feed.xml
+          git commit -m "feed: 자동 갱신 $(TZ=Asia/Seoul date '+%Y-%m-%d %H:%M')"
+          git pull --rebase origin main
+          git push origin HEAD:main

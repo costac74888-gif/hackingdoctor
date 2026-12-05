@@ -1165,7 +1165,7 @@ function modalHtml(){
       else gf='<form id="gmf" data-inc="'+esc(gi.id)+'" style="display:grid;gap:10px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com" value="'+esc(keep.gmcontact||S.sbEmail||'')+'"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · 이 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
       inner='<h2>'+esc(nameOf(gi))+' 집단분쟁 참여</h2><div style="margin:6px 0 12px"><b>'+(S.gmCnt?gn:'…')+'명</b> / '+GM_NEED+'명 <div style="height:10px;background:#E6EDEF;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:10px;width:'+gp+'%;background:var(--teal)"></div></div></div>'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+'</div>':'')+gf+'<div class="muted" style="margin-top:10px;font-size:13px">참여 의사는 신청이나 선임이 아니에요. <a href="#room-'+esc(gi.id)+'" data-act="gmmore" data-id="'+esc(gi.id)+'">제도·절차 자세히 보기</a></div>'}
   }else if(m==='kakaoinfo'){
-    inner='<h2>카카오 로그인 준비 중</h2><p>카카오 계정으로 로그인하는 기능은 해킹닥터 전용 도메인과 서버가 준비되면 연결돼요. 지금은 시험 단계라 플랫폼 계정으로 로그인된 경우에만 글쓰기·추천·평가가 열려요.</p>';
+    inner='<h2>로그인을 시작하지 못했어요</h2><p>잠시 뒤 다시 눌러 주세요. 계속 안 되면 후원·문의로 알려 주세요.</p>';
   }
   return '<div class="modalbg" data-act="mclose"><div class="modal" role="dialog" aria-modal="true">'+inner+'<button class="btn" style="width:100%;margin-top:14px" data-act="mclose">닫기</button></div></div>';
 }
@@ -1246,7 +1246,7 @@ function gmPane(id,i){
   else res='<b style="color:#1E7B34">참여 요건에 해당할 가능성이 있어요.</b> 아래 준비물을 챙기고, 참여 의사를 남겨 주세요.';
   var ck=st.ck||{},cks=GM_CK.map(function(x,k){return '<label class="chk'+(ck[k]?' done':'')+'"><input type="checkbox" data-act="gmck" data-id="'+esc(id)+'" data-k="'+k+'"'+(ck[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');
   var n=S.gmCnt&&S.gmCnt[id]||0,pct=Math.min(100,Math.round(n*100/GM_NEED)),mine=S.gmMine&&S.gmMine[id];
-  var cnt=S.gmErr?'<div class="note">참여 접수 기능을 준비하고 있어요. 곧 열릴 예정이에요.</div>':(S.gmCnt?'<div style="margin:8px 0"><b>'+n+'명</b>이 참여 의사를 남겼어요 <span class="muted">(집단분쟁조정 요건 '+GM_NEED+'명)</span><div style="height:10px;background:#E6EDEF;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:10px;width:'+pct+'%;background:var(--brand,#0F766E)"></div></div></div>':'<div class="muted">불러오는 중…</div>');
+  var cnt=S.gmErr?'<div class="note">참여 현황을 불러오지 못했어요. 잠시 뒤 다시 확인해 주세요.</div>':(S.gmCnt?'<div style="margin:8px 0"><b>'+n+'명</b>이 참여 의사를 남겼어요 <span class="muted">(집단분쟁조정 요건 '+GM_NEED+'명)</span><div style="height:10px;background:#E6EDEF;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:10px;width:'+pct+'%;background:var(--brand,#0F766E)"></div></div></div>':'<div class="muted">불러오는 중…</div>');
   var form;
   if(S.gmErr)form='';
   else if(!canUse())form=loginCard('참여 의사를 남기려면 로그인이 필요해요.');
@@ -1308,7 +1308,7 @@ function vReport(){
 /* ---------- 나의정보 ---------- */
 function vMe(){
   var me=LS(MEKEY,{}),rooms=myRooms(),reps=CH.filter(function(c){return S.rep[c.id]});
-  var acct='<div class="card"><h3>내 정보</h3><div class="muted" style="margin-bottom:10px">로그인: '+(S.uid?'확인됨 (시험 계정)':'아직 로그인 전 · 카카오 로그인은 준비 중')+'</div><form id="mef" style="display:grid;gap:10px;max-width:420px"><label class="f" style="margin:0">닉네임<input name="nick" maxlength="30" value="'+esc(me.nick||'')+'" placeholder="익명"></label><label class="f" style="margin:0">알림 받을 이메일 (선택)<input name="email" type="email" maxlength="120" value="'+esc(me.email||'')+'" placeholder="name@example.com"></label><button class="btn" type="submit">저장</button></form>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'<div class="muted" style="margin-top:8px">닉네임·이메일은 이 기기에 저장돼요. 계정 연동 뒤 서버에 안전하게 옮겨요.</div></div>';
+  var acct='<div class="card"><h3>내 정보</h3><div class="muted" style="margin-bottom:10px">로그인: '+(S.uid?'확인됨':'아직 로그인 전')+'</div><form id="mef" style="display:grid;gap:10px;max-width:420px"><label class="f" style="margin:0">닉네임<input name="nick" maxlength="30" value="'+esc(me.nick||'')+'" placeholder="익명"></label><label class="f" style="margin:0">알림 받을 이메일 (선택)<input name="email" type="email" maxlength="120" value="'+esc(me.email||'')+'" placeholder="name@example.com"></label><button class="btn" type="submit">저장</button></form>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'<div class="muted" style="margin-top:8px">닉네임·이메일은 이 기기에 저장돼요. 계정 연동 뒤 서버에 안전하게 옮겨요.</div></div>';
   var rm='<div class="card"><h3>참여 모임 <span class="badge">'+rooms.length+'</span></h3>'+(rooms.length?rooms.map(function(id){var i=incById(id);return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span><a href="#room-'+esc(id)+'"><strong>'+esc(nameOf(i))+'</strong></a> '+penShields(i)+'<div class="muted">'+firstStr(i)+'</div></span><button class="btn sm sec" data-act="unjoin" data-id="'+esc(id)+'">나가기</button></div>'}).join(''):'<div class="muted">참여 중인 모임이 없어요. 사고 리스트에서 모임방에 입장해 보세요. <a href="#data">리스트 보기</a></div>')+'</div>';
   var rp='<div class="card"><h3>신고 체크 현황 <span class="badge">'+reps.length+' / '+CH.length+'</span></h3>'+(reps.length?reps.map(function(c){return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span><strong>'+esc(c.n)+'</strong><div class="muted">신고함 · '+esc(new Date(S.rep[c.id].at).toLocaleString('ko-KR'))+'</div></span><a class="btn sm sec" href="'+esc(c.u)+'" target="_blank" rel="noopener noreferrer">다시 열기 ↗</a></div>'}).join(''):'<div class="muted">아직 체크한 신고가 없어요. <a href="#report">접수센터</a>에서 신고 후 체크해 두면 여기에 모여요.</div>')+'</div>';
   var fl='<div class="card"><h3>보관함 <span class="badge">'+(S.files||[]).length+'</span></h3><div class="muted" style="margin-bottom:10px">기관에서 받은 유출 통지 메일·문자 캡처, 신고 접수증 같은 파일을 모아 둬요. <b>파일은 이 기기 브라우저에만 저장</b>되고 서버로 올라가지 않아요. 파일당 15MB까지. 내려받기는 이미지·PDF·txt·docx 등 일부 형식만 가능해요.</div>'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+'</div>':'')
@@ -1383,7 +1383,7 @@ function alertCard(){
   var feed='https://hackingdoctor365.co.kr/feed.xml';
   return '<div class="card" id="alerts"><h3>새 사고 알림 받기</h3><div class="muted" style="margin-bottom:8px">알림은 모두 선택 사항이에요. 어떤 방식이든 내가 가입한 사이트 목록은 서버로 보내지 않아요.</div>'
   +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>앱 안 알림</strong> <span class="badge">기본</span><div class="muted">"오늘의 할 일"에 서비스를 등록하면, 해당 기관 사고가 올라올 때 홈과 오늘의 할 일 맨 위에 알려 드려요.</div></div>'
-  +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>RSS 구독</strong><div class="muted">뉴스 리더 앱(Feedly 등)에 아래 주소를 등록하면 새 사고가 올라올 때 받아볼 수 있어요. 개인정보 없이 쓸 수 있어요.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="feedurl" readonly value="'+feed+'" aria-label="RSS 주소" style="flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid #9FB3BB;border-radius:10px;background:#F6F9FA"><button class="btn sm" type="button" data-act="feedcopy">주소 복사</button><a class="btn sm sec" href="feed.xml" target="_blank" rel="noopener noreferrer">미리 보기 ↗</a><a class="btn sm sec" href="#datainfo">이용안내</a></div><div id="feedmsg" class="muted" role="status" aria-live="polite" style="margin-top:6px"></div></div>'
+  +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>RSS 구독</strong><div class="muted">뉴스 리더 앱(Feedly 등)이나 슬랙에 아래 주소를 등록하면 새 사고가 올라올 때 받아볼 수 있어요. 슬랙은 RSS 앱을 추가한 뒤 채널에서 <b>/feed subscribe 주소</b>를 보내면 돼요. 개인정보 없이 쓸 수 있어요.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="feedurl" readonly value="'+feed+'" aria-label="RSS 주소" style="flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid #9FB3BB;border-radius:10px;background:#F6F9FA"><button class="btn sm" type="button" data-act="feedcopy">주소 복사</button><a class="btn sm sec" href="feed.xml" target="_blank" rel="noopener noreferrer">미리 보기 ↗</a><a class="btn sm sec" href="#datainfo">이용안내</a></div><div id="feedmsg" class="muted" role="status" aria-live="polite" style="margin-top:6px"></div></div>'
   +'</div>';
 }
 function histCard(){
@@ -1707,7 +1707,7 @@ function initSb(){
 }
 function sbErr(e,def){var m=String((e&&e.message)||'');if(m.indexOf('rate_limit_daily')>=0)return '오늘 쓸 수 있는 횟수를 넘었어요. 내일 다시 이용해 주세요.';if(m.indexOf('rate_limit_fast')>=0)return '너무 빨리 반복해서 등록했어요. 잠시 뒤에 다시 시도해 주세요.';return def}
 function sbLogin(prov){
-  if(!sb){S.msg='로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
+  if(!sb){S.msg='로그인을 시작하지 못했어요. 잠시 뒤 다시 눌러 주세요.';render();return}
   try{sessionStorage.setItem('hd-ret',location.hash||'#home')}catch(x){}
   sb.auth.signInWithOAuth(prov==='google'?{provider:'google',options:{redirectTo:location.origin+location.pathname}}:{provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname'}});
 }
@@ -1884,7 +1884,7 @@ var _vMe=vMe;
 vMe=function(){var h=_vMe();if(!S.static)return h;
   var pv={kakao:'카카오',google:'구글'}[S.sbProv]||'';
   h=h.replace('로그인: 확인됨 (시험 계정)','로그인: <b>'+esc(S.sbNick||'회원')+'</b>'+(pv?' · '+pv+' 계정':'')+' · <a href="#login">로그아웃·계정</a>');
-  h=h.replace('로그인: 아직 로그인 전 · 카카오 로그인은 준비 중','로그인 전이에요 · <a href="#login">로그인하기</a>');
+  h=h.replace('로그인: 아직 로그인 전','로그인 전이에요 · <a href="#login">로그인하기</a>');
   h=h.replace('닉네임·이메일은 이 기기에 저장돼요. 계정 연동 뒤 서버에 안전하게 옮겨요.','여기에 적은 닉네임·이메일은 이 기기 브라우저에만 저장돼요. 모임방 글에는 로그인 계정의 이름이 표시돼요.');
   return h};
 
@@ -1994,7 +1994,7 @@ function gmBoard(){
   var th=function(t,k,cls){var on=k&&sp.k===k;return '<th class="'+(cls||'')+(k?' sortable':'')+'"'+(k?' data-act="gmsort" data-v="'+k+'" tabindex="0" role="columnheader" title="누르면 위·아래로 정렬돼요"':'')+'>'+t+(k?'<span class="sa'+(on?' on':'')+'">'+(on?(sp.d>0?'▲':'▼'):'↕')+'</span>':'')+'</th>'};
   var body=L.length?L.map(function(r){
     var i=r.i,o=r.o,pct=Math.min(100,Math.round(r.n*100/GM_NEED));
-    var st=o?o.state:(r.n>=GM_NEED?'50명 이상 · 연결할 기관 준비 중':'참여 의사 모집 중');
+    var st=o?o.state:(r.n>=GM_NEED?'요건 50명 이상':'참여 의사 모집 중');
     var nTxt=(S.gmCnt?r.n:'…')+'명 · '+pct+'% / '+GM_NEED+(o&&o.filed?' · 공식 '+o.filed:'');
     var src=o&&o.url&&safeUrl(o.url)?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(o.src||'출처')+'">출처 ↗</a>':'<span class="muted" title="해킹닥터 참여 의사 집계">집계</span>';
     return '<tr><td class="mono tcell">'+(o&&o.date?esc(o.date.replace(/-/g,'. '))+'<br><span class="muted">공식 근거일</span>':'<span class="muted">접수 중</span>')+'</td>'
