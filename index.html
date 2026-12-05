@@ -1760,7 +1760,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   else if(a==='gmdel'){if(!sb||!confirm('참여 의사를 철회하고 입력한 이메일을 삭제할까요?'))return;sb.from('group_interest').delete().eq('incident',id).then(function(r){if(r.error){S.msg='철회하지 못했어요. 잠시 뒤 다시 시도해 주세요.'}else{S.gmMine=S.gmMine||{};delete S.gmMine[id];S.gmCnt=null;S.msg='철회했어요. 입력하신 이메일을 삭제했어요.'}render()})}
 });
 document.addEventListener('submit',function(e){var f=e.target;if(!f||f.id!=='gmf')return;e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),c=String(f.contact.value||'').trim();if(!c)return;S.sbBusy=true;
-  sb.from('group_interest').insert({incident:inc,contact:c.slice(0,120)}).then(function(r){S.sbBusy=false;if(r.error){S.msg=String(r.error.code)==='23505'?'이미 참여 의사를 남기셨어요.':'접수하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요. (오류 '+String(r.error.code||r.status||'?')+')'}else{S.msg='참여 의사를 남겼어요. 연결할 기관이 정해지면 먼저 안내드려요.';delete keep.gmcontact;S.gmMine=S.gmMine||{};S.gmMine[inc]=1;S.gmCnt=null}render()})},true);
+  sb.from('group_interest').insert({incident:inc,contact:c.slice(0,120)}).then(function(r){S.sbBusy=false;if(r.error){S.msg=String(r.error.code)==='23505'?'이미 참여 의사를 남기셨어요.':'접수하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요. (오류 '+String(r.error.code||r.status||'?')+')'}else{S.msg='';delete keep.gmcontact;S.gmMine=S.gmMine||{};S.gmMine[inc]=1;S.gmCnt=null}render()})},true);
 /* ---------- 공개판 운영자 화면 (Supabase) ---------- */
 S.sbAdmin=null;S.sbRep=null;S.sbAllPosts=null;
 function sbCheckAdmin(){if(!sb||!S.uid){S.sbAdmin=false;return}
