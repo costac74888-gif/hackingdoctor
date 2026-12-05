@@ -1,11 +1,11 @@
 {
- "generatedAt": 1796343495290,
- "lastRunAt": 1796343495290,
- "runs": 2,
+ "generatedAt": 1796500209462,
+ "lastRunAt": 1796500209462,
+ "runs": 3,
  "incidents": [
   {
    "id": "1password-202611",
-   "date": "2026-11-25",
+   "date": "2026-11-26",
    "company": "1Password",
    "sector": "Password manager",
    "country": "CA",
@@ -22,7 +22,10 @@
      "n": "SiliconANGLE",
      "u": "https://siliconangle.com/2026/11/25/attacker-used-1password-employees-GitHub-account-to-copy-customer-records/"
     }
-   ]
+   ],
+   "at": "2026-11-26T06:33:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "mcdonaldsjapan-202611",
@@ -43,11 +46,14 @@
      "n": "BleepingComputer",
      "u": "https://www.bleepingcomputer.com/news/security/mcdonalds-japan-data-breach-exposes-customer-location-information/"
     }
-   ]
+   ],
+   "at": "2026-11-24T23:09:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "microsoft-202611",
-   "date": "2026-11-23",
+   "date": "2026-11-22",
    "company": "Microsoft (Entra Connect Health)",
    "sector": "Cloud",
    "country": "US",
@@ -64,7 +70,10 @@
      "n": "Help Net Security",
      "u": "https://helpnetsecurity.com/2026/11/23/microsoft-entra-connect-health-vulnerability-tenant-data"
     }
-   ]
+   ],
+   "at": "2026-11-22T03:01:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "uber-202611",
@@ -109,7 +118,10 @@
      "n": "BleepingComputer",
      "u": "https://www.bleepingcomputer.com/news/security/notion-says-fireworks-breach-exposed-customer-ai-chat-transcripts/"
     }
-   ]
+   ],
+   "at": "2026-11-12T05:54:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "sega-202611",
@@ -130,7 +142,10 @@
      "n": "Cybernews",
      "u": "https://cybernews.com/security/sega-confirms-data-breach/"
     }
-   ]
+   ],
+   "at": "2026-11-10T07:09:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "binance-202610",
@@ -334,7 +349,10 @@
      "n": "BleepingComputer",
      "u": "https://www.bleepingcomputer.com/news/security/paypal-discloses-data-breach-exposing-users-personal-information/"
     }
-   ]
+   ],
+   "at": "2026-02-20T22:12:00+09:00",
+   "ak": "pub",
+   "ap": "m"
   },
   {
    "id": "coinbase-202602",
