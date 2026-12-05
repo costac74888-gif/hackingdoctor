@@ -1588,7 +1588,7 @@ function vAbout(){
 }
 function keepv(k){try{return keep[k]||''}catch(e){return ''}}
 /* ---------- 기업·기관 서비스 (#biz) ---------- */
-var BZ_SV=[['alert','거래처 사고 알림'],['report','월간 거래처 리포트'],['evid','근거 자료(감사·내부 보고)'],['fix','우리 사고 정정·소명'],['data','데이터·API 이용']];
+var BZ_SV=[['alert','거래처 사고 알림'],['report','월간 거래처 리포트'],['evid','근거 자료(감사·내부 보고)'],['fix','우리 사고 정정·소명'],['data','웹훅·API·데이터 연동']];
 function vBiz(){
   var mail=keepv('bzmail')||S.sbEmail||'';
   function row(t,d,st){return '<div class="bzr"><div><b>'+t+'</b><div class="muted">'+d+'</div></div><span class="bzs '+(st==='지금'?'on':'')+'">'+st+'</span></div>'}
@@ -1608,13 +1608,13 @@ function vBiz(){
   +'<h2>해 주는 일</h2><div class="card bzl">'
   +row('거래처 확인·내 거래처 목록','회사명으로 사고 이력·처분·출처 링크 확인. 목록은 이 기기에만 저장돼요.','지금')
   +row('앱 안·RSS 알림','등록한 거래처에 새 사고가 올라오면 홈에 표시해요.','지금')
-  +row('이메일 알림','담당자 메일로 새 사고와 해야 할 일을 보내 드려요.','시범')
-  +row('월간 거래처 리포트','등록 거래처의 사고 이력을 매월 요약해요.','시범')
+  +row('이메일 알림','담당자 메일로 새 사고와 해야 할 일을 보내 드려요.','준비 중')
+  +row('월간 거래처 리포트','등록 거래처의 사고 이력을 매월 요약해요.','준비 중')
   +row('근거 자료','개요·타임라인·공식 공지·처분 링크를 감사·내부 보고용으로 정리해요.','신청 시 제공')
-  +row('팀 공유·CSV 일괄 등록·API','여러 담당자가 함께 보고, 거래처를 한 번에 올려요.','협의')
+  +row('팀 공유·CSV 일괄 등록','여러 담당자가 함께 보고, 거래처를 한 번에 올려요.','준비 중')+row('웹훅·API 연동','새 사고를 우리 시스템(메신저·사내 도구)으로 보내 드려요. 필요한 연동을 상담한 뒤 만들어 드려요.','계약 시 개발')
   +'</div>'
   +''+'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><div class="grid" style="margin-bottom:10px"><div><b>개인정보 책임</b><div class="muted">맡긴 고객·직원 정보가 있으면 통지·신고 의무와 손해배상 책임이 우리에게도 생길 수 있어요.</div></div><div><b>연쇄 침해</b><div class="muted">준 계정·API 키가 같이 노출되면 우리 시스템으로 번질 수 있어요.</div></div><div><b>사칭 사기</b><div class="muted">거래처를 사칭한 청구서·계좌 변경 요청이 와요.</div></div><div><b>서비스 중단</b><div class="muted">그 서비스가 멈추면 우리 서비스도 멈춰요.</div></div></div><a class="btn" href="#resp">대응 가이드 열기</a><div class="muted" style="margin-top:8px">맡긴 것을 고르면 24시간·72시간·그 뒤에 할 일과 고객 안내문 틀을 보여 드려요. 법률 자문이나 침해사고 분석은 하지 않아요.</div></div>'
-  +'<h2 style="margin-top:22px">요금은 이렇게 정해요</h2><div class="card"><div class="muted" style="margin-bottom:8px">지금은 시범 단계라 <b>거래처 수와 알림 방식</b>에 맞춰 견적을 드리고 계약해요. 미리 정해진 가격표는 없어요.</div>'+row('무료','거래처 제한 없이(이 기기에 저장) · 앱 안·RSS 알림 · 직접 열람','지금')+row('팀','거래처 ~50곳 · 이메일 알림 · 월간 리포트','견적')+row('비즈니스','거래처 ~300곳 · 웹훅 · 근거 자료 · 팀 공유·CSV 일괄 등록','견적')+row('맞춤','300곳 이상 · API 연동 · 계약 조건 협의','협의')+'<div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 구독 여부와 상관없이 같아요. 사고 내용의 정정·소명 요청은 언제나 무료예요.</div></div>'
+  +'<h2 style="margin-top:22px">요금은 이렇게 정해요</h2><div class="card"><div class="muted" style="margin-bottom:8px">지금은 시범 단계라 <b>거래처 수와 알림 방식</b>에 맞춰 견적을 드리고 계약해요. 미리 정해진 가격표는 없어요. <b>‘준비 중’인 기능은 상담 뒤 순서를 정해 제공해요.</b></div>'+row('무료','거래처 제한 없이(이 기기에 저장) · 앱 안·RSS 알림 · 대응 가이드','지금')+row('스타터','거래처 ~50곳 · 이메일 알림 · 월간 리포트','견적')+row('프로','거래처 ~300곳 · 근거 자료 · 팀 공유·CSV 일괄 등록','견적')+row('엔터프라이즈','300곳 이상 · 웹훅·API 연동 · 전용 계약','협의')+'<div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 구독 여부와 상관없이 같아요. 사고 내용의 정정·소명 요청은 언제나 무료예요.</div></div>'
   +'<h2 style="margin-top:22px">도입 상담 신청</h2>'+form
   +'<div class="muted" style="margin-top:12px">후원이나 다른 문의는 <a href="#support">후원·문의</a>에서 받아요.</div></div></main>';
 }
