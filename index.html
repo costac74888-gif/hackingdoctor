@@ -418,6 +418,7 @@ td.mono{color:var(--mid);font-size:12px}
 .gmh{position:relative;overflow:hidden}.gmh .gmart{display:none}.gmh>h1,.gmh>p,.gmh>.gmst{position:relative;z-index:1}
 @media(min-width:980px){.gmh{padding-right:360px;min-height:290px}.gmh .gmart{display:block;position:absolute;right:20px;bottom:0;width:310px;height:auto;z-index:0}}
 .mimg{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 6px}
+.gmmore>summary{cursor:pointer;font-weight:800;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;list-style:none}.gmmore[open]>summary{margin-bottom:12px}
 /* ===== /MZ 스킨 v1 ===== */
 </style>
 </head>
@@ -961,6 +962,12 @@ function modalHtml(){
   }else if(m.indexOf('stat:')===0){
     var i=incById(m.slice(5));if(i){var ok=i.status==='공식 확인',by=byOf(i);
       inner='<h2>'+esc(nameOf(i))+'</h2><p class="muted">최초 공개 '+firstStr(i)+'</p><p>'+statBtn(i).replace(/data-act="stat"[^>]*/,'disabled')+'</p>'+(ok?'<p><strong>'+esc(by||'공식 기관')+'</strong>이(가) 발표·의결한 내용을 근거로 확인했어요.</p>':'<p>언론 보도 등은 있지만 정부기관의 공식 발표는 아직 확인되지 않았어요. 수집 작업이 공식 자료가 나오는지 시간별로 살펴보고 있어요.</p>')+'<h3 style="margin-top:14px">근거 자료</h3><div style="line-height:2">'+((i.sources||[]).map(function(s){return srcLinks([s])}).join('<br>')||'<span class="muted">링크가 있는 근거가 아직 없어요.</span>')+'</div>';}
+  }else if(m.indexOf('gmjoin:')===0){
+    var gi=incById(m.slice(7));if(gi){gmLoad();var gn=S.gmCnt&&S.gmCnt[gi.id]||0,gp=Math.min(100,Math.round(gn*100/GM_NEED)),gmn=S.gmMine&&S.gmMine[gi.id],gf;
+      if(!canUse())gf=loginCard('참여 의사를 남기려면 로그인이 필요해요.');
+      else if(gmn)gf='<div class="note">참여 의사를 남기셨어요. 연결할 기관이 정해지면 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(gi.id)+'">참여 의사 철회(삭제)</button>';
+      else gf='<form id="gmf" data-inc="'+esc(gi.id)+'" style="display:grid;gap:10px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · 이 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
+      inner='<h2>'+esc(nameOf(gi))+' 집단분쟁 참여</h2><div style="margin:6px 0 12px"><b>'+(S.gmCnt?gn:'…')+'명</b> / '+GM_NEED+'명 <div style="height:10px;background:#E6EDEF;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:10px;width:'+gp+'%;background:var(--teal)"></div></div></div>'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+'</div>':'')+gf+'<div class="muted" style="margin-top:10px;font-size:13px">참여 의사는 신청이나 선임이 아니에요. <a href="#room-'+esc(gi.id)+'" data-act="gmmore" data-id="'+esc(gi.id)+'">제도·절차 자세히 보기</a></div>'}
   }else if(m==='kakaoinfo'){
     inner='<h2>카카오 로그인 준비 중</h2><p>카카오 계정으로 로그인하는 기능은 해킹닥터 전용 도메인과 서버가 준비되면 연결돼요. 지금은 시험 단계라 플랫폼 계정으로 로그인된 경우에만 글쓰기·추천·평가가 열려요.</p>';
   }
@@ -1048,13 +1055,13 @@ function gmPane(id,i){
   if(S.gmErr)form='';
   else if(!canUse())form=loginCard('참여 의사를 남기려면 로그인이 필요해요.');
   else if(mine)form='<div class="note">참여 의사를 남기셨어요. 50명이 모이고 연결할 기관이 정해지면 입력하신 이메일로 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(id)+'">참여 의사 철회(삭제)</button>';
-  else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok1" required><span>'+nm+' 사고의 피해자이고, 위 자가진단상 제외 대상(합의·다른 조정·소송)이 아니라고 생각해요.</span></label><label class="chk"><input type="checkbox" name="ok2" required><span>개인정보 수집·이용에 동의해요. 항목: 로그인 계정 식별자, 이메일 · 목적: 집단분쟁조정 참여 의사 집계와 안내 연락 · 보유: 철회하거나 안내가 끝날 때까지. <b>제3자(변호사·단체)에게는 지금 전달하지 않아요.</b></span></label><button class="btn" type="submit">참여 의사 남기기</button></form>';
+  else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · '+nm+' 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(집단분쟁조정 참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
   var link=i.gmUrl&&safeUrl(i.gmUrl)?'<div style="margin-top:8px"><a href="'+esc(i.gmUrl)+'" target="_blank" rel="noopener noreferrer">진행 중인 집단분쟁조정 공고 ↗</a></div>':'';
-  return medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'+gmWho()
+  return medCard(i)+'<div class="card" style="border:2px solid var(--teal)"><h3 style="margin-top:0">집단분쟁 참여 신청</h3>'+cnt+form+'</div><details class="gmmore" style="margin-top:12px"><summary>더 알아보기 (제도 설명·자가진단·준비물·절차)</summary>'+medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'+gmWho()
    +'<div class="card" style="margin-top:12px"><h3>1. 나도 해당될까? (자가진단)</h3>'+qs+'<div style="padding:12px 0 0;border-top:1px solid #E6EDEF;line-height:1.7">'+res+'</div></div>'
    +'<div class="card" style="margin-top:12px"><h3>2. 준비물 체크리스트</h3><div class="muted" style="margin-bottom:6px">체크 표시는 이 기기에만 저장돼요. 파일은 사이트에 올리지 않고 직접 보관하세요.</div>'+cks+'</div>'
    +'<div class="card" style="margin-top:12px"><h3>3. 절차와 공식 안내</h3><ol style="margin:6px 0 0;padding-left:20px;line-height:1.8"><li>요건 심사(부족하면 보정 요구)</li><li>위원회가 절차 개시를 의결하고 14일 이상 공고</li><li>공고 기간 안에 <b>문서로 참가 신청</b>(기간을 놓치면 참가할 수 없어요)</li><li>조정안 제시, 받은 날부터 15일 안에 수락 여부 통지</li><li>성립하면 재판상 화해와 같은 효력</li></ol><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=48" target="_blank" rel="noopener noreferrer">개인정보 포털 안내 ↗</a><a class="btn sm sec" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">분쟁조정위원회 ↗</a></div><div class="muted" style="margin-top:8px">해킹닥터는 비용을 받지 않아요. 다만 변호사 등 다른 기관의 비용과 대리 여부는 해당 기관에 문의하세요.</div></div>'
-   +'<div class="card" style="margin-top:12px"><h3>4. 참여 의사 남기기</h3><div class="muted" style="line-height:1.7;margin-bottom:6px">참여 의사는 <b>인원 집계와 안내</b>에만 써요. 참여 인원이 50명 이상이 되고 함께할 공익 변호사·소비자단체가 정해지면, 남기신 분께 <b>기관 이름과 전달 항목을 먼저 알리고 동의하신 분만</b> 연락처를 전달해요. 참여 의사가 신청이나 선임을 뜻하지는 않아요.</div>'+cnt+form+'</div>';
+   +'</details>';
 }
 function vRoom(id){
   var i=incById(id);
@@ -1744,9 +1751,9 @@ function gmMine(){
     var n=S.gmCnt&&S.gmCnt[i.id]||0,pct=Math.min(100,Math.round(n*100/GM_NEED)),o=gmOfficial(i),mine=S.gmMine&&S.gmMine[i.id];
     return '<div class="gmm"><div><b>'+esc(nameOf(i))+'</b> <span class="muted">'+esc(i.date||'')+'</span>'+(o?' <span class="gms '+(o.kind==='end'?'end':'run')+'">공식 진행</span>':'')+(mine?' <span class="gms recruit">내 참여 의사 접수됨</span>':'')
       +'<div class="muted" style="font-size:13px;margin-top:2px">참여 의사 '+(S.gmCnt?n:'…')+'명 / '+GM_NEED+'명</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'
-      +'<button class="btn sm" type="button" data-act="goroom" data-v="gm" data-id="'+esc(i.id)+'">'+(mine?'내 신청 보기':'집단분쟁 신청하기')+'</button></div>'}).join('')+'</div>'
+      +'<button class="btn sm" type="button" data-act="gmjoin" data-id="'+esc(i.id)+'">'+(mine?'내 신청 보기':'집단분쟁 신청하기')+'</button></div>'}).join('')+'</div>'
    :'<div class="note"><img class="mimg" src="img/m-think.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()">내 서비스 목록과 맞는 사고가 아직 없어요. 사고가 없다는 뜻은 아니에요. <a href="#check">내 사이트 확인</a>에서 쓰는 사이트를 등록하거나, 아래에서 사고를 직접 골라 주세요.</div>';
-  var pick='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #E6EDEF"><label class="f" style="margin:0">사고를 직접 골라서 신청하기<select id="gmsel" data-keep="gmsel"><option value="">사고를 선택하세요</option>'+sortInc(S.inc).map(function(i){return '<option value="'+esc(i.id)+'">'+esc(nameOf(i))+(i.date?' ('+esc(i.date)+')':'')+'</option>'}).join('')+'</select></label><button class="btn sm sec" type="button" data-act="gmpick" style="margin-top:8px">선택한 사고로 신청하기</button></div>';
+  var pick='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #E6EDEF"><label class="f" style="margin:0">사고를 직접 골라서 신청하기<select id="gmsel" data-keep="gmsel"><option value="">사고를 선택하세요</option>'+sortInc(S.inc).map(function(i){return '<option value="'+esc(i.id)+'">'+esc(nameOf(i))+(i.date?' ('+esc(i.date)+')':'')+'</option>'}).join('')+'</select></label><button class="btn sm sec" type="button" data-act="gmpick" style="margin-top:8px">선택한 사고로 바로 신청</button></div>';
   return head+list+pick;
 }
 function vGm(){
@@ -1789,7 +1796,7 @@ document.addEventListener('click',function(e){
   else if(a==='kakao'){S.modal='kakaoinfo';render()}
   else if(a==='wladd'){var w=wlGet();v=String(v||'').trim();if(v&&w.indexOf(v)<0&&w.length<200){w.unshift(v);LSset(WLK,w)}render()}
   else if(a==='wldel'){LSset(WLK,wlGet().filter(function(x){return x!==v}));render()}
-  else if(a==='gmpick'){var gs=document.getElementById('gmsel');if(gs&&gs.value){S.roomTab='gm';location.hash='room-'+gs.value}}
+  else if(a==='gmpick'){var gs=document.getElementById('gmsel');if(gs&&gs.value){S.msg='';S.modal='gmjoin:'+gs.value;render()}}else if(a==='gmjoin'){S.msg='';S.modal='gmjoin:'+t.getAttribute('data-id');render()}else if(a==='gmmore'){e.preventDefault();S.modal=null;S.roomTab='gm';location.hash='room-'+t.getAttribute('data-id')}
   else if(a==='gmfil'){S.gmFilter=v;render()}
   else if(a==='gmsort'){var gs0=S.gmSort||{k:'date',d:-1};S.gmSort=gs0.k===v?{k:v,d:-gs0.d}:{k:v,d:(v==='name'?1:-1)};render()}
   else if(a==='goroom'){S.roomTab=v;location.hash='room-'+t.getAttribute('data-id')}
