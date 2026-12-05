@@ -699,7 +699,7 @@ function wlBanner(){var w=wlGet(),hit=w.filter(function(n){return corpMatch(n).l
   if(!hit.length)return '';return '<a href="#corp" class="note" style="display:block;margin-bottom:12px;text-decoration:none;font-weight:700">내 거래처 중 '+hit.length+'곳에 등록된 사고가 있어요: '+esc(hit.slice(0,3).join(', '))+(hit.length>3?' 외':'')+' ›</a>'}
 function dualBand(){
   return '<div class="dual" aria-label="이용 유형 선택">'
-  +'<div class="dc p"><span class="k">개인 · 피해자</span><h2>내 정보안전확인<br>피해보상을 함께합니다</h2><ul><li>내가 해당되는지 30초 자가진단</li><li>같은 사고 피해자 모임방</li><li>집단분쟁조정, 어떻게 모이고 신청하나</li></ul><div class="go"><a href="#rooms">내 피해 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
+  +'<div class="dc p"><span class="k">개인 · 피해자</span><h2>내 정보안전확인<br>피해보상을 함께합니다</h2><ul><li>내가 쓰는 사이트 이름으로 사고 이력 확인</li><li>해당되면 지금 할 일·피해자 모임방·집단분쟁 안내</li><li>내 서비스 목록 저장, 새 사고 알림</li></ul><div class="go"><a href="#check">내 사이트 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
   +'<div class="dc b"><span class="k">기업 · 기관</span><h2>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h2><ul><li>회사명으로 사고 이력 바로 확인</li><li>내 거래처 목록 저장, 새 사고 알림</li><li>모든 사실에 출처 링크</li></ul><div class="go"><a href="#corp">거래처 확인하기</a><a class="s" href="#support">기관 문의</a></div></div></div>';
 }
 function roomGuide(id,i){
@@ -740,6 +740,30 @@ function vCorp(){
   +'<div class="grid" style="margin-top:14px"><div class="card"><h3>사고 근거 자료</h3><div class="muted" style="line-height:1.7">내부 보고·감사 대응에 쓸 수 있도록 사고 개요, 타임라인, 공식 공지와 처분 원문 링크를 정리해 드려요. 기관 서비스 문의로 신청하세요.</div></div><div class="card"><h3>월간 거래처 리포트</h3><div class="muted" style="line-height:1.7">등록 거래처의 사고 이력을 매월 메일로 보내 드리는 서비스를 준비하고 있어요. 이메일 알림은 이메일로 받으실 담당자 주소를 문의로 접수받아요.</div></div><div class="card"><h3>알림·연동</h3><div class="muted" style="line-height:1.7">이메일 → 카카오 → 앱 푸시 순으로 도입해요. 팀 공유, 일괄 등록(CSV), API 연동은 개별 계약으로 안내해요.</div></div></div>'
   +'<div class="note" style="margin-top:14px"><b>이용 원칙</b> 사실과 출처만 보여 드려요. 기업을 위험 등급으로 평가하거나 점수를 매기지 않아요. 내용이 사실과 다르면 <a href="#support">정정 요청</a>을 해 주세요. 근거를 확인해 반영하고 이력을 남겨요. 이용 요금은 개별 계약으로 안내해요.</div>'
   +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#support">기관 서비스 문의</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></main>';
+}
+
+/* ---------- 개인: 내 사이트 확인 ---------- */
+function checkCard(i){
+  var id=esc(i.id),has=(i.sources||[]).some(function(x){return x&&safeUrl(x.u)}),mine=S.svc.indexOf(nameOf(i).trim())>=0;
+  return '<div class="cr"><div class="hd"><span><strong style="font-size:17px">'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+statusBadge(i.status)+'</div>'
+  +'<div style="margin-top:8px;line-height:1.75"><span class="muted">유출된 항목</span> '+esc(i.leaked||'확인 중')+'<br><span class="muted">기관 조치·보상</span> '+esc(i.outcome||'확인 중')+'</div>'
+  +(has?srcLinks(i,3):'<div class="muted" style="margin-top:6px">출처 링크 확인 중</div>')
+  +'<div class="note" style="margin-top:10px"><b>내가 해당되는지 보려면</b> 기관에서 받은 유출 통지(메일·문자)가 있는지, 이 서비스에 가입한 적이 있는지 확인하세요. 통지가 없어도 가입 기간이 겹치면 해당될 수 있어요.</div>'
+  +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><button class="btn sm" type="button" data-act="goroom" data-id="'+id+'" data-v="todo">지금 할 일</button><button class="btn sm sec" type="button" data-act="goroom" data-id="'+id+'" data-v="gm">보상·집단분쟁 확인</button><button class="btn sm sec" type="button" data-act="goroom" data-id="'+id+'" data-v="bbs">같은 피해자 모임</button>'+(mine?'<span class="badge">내 서비스에 등록됨</span>':'<button class="btn sm sec" type="button" data-act="svcadd" data-v="'+esc(nameOf(i).trim())+'">+ 내 서비스에 추가</button>')+'</div></div>';
+}
+function checkRes(){var el=document.getElementById('mres');if(!el)return;var q=S.mq||'';
+  if(!q.trim()){el.innerHTML='<div class="muted" style="margin-top:10px">내가 쓰는 사이트·앱 이름을 입력해 보세요. 예) 쿠팡, 롯데카드, SK텔레콤</div>';return}
+  var m=corpMatch(q).slice(0,8),add='<button type="button" class="btn sm sec" data-act="svcadd" data-v="'+esc(q.trim())+'">+ ‘'+esc(q.trim())+'’ 내 서비스에 추가</button>';
+  el.innerHTML=m.length?m.map(checkCard).join(''):'<div class="cr">‘'+esc(q)+'’(으)로 등록된 사고는 아직 없어요. <b>사고가 없다는 뜻은 아니에요.</b> 해킹닥터가 확인한 범위 안에 없다는 뜻이에요.<ul style="line-height:1.8;margin:8px 0 0;padding-left:18px"><li>내 이메일이 유출됐는지는 <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">털린 내 정보 찾기 ↗</a>에서 확인하세요.</li><li>피해가 의심되면 <a href="#report">해킹 피해 접수</a>를 이용하세요.</li></ul><div style="margin-top:8px">'+add+'</div></div>';
+}
+function vCheck(){
+  var mine=S.svc.length?S.svc.map(function(n,k){return watchRow(n,'data-act="svcdel" data-k="'+k+'"','')}).join(''):'<div class="muted">아직 등록한 서비스가 없어요. 검색한 뒤 "내 서비스에 추가"를 눌러 보세요.</div>';
+  return '<section class="corphero" style="background:linear-gradient(135deg,#0F766E,#0B5F58 60%,#0A4D6E)"><div class="wrap"><div class="muted" style="font-weight:800;color:#D3EEE9">개인 · 피해자용</div><h1>내가 쓰는 사이트,<br>해킹 사고 있었나요?</h1><div class="muted" style="max-width:640px;line-height:1.7;color:#D3EEE9">이름만 입력하면 사고 이력과 출처 링크를 보여 드려요. 해당되면 지금 할 일, 보상과 집단분쟁조정, 같은 피해자 모임으로 바로 이어져요.</div>'
+  +'<form class="cform" id="chkf" role="search"><label for="mq" style="position:absolute;left:-9999px">사이트 이름 검색</label><input id="mq" type="search" placeholder="내가 쓰는 사이트·앱 이름을 입력하세요" value="'+esc(S.mq||'')+'" autocomplete="off"></form></div></section>'
+  +'<main style="padding-top:18px"><div class="wrap" style="max-width:900px">'+loadNote()+'<div id="mres"></div>'
+  +'<div class="card" style="margin-top:18px"><h3>내가 쓰는 서비스 <span class="badge">'+S.svc.length+'</span></h3><div class="muted" style="margin-bottom:6px">목록은 이 기기에만 저장돼요(서버로 보내지 않아요). 새 사고가 등록되면 홈과 알림에 표시해요. <a href="#me">나의정보</a>에서도 관리할 수 있어요.</div>'+mine+'</div>'
+  +'<div class="grid" style="margin-top:14px"><div class="card"><h3>1. 확인</h3><div class="muted" style="line-height:1.7">사이트 이름을 검색해 사고 여부와 유출 항목, 출처 링크를 확인해요.</div></div><div class="card"><h3>2. 해야 할 일</h3><div class="muted" style="line-height:1.7">비밀번호 변경, 증거 보관, 공식 창구 신고를 순서대로 안내해요.</div></div><div class="card"><h3>3. 보상</h3><div class="muted" style="line-height:1.7">개별·집단분쟁조정 길잡이와 같은 사고 피해자 모임으로 이어져요.</div></div></div>'
+  +'<div class="note" style="margin-top:14px">사실과 출처만 보여 드려요. 내용이 다르면 <a href="#support">정정 요청</a>을 해 주세요. 법률 상담이 아니에요.</div></div></main>';
 }
 
 function vHome(){
@@ -829,7 +853,7 @@ function drawerHtml(){
   return '<div class="drawerbg" data-act="mclose"><aside class="drawer" role="dialog" aria-modal="true" aria-label="메뉴"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:18px">메뉴</strong><button class="ib" data-act="mclose" aria-label="메뉴 닫기" style="width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>'
    +acct
    +'<button class="mi" data-act="bell"><span>알림</span>'+(n?'<span class="nbadge">'+(n>9?'9+':n)+'</span>':'<span class="muted" style="font-size:13px">새 사고 없음</span>')+'</button>'
-   +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#corp','기업·기관 거래처 확인','corp')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
+   +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#check','내 사이트 확인','check')+mi('#corp','기업·기관 거래처 확인','corp')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
    +(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'':'<h4>앱</h4><button class="mi" data-act="install"><span>앱으로 설치하기</span><span class="muted">›</span></button>')+'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
    +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
    +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'+mi('#delete','계정·데이터 삭제 안내','delete')
@@ -1545,10 +1569,10 @@ function render(scrollTop){
   snap();nav();
   var r=S.route,h;
   try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
-  if(r==='home')searchRes();if(r==='corp')corpRes();if(r==='me'&&!S.fileLoaded)filesLoad();
+  if(r==='home')searchRes();if(r==='corp')corpRes();if(r==='check')checkRes();if(r==='me'&&!S.fileLoaded)filesLoad();
   if(scrollTop)window.scrollTo(0,0);
 }
 function searchRes(){var el=$('#sres');if(!el)return;var q=S.q.trim().toLowerCase();if(!q){el.innerHTML='';return}
@@ -1587,6 +1611,7 @@ document.addEventListener('click',function(e){
   else if(a==='kakao'){S.modal='kakaoinfo';render()}
   else if(a==='wladd'){var w=wlGet();v=String(v||'').trim();if(v&&w.indexOf(v)<0&&w.length<200){w.unshift(v);LSset(WLK,w)}render()}
   else if(a==='wldel'){LSset(WLK,wlGet().filter(function(x){return x!==v}));render()}
+  else if(a==='goroom'){S.roomTab=v;location.hash='room-'+t.getAttribute('data-id')}
   else if(a==='wlshow'){S.cq=v;render()}
   else if(a==='rtab'){S.roomTab=v;S.msg='';render()}
   else if(a==='otab'){S.opsTab=v;render()}
@@ -1625,7 +1650,8 @@ document.addEventListener('change',function(e){var hs=e.target&&e.target.getAttr
   if(a==='frange'){S.f.range=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsize'){S.f.size=t.value;LSset('hd08-f',S.f);render()}else if(a==='fstatus'){S.f.status=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsort'){S.f.sort=t.value;LSset('hd08-f',S.f);render()}
   else if(a==='rstat'&&S.db){S.db.doc('triage/'+t.getAttribute('data-id')).set({status:t.value}).catch(function(){})}
 });
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='cq'){S.cq=e.target.value;corpRes()}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='mq'){S.mq=e.target.value;checkRes()}
+  if(e.target&&e.target.id==='cq'){S.cq=e.target.value;corpRes()}
   if(e.target&&e.target.id==='q'){S.q=e.target.value;searchRes()}
   if(e.target&&e.target.id==='dq'){S.f.q=e.target.value;LSset('hd08-f',S.f);keepRender(e.target)}
   if(e.target&&e.target.id==='rq'){S.resQ=e.target.value;keepRender(e.target)}});
@@ -1650,7 +1676,7 @@ function morphInto(root,html){var t=document.createElement('div');t.innerHTML=ht
 function keepRender(old){S._morph=true;render()}
 document.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
-  if(f.id==='sf'||f.id==='cf'){e.preventDefault();return}
+  if(f.id==='sf'||f.id==='cf'||f.id==='chkf'){e.preventDefault();return}
   if(f.id==='nf'){if(!S.db||!S.canEdit){S.msg='관리자 권한이 필요해요.';render();return}var dn=new FormData(f),au=String(dn.get('url')||'').trim(),at=String(dn.get('at')||'');S.db.collection('notices').add({incident:String(dn.get('incident')),title:String(dn.get('title')||'').trim().slice(0,120),body:String(dn.get('body')||'').trim().slice(0,3000),url:/^https:\/\//.test(au)?au.slice(0,300):'',src:String(dn.get('src')||'').trim().slice(0,80),at:at?(Date.parse(at+(at.length===16?':00':'')+'+09:00')||Date.now()):Date.now(),by:'관리자'}).then(function(){['n-title','n-body','n-url','n-src','n-at'].forEach(function(k){keep[k]=''});S.msg='등록했어요.';render()}).catch(function(){S.msg='등록하지 못했어요.';render()});return}
   if(f.id==='mef'){var dm=new FormData(f);LSset(MEKEY,{nick:String(dm.get('nick')||'').trim().slice(0,30),email:String(dm.get('email')||'').trim().slice(0,120)});S.msg='저장했어요.';render();return}
   if(f.id==='pwf'){pwCheck(f);return}
