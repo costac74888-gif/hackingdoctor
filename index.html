@@ -857,7 +857,7 @@ function incListAll(corp){
   var rows=sortInc(S.inc).map(function(i){var n=nameOf(i),k=list.findIndex(function(x){return low(x)===low(n)}),on=k>=0;
     var btn=on?(corp?'<button class="btn sm ilon" type="button" data-act="wldel" data-v="'+esc(list[k])+'" title="누르면 등록이 취소돼요">✓ 등록됨</button>':'<button class="btn sm ilon" type="button" data-act="svcdel" data-k="'+k+'" title="누르면 등록이 취소돼요">✓ 등록됨</button>'):'<button class="btn sm sec" type="button" data-act="'+(corp?'wladd':'svcadd')+'" data-v="'+esc(n)+'">+ 추가</button>';
     return '<div class="ilr"><a href="#room-'+esc(i.id)+'" class="ild">'+esc((i.date||'').slice(5,10))+'</a><a href="#room-'+esc(i.id)+'" class="iln"><b>'+esc(n)+'</b><span class="muted"> '+esc(catOf(i))+'</span></a>'+btn+'</div>'}).join('');
-  return '<div class="card" style="margin-top:14px"><h3>사고가 난 '+(corp?'거래처':'사이트')+' 한눈에 <span class="badge">'+S.inc.length+'</span></h3><div class="muted" style="margin-bottom:8px">'+(corp?'거래처인 곳은 [+ 추가]를 눌러 두세요. 등록하면 초록색 "등록됨"으로 바뀌고, 새 사고가 나면 홈에 알려 드려요. 다시 누르면 취소돼요.':'내가 쓰는 곳은 [+ 추가]를 눌러 두세요. 등록하면 초록색 "등록됨"으로 바뀌고, 새 사고가 나면 홈·알림에 알려 드려요. 다시 누르면 취소돼요.')+'</div><div class="ilist">'+rows+'</div></div>';
+  return '<div class="card" style="margin-top:14px"><h3>사고가 난 사이트 한눈에 <span class="badge">'+S.inc.length+'</span></h3><div class="muted" style="margin-bottom:8px">'+(corp?'내 거래처인 곳은 [+ 추가]를 눌러 두세요. 등록하면 초록색 "등록됨"으로 바뀌고, 새 사고가 나면 홈에 알려 드려요. 다시 누르면 취소돼요.':'내가 쓰는 곳은 [+ 추가]를 눌러 두세요. 등록하면 초록색 "등록됨"으로 바뀌고, 새 사고가 나면 홈·알림에 알려 드려요. 다시 누르면 취소돼요.')+'</div><div class="ilist">'+rows+'</div></div>';
 }
 function vCheck(){
   var mine=S.svc.length?S.svc.map(function(n,k){return watchRow(n,'data-act="svcdel" data-k="'+k+'"','')}).join(''):'<div class="muted">아직 등록한 서비스가 없어요. 검색한 뒤 "내 서비스에 추가"를 눌러 보세요.</div>';
