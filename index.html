@@ -1003,7 +1003,7 @@ function corpCard(i){
   return '<div class="cr"><div class="hd"><span><strong style="font-size:17px">'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+statusBadge(i.status)+'</div>'
   +'<div style="margin-top:6px;line-height:1.7"><span class="muted">유출 항목</span> '+esc(i.leaked||'확인 중')+'<br><span class="muted">처분·보상</span> '+esc(i.outcome||'확인 중')+'</div>'
   +(has?srcLinks(i,3):'<div class="muted" style="margin-top:6px">출처 링크 확인 중</div>')
-  +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="#room-'+esc(i.id)+'">사고 상세</a></div></div>';
+  +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="#room-'+esc(i.id)+'">사고 상세</a><a class="btn sm" href="#resp">우리 정보가 있었다면?</a></div></div>';
 }
 function corpRes(){var el=document.getElementById('cres');if(!el)return;var q=S.cq||'';
   if(!q.trim()){el.innerHTML='<div class="muted" style="margin-top:10px">회사·기관 이름을 입력해 보세요. 예) 쿠팡, 롯데카드, SK텔레콤</div>';return}
@@ -1613,10 +1613,40 @@ function vBiz(){
   +row('근거 자료','개요·타임라인·공식 공지·처분 링크를 감사·내부 보고용으로 정리해요.','신청 시 제공')
   +row('팀 공유·CSV 일괄 등록·API','여러 담당자가 함께 보고, 거래처를 한 번에 올려요.','협의')
   +'</div>'
-  +'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><ol class="stp"><li><b>우리 정보가 거기 있었는지 확인해요.</b> 위탁·연동·계정 공유 목록에서 그 거래처를 찾아 어떤 정보가 넘어갔는지 봐요.</li><li><b>우리 고객·직원 정보가 포함됐으면 통지·신고 의무를 따져 봐요.</b> 기한이 정해진 경우가 있으니 개인정보 담당자·법무에 바로 알려요.</li><li><b>연동 계정·API 키·비밀번호를 바꾸고</b>, 거래처를 사칭한 메일·문자에 주의하라고 내부에 알려요.</li><li><b>거래 재검토 근거를 남겨요.</b> 사고 개요와 출처 링크를 근거 자료로 저장해 두면 감사·내부 보고가 쉬워요.</li></ol><div class="muted" style="margin-top:8px">해킹닥터는 법률 자문이나 침해사고 분석을 하지 않아요. 판단이 필요하면 전문가와 함께 확인하세요.</div></div>'
+  +''+'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><div class="grid" style="margin-bottom:10px"><div><b>개인정보 책임</b><div class="muted">맡긴 고객·직원 정보가 있으면 통지·신고 의무와 손해배상 책임이 우리에게도 생길 수 있어요.</div></div><div><b>연쇄 침해</b><div class="muted">준 계정·API 키가 같이 노출되면 우리 시스템으로 번질 수 있어요.</div></div><div><b>사칭 사기</b><div class="muted">거래처를 사칭한 청구서·계좌 변경 요청이 와요.</div></div><div><b>서비스 중단</b><div class="muted">그 서비스가 멈추면 우리 서비스도 멈춰요.</div></div></div><a class="btn" href="#resp">대응 가이드 열기</a><div class="muted" style="margin-top:8px">맡긴 것을 고르면 24시간·72시간·그 뒤에 할 일과 고객 안내문 틀을 보여 드려요. 법률 자문이나 침해사고 분석은 하지 않아요.</div></div>'
   +'<h2 style="margin-top:22px">요금은 이렇게 정해요</h2><div class="card"><div class="muted" style="margin-bottom:8px">지금은 시범 단계라 <b>거래처 수와 알림 방식</b>에 맞춰 견적을 드리고 계약해요. 미리 정해진 가격표는 없어요.</div>'+row('무료','거래처 제한 없이(이 기기에 저장) · 앱 안·RSS 알림 · 직접 열람','지금')+row('팀','거래처 ~50곳 · 이메일 알림 · 월간 리포트','견적')+row('비즈니스','거래처 ~300곳 · 웹훅 · 근거 자료 · 팀 공유·CSV 일괄 등록','견적')+row('맞춤','300곳 이상 · API 연동 · 계약 조건 협의','협의')+'<div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 구독 여부와 상관없이 같아요. 사고 내용의 정정·소명 요청은 언제나 무료예요.</div></div>'
   +'<h2 style="margin-top:22px">도입 상담 신청</h2>'+form
   +'<div class="muted" style="margin-top:12px">후원이나 다른 문의는 <a href="#support">후원·문의</a>에서 받아요.</div></div></main>';
+}
+/* ---------- 거래처 사고 대응 가이드 (#resp) ---------- */
+var RQ=[['pii','고객·직원 개인정보를 맡겼어요'],['acc','우리 시스템 계정·API 키·VPN을 줬어요'],['pay','결제·계좌 정보를 주고받아요'],['svc','그 서비스가 멈추면 우리도 멈춰요']];
+var RI=[
+['now','all','알게 된 시각을 적어 두고 개인정보 담당자·보안·법무·대표에게 알려요. 통지 기한은 알게 된 때부터 계산돼요.'],
+['now','all','거래처에 물어요: 우리 정보가 포함됐는지, 어떤 항목·몇 명인지, 언제 알았는지, 지금 막혔는지.'],
+['now','acc','그 거래처에 준 계정·API 키·토큰·VPN 정보를 바로 바꾸고 최근 접속 기록을 확인해요. 필요하면 연동을 잠시 끊어요.'],
+['now','pay','결제·청구 담당자에게 알려요: 거래처 이름으로 온 청구서·계좌 변경 요청은 <b>전화로 다시 확인</b>하기.'],
+['now','svc','서비스가 멈출 때를 대비해 대체 수단과 고객 안내 문구를 준비해요.'],
+['h72','pii','개인정보가 유출됐거나 그럴 가능성이 있으면 알게 된 때부터 <b>72시간 이내</b>에 정보주체에게 알려야 하는지 확인해요.'],
+['h72','pii','1천 명 이상, 민감정보·고유식별정보, 외부의 불법 접근 중 하나에 해당하면 <b>72시간 이내 유출 신고</b> 대상일 수 있어요. 고객별 조사가 끝나기 전이라도 신고하고, 통지 의무는 따로 남아요.'],
+['h72','pii','고객 안내문을 보내요(아래 틀 사용). 비밀번호 변경과 사칭 주의를 함께 알려요.'],
+['later','all','거래처의 원인 분석·재발 방지 자료를 받아 보관해요.'],
+['later','all','사고 개요와 출처 링크를 저장해 두어요(감사·내부 보고 근거).'],
+['later','pii','수탁사 목록(재수탁 포함)을 정리하고 교육·감독 증빙을 갖춰요.'],
+['later','all','거래 지속 여부를 계약 조건과 함께 판단해요.']];
+function rGet(){try{return JSON.parse(localStorage.getItem('hd-resp')||'{}')||{}}catch(e){return {}}}
+function rSet(o){try{localStorage.setItem('hd-resp',JSON.stringify(o))}catch(e){}}
+function vResp(){
+  var st=rGet(),q=st.q||{},ck=st.ck||{},any=RQ.some(function(x){return q[x[0]]});
+  function fmt(t){var d=new Date(t),z=function(n){return n<10?'0'+n:n};return d.getFullYear()+'-'+z(d.getMonth()+1)+'-'+z(d.getDate())+' '+z(d.getHours())+':'+z(d.getMinutes())}
+  var clock=st.t?'<div class="card" style="margin-bottom:14px"><b>알게 된 시각 '+fmt(st.t)+'</b><div class="muted" style="margin-top:4px">72시간 뒤는 '+fmt(st.t+72*3600000)+'예요. 참고용이며 실제 기한은 담당자·법무와 확인하세요. <button type="button" class="btn sm sec" data-act="rreset">처음부터 다시</button></div></div>':'<div class="card" style="margin-bottom:14px"><button type="button" class="btn" data-act="rnow">지금 알게 됐어요 (시각 기록)</button><div class="muted" style="margin-top:6px">기록은 이 기기에만 저장돼요.</div></div>';
+  var chips='<div class="card" style="margin-bottom:14px"><h3>그 거래처에 무엇을 맡겼나요?</h3><div class="muted">해당하는 것을 모두 눌러 보세요. 해야 할 일이 맞춰져요.</div><div class="bzchips">'+RQ.map(function(x){return '<label class="bzc"><input type="checkbox" data-act="rq" data-k="'+x[0]+'"'+(q[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'+(any?'':'<div class="muted" style="margin-top:8px">모르겠다면 먼저 거래처와 계약서·연동 목록에서 어떤 정보가 넘어갔는지 확인하세요. 아래는 공통으로 할 일이에요.</div>')+'</div>';
+  function sec(k,t){var it=RI.filter(function(x){return x[0]===k&&(x[1]==='all'||q[x[1]])});if(!it.length)return '';return '<h2 style="margin-top:18px">'+t+'</h2><div class="card" style="padding:4px 16px">'+it.map(function(x){var id=k+RI.indexOf(x);return '<label class="chk"><input type="checkbox" data-act="rck" data-k="'+id+'"'+(ck[id]?' checked':'')+'><span>'+x[2]+'</span></label>'}).join('')+'</div>'}
+  var tpl='[회사명] 고객님께 안내드립니다.\n\n저희와 거래하는 [거래처명]에서 보안 사고가 발생했고, 이 과정에서 고객님의 [정보 항목]이 [유출·노출] 되었거나 그럴 가능성이 있음을 [날짜 시각]에 알게 되었습니다.\n\n고객님께서는 아래를 권해 드립니다.\n- 같은 비밀번호를 쓰는 서비스의 비밀번호를 바꿔 주세요.\n- [거래처명] 또는 당사를 사칭한 문자·메일·전화의 링크와 첨부 파일을 열지 마세요.\n\n저희는 [조치 내용]을 하고 있습니다.\n피해 신고·문의: [부서명] [전화] [이메일]';
+  return '<main><div class="wrap" style="max-width:900px">'+pgHead('거래처 사고 대응','우리 정보가 있었는지부터 확인하고, 해야 할 일을 순서대로 보여 드려요.','lg-check')
+  +clock+chips+sec('now','지금 ~ 24시간')+sec('h72','72시간 안에')+sec('later','그 뒤에')
+  +'<h2 style="margin-top:18px">고객 안내문 틀</h2><div class="card"><textarea id="rtx" readonly style="width:100%;min-height:210px;border:1px solid #9FB3BB;border-radius:10px;padding:10px;font:inherit;line-height:1.6">'+esc(tpl)+'</textarea><div style="margin-top:8px"><button type="button" class="btn sm" data-act="rcopy">내용 복사</button> <span class="muted mailmsg" role="status" aria-live="polite"></span></div><div class="muted" style="margin-top:6px">대괄호를 채워 쓰세요. 법적으로 필요한 항목은 개인정보 담당자·법무와 확인하세요.</div></div>'
+  +'<div class="card" style="margin-top:14px"><h3>신고·상담</h3><div class="muted">유출 신고는 <a href="https://privacy.go.kr" target="_blank" rel="noopener noreferrer">개인정보 포털 ↗</a>에서, 상담은 KISA <a href="tel:118" style="font-weight:900">118</a>로 해요.</div></div>'
+  +'<div class="note" style="margin-top:14px">해킹닥터는 법률 자문과 침해사고 분석을 하지 않아요. 통지·신고 의무 여부와 기한은 개인정보 담당자·법무와 확인하세요. 이 안내는 공개된 법령 안내를 바탕으로 한 참고용이에요.</div></div></main>';
 }
 function vSupport(){
   function btn(h,t){return mailFromHref(h,t)}
@@ -1718,6 +1748,13 @@ document.addEventListener('submit',function(e){
   else if(f.id==='rf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
     var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
     sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?sbErr(r.error,'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'):'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
+},true);
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="rnow"],[data-act="rq"],[data-act="rck"],[data-act="rreset"],[data-act="rcopy"]');if(!t)return;var a=t.getAttribute('data-act'),st=rGet();
+  if(a==='rnow'){st.t=Date.now();rSet(st);render()}
+  else if(a==='rreset'){rSet({});render()}
+  else if(a==='rq'){st.q=st.q||{};if(t.checked)st.q[t.getAttribute('data-k')]=1;else delete st.q[t.getAttribute('data-k')];rSet(st);render()}
+  else if(a==='rck'){st.ck=st.ck||{};if(t.checked)st.ck[t.getAttribute('data-k')]=1;else delete st.ck[t.getAttribute('data-k')];rSet(st);render()}
+  else if(a==='rcopy'){var ta=document.getElementById('rtx'),mm=t.parentNode.querySelector('.mailmsg'),ok=function(){if(mm)mm.textContent='복사했어요.'};try{navigator.clipboard.writeText(ta.value).then(ok,function(){ta.select();document.execCommand('copy');ok()})}catch(x){ta.select();try{document.execCommand('copy')}catch(y){}ok()}}
 },true);
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="gmq"],[data-act="gmck"],[data-act="gmdel"]');if(!t)return;var a=t.getAttribute('data-act'),id=t.getAttribute('data-id');
   if(a==='gmq'){gmSet(id,t.getAttribute('data-k'),t.getAttribute('data-v'));render()}
@@ -1905,8 +1942,8 @@ function globBody(){
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='biz'?'기업·기관 서비스 | 해킹닥터':r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':r==='about'?'회사소개 | 해킹닥터':r==='gm'?'집단분쟁조정 안내·신청 현황 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='about')h=vAbout();else if(r==='biz')h=vBiz();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='gm')h=vGm();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='resp'?'거래처 사고 대응 가이드 | 해킹닥터':r==='biz'?'기업·기관 서비스 | 해킹닥터':r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':r==='about'?'회사소개 | 해킹닥터':r==='gm'?'집단분쟁조정 안내·신청 현황 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='about')h=vAbout();else if(r==='biz')h=vBiz();else if(r==='resp')h=vResp();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='gm')h=vGm();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='corp')corpRes();if(r==='check')checkRes();if(r==='me'&&!S.fileLoaded)filesLoad();
