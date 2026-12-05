@@ -21,7 +21,7 @@ header.top{background:#fff;border-bottom:1px solid var(--line);position:sticky;t
 .logo{display:flex;align-items:center;gap:8px;font-size:20px;font-weight:900;color:var(--ink)}
 .logo:hover{text-decoration:none}
 nav{display:flex;flex-wrap:wrap;gap:4px 8px;flex:1}
-nav a{padding:10px 12px;border-radius:8px;font-weight:500;color:var(--ink);min-height:44px;display:flex;align-items:center}
+nav a{white-space:nowrap;padding:10px 10px;border-radius:8px;font-weight:500;color:var(--ink);min-height:44px;display:flex;align-items:center}
 nav a.on{background:#EEF6F5;color:var(--teal2);font-weight:700}
 main{padding:28px 0 56px;min-height:60vh}
 h1{margin:0 0 8px;font-size:32px;letter-spacing:-.8px;line-height:1.25;font-weight:900}
@@ -328,7 +328,39 @@ td.mono{color:var(--mid);font-size:12px}
 .xl td small{font-size:11px}
 @media(max-width:760px){.xl table.dt{min-width:1110px}}
 
-.tl-a{color:inherit;text-decoration:none}.tl-a:hover,.tl-a:focus{text-decoration:underline;color:#0B5F58}</style>
+.tl-a{color:inherit;text-decoration:none}.tl-a:hover,.tl-a:focus{text-decoration:underline;color:#0B5F58}
+.dual{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:6px 0 4px}
+.dc{border-radius:24px;padding:24px 22px;color:#fff;display:flex;flex-direction:column;gap:10px;min-height:250px;position:relative;overflow:hidden}
+.dc.p{background:linear-gradient(135deg,#0F766E 0%,#0B5F58 60%,#0A4D6E 100%)}
+.dc.b{background:linear-gradient(135deg,#12263F 0%,#1B3A5F 70%,#24507F 100%)}
+.dc .k{font-size:12px;font-weight:800;letter-spacing:.04em;background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;align-self:flex-start}
+.dc h2{margin:0;font-size:26px;line-height:1.3;color:#fff}
+.dc ul{margin:0;padding-left:18px;line-height:1.8;font-size:15px;opacity:.96}
+.dc .go{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap}
+.dc .go a{background:#fff;color:#0B1F2A;font-weight:800;border-radius:14px;padding:12px 18px;text-decoration:none}
+.dc .go a.s{background:rgba(255,255,255,.16);color:#fff}
+.rguide{background:linear-gradient(135deg,#ECFDF5,#E0F2FE);border:1px solid #BFE3DC;border-radius:20px;padding:16px 18px;margin-top:14px}
+.rguide h3{margin:0 0 10px;font-size:17px}
+.rg3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.rg3 button{border:0;background:#fff;border-radius:14px;padding:12px 12px;text-align:left;cursor:pointer;font:inherit;color:var(--ink);box-shadow:0 1px 0 #D5E7E3}
+.rg3 b{display:block;font-size:13px;color:var(--teal2);margin-bottom:2px}
+.rg3 span{font-size:14px;font-weight:700;line-height:1.4}
+.gmflow{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:10px 0}
+.gmflow div{background:#F0F7F6;border-radius:14px;padding:12px}
+.gmflow b{display:block;color:var(--teal2);font-size:13px}
+.gmflow.red div{background:#FDF2F1}
+.corphero{background:linear-gradient(135deg,#12263F,#24507F);color:#fff;padding:34px 0 26px}
+.corphero h1{color:#fff;font-size:36px;margin:6px 0}
+.corphero .muted{color:#C9D8EA}
+.cform{display:flex;gap:8px;max-width:640px;margin-top:14px}
+.cform input{flex:1;font-size:17px;padding:14px 16px;border-radius:14px;border:0}
+.cr{border:1px solid var(--line);border-radius:16px;padding:14px 16px;margin-top:10px;background:#fff}
+.cr .hd{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center}
+.wl{display:flex;justify-content:space-between;gap:8px;align-items:center;border-top:1px solid #E6EDEF;padding:10px 0;flex-wrap:wrap}
+@media(min-width:701px) and (max-width:1180px){nav a{padding:10px 7px;font-size:14px}}
+@media(min-width:701px) and (max-width:980px){nav a{padding:10px 4px;font-size:12.5px}}
+@media(max-width:700px){.dual{grid-template-columns:1fr}.rg3,.gmflow{grid-template-columns:1fr}.corphero h1{font-size:28px}.dc{min-height:0}}
+</style>
 </head>
 <body><svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs><linearGradient id="hmg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14B8A6"/><stop offset=".55" stop-color="#0D6E63"/><stop offset="1" stop-color="#0F2A44"/></linearGradient><linearGradient id="hmo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0D6E63"/><stop offset="1" stop-color="#0F2A44"/></linearGradient><symbol id="hdmark" viewBox="100 54 312 406"><path d="M256 62L404 116V250C404 342 342 412 256 452C170 412 108 342 108 250V116Z" fill="url(#hmo)"/><path d="M256 82L386 130V248C386 330 332 392 256 428C180 392 126 330 126 248V130Z" fill="#fff"/><path d="M256 96L372 138V246C372 322 324 380 256 414C188 380 140 322 140 246V138Z" fill="url(#hmg)"/><path d="M256 118v70M221 153h70" stroke="#fff" stroke-width="22" stroke-linecap="round"/><path d="M187.456 353.568C203.36 353.568 216.688 344.832 216.688 329.6C216.688 318.624 209.51999999999998 311.68 200.224 309.104V308.544C208.95999999999998 305.072 214.0 298.576 214.0 289.616C214.0 275.392 203.136 267.552 187.12 267.552C177.376 267.552 169.424 271.472 162.256 277.632L170.768 287.824C175.584 283.23199999999997 180.4 280.544 186.33599999999998 280.544C193.392 280.544 197.424 284.352 197.424 290.848C197.424 298.352 192.49599999999998 303.504 177.376 303.504V315.376C195.296 315.376 200.112 320.416 200.112 328.592C200.112 335.984 194.4 340.128 186.0 340.128C178.384 340.128 172.448 336.432 167.51999999999998 331.616L159.792 342.032C165.61599999999999 348.64 174.464 353.568 187.456 353.568Z M258.352 353.568C272.464 353.568 284.336 342.816 284.336 325.792C284.336 308.096 274.368 299.808 260.47999999999996 299.808C255.21599999999998 299.808 248.15999999999997 302.944 243.56799999999998 308.544C244.35199999999998 287.936 252.07999999999998 280.76800000000003 261.712 280.76800000000003C266.416 280.76800000000003 271.45599999999996 283.568 274.368 286.81600000000003L283.104 276.96C278.176 271.808 270.784 267.552 260.592 267.552C243.90399999999997 267.552 228.55999999999997 280.76800000000003 228.55999999999997 311.68C228.55999999999997 340.8 242.67199999999997 353.568 258.352 353.568ZM243.90399999999997 320.192C248.04799999999997 313.92 253.08799999999997 311.456 257.45599999999996 311.456C264.62399999999997 311.456 269.328 315.936 269.328 325.792C269.328 335.872 264.288 341.136 258.01599999999996 341.136C251.07199999999997 341.136 245.47199999999998 335.312 243.90399999999997 320.192Z M320.06399999999996 353.568C335.18399999999997 353.568 348.96 342.928 348.96 324.448C348.96 306.416 337.424 298.24 323.424 298.24C319.616 298.24 316.70399999999995 298.912 313.45599999999996 300.48L315.02399999999994 282.896H345.152V269.008H300.79999999999995L298.55999999999995 309.328L306.06399999999996 314.144C310.99199999999996 311.008 313.67999999999995 309.888 318.496 309.888C326.784 309.888 332.496 315.264 332.496 324.896C332.496 334.64 326.448 340.128 317.82399999999996 340.128C310.20799999999997 340.128 304.272 336.32 299.568 331.728L291.95199999999994 342.256C298.224 348.416 306.84799999999996 353.568 320.06399999999996 353.568Z" fill="#fff"/></symbol></defs></svg>
 <header class="top"><div class="wrap"><div class="bar">
@@ -639,7 +671,7 @@ function route(){var h=(location.hash||'#home').slice(1);S.route=h||'home';if(S.
 function tabbar(){var r=S.route,ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h-5v-6H9v6H4a1 1 0 01-1-1z"/>',data:'<path d="M12 3l8 3v6c0 4.5-3.2 8-8 9-4.8-1-8-4.5-8-9V6z"/><path d="M12 8v4M12 15v.5"/>',today:'<rect x="4" y="5" width="16" height="15" rx="2"/><path d="M8 3v4M16 3v4M8 13l3 3 5-6"/>',hub:'<circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/>',report:'<path d="M12 4v10M12 18v.5"/><circle cx="12" cy="12" r="9"/>',rooms:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><path d="M16 5a3 3 0 010 6M18 14c2 .6 3 2.4 3 5"/>',me:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.6-7 8-7s8 3 8 7"/>'},items=[['home','홈'],['data','사고'],['rooms','모임'],['report','접수'],['me','내정보']];
  var el=$('#tabbar');if(!el)return;el.innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ic[x[0]]+'</svg>'+x[1]+'</a>'}).join('')}
 function nav(){tabbar();
-  var r=S.route,items=[['data','해킹사고 리스트'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['report','접수센터'],['me','나의정보'],['login',S.uid?(S.static&&S.sbNick?esc(S.sbNick.length>5?S.sbNick.slice(0,5)+'…':S.sbNick)+' 님':'내 계정'):'로그인']];
+  var r=S.route,items=[['data','해킹사고 리스트'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['corp','기업·기관'],['report','접수센터'],['me','나의정보'],['login',S.uid?(S.static&&S.sbNick?esc(S.sbNick.length>5?S.sbNick.slice(0,5)+'…':S.sbNick)+' 님':'내 계정'):'로그인']];
   if(S.static?S.sbAdmin===true:S.canEdit)items.push(['ops','관리자']);
   $('#nav').innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
 }
@@ -661,6 +693,55 @@ function statCard(){
     bar=lat?'<div class="alertbar tkbar" aria-label="최근 새 사고">'+bell+'<div class="tkwrap"><div class="tktrack" style="animation-duration:'+Math.max(14,tk.length*6)+'s">'+items+items+'</div></div></div>':'<div class="alertbar">'+(S.loaded?'등록된 사고가 없습니다':'불러오는 중…')+'</div>';
   return '<div class="statcard">'+mascot()+'<div class="statrow"><a href="#data"><span class="u">사고</span><span class="num">'+(S.loaded?yr:'–')+'</span><span class="s">최근 3년 건</span></a><a href="#rooms"><span class="u">모임</span><span class="num">'+(S.loaded?rooms:'–')+'</span><span class="s">열린 방 개</span></a><a href="#rooms"><span class="u">참여</span><span class="num">'+part+'</span><span class="s">모임방 글 개</span></a></div>'+bar+'</div>';
 }
+
+/* ---------- 성장전략 v0.2: 개인·기업 진입, 길잡이, 거래처 확인 ---------- */
+function wlBanner(){var w=wlGet(),hit=w.filter(function(n){return corpMatch(n).length});
+  if(!hit.length)return '';return '<a href="#corp" class="note" style="display:block;margin-bottom:12px;text-decoration:none;font-weight:700">내 거래처 중 '+hit.length+'곳에 등록된 사고가 있어요: '+esc(hit.slice(0,3).join(', '))+(hit.length>3?' 외':'')+' ›</a>'}
+function dualBand(){
+  return '<div class="dual" aria-label="이용 유형 선택">'
+  +'<div class="dc p"><span class="k">개인 · 피해자</span><h2>내 피해 보상이<br>먼저입니다</h2><ul><li>내가 해당되는지 30초 자가진단</li><li>같은 사고 피해자 모임방</li><li>집단분쟁조정, 어떻게 모이고 신청하나</li></ul><div class="go"><a href="#rooms">내 피해 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
+  +'<div class="dc b"><span class="k">기업 · 기관</span><h2>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h2><ul><li>회사명으로 사고 이력 바로 확인</li><li>내 거래처 목록 저장, 새 사고 알림</li><li>모든 사실에 출처 링크</li></ul><div class="go"><a href="#corp">거래처 확인하기</a><a class="s" href="#support">기관 문의</a></div></div></div>';
+}
+function roomGuide(id,i){
+  var n=S.gmCnt&&S.gmCnt[id]||0,noSrc=!(i.sources||[]).some(function(x){return x&&safeUrl(x.u)});
+  var b=function(t,k,v,d){return '<button type="button" data-act="rtab" data-v="'+t+'"><b>'+k+'</b><span>'+v+'</span>'+(d?'<div class="muted" style="font-size:12px;margin-top:2px">'+d+'</div>':'')+'</button>'};
+  return '<div class="rguide"><h3>내 피해 보상 길잡이</h3><div class="rg3">'+b('gm','① 나도 해당될까?','30초 자가진단','집단분쟁 참여 의사 '+n+'명')+b('todo','② 지금 해야 할 일','증거 모으고 신고하기','이 기기에만 저장')+b('bbs','③ 같은 피해자와 이야기','피해자 게시판','로그인 필요')+'</div>'
+  +(noSrc?'<div class="note" style="margin-top:10px">이 사고는 아직 출처 링크를 확인하는 중이에요. 확인되는 대로 연결하고, 그전까지 내용은 참고용으로만 봐 주세요.</div>':'')+'</div>';
+}
+function gmWho(){
+  return '<div class="card" style="margin-top:12px"><h3>누가 처음 50명을 모으나요?</h3><div class="muted" style="line-height:1.7">집단분쟁조정은 <b>처음 신청할 때 피해자 50명 이상</b>이 묶여야 해요. 한 명씩 따로 신청한 것이 자동으로 50명이 되지는 않아요. 한 명이 신청하면 일반(개별) 분쟁조정으로 처리돼요.</div>'
+  +'<div class="gmflow"><div><b>① 50명 이상 묶어서 신청</b>대표 피해자가 모으거나, 소비자단체·공익 변호사와 함께 신청해요.</div><div><b>② 위원회가 개시·공고</b>의결로 절차를 열고 14일 이상 공고해요.</div><div><b>③ 공고 기간에 추가 참가</b>신청하지 않은 피해자도 문서로 참가할 수 있어요. 이때는 50명을 채울 필요가 없어요.</div></div>'
+  +'<div class="muted" style="line-height:1.7">예) SKT는 대표 1명 외 96명·51명·1,878명 등 묶음 3건이 접수됐어요. 51명짜리 묶음도 있었어요. 개인정보위 조사가 진행되는 동안에는 조정이 일시 정지되고, 처분 뒤 재개돼요(쿠팡 사례).</div>'
+  +'<div class="note" style="margin-top:10px"><b>해킹닥터는 신청을 대리하지 않아요.</b> 신청 주체는 개인정보위 안내문에 나온 기관(소비자단체 등)이거나 피해자 본인이에요. 해킹닥터는 같은 사고 피해자가 서로 만나고 준비물을 갖추도록 도와요.</div>'
+  +'<div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="https://pipc.go.kr/np/default/page.do?mCode=D030030030" target="_blank" rel="noopener noreferrer">개인정보위 집단분쟁조정 안내 ↗</a><a class="btn sm sec" href="https://www.segye.com/newsView/20250904508121" target="_blank" rel="noopener noreferrer">SKT 신청 현황 보도 ↗</a><a class="btn sm sec" href="https://m.boannews.com/html/detail.html?idx=137744" target="_blank" rel="noopener noreferrer">개시 의결 보도 ↗</a></div></div>';
+}
+var WLK='hd12-wl';
+function wlGet(){var a=LS(WLK,[]);return Array.isArray(a)?a:[]}
+function corpMatch(q){q=String(q||'').trim().toLowerCase();if(!q)return [];return sortInc(S.inc).filter(function(i){return ((i.name||'')+' '+(i.org||'')+' '+(i.aliases||'')+' '+(i.site||'')).toLowerCase().indexOf(q)>=0})}
+function corpCard(i){
+  var ok=i.status==='공식 확인',has=(i.sources||[]).some(function(x){return x&&safeUrl(x.u)});
+  return '<div class="cr"><div class="hd"><span><strong style="font-size:17px">'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+statusBadge(i.status)+'</div>'
+  +'<div style="margin-top:6px;line-height:1.7"><span class="muted">유출 항목</span> '+esc(i.leaked||'확인 중')+'<br><span class="muted">처분·보상</span> '+esc(i.outcome||'확인 중')+'</div>'
+  +(has?srcLinks(i,3):'<div class="muted" style="margin-top:6px">출처 링크 확인 중</div>')
+  +'<div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="#room-'+esc(i.id)+'">사고 상세</a></div></div>';
+}
+function corpRes(){var el=document.getElementById('cres');if(!el)return;var q=S.cq||'';
+  if(!q.trim()){el.innerHTML='<div class="muted" style="margin-top:10px">회사·기관 이름을 입력해 보세요. 예) 쿠팡, 롯데카드, SK텔레콤</div>';return}
+  var m=corpMatch(q).slice(0,8);
+  el.innerHTML=m.length?m.map(corpCard).join('')+'<div style="margin-top:10px"><button type="button" class="btn sm" data-act="wladd" data-v="'+esc(q.trim())+'">‘'+esc(q.trim())+'’ 내 거래처에 추가</button></div>':'<div class="cr">‘'+esc(q)+'’(으)로 등록된 사고는 아직 없어요. 사고가 없다는 뜻이 아니라 <b>해킹닥터가 확인한 범위 안에 없다</b>는 뜻이에요.<div style="margin-top:8px"><button type="button" class="btn sm" data-act="wladd" data-v="'+esc(q.trim())+'">‘'+esc(q.trim())+'’ 내 거래처에 추가</button></div></div>';
+}
+function vCorp(){
+  var wl=wlGet();
+  var wlH=wl.length?wl.map(function(n){var m=corpMatch(n),last=m[0];return '<div class="wl"><span><b>'+esc(n)+'</b> <span class="muted">'+(m.length?'사고 '+m.length+'건 · 최근 '+firstStr(last):'등록된 사고 없음')+'</span></span><span style="display:flex;gap:6px">'+(m.length?'<button class="btn sm sec" type="button" data-act="wlshow" data-v="'+esc(n)+'">보기</button>':'')+'<button class="btn sm sec" type="button" data-act="wldel" data-v="'+esc(n)+'">삭제</button></span></div>'}).join(''):'<div class="muted">아직 등록한 거래처가 없어요. 위에서 검색하고 추가해 보세요.</div>';
+  return '<section class="corphero"><div class="wrap"><div class="muted" style="font-weight:800">기업 · 기관용</div><h1>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h1><div class="muted" style="max-width:640px;line-height:1.7">거래처의 사고 이력과 공식 처분을 출처 링크와 함께 확인하세요. 평가나 점수가 아니라 확인된 사실만 보여 드려요.</div>'
+  +'<form class="cform" id="cf" role="search"><label for="cq" style="position:absolute;left:-9999px">회사명 검색</label><input id="cq" type="search" placeholder="거래처 회사명을 입력하세요" value="'+esc(S.cq||'')+'" autocomplete="off"></form></div></section>'
+  +'<main style="padding-top:18px"><div class="wrap" style="max-width:900px">'+loadNote()+'<div id="cres"></div>'
+  +'<div class="card" style="margin-top:18px"><h3>내 거래처 목록</h3><div class="muted" style="margin-bottom:6px">목록은 이 기기에만 저장돼요(서버로 보내지 않아요). 홈에서 새 사고가 등록되면 표시해 드려요.</div>'+wlH+'</div>'
+  +'<div class="grid" style="margin-top:14px"><div class="card"><h3>사고 근거 자료</h3><div class="muted" style="line-height:1.7">내부 보고·감사 대응에 쓸 수 있도록 사고 개요, 타임라인, 공식 공지와 처분 원문 링크를 정리해 드려요. 기관 서비스 문의로 신청하세요.</div></div><div class="card"><h3>월간 거래처 리포트</h3><div class="muted" style="line-height:1.7">등록 거래처의 사고 이력을 매월 메일로 보내 드리는 서비스를 준비하고 있어요. 이메일 알림은 이메일로 받으실 담당자 주소를 문의로 접수받아요.</div></div><div class="card"><h3>알림·연동</h3><div class="muted" style="line-height:1.7">이메일 → 카카오 → 앱 푸시 순으로 도입해요. 팀 공유, 일괄 등록(CSV), API 연동은 개별 계약으로 안내해요.</div></div></div>'
+  +'<div class="note" style="margin-top:14px"><b>이용 원칙</b> 사실과 출처만 보여 드려요. 기업을 위험 등급으로 평가하거나 점수를 매기지 않아요. 내용이 사실과 다르면 <a href="#support">정정 요청</a>을 해 주세요. 근거를 확인해 반영하고 이력을 남겨요. 이용 요금은 개별 계약으로 안내해요.</div>'
+  +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#support">기관 서비스 문의</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></main>';
+}
+
 function vHome(){
   var all=sortInc(S.inc),recent=all.slice(0,10);
   var latest=[];all.forEach(function(i){(i.timeline||[]).forEach(function(t){latest.push({d:t.d,at:t.at,ap:t.ap,ak:t.ak,t:t.t,id:i.id,n:i.name})})});
@@ -670,7 +751,7 @@ function vHome(){
   return '<section class="hero2" style="background:#EEF6F5;padding:34px 0 10px;border-bottom:1px solid var(--line)"><div class="wrap"><div class="muted" style="font-weight:700;color:var(--teal2)">해킹 피해, 신고부터 복구·보상·예방까지</div><h1 style="font-size:40px;margin:6px 0 4px">내 정보가 유출되었나요?<br>혼자 해결하지 마세요.</h1>'
   +'<form class="search" id="sf" role="search" style="margin:14px 0 8px"><label for="q" style="position:absolute;left:-9999px">사고 검색</label><input id="q" type="search" placeholder="기업명·서비스명·사고명 검색" value="'+esc(S.q)+'" autocomplete="off"></form><div id="sres" style="max-width:760px"></div>'
   +'<div style="max-width:560px;margin:14px 0 18px">'+statCard()+'</div></div></section>'
-  +'<main style="padding-top:18px"><div class="wrap">'+loadNote()
+  +'<main style="padding-top:18px"><div class="wrap">'+loadNote()+wlBanner()+dualBand()
   +'<div class="tags" aria-label="인기 바로가기"><span class="muted" style="font-weight:700;color:var(--teal2)">인기</span><a href="#report"><b>#</b> 해킹 피해 접수</a><a href="#today" data-el="pwbox"><b>#</b> 비밀번호 유출 확인</a><a href="#today" data-el="mc-m1"><b>#</b> 다크웹 털린 정보</a><a href="#today" data-el="mc-g1"><b>#</b> 해외 유출 확인</a><a href="#today" data-el="mc-g2"><b>#</b> 스미싱 링크 확인</a><a href="#today" data-el="mc-g3"><b>#</b> 사기 조회</a><a href="#hub"><b>#</b> 명의도용 확인</a><a href="#me" data-el="alerts"><b>#</b> 알림 받기</a><a href="#data"><b>#</b> 사고 검색</a></div>'
   +'<div class="tiles"><a class="tile red" href="#report"><span><small>피해가 의심될 때</small><strong>해킹 접수</strong></span>'+shieldSvg(34)+'</a><a class="tile" href="#today"><span><small>정기 점검</small><strong>오늘의 할 일</strong></span>'+icon('cal',34)+'</a></div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">서비스 바로가기</h2></div>'+gridH+'</div>'
@@ -748,7 +829,7 @@ function drawerHtml(){
   return '<div class="drawerbg" data-act="mclose"><aside class="drawer" role="dialog" aria-modal="true" aria-label="메뉴"><div style="display:flex;justify-content:space-between;align-items:center"><strong style="font-size:18px">메뉴</strong><button class="ib" data-act="mclose" aria-label="메뉴 닫기" style="width:40px;height:40px"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19"/></svg></button></div>'
    +acct
    +'<button class="mi" data-act="bell"><span>알림</span>'+(n?'<span class="nbadge">'+(n>9?'9+':n)+'</span>':'<span class="muted" style="font-size:13px">새 사고 없음</span>')+'</button>'
-   +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
+   +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#corp','기업·기관 거래처 확인','corp')+mi('#report','접수센터','report')+mi('#me','나의정보','me')
    +(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'':'<h4>앱</h4><button class="mi" data-act="install"><span>앱으로 설치하기</span><span class="muted">›</span></button>')+'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
    +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
    +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'+mi('#delete','계정·데이터 삭제 안내','delete')
@@ -856,7 +937,7 @@ function gmPane(id,i){
   else if(mine)form='<div class="note">참여 의사를 남기셨어요. 50명이 모이고 연결할 기관이 정해지면 입력하신 이메일로 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(id)+'">참여 의사 철회(삭제)</button>';
   else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok1" required><span>'+nm+' 사고의 피해자이고, 위 자가진단상 제외 대상(합의·다른 조정·소송)이 아니라고 생각해요.</span></label><label class="chk"><input type="checkbox" name="ok2" required><span>개인정보 수집·이용에 동의해요. 항목: 로그인 계정 식별자, 이메일 · 목적: 집단분쟁조정 참여 의사 집계와 안내 연락 · 보유: 철회하거나 안내가 끝날 때까지. <b>제3자(변호사·단체)에게는 지금 전달하지 않아요.</b></span></label><button class="btn" type="submit">참여 의사 남기기</button></form>';
   var link=i.gmUrl&&safeUrl(i.gmUrl)?'<div style="margin-top:8px"><a href="'+esc(i.gmUrl)+'" target="_blank" rel="noopener noreferrer">진행 중인 집단분쟁조정 공고 ↗</a></div>':'';
-  return medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'
+  return medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'+gmWho()
    +'<div class="card" style="margin-top:12px"><h3>1. 나도 해당될까? (자가진단)</h3>'+qs+'<div style="padding:12px 0 0;border-top:1px solid #E6EDEF;line-height:1.7">'+res+'</div></div>'
    +'<div class="card" style="margin-top:12px"><h3>2. 준비물 체크리스트</h3><div class="muted" style="margin-bottom:6px">체크 표시는 이 기기에만 저장돼요. 파일은 사이트에 올리지 않고 직접 보관하세요.</div>'+cks+'</div>'
    +'<div class="card" style="margin-top:12px"><h3>3. 절차와 공식 안내</h3><ol style="margin:6px 0 0;padding-left:20px;line-height:1.8"><li>요건 심사(부족하면 보정 요구)</li><li>위원회가 절차 개시를 의결하고 14일 이상 공고</li><li>공고 기간 안에 <b>문서로 참가 신청</b>(기간을 놓치면 참가할 수 없어요)</li><li>조정안 제시, 받은 날부터 15일 안에 수락 여부 통지</li><li>성립하면 재판상 화해와 같은 효력</li></ol><div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn sm sec" href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=48" target="_blank" rel="noopener noreferrer">개인정보 포털 안내 ↗</a><a class="btn sm sec" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">분쟁조정위원회 ↗</a></div><div class="muted" style="margin-top:8px">대리인 신청 가능 여부와 비용은 공식 페이지에 나와 있지 않아요. 위원회에 확인하세요.</div></div>'
@@ -888,7 +969,7 @@ function vRoom(id){
   }
   return '<main><div class="wrap"><div class="muted"><a href="#rooms">모임방</a> › '+esc(nameOf(i))+'</div><div style="display:flex;gap:12px;align-items:flex-start;flex-wrap:wrap;margin-top:8px"><div style="flex:1 1 400px"><div class="muted mono">최초 공개 '+firstStr(i)+'</div><h1 style="margin-bottom:6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap">'+esc(nameOf(i))+penShields(i)+procChips(i)+'</h1><div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center">'+statusBadge(i.status)+recurBadge(i)+(i.ev&&(i.ev.lit===true||i.ev.lit==='ing')?'<span class="badge" title="소송·분쟁조정·처분 불복이 진행 중이라 계속 갱신해요. 절차가 진행 중이라는 사실만으로 기관의 잘못이 확정된 것은 아니에요.">절차 진행 중</span>':'')+(opened?'<span class="badge blue">모임방 열림</span>':'<span class="badge warn">규모 확정 대기</span>')+'<span class="muted">'+esc(i.sector||'')+' · '+firstStr(i)+' '+esc(i.dateKind||'')+'</span></div></div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn sec" href="'+esc(homeUrl(i).u)+'" target="_blank" rel="noopener noreferrer">'+(homeUrl(i).ok?'기관 홈페이지 ↗':'홈페이지 검색 ↗')+'</a><button class="btn '+(joined?'sec':'')+'" data-act="join" data-id="'+esc(id)+'">'+(joined?'참여 중 ✓ (나의정보에 저장)':'이 모임에 참여하기')+'</button></div></div>'
   +'<div class="grid" style="margin-top:16px"><div class="card"><div class="muted">피해 규모</div><div style="font-weight:700">'+esc(victimsLabel(i))+'</div>'+srcLinks(i,2)+'</div><div class="card"><div class="muted">유출 항목</div><div>'+esc(i.leaked||'확인 중')+'</div>'+srcLinks(i,2)+'</div><div class="card"><div class="muted">처분·보상</div><div>'+esc(i.outcome||'확인 중')+'</div>'+srcLinks(i,2)+penLinks(i)+'</div></div>'
-  +'<div class="note" style="margin-top:14px">'+esc(i.summary||'')+(i.windowNote?' · '+esc(i.windowNote):'')+'</div>'+tabs+pane+'<div style="margin-top:16px">'+officialBox()+'</div>'+orgFix(i)+'</div></main>';
+  +'<div class="note" style="margin-top:14px">'+esc(i.summary||'')+(i.windowNote?' · '+esc(i.windowNote):'')+'</div>'+roomGuide(id,i)+tabs+pane+'<div style="margin-top:16px">'+officialBox()+'</div>'+orgFix(i)+'</div></main>';
 }
 
 /* ---------- 접수센터 ---------- */
@@ -1463,10 +1544,11 @@ function globBody(){
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
-  if(r==='home')searchRes();if(r==='me'&&!S.fileLoaded)filesLoad();
+  if(r==='home')searchRes();if(r==='corp')corpRes();if(r==='me'&&!S.fileLoaded)filesLoad();
   if(scrollTop)window.scrollTo(0,0);
 }
 function searchRes(){var el=$('#sres');if(!el)return;var q=S.q.trim().toLowerCase();if(!q){el.innerHTML='';return}
@@ -1487,6 +1569,9 @@ document.addEventListener('click',function(e){
   else if(a==='bell'){S.modal='bell';render();var mx=0;S.inc.forEach(function(i){var u=firstTs(i);if(u>mx)mx=u});LSset(SEENK,Math.max(mx,Date.now()-1));bellUpdate()}
   else if(a==='mclose'){if(t.tagName==='BUTTON'||e.target===t){S.modal=null;render()}}
   else if(a==='kakao'){S.modal='kakaoinfo';render()}
+  else if(a==='wladd'){var w=wlGet();v=String(v||'').trim();if(v&&w.indexOf(v)<0&&w.length<200){w.unshift(v);LSset(WLK,w)}render()}
+  else if(a==='wldel'){LSset(WLK,wlGet().filter(function(x){return x!==v}));render()}
+  else if(a==='wlshow'){S.cq=v;render()}
   else if(a==='rtab'){S.roomTab=v;S.msg='';render()}
   else if(a==='otab'){S.opsTab=v;render()}
   else if(a==='ck'){var id=S.route.slice(5),c=ckGet(id),k=t.getAttribute('data-k');c[k]=t.checked;ckSet(id,c);render()}
@@ -1524,7 +1609,8 @@ document.addEventListener('change',function(e){var hs=e.target&&e.target.getAttr
   if(a==='frange'){S.f.range=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsize'){S.f.size=t.value;LSset('hd08-f',S.f);render()}else if(a==='fstatus'){S.f.status=t.value;LSset('hd08-f',S.f);render()}else if(a==='fsort'){S.f.sort=t.value;LSset('hd08-f',S.f);render()}
   else if(a==='rstat'&&S.db){S.db.doc('triage/'+t.getAttribute('data-id')).set({status:t.value}).catch(function(){})}
 });
-document.addEventListener('input',function(e){if(e.target&&e.target.id==='q'){S.q=e.target.value;searchRes()}
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='cq'){S.cq=e.target.value;corpRes()}
+  if(e.target&&e.target.id==='q'){S.q=e.target.value;searchRes()}
   if(e.target&&e.target.id==='dq'){S.f.q=e.target.value;LSset('hd08-f',S.f);keepRender(e.target)}
   if(e.target&&e.target.id==='rq'){S.resQ=e.target.value;keepRender(e.target)}});
 /* 한글 IME 조합 중에는 입력칸 DOM을 건드리면 글자가 깨진다(천지인 등). 검색 입력 때는 화면 전체를 새로 만들지 않고 바뀐 부분만 제자리에서 고친다. 입력 중인 칸은 손대지 않는다 */
@@ -1548,7 +1634,7 @@ function morphInto(root,html){var t=document.createElement('div');t.innerHTML=ht
 function keepRender(old){S._morph=true;render()}
 document.addEventListener('submit',function(e){
   e.preventDefault();var f=e.target;
-  if(f.id==='sf'){return}
+  if(f.id==='sf'||f.id==='cf'){e.preventDefault();return}
   if(f.id==='nf'){if(!S.db||!S.canEdit){S.msg='관리자 권한이 필요해요.';render();return}var dn=new FormData(f),au=String(dn.get('url')||'').trim(),at=String(dn.get('at')||'');S.db.collection('notices').add({incident:String(dn.get('incident')),title:String(dn.get('title')||'').trim().slice(0,120),body:String(dn.get('body')||'').trim().slice(0,3000),url:/^https:\/\//.test(au)?au.slice(0,300):'',src:String(dn.get('src')||'').trim().slice(0,80),at:at?(Date.parse(at+(at.length===16?':00':'')+'+09:00')||Date.now()):Date.now(),by:'관리자'}).then(function(){['n-title','n-body','n-url','n-src','n-at'].forEach(function(k){keep[k]=''});S.msg='등록했어요.';render()}).catch(function(){S.msg='등록하지 못했어요.';render()});return}
   if(f.id==='mef'){var dm=new FormData(f);LSset(MEKEY,{nick:String(dm.get('nick')||'').trim().slice(0,30),email:String(dm.get('email')||'').trim().slice(0,120)});S.msg='저장했어요.';render();return}
   if(f.id==='pwf'){pwCheck(f);return}
