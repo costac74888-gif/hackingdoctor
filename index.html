@@ -1003,7 +1003,7 @@ function gmWho(){
 }
 var WLK='hd12-wl';
 function wlGet(){var a=LS(WLK,[]);return Array.isArray(a)?a:[]}
-function corpMatch(q){q=String(q||'').trim().toLowerCase();if(!q)return [];return sortInc(S.inc).filter(function(i){return ((i.name||'')+' '+(i.org||'')+' '+(i.aliases||'')+' '+(i.site||'')).toLowerCase().indexOf(q)>=0})}
+function corpMatch(q){q=String(q||'').trim().toLowerCase();if(!q)return [];return sortInc(S.inc).filter(function(i){return ((i.name||'')+' '+(i.org||'')+' '+(i.aliases||'')+' '+(i.site||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0})}
 function corpCard(i){
   var ok=i.status==='공식 확인',has=(i.sources||[]).some(function(x){return x&&safeUrl(x.u)});
   return '<div class="cr"><div class="hd"><span><strong style="font-size:17px">'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+statusBadge(i.status)+'</div>'
@@ -1088,7 +1088,7 @@ function filtered(){
   if(f.status==='ok')list=list.filter(function(i){return i.status==='공식 확인'});
   if(f.status==='pend')list=list.filter(function(i){return i.status!=='공식 확인'});
   var q=(f.q||'').trim().toLowerCase();
-  if(q)list=list.filter(function(i){return ((i.name||'')+' '+(i.sector||'')+' '+(i.leaked||'')).toLowerCase().indexOf(q)>=0});
+  if(q)list=list.filter(function(i){return ((i.name||'')+' '+(i.sector||'')+' '+(i.leaked||'')+' '+(i.aliases||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0});
   return list;
 }
 var SORTDEF={new:-1,name:1,count:-1,cat:1,size:-1,stat:1};
@@ -1961,7 +1961,7 @@ function render(scrollTop){
   if(scrollTop)window.scrollTo(0,0);
 }
 function searchRes(){var el=$('#sres');if(!el)return;var q=S.q.trim().toLowerCase();if(!q){el.innerHTML='';return}
-  var m=sortInc(S.inc).filter(function(i){return (i.name+' '+(i.org||'')+' '+(i.sector||'')).toLowerCase().indexOf(q)>=0}).slice(0,6);
+  var m=sortInc(S.inc).filter(function(i){return (i.name+' '+(i.org||'')+' '+(i.sector||'')+' '+(i.aliases||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0}).slice(0,6);
   el.innerHTML=m.length?'<div class="card" style="padding:8px 16px">'+m.map(function(i){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+(isRoom(i)?'<a href="#room-'+esc(i.id)+'">모임방 입장</a>':'<a href="#data">목록에서 보기</a>')+'</div>'}).join('')+'</div>':'<div class="info" style="text-align:center"><img class="mimg" src="img/m-worry.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>검색 결과가 없습니다. 피해가 의심되면 <a href="#report">접수센터</a>에 알려 주세요.</div>';
 }
 
