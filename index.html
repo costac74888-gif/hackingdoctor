@@ -422,6 +422,8 @@ td.mono{color:var(--mid);font-size:12px}
 .pgh{min-height:0}@media(min-width:760px){.pgh{padding-right:250px;min-height:170px}.pgh .gmart{display:block;position:absolute;right:24px;bottom:8px;width:170px;height:auto;z-index:0}}
 .pgh .cform input{width:100%;max-width:560px}
 .ilist{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:12px}.ilr{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid #EEF3F4}.ilr:last-child{border:0}.ilr .ild{font-size:12px;color:var(--muted);min-width:78px}.ilr .iln{flex:1;min-width:0;text-decoration:none;color:inherit}.ilr .btn{white-space:nowrap}
+.ilr{flex-wrap:nowrap}.ilr .iln{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ilr .btn{flex:none;min-height:34px;padding:0 12px}.ilr .ilon{background:#E6F4EA;color:#1E7B34;border:1px solid #BFE3C8}
+@media(max-width:560px){.ilr{padding:6px 10px;gap:8px}.ilr .ild{min-width:0;font-size:11px;width:44px}.ilr .iln .muted{display:none}.ilr .ilon{font-size:12px;padding:0 8px}}
 /* ===== /MZ 스킨 v1 ===== */
 </style>
 </head>
@@ -852,8 +854,8 @@ function checkRes(){var el=document.getElementById('mres');if(!el)return;var q=S
 function pgHead(h,sub,img,extra){return '<div class="gmh pgh"><img class="gmart" src="img/'+img+'.webp" alt="" width="200" height="200" loading="eager" onerror="this.remove()"><h1>'+h+'</h1>'+(sub?'<p>'+sub+'</p>':'')+(extra||'')+'</div>'}
 function incListAll(){
   var rows=sortInc(S.inc).map(function(i){var n=nameOf(i),on=S.svc.some(function(x){return String(x).trim().toLowerCase()===String(n).trim().toLowerCase()});
-    return '<div class="ilr"><a href="#room-'+esc(i.id)+'" class="ild">'+esc((i.date||'').slice(0,10))+'</a><a href="#room-'+esc(i.id)+'" class="iln"><b>'+esc(n)+'</b><span class="muted"> '+esc(catOf(i))+'</span></a>'+(on?'<span class="gms recruit">내 서비스</span>':'<button class="btn sm sec" type="button" data-act="svcadd" data-v="'+esc(n)+'">+ 내 서비스에 추가</button>')+'</div>'}).join('');
-  return '<div class="card" style="margin-top:14px"><h3>사고가 난 사이트 한눈에 <span class="badge">'+S.inc.length+'</span></h3><div class="muted" style="margin-bottom:8px">내가 쓰는 곳이 있으면 [추가]를 눌러 두세요. 이름을 누르면 해당 사고로 이동해요.</div><div class="ilist">'+rows+'</div></div>';
+    return '<div class="ilr"><a href="#room-'+esc(i.id)+'" class="ild">'+esc((i.date||'').slice(5,10))+'</a><a href="#room-'+esc(i.id)+'" class="iln"><b>'+esc(n)+'</b><span class="muted"> '+esc(catOf(i))+'</span></a>'+(on?'<button class="btn sm ilon" type="button" data-act="svcdel" data-k="'+S.svc.findIndex(function(x){return String(x).trim().toLowerCase()===String(n).trim().toLowerCase()})+'" title="누르면 등록이 취소돼요">✓ 등록됨 · 알림 받는 중</button>':'<button class="btn sm sec" type="button" data-act="svcadd" data-v="'+esc(n)+'">+ 추가</button>')+'</div>'}).join('');
+  return '<div class="card" style="margin-top:14px"><h3>사고가 난 사이트 한눈에 <span class="badge">'+S.inc.length+'</span></h3><div class="muted" style="margin-bottom:8px">내가 쓰는 곳은 [+ 추가]를 눌러 두세요. 등록하면 초록색 "등록됨"으로 바뀌고, 새 사고가 나면 홈·알림에 알려 드려요. 다시 누르면 취소돼요.</div><div class="ilist">'+rows+'</div></div>';
 }
 function vCheck(){
   var mine=S.svc.length?S.svc.map(function(n,k){return watchRow(n,'data-act="svcdel" data-k="'+k+'"','')}).join(''):'<div class="muted">아직 등록한 서비스가 없어요. 검색한 뒤 "내 서비스에 추가"를 눌러 보세요.</div>';
