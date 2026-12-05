@@ -36,7 +36,9 @@ else if (MODE === 'send') {
   const prev = readInc(process.env.PREV || ''), cur = readInc('data.json');
   if (!prev || !prev.length || !cur) { console.log('이전 데이터가 없어 보내지 않아요.'); process.exit(0); }
   const seen = new Set(prev.map(i => i.id));
-  const fresh = cur.filter(i => !seen.has(i.id)).slice(0, 10);
+  // 과거 사고를 뒤늦게 채워 넣는 경우(백필)는 알리지 않고, 최초 공개가 최근 3일 안인 새 사고만 알린다.
+  const recent = i => { const t = Date.parse(i.firstAt || ''); return Number.isFinite(t) && Date.now() - t < 72 * 3600e3; };
+  const fresh = cur.filter(i => !seen.has(i.id) && recent(i)).slice(0, 10);
   if (!fresh.length) { console.log('새 사고 없음'); process.exit(0); }
   payload = { k: 'new', items: fresh.map(i => ({ id: i.id, n: nameOf(i) })) };
 } else { console.log('설정만 확인했어요.'); process.exit(0); }
