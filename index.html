@@ -1914,15 +1914,16 @@ function exportData(){var j={generatedAt:Date.now(),incidents:S.inc,notices:S.no
   window.claude.use('downloads').then(function(d){if(!d){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
     return d.save({filename:'hackingdoctor-data.txt',data:new Blob([txt],{type:'text/plain'})}).then(function(){S.msg='데이터 파일을 만들었어요 ('+S.inc.length+'건). 오실장에게 첨부해 주세요.';render()}).catch(function(er){if(er&&er.code==='declined')return;S.msg='내려받지 못했어요.';render()})})}
 
-/* 로고 클릭: 홈으로 이동하면서 최신 정보로 갱신 */
-document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.logo');if(!a)return;
-  S.gmCnt=null;S.gmMineFor=null;S.gmCntBusy=false;S.gmMineBusy=false;S.gmErr=false;
-  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}catch(x){}
-  if(!window.claude||!window.claude.use)staticLoad();
-  window.scrollTo(0,0);
-  var t=document.getElementById('hdtoast');if(!t){t=document.createElement('div');t.id='hdtoast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0F2A2E;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s;opacity:0;pointer-events:none';document.body.appendChild(t)}
-  t.textContent='최신 정보로 갱신했어요';t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0'},1800);
-  if((location.hash||'#home')==='#home'){e.preventDefault();render()}
+/* 로고 클릭: 홈으로 이동하고 화면 코드까지 최신으로 다시 불러옴 */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.logo');if(!a)return;e.preventDefault();
+  var t=document.getElementById('hdtoast');if(!t){t=document.createElement('div');t.id='hdtoast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0F2A2E;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.25);pointer-events:none';document.body.appendChild(t)}
+  t.textContent='최신 버전으로 갱신하는 중…';
+  var go=function(){location.replace(location.pathname+location.search+'#home');location.reload()};
+  var tm=setTimeout(go,2500);
+  Promise.resolve().then(function(){return navigator.serviceWorker&&navigator.serviceWorker.getRegistration?navigator.serviceWorker.getRegistration().then(function(r){return r&&r.update()}):0}).catch(function(){})
+   .then(function(){return window.caches?caches.keys().then(function(k){return Promise.all(k.map(function(x){return caches.delete(x)}))}):0}).catch(function(){})
+   .then(function(){return fetch(location.pathname,{cache:'reload'})}).catch(function(){})
+   .then(function(){clearTimeout(tm);go()});
 });
 function boot(){
   route();
