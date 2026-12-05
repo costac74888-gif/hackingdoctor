@@ -1913,6 +1913,17 @@ function exportData(){var j={generatedAt:Date.now(),incidents:S.inc,notices:S.no
   if(!window.claude||!window.claude.use){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
   window.claude.use('downloads').then(function(d){if(!d){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
     return d.save({filename:'hackingdoctor-data.txt',data:new Blob([txt],{type:'text/plain'})}).then(function(){S.msg='데이터 파일을 만들었어요 ('+S.inc.length+'건). 오실장에게 첨부해 주세요.';render()}).catch(function(er){if(er&&er.code==='declined')return;S.msg='내려받지 못했어요.';render()})})}
+
+/* 로고 클릭: 홈으로 이동하면서 최신 정보로 갱신 */
+document.addEventListener('click',function(e){var a=e.target.closest&&e.target.closest('a.logo');if(!a)return;
+  S.gmCnt=null;S.gmMineFor=null;S.gmCntBusy=false;S.gmMineBusy=false;S.gmErr=false;
+  try{if(navigator.serviceWorker&&navigator.serviceWorker.getRegistration)navigator.serviceWorker.getRegistration().then(function(r){if(r)r.update()})}catch(x){}
+  if(!window.claude||!window.claude.use)staticLoad();
+  window.scrollTo(0,0);
+  var t=document.getElementById('hdtoast');if(!t){t=document.createElement('div');t.id='hdtoast';t.setAttribute('role','status');t.style.cssText='position:fixed;left:50%;bottom:84px;transform:translateX(-50%);background:#0F2A2E;color:#fff;padding:10px 16px;border-radius:999px;font-size:14px;z-index:80;box-shadow:0 6px 20px rgba(0,0,0,.25);transition:opacity .3s;opacity:0;pointer-events:none';document.body.appendChild(t)}
+  t.textContent='최신 정보로 갱신했어요';t.style.opacity='1';clearTimeout(t._h);t._h=setTimeout(function(){t.style.opacity='0'},1800);
+  if((location.hash||'#home')==='#home'){e.preventDefault();render()}
+});
 function boot(){
   route();
   var timer=setTimeout(function(){if(!S.loaded){S.slow=true;render()}},10000);
