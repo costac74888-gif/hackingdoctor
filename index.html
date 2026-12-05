@@ -419,6 +419,9 @@ td.mono{color:var(--mid);font-size:12px}
 @media(min-width:980px){.gmh{padding-right:360px;min-height:290px}.gmh .gmart{display:block;position:absolute;right:20px;bottom:0;width:310px;height:auto;z-index:0}}
 .mimg{width:92px;height:92px;object-fit:contain;display:block;margin:0 auto 6px}
 .gmmore>summary{cursor:pointer;font-weight:800;padding:14px 16px;background:#fff;border:1px solid var(--line);border-radius:14px;list-style:none}.gmmore[open]>summary{margin-bottom:12px}
+.pgh{min-height:0}@media(min-width:760px){.pgh{padding-right:250px;min-height:170px}.pgh .gmart{display:block;position:absolute;right:24px;bottom:8px;width:170px;height:auto;z-index:0}}
+.pgh .cform input{width:100%;max-width:560px}
+.ilist{max-height:440px;overflow:auto;border:1px solid var(--line);border-radius:12px}.ilr{display:flex;gap:10px;align-items:center;padding:8px 12px;border-bottom:1px solid #EEF3F4}.ilr:last-child{border:0}.ilr .ild{font-size:12px;color:var(--muted);min-width:78px}.ilr .iln{flex:1;min-width:0;text-decoration:none;color:inherit}.ilr .btn{white-space:nowrap}
 /* ===== /MZ 스킨 v1 ===== */
 </style>
 </head>
@@ -846,12 +849,16 @@ function checkRes(){var el=document.getElementById('mres');if(!el)return;var q=S
   var m=corpMatch(q).slice(0,8),add='<button type="button" class="btn sm sec" data-act="svcadd" data-v="'+esc(q.trim())+'">+ ‘'+esc(q.trim())+'’ 내 서비스에 추가</button>';
   el.innerHTML=m.length?m.map(checkCard).join(''):'<div class="cr">‘'+esc(q)+'’(으)로 등록된 사고는 아직 없어요. <b>사고가 없다는 뜻은 아니에요.</b> 해킹닥터가 확인한 범위 안에 없다는 뜻이에요.<ul style="line-height:1.8;margin:8px 0 0;padding-left:18px"><li>내 이메일이 유출됐는지는 <a href="https://kidc.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">털린 내 정보 찾기 ↗</a>에서 확인하세요.</li><li>피해가 의심되면 <a href="#report">해킹 피해 접수</a>를 이용하세요.</li></ul><div style="margin-top:8px">'+add+'</div></div>';
 }
+function pgHead(h,sub,img,extra){return '<div class="gmh pgh"><img class="gmart" src="img/'+img+'.webp" alt="" width="200" height="200" loading="eager" onerror="this.remove()"><h1>'+h+'</h1>'+(sub?'<p>'+sub+'</p>':'')+(extra||'')+'</div>'}
+function incListAll(){
+  var rows=sortInc(S.inc).map(function(i){var n=nameOf(i),on=S.svc.some(function(x){return String(x).trim().toLowerCase()===String(n).trim().toLowerCase()});
+    return '<div class="ilr"><a href="#room-'+esc(i.id)+'" class="ild">'+esc((i.date||'').slice(0,10))+'</a><a href="#room-'+esc(i.id)+'" class="iln"><b>'+esc(n)+'</b><span class="muted"> '+esc(catOf(i))+'</span></a>'+(on?'<span class="gms recruit">내 서비스</span>':'<button class="btn sm sec" type="button" data-act="svcadd" data-v="'+esc(n)+'">+ 내 서비스에 추가</button>')+'</div>'}).join('');
+  return '<div class="card" style="margin-top:14px"><h3>사고가 난 사이트 한눈에 <span class="badge">'+S.inc.length+'</span></h3><div class="muted" style="margin-bottom:8px">내가 쓰는 곳이 있으면 [추가]를 눌러 두세요. 이름을 누르면 해당 사고로 이동해요.</div><div class="ilist">'+rows+'</div></div>';
+}
 function vCheck(){
   var mine=S.svc.length?S.svc.map(function(n,k){return watchRow(n,'data-act="svcdel" data-k="'+k+'"','')}).join(''):'<div class="muted">아직 등록한 서비스가 없어요. 검색한 뒤 "내 서비스에 추가"를 눌러 보세요.</div>';
-  return '<section class="corphero" style="background:linear-gradient(135deg,#0F766E,#0B5F58 60%,#0A4D6E)"><div class="wrap"><div class="muted" style="font-weight:800;color:#D3EEE9">개인 · 피해자용</div><h1>내가 쓰는 사이트,<br>해킹 사고 있었나요?</h1><div class="muted" style="max-width:640px;line-height:1.7;color:#D3EEE9">이름만 입력하면 사고 이력과 출처 링크를 보여 드려요. 해당되면 지금 할 일, 보상과 집단분쟁조정, 같은 피해자 모임으로 바로 이어져요.</div>'
-  +'<form class="cform" id="chkf" role="search"><label for="mq" style="position:absolute;left:-9999px">사이트 이름 검색</label><input id="mq" type="search" placeholder="내가 쓰는 사이트·앱 이름을 입력하세요" value="'+esc(S.mq||'')+'" autocomplete="off"></form></div></section>'
-  +'<main style="padding-top:18px"><div class="wrap" style="max-width:900px">'+loadNote()+'<div id="mres"></div>'
-  +'<div class="card" style="margin-top:18px"><h3>내가 쓰는 서비스 <span class="badge">'+S.svc.length+'</span></h3><div class="muted" style="margin-bottom:6px">목록은 이 기기에만 저장돼요(서버로 보내지 않아요). 새 사고가 등록되면 홈과 알림에 표시해요. <a href="#me">나의정보</a>에서도 관리할 수 있어요.</div>'+mine+'</div>'
+  return '<main style="padding-top:16px"><div class="wrap" style="max-width:960px">'+pgHead('내가 쓰는 사이트, 해킹 사고 있었나요?','이름만 입력하면 사고 이력과 출처 링크를 보여 드려요. 해당되면 지금 할 일, 보상과 집단분쟁조정, 같은 피해자 모임으로 바로 이어져요.','lg-check','<form class="cform" id="chkf" role="search" style="margin-top:14px"><label for="mq" style="position:absolute;left:-9999px">사이트 이름 검색</label><input id="mq" type="search" placeholder="내가 쓰는 사이트·앱 이름을 입력하세요" value="'+esc(S.mq||'')+'" autocomplete="off"></form>')+'<div id="mres"></div>'
+  +'<div class="card" style="margin-top:18px"><h3>내가 쓰는 서비스 <span class="badge">'+S.svc.length+'</span></h3><div class="muted" style="margin-bottom:6px">목록은 이 기기에만 저장돼요(서버로 보내지 않아요). 새 사고가 등록되면 홈과 알림에 표시해요. <a href="#me">나의정보</a>에서도 관리할 수 있어요.</div>'+mine+'</div>'+incListAll()
   +'<div class="grid" style="margin-top:14px"><div class="card"><h3>1. 확인</h3><div class="muted" style="line-height:1.7">사이트 이름을 검색해 사고 여부와 유출 항목, 출처 링크를 확인해요.</div></div><div class="card"><h3>2. 해야 할 일</h3><div class="muted" style="line-height:1.7">비밀번호 변경, 증거 보관, 공식 창구 신고를 순서대로 안내해요.</div></div><div class="card"><h3>3. 보상</h3><div class="muted" style="line-height:1.7">개별·집단분쟁조정 길잡이와 같은 사고 피해자 모임으로 이어져요.</div></div></div>'
   +'<div class="note" style="margin-top:14px">사실과 출처만 보여 드려요. 내용이 다르면 <a href="#support">정정 요청</a>을 해 주세요. 법률 상담이 아니에요.</div></div></main>';
 }
@@ -926,7 +933,7 @@ function vData(){
     var table='<div class="xl"><table class="dt">'+cg+'<thead><tr>'+th('최초 공개','new')+th('기관','name','stk')+th('GRD 방패지수','count')+th('후속 절차')+th('분류','cat')+th('피해 규모','size')+th('상태','stat')+th('유출 항목')+th('처분·보상')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
     body='<div class="layout">'+side+'<div style="min-width:0">'+chips+filt+table+'</div></div>';
   }
-  return '<main style="padding-top:16px"><div class="wrap wide"><h1 style="font-size:26px;margin-bottom:8px">사이버사고센터 <i class="live">live</i></h1>'+tabs+(S.region==='국외'?'':legend)+loadNote()+body+'</div></main>';
+  return '<main style="padding-top:16px"><div class="wrap wide">'+pgHead('해킹사고 리스트 <i class="live">live</i>','국내외 공개 해킹·유출 사고를 출처와 함께 한곳에서 확인해요.','ic-list')+tabs+(S.region==='국외'?'':legend)+loadNote()+body+'</div></main>';
 }
 
 var SEENK='hd11-seen';
@@ -976,7 +983,7 @@ function modalHtml(){
 
 /* ---------- 모임방 목록 ---------- */
 function vRooms(){var rooms=sortInc(S.inc).filter(isRoom).sort(function(a,b){return (b.victims||0)-(a.victims||0)}),pend=sortInc(S.inc).filter(function(i){return !isRoom(i)&&i.status!=='공식 확인'||(!isRoom(i)&&i.victims==null)});
-  return '<main><div class="wrap"><h1>피해자 모임방</h1><div class="muted" style="margin-bottom:14px">공식 보도된 모든 사고에 방이 열려 있습니다. 피해자 '+ROOM_MIN.toLocaleString('ko-KR')+'명 이상은 “대형 사고”로 표시되고, 규모가 확정되지 않은 사고는 확정 후 표시가 바뀝니다.</div>'+loadNote()+'<div class="grid">'+rooms.map(roomCard).join('')+'</div>'
+  return '<main><div class="wrap">'+pgHead('피해자 모임방','같은 일을 겪은 분들과 함께해요.','lg-room')+'<div class="muted" style="margin-bottom:14px">공식 보도된 모든 사고에 방이 열려 있습니다. 피해자 '+ROOM_MIN.toLocaleString('ko-KR')+'명 이상은 “대형 사고”로 표시되고, 규모가 확정되지 않은 사고는 확정 후 표시가 바뀝니다.</div>'+loadNote()+'<div class="grid">'+rooms.map(roomCard).join('')+'</div>'
   +(pend.length?'<h2 style="margin-top:30px">방 개설 대기 (규모 확정 전)</h2><div class="grid">'+pend.map(function(i){return '<div class="card"><span class="badge warn">규모 확정 대기</span><h3 style="margin-top:10px">'+esc(nameOf(i))+'</h3><div class="muted">'+esc(i.summary||'')+'</div></div>'}).join('')+'</div>':'')+'</div></main>'}
 
 /* ---------- 방 ---------- */
@@ -1097,7 +1104,7 @@ function repRow(c){var r=S.rep[c.id],on=!!r;
   return '<div class="chrow'+(on?' done':'')+'"><div class="chm"><div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap"><strong>'+esc(c.n)+'</strong><span class="muted">'+esc(c.o)+'</span></div><div class="muted" style="margin-top:2px">'+esc(c.w)+'</div></div><div class="cha"><a class="btn sm" href="'+esc(c.u)+'" target="_blank" rel="noopener noreferrer">신고 페이지 열기 ↗</a><a class="btn sm sec" href="tel:'+esc(c.t.replace(/-/g,''))+'">☎ '+esc(c.t)+'</a><label class="rck"><input type="checkbox" data-act="repck" data-id="'+esc(c.id)+'"'+(on?' checked':'')+'><span>'+(on?'신고함 · '+esc(new Date(r.at).toLocaleDateString('ko-KR')):'신고했어요')+'</span></label></div></div>'}
 function vReport(){
   var scen=SCEN.map(function(s,k){return '<details class="scn"'+(k===0?' open':'')+'><summary>'+esc(s[0])+'</summary><ol class="stp">'+s[1].map(function(t){return '<li>'+stepHtml(t)+'</li>'}).join('')+'</ol></details>'}).join('');
-  return '<main><div class="wrap" style="max-width:900px"><h1>해킹접수센터</h1>'
+  return '<main><div class="wrap" style="max-width:900px">'+pgHead('해킹접수센터','피해를 알리고 공식 신고 창구로 이어 드려요.','lg-phish')
   +'<div class="note" style="margin-bottom:16px"><strong>먼저 공식 창구에 신고하세요.</strong> 해킹닥터의 제보는 공식 신고를 대신하지 않으며 법적 효력이 없어요. 신고하면 아래 칸을 체크해 두세요. <a href="#me">나의정보</a>에 저장돼요.</div>'
   +'<h2>1. 어떤 경우에 어디로 신고하나요?</h2><div class="muted" style="margin-bottom:10px">내 상황을 눌러 보세요.</div>'+scen
   +'<div class="card" style="margin:14px 0"><h3>여러 곳이 있는데 다 신고해야 하나요?</h3><div style="line-height:1.8">아니요. 창구마다 하는 일이 달라서 <b>내 상황에 맞는 곳만</b> 하면 돼요.<br>• 침해 신고·시정 → KISA(118) &nbsp;• 범죄 수사 → 경찰(ECRM·182) &nbsp;• 금융 피해 → 금융회사·금융감독원(1332) &nbsp;• 보상 요구 → 개인정보 분쟁조정(1833-6972)<br><b>돈이 빠져나갔다면 지급정지 요청이 가장 먼저</b>예요. 경찰에서 사건사고사실확인원을 받아 3영업일 안에 금융회사에 내야 한다는 안내도 있어요.</div></div>'
@@ -1119,7 +1126,7 @@ function vMe(){
    +(S.fileErr?'<div class="note">이 브라우저에서는 보관함을 쓸 수 없어요.</div>':'<label class="btn" style="cursor:pointer;display:inline-flex">+ 파일 추가<input id="fup" type="file" multiple style="display:none"></label>')
    +((S.files||[]).length?'<div style="margin-top:10px">'+S.files.map(function(f){var i=f.inc?incById(f.inc):null;return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center;gap:8px"><span style="min-width:0"><strong style="word-break:break-all">'+esc(f.name)+'</strong><div class="muted">'+fmtSize(f.size)+' · '+esc(fmtS(f.at))+(i?' · '+esc(nameOf(i)):'')+'</div></span><span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn sm sec" data-act="fget" data-id="'+f.id+'">열기</button><button class="btn sm sec" data-act="fdel" data-id="'+f.id+'">삭제</button></span></div>'}).join('')+'</div>':'<div class="muted" style="margin-top:10px">'+(S.fileLoaded?'보관된 파일이 없어요.':'불러오는 중…')+'</div>')+'<div class="note" style="margin-top:12px">공용 PC에서는 사용하지 마세요. 브라우저 데이터를 지우면 파일도 사라져요.</div></div>';
   var svc='<div class="card"><h3>내 점검 서비스</h3><div class="muted">내 서비스 등록과 점검 기록은 <a href="#today">오늘의 할 일</a>에서 관리해요 ('+S.svc.length+'개 등록).</div></div>';
-  return '<main><div class="wrap" style="max-width:860px"><h1>나의정보</h1><div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+alertCard()+rp+fl+histCard()+svc+'</div></div></main>';
+  return '<main><div class="wrap" style="max-width:860px">'+pgHead('나의정보','내 서비스·점검 기록·알림은 이 기기에서 관리해요.','m-ok')+'<div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+alertCard()+rp+fl+histCard()+svc+'</div></div></main>';
 }
 
 /* ---------- 홈: 두 박스 티커 ---------- */
@@ -1276,7 +1283,7 @@ function vToday(){
   var hits=S.inc.filter(function(i){var n=(i.name||'').toLowerCase();return mine.some(function(m){return m&&n.indexOf(m)>=0})});
   var sugg=sortInc(S.inc).slice(0,10).map(function(i){return nameOf(i).trim()}).filter(function(n,k,a){return n&&a.indexOf(n)===k&&S.svc.indexOf(n)<0}).slice(0,8);
   var doneCnt=L.filter(function(c){return !isDue(c)}).length;
-  return '<main><div class="wrap"><div style="display:flex;gap:12px;align-items:center;flex-wrap:wrap">'+logoMark(40)+'<div><h1 style="margin:0">오늘의 할 일</h1><div class="muted">'+esc(today0())+' · 정기 점검 '+doneCnt+' / '+L.length+' 완료</div></div></div>'
+  return '<main><div class="wrap">'+pgHead('오늘의 할 일',esc(today0())+' · 정기 점검 '+doneCnt+' / '+L.length+' 완료','ic-today')+''
   +'<div class="note" style="margin:16px 0">해킹닥터는 대신 로그인하거나 비밀번호를 받지 않습니다. 할 일마다 공식 페이지로 안내하고, 확인은 직접 하신 뒤 "했어요"를 눌러 주세요. 체크 기록과 등록한 서비스는 <strong>이 기기의 브라우저에만</strong> 저장됩니다.</div>'
   +(hits.length?'<div class="card" style="border:2px solid var(--red);margin-bottom:16px"><h3 style="color:#7F1D1D">내가 쓰는 서비스에서 사고가 보도됐어요</h3>'+hits.map(function(i){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><strong>'+esc(nameOf(i))+'</strong><a class="btn sm" href="#room-'+esc(i.id)+'">모임방·해야 할 일 보기</a></div><div class="muted">'+firstStr(i)+' · '+esc(i.summary||'')+'</div>'+((i.extras||[]).length?'<ul style="margin:6px 0 0;padding-left:18px;font-size:14px">'+i.extras.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>':'')+'</div>'}).join('')+'</div>':'')
   +'<h2>오늘 해볼 점검</h2>'+loadNote()+(due.length?'<div class="must" style="margin-bottom:22px">'+due.map(function(c){return mustCard(c,'today')}).join('')+'</div>':'<div class="card" style="margin-bottom:22px">오늘 할 점검을 모두 마쳤어요. 다음 점검 시기가 되면 여기에 다시 나타나요.</div>')
