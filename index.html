@@ -1588,7 +1588,7 @@ function vAbout(){
 }
 function keepv(k){try{return keep[k]||''}catch(e){return ''}}
 /* ---------- 기업·기관 서비스 (#biz) ---------- */
-var BZ_SV=[['fix','우리 사고 정정·소명'],['data','데이터 이용(RSS·data.json)'],['etc','기타 상담']];
+var BZ_SV=[['fix','우리 거래처 해킹사고'],['data','데이터 이용(RSS·data.json)'],['etc','기타 상담']];
 function vBiz(){
   var mail=keepv('bzmail')||S.sbEmail||'';
   function row(t,d,st){return '<div class="bzr"><div><b>'+t+'</b><div class="muted">'+d+'</div></div><span class="bzs '+(st==='지금'?'on':'')+'">'+st+'</span></div>'}
@@ -1597,9 +1597,9 @@ function vBiz(){
   :'<form id="bzf" class="card" style="display:grid;gap:10px"><label class="f" style="margin:0">회사·기관 이름 *<input name="org" required maxlength="80" data-keep="bzorg" placeholder="예) ○○주식회사"></label>'
    +'<label class="f" style="margin:0">담당자 이메일 *<input name="contact" type="email" required maxlength="120" data-keep="bzmail" value="'+esc(mail)+'" placeholder="name@company.com"></label>'
    +'<div class="f" style="margin:0">관심 있는 것 <span class="muted">(여러 개 선택)</span><div class="bzchips">'+BZ_SV.map(function(x,k){return '<label class="bzc"><input type="checkbox" name="sv" value="'+x[1]+'"'+(k===0?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div></div>'
-   +'<label class="f" style="margin:0">관리하는 거래처 수 *<input name="n" required maxlength="40" data-keep="bzn" inputmode="text" placeholder="예) 40곳, 약 200곳"></label><div class="muted" style="margin-top:-4px">거래처가 5곳을 넘으면 추가 이용 방법과 요금을 입력하신 이메일로 안내해 드려요.</div>'
-   +'<label class="chk" style="border:0;padding-left:0"><input type="checkbox" name="agree" required checked><span><b>전체 동의</b> · 입력한 회사·이메일·거래처 수는 도입·요금 상담 연락에만 쓰고 제3자에게 제공하지 않으며, 상담이 끝나면 삭제를 요청할 수 있다는 안내를 읽었어요.</span></label>'
-   +'<button class="btn" type="submit">원터치로 도입·요금 상담 신청</button></form>';
+   +'<label class="f" style="margin:0">관리하는 거래처 수 *<input name="n" type="number" min="1" max="100000" step="1" required data-keep="bzn" inputmode="numeric" placeholder="예) 50"></label><div class="muted" style="margin-top:-4px">거래처가 5곳을 넘으면 추가 이용 방법과 요금을 입력하신 이메일로 안내해 드려요.</div>'
+   +'<label class="chk" style="border:0;padding-left:0"><input type="checkbox" name="agree" required checked><span><b>전체 동의</b> · 입력한 회사·이메일·거래처 수는 기업형 요금 상담 연락에만 쓰고 제3자에게 제공하지 않으며, 상담이 끝나면 삭제를 요청할 수 있다는 안내를 읽었어요.</span></label>'
+   +'<button class="btn" type="submit">원터치로 기업형 요금 상담 신청</button></form>';
   return '<main><div class="wrap" style="max-width:900px">'+pgHead('기업·기관 서비스','거래처 사고를 가장 먼저 알고, 우리 쪽 2차 피해를 막는 데 필요한 것만 담았어요.','card-biz')
   +'<h2>이런 곳에 도움이 돼요</h2><div class="grid" style="margin-bottom:16px">'
   +'<div class="card"><h3>거래처가 많은 기업</h3><div class="muted">협력사·수탁사·SaaS가 사고를 냈는지 가장 먼저 알고, 우리가 할 일을 바로 확인해요.</div></div>'
@@ -1613,7 +1613,7 @@ function vBiz(){
   +'</div>'
   +''+'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><div class="grid" style="margin-bottom:10px"><div><b>개인정보 책임</b><div class="muted">맡긴 고객·직원 정보가 있으면 통지·신고 의무와 손해배상 책임이 우리에게도 생길 수 있어요.</div></div><div><b>연쇄 침해</b><div class="muted">준 계정·API 키가 같이 노출되면 우리 시스템으로 번질 수 있어요.</div></div><div><b>사칭 사기</b><div class="muted">거래처를 사칭한 청구서·계좌 변경 요청이 와요.</div></div><div><b>서비스 중단</b><div class="muted">그 서비스가 멈추면 우리 서비스도 멈춰요.</div></div></div><a class="btn" href="#resp">대응 가이드 열기</a><div class="muted" style="margin-top:8px">맡긴 것을 고르면 24시간·72시간·그 뒤에 할 일과 고객 안내문 틀을 보여 드려요. 법률 자문이나 침해사고 분석은 하지 않아요.</div></div>'
   +'<h2 style="margin-top:22px">비용</h2><div class="card"><div>지금 제공하는 기능은 모두 <b>무료</b>예요. 사고 정보, 거래처 확인·목록, 앱 안·폰·RSS 알림, 사고 대응 가이드, 정정·소명 요청을 비용 없이 쓸 수 있어요.</div><div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 비용과 상관없이 같아요.</div></div>'
-  +'<h2 style="margin-top:22px">도입·요금 상담 신청</h2>'+form
+  +'<h2 style="margin-top:22px">기업형 요금 상담 신청</h2>'+form
   +'<div class="muted" style="margin-top:12px">후원이나 다른 문의는 <a href="#support">후원·문의</a>에서 받아요.</div></div></main>';
 }
 /* ---------- 거래처 사고 대응 가이드 (#resp) ---------- */
@@ -1741,7 +1741,7 @@ document.addEventListener('submit',function(e){
   if(!S.static)return;var f=e.target;
   if(f.id==='sbpf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),body=f.body.value.trim();if(!body)return;S.sbBusy=true;
     sb.from('posts').insert({incident:inc,body:body}).then(function(r){S.sbBusy=false;if(r.error){S.msg=sbErr(r.error,'글을 등록하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.')}else{S.msg='';f.body.value='';delete keep.pbody;delete S.sbPosts[inc]}render()})}
-  else if(f.id==='bzf'){e.preventDefault();e.stopImmediatePropagation();if(S.sbBusy)return;var gq=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};var svs=[].slice.call(f.querySelectorAll('input[name=sv]:checked')).map(function(x){return x.value}).join(', ')||'미선택';var bb='[이메일] '+gq('contact')+'\n[관심] '+svs+'\n[거래처 수] '+gq('n');var bs=function(ok){S.sbBusy=false;if(ok){S.bzMsg='입력하신 이메일로 연락드려요.';render()}else{S.bzMsg='';S.bzFail=bb+'\n[회사] '+gq('org');render()}};
+  else if(f.id==='bzf'){e.preventDefault();e.stopImmediatePropagation();if(S.sbBusy)return;var gq=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};var svs=[].slice.call(f.querySelectorAll('input[name=sv]:checked')).map(function(x){return x.value}).join(', ')||'미선택';var bb='[이메일] '+gq('contact')+'\n[관심] '+svs+'\n[거래처 수] '+gq('n')+'곳';var bs=function(ok){S.sbBusy=false;if(ok){S.bzMsg='입력하신 이메일로 연락드려요.';render()}else{S.bzMsg='';S.bzFail=bb+'\n[회사] '+gq('org');render()}};
     if(!sb){bs(false);return}S.sbBusy=true;sb.from('reports').insert({incident:gq('org').slice(0,80),category:'기업·기관 도입 상담',body:bb.slice(0,1500)}).then(function(r){bs(!r.error)},function(){bs(false)})}
   else if(f.id==='rf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
     var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
