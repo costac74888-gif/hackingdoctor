@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 05 Dec 2026 17:26:22 +0900</lastBuildDate><item><title>[새 사고] 다날엔터테인먼트</title><link>https://hackingdoctor365.co.kr/#room-danal_aurora</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-danal_aurora</guid><pubDate>Sat, 05 Dec 2026 15:44:18 +0900</pubDate><category>엔터테인먼트·음원</category><category>확인 중</category><description>다날엔터테인먼트가 운영하는 음원 플랫폼 '오로라'가 해킹을 당해 회원 2,625명의 개인정보가 유출됐고, 일부에 주민등록번호와 계좌번호가 포함됐다고 12월 5일 보도됐습니다. 세부 경위는 확인 중입니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 05 Dec 2026 18:26:12 +0900</lastBuildDate><item><title>[새 사고] 11번가</title><link>https://hackingdoctor365.co.kr/#room-11st</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-11st</guid><pubDate>Sat, 05 Dec 2026 17:50:04 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>오픈마켓 11번가가 외부의 비정상적인 시스템 접근으로 판매자와 고객 7,485명의 개인정보가 유출됐다고 12월 5일 보도됐습니다. 회사는 12월 4일 개인정보위·KISA에 신고하고 대상자에게 통지했습니다.
+
+해야 할 일: 11번가·판매자를 사칭한 주문·정산 문자의 링크를 누르지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item><item><title>[새 사고] 사이먼글로벌보험중개</title><link>https://hackingdoctor365.co.kr/#room-simonglobal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-simonglobal</guid><pubDate>Sat, 05 Dec 2026 16:35:05 +0900</pubDate><category>보험</category><category>확인 중</category><description>보험중개사 사이먼글로벌보험중개가 운영하는 단체상해보험 앱의 인증 취약점을 통해 외부 공격자가 개인정보에 접근한 사실이 확인됐습니다. 회사는 12월 3일 사과문을 공개했고, 공격은 2025년에 있었던 것으로 보도됐습니다.
+
+해야 할 일: 보험사·금융기관을 사칭한 전화·문자에 주의하세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-simonglobal</description></item><item><title>[새 사고] 다날엔터테인먼트</title><link>https://hackingdoctor365.co.kr/#room-danal_aurora</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-danal_aurora</guid><pubDate>Sat, 05 Dec 2026 15:44:18 +0900</pubDate><category>엔터테인먼트·음원</category><category>확인 중</category><description>다날엔터테인먼트가 운영하는 음원 플랫폼 '오로라'가 해킹을 당해 회원 2,625명의 개인정보가 유출됐고, 일부에 주민등록번호와 계좌번호가 포함됐다고 12월 5일 보도됐습니다. 세부 경위는 확인 중입니다.
 
 해야 할 일: 오로라·다날을 사칭한 문자·이메일의 링크를 누르지 마세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
@@ -181,12 +189,4 @@
 
 해야 할 일: 협회나 소속 도서관을 사칭한 이메일·문자, 회비 납부 요청에 주의하세요 / 다른 서비스와 같은 비밀번호를 쓰고 있다면 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kla</description></item><item><title>[새 사고] 다나와</title><link>https://hackingdoctor365.co.kr/#room-danawa</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-danawa</guid><pubDate>Sat, 28 Nov 2026 16:07:51 +0900</pubDate><category>유통·플랫폼</category><category>확인 중</category><description>다나와가 외부 침입으로 일부 회원 정보가 유출됐다고 사과했습니다. 11월 26일 새벽부터 서비스를 멈추고 보안 점검을 했으며, 기능별로 단계적으로 재개하고 있습니다.
-
-해야 할 일: 다나와를 사칭한 전화·문자·이메일과 출처 모를 링크에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danawa</description></item><item><title>[새 사고] 이나인페이</title><link>https://hackingdoctor365.co.kr/#room-e9pay</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-e9pay</guid><pubDate>Fri, 27 Nov 2026 18:23:13 +0900</pubDate><category>핀테크·해외송금</category><category>확인 중</category><description>해외송금 업체 이나인페이가 해킹으로 약 25억 원의 자금이 무단 이체되는 사고를 겪어 11월 27일 금융감독원이 현장 점검에 나섰습니다. 회사는 무단 이체된 돈이 회사 운영자금이며 고객 자금 피해는 없다고 밝혔고, 이후 개인정보 유출 여부도 조사됐습니다.
-
-해야 할 일: 이나인페이를 사칭해 비밀번호·인증번호·신분증 사진을 요구하는 연락에 응하지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-e9pay</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kla</description></item></channel></rss>
