@@ -385,7 +385,7 @@ td.mono{color:var(--mid);font-size:12px}
 .hero2{background:linear-gradient(120deg,#EAF5F3 0%,#EEEBFB 62%,#E6E2FA 100%)!important;position:relative;overflow:hidden}
 .hero2 .heroart{display:none}
 @media(min-width:960px){.hero2 .heroart{display:block;position:absolute;right:max(24px,calc((100vw - 1100px)/2));top:10px;bottom:0;width:420px;pointer-events:none}.hero2 .heroart img{width:420px;height:auto;display:block}}
-@media(max-width:959px){.hero2 .heroart{display:block;position:absolute;right:-6px;top:6px;width:138px;pointer-events:none;opacity:.95}.hero2 .heroart img{width:138px;height:auto;display:block}.hero2 h1{max-width:calc(100% - 118px)}}
+@media(max-width:959px){.hero2 .heroart{display:block;position:absolute;right:-6px;top:28px;width:104px;pointer-events:none}.hero2 .heroart img{width:104px;height:auto;display:block}.hero2 .wrap>.muted:first-child{max-width:calc(100% - 96px);font-size:13px}.hero2 h1{max-width:calc(100% - 84px);font-size:21px!important;line-height:1.35;word-break:keep-all}}
 .hero2 h1{letter-spacing:-.02em}
 .dual{gap:16px}
 .dc{border-radius:28px;padding:26px 24px;box-shadow:0 10px 28px rgba(76,56,180,.18);transition:transform .2s}.dc:hover{transform:translateY(-2px)}
@@ -874,7 +874,7 @@ function vHome(){
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">긴급 신고·상담</h2></div><div class="card" style="padding:10px 18px">'
   +[['KISA 개인정보침해 신고','118'],['경찰 사이버범죄','112'],['개인정보분쟁조정위원회','1833-6972']].map(function(c){return '<div class="callrow"><div><div class="muted">'+esc(c[0])+'</div><div class="tel">'+esc(c[1])+'</div></div><a class="callbtn" href="tel:'+esc(c[1].replace(/-/g,''))+'" aria-label="'+esc(c[0])+' 전화"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11 11 0 003.500.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.200.2 2.400.56 3.500a1 1 0 01-.25 1z"/></svg></a></div>'}).join('')
   +'<div class="muted" style="padding:6px 0 10px">'+collectorLine()+'</div></div></div>'
-  +'<div class="blk"><div class="sechd"><h2 style="margin:0">운영·후원</h2></div><div class="card"><div class="muted" style="margin-bottom:12px">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 후원과 기관·기업 서비스로 꾸려 가요.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#support">후원·기관 문의</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></div>'
+  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 소개</h2></div><div class="card"><div class="muted" style="margin-bottom:12px">출처를 밝히고, 광고 없이, 피해자에게 비용을 받지 않고 운영하는 것을 목표로 해요.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#about">회사소개</a><a class="btn sec" href="#support">후원·기관 문의</a></div></div></div>'
   +'</div></main>';
 }
 
