@@ -868,7 +868,7 @@ function agreeBox(){return '<div class="agree" style="text-align:left;margin:14p
 function agreeOK(e){var c=document.getElementById('agr');if(!c)return true;if(c.checked){try{localStorage.setItem('hd-agree',JSON.stringify({at:Date.now(),v:'2026-12-05'}))}catch(x){}return true}
   if(e){e.stopImmediatePropagation();e.preventDefault()}var m=document.getElementById('agrmsg');if(m){m.style.display='block';try{c.focus()}catch(x){}}return false}
 function vLogin(){
-  return '<main><div class="wrap" style="max-width:560px"><h1>로그인</h1><div class="card" style="text-align:center"><div style="display:flex;justify-content:center">'+logoMark(52)+'</div><h2 style="margin-top:8px">'+(S.uid?'로그인되어 있어요':'해킹닥터에 로그인')+'</h2>'
+  return '<main><div class="wrap" style="max-width:560px"><h1>로그인</h1><div class="card" style="text-align:center"><img class="mimg" src="img/pg-login.webp" alt="" width="120" height="120" style="width:120px;height:120px" onerror="this.remove()"><h2 style="margin-top:8px">'+(S.uid?'로그인되어 있어요':'해킹닥터에 로그인')+'</h2>'
   +(S.uid?'<div class="muted" style="margin:6px 0 14px">계정 ID …'+esc(String(S.uid).slice(-6))+(S.canEdit?' · 관리자 권한 있음':'')+(S.canWrite===false?' · 읽기 전용':'')+'</div><div style="display:grid;gap:8px"><a class="btn" href="#me">나의정보 열기</a>'+(S.canEdit?'<a class="btn sec" href="#ops">관리자 모드 열기</a>':'')+'</div>'
   :agreeBox()+'<button class="kakao" data-act="kakao"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3C6.5 3 2 6.5 2 10.8c0 2.8 1.9 5.3 4.7 6.7l-1 3.6c-.1.4.3.7.6.5l4.2-2.8c.5.1 1 .1 1.5.1 5.5 0 10-3.5 10-7.8S17.500 3 12 3z" fill="#191919"/></svg>카카오로 시작하기</button><div class="muted" style="margin-top:12px;line-height:1.7">카카오 로그인은 전용 도메인과 서버가 준비되면 연결돼요. 지금은 시험 단계라 플랫폼 계정으로 이 페이지를 열었을 때만 로그인 상태가 돼요.</div>')
   +'</div></div></main>';
@@ -1571,7 +1571,7 @@ function vDataInfo(){
   function tbl(h,rows){return '<div style="overflow-x:auto"><table class="gt" style="width:100%;border-collapse:collapse;font-size:14px"><thead><tr>'+h.map(function(x){return '<th style="text-align:left;padding:8px;border-bottom:2px solid #D5E1E5;white-space:nowrap">'+x+'</th>'}).join('')+'</tr></thead><tbody>'+rows.map(function(r){return '<tr>'+r.map(function(c,k){return '<td style="padding:8px;border-bottom:1px solid #E6EDEF;vertical-align:top'+(k===0?';white-space:nowrap;font-weight:700':'')+'">'+c+'</td>'}).join('')+'</tr>'}).join('')+'</tbody></table></div>'}
   function box(t,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3>'+b+'</div>'}
   var code='fetch("https://hackingdoctor365.co.kr/data.json")\n  .then(r => r.json())\n  .then(d => console.log(d.incidents.length, d.generatedAt));';
-  return '<main><div class="wrap" style="max-width:820px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">데이터·RSS 이용안내</h1></div>'
+  return '<main><div class="wrap" style="max-width:820px">'+pgHead('데이터·RSS 이용안내','공개 데이터를 가져다 쓰는 방법과 조건이에요.','pg-data')
   +'<div class="note" style="margin:16px 0">해킹닥터가 모은 공개 사고 정보를 RSS와 파일로 무료로 가져갈 수 있어요. 개인정보는 들어 있지 않아요. 이 안내는 시험 운영 기준이라 바뀔 수 있어요.</div>'
   +box('무엇을 받을 수 있나요','<div class="muted" style="margin-bottom:8px">로그인이나 신청 없이 아래 주소를 그대로 불러오면 돼요.</div>'+tbl(['이름','주소','내용'],[
     ['RSS','<a href="feed.xml" target="_blank" rel="noopener noreferrer">/feed.xml</a>','최근 국내 사고 50건 (제목·요약·해야 할 일·사고 페이지 링크). 뉴스 리더 앱에 등록해 쓰세요.'],
@@ -1597,7 +1597,7 @@ function vDataInfo(){
 }
 function vAbout(){
   function c(t,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3>'+b+'</div>'}
-  return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">회사소개</h1></div>'
+  return '<main><div class="wrap" style="max-width:760px">'+pgHead('회사소개','사람을 잇는 신뢰로 만드는 서비스예요.','pg-about')
   +'<div class="note" style="margin:16px 0">해킹닥터는 <b>J&amp;J Property Co., Ltd.</b>가 운영해요. 조금 더 나은 세상을 위해 작은 힘이나마 보태고, 신뢰와 보답으로 함께 즐거운 회사가 되려고 해요.</div>'
   +c('우리가 하는 일','<ul style="margin:6px 0 0;padding-left:18px"><li>공개된 정보 유출·해킹 사고를 한곳에 모아 내가 겪은 사고인지 쉽게 확인하도록 도와요.</li><li>같은 사고를 겪은 분들이 모이는 피해자 모임방과 집단분쟁조정 참여 의사 접수를 안내해요.</li><li>신고·상담·구제 창구와 피싱 예방 방법을 쉬운 말로 정리해요.</li></ul>')
   +c('믿음의 약속','<ul style="margin:6px 0 0;padding-left:18px"><li>모든 사고 정보에는 출처 링크를 달고, 확인되지 않은 내용은 적지 않아요.</li><li>공식 발표, AI 요약, 회원 의견, 광고성 정보는 구분해 표시해요.</li><li>후원·제휴는 사고 정보의 내용과 순서에 영향을 주지 않아요.</li><li>가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장해요.</li><li>해킹닥터는 피해자에게 비용을 받지 않아요.</li></ul>')
@@ -1659,7 +1659,7 @@ function vResp(){
   var chips='<div class="card" style="margin-bottom:14px"><h3>그 거래처에 무엇을 맡겼나요?</h3><div class="muted">해당하는 것을 모두 눌러 보세요. 해야 할 일이 맞춰져요.</div><div class="bzchips">'+RQ.map(function(x){return '<label class="bzc"><input type="checkbox" data-act="rq" data-k="'+x[0]+'"'+(q[x[0]]?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div>'+(any?'':'<div class="muted" style="margin-top:8px">모르겠다면 먼저 거래처와 계약서·연동 목록에서 어떤 정보가 넘어갔는지 확인하세요. 아래는 공통으로 할 일이에요.</div>')+'</div>';
   function sec(k,t){var it=RI.filter(function(x){return x[0]===k&&(x[1]==='all'||q[x[1]])});if(!it.length)return '';return '<h2 style="margin-top:18px">'+t+'</h2><div class="card" style="padding:4px 16px">'+it.map(function(x){var id=k+RI.indexOf(x);return '<label class="chk"><input type="checkbox" data-act="rck" data-k="'+id+'"'+(ck[id]?' checked':'')+'><span>'+x[2]+'</span></label>'}).join('')+'</div>'}
   var tpl='[회사명] 고객님께 안내드립니다.\n\n저희와 거래하는 [거래처명]에서 보안 사고가 발생했고, 이 과정에서 고객님의 [정보 항목]이 [유출·노출] 되었거나 그럴 가능성이 있음을 [날짜 시각]에 알게 되었습니다.\n\n고객님께서는 아래를 권해 드립니다.\n- 같은 비밀번호를 쓰는 서비스의 비밀번호를 바꿔 주세요.\n- [거래처명] 또는 당사를 사칭한 문자·메일·전화의 링크와 첨부 파일을 열지 마세요.\n\n저희는 [조치 내용]을 하고 있습니다.\n피해 신고·문의: [부서명] [전화] [이메일]';
-  return '<main><div class="wrap" style="max-width:900px">'+pgHead('거래처 사고 대응','우리 정보가 있었는지부터 확인하고, 해야 할 일을 순서대로 보여 드려요.','lg-check')
+  return '<main><div class="wrap" style="max-width:900px">'+pgHead('거래처 사고 대응','우리 정보가 있었는지부터 확인하고, 해야 할 일을 순서대로 보여 드려요.','pg-check')
   +clock+chips+sec('now','지금 ~ 24시간')+sec('h72','72시간 안에')+sec('later','그 뒤에')
   +'<h2 style="margin-top:18px">고객 안내문 틀</h2><div class="card"><textarea id="rtx" readonly style="width:100%;min-height:210px;border:1px solid #9FB3BB;border-radius:10px;padding:10px;font:inherit;line-height:1.6">'+esc(tpl)+'</textarea><div style="margin-top:8px"><button type="button" class="btn sm" data-act="rcopy">내용 복사</button> <span class="muted mailmsg" role="status" aria-live="polite"></span></div><div class="muted" style="margin-top:6px">대괄호를 채워 쓰세요. 법적으로 필요한 항목은 개인정보 담당자·법무와 확인하세요.</div></div>'
   +'<div class="card" style="margin-top:14px"><h3>신고·상담</h3><div class="muted">유출 신고는 <a href="https://privacy.go.kr" target="_blank" rel="noopener noreferrer">개인정보 포털 ↗</a>에서, 상담은 KISA <a href="tel:118" style="font-weight:900">118</a>로 해요.</div></div>'
@@ -1668,7 +1668,7 @@ function vResp(){
 function vSupport(){
   function btn(h,t){return mailFromHref(h,t)}
   function box(t,d,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3><div class="muted" style="margin-bottom:12px">'+d+'</div>'+b+'</div>'}
-  return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">후원·문의</h1></div>'
+  return '<main><div class="wrap" style="max-width:760px">'+pgHead('후원·문의','제보·제안·후원은 여기서 받아요.','pg-support')
   +'<div class="note" style="margin:16px 0">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 사고 정보와 점검 도구는 누구나 무료로 쓰고, 운영은 후원과 <a href="#biz">기업·기관 서비스</a>로 꾸려 가려고 해요.</div>'
   +box('후원하기','도움이 되셨다면 운영을 도와주세요. <b>후원 방법과 계좌는 문의해 주신 분께 개별로 안내</b>해 드려요. 사이트에 계좌를 공개하지 않아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98&body=%ED%9B%84%EC%9B%90%20%EB%B0%A9%EB%B2%95%28%EA%B3%84%EC%A2%8C%20%EB%93%B1%29%EC%9D%84%20%EC%95%88%EB%82%B4%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%EC%84%B1%ED%95%A8/%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A','후원 문의 메일 보내기')+'<div class="muted" style="margin-top:10px">후원금은 회사 수입으로 처리되며 기부금 영수증은 발급하지 않아요.</div>')
   +box('기업·기관 서비스','정정·소명, 데이터 이용은 전용 페이지에서 신청해요.','<a class="btn" href="#biz">기업·기관 서비스 보기</a>')
@@ -1682,7 +1682,7 @@ function vSupport(){
 function vSafe(){
   var ph=function(n){return '<a href="tel:'+n+'" style="font-weight:900">'+n+'</a>'};
   var st=function(n,t,d){return '<div style="display:flex;gap:10px;margin:10px 0"><div style="flex:none;width:28px;height:28px;border-radius:50%;background:var(--teal2);color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center">'+n+'</div><div><strong>'+t+'</strong><div class="muted">'+d+'</div></div></div>'};
-  return '<main><div class="wrap"><h1 style="font-size:24px;margin:6px 0 4px">피싱 문자 예방 안내</h1><div class="muted" style="margin-bottom:12px">수상한 문자의 링크를 눌러도 피해가 나지 않게, 미리 해 둘 것과 누른 뒤 할 일을 정리했어요. 링크를 열어 보고 판정해 주는 기능이 아니라 예방 안내예요.</div>'
+  return '<main><div class="wrap">'+pgHead('피싱 문자 예방 안내','수상한 문자의 링크를 눌러도 피해가 나지 않게, 미리 해 둘 것과 누른 뒤 할 일을 정리했어요.','pg-phone')+'<div class="muted" style="margin-bottom:12px"> 링크를 열어 보고 판정해 주는 기능이 아니라 예방 안내예요.</div>'
   +'<div class="card" style="border:2px solid var(--red);margin-bottom:14px"><h3 style="color:#7F1D1D">클릭 전 3초 점검</h3><ul style="margin:6px 0 0;padding-left:18px"><li>택배·건강검진·과태료·지인 사칭·청첩장·부고 문자는 가장 흔한 미끼예요. 급하게 누르라는 문구일수록 의심하세요.</li><li>링크 주소가 줄임 주소(bit.ly 등)이거나 공식 주소와 한 글자라도 다르면 누르지 마세요.</li><li>문자로 받은 <b>.apk 파일, 앱 설치, 원격 지원 프로그램</b>은 무조건 거절하세요. 공공기관·은행·택배사는 문자로 앱 설치를 요구하지 않아요.</li><li>확인이 필요하면 문자 링크가 아니라 <b>공식 앱이나 직접 검색한 공식 번호</b>로 문의하세요.</li></ul></div>'
   +'<div class="card" style="margin-bottom:14px"><h3>미리 해 두면 가장 효과 큰 설정 (무료, 5분)</h3>'
   +st(1,'알 수 없는 앱 설치 끄기 (안드로이드)','문자로 받은 설치 파일이 설치되지 않게 막는 가장 확실한 방법이에요. 설정 → 앱 → 특별한 앱 액세스 → 알 수 없는 앱 설치에서 모든 앱을 “허용 안 함”으로 두세요. 기종마다 이름이 조금 달라요. 설정 검색창에 “알 수 없는 앱”을 입력하면 찾을 수 있어요.')
@@ -1705,7 +1705,7 @@ function vSafe(){
   +'</div></main>';
 }
 function vRelief(){
-  return '<main><div class="wrap">'+loadNote()+'<h1 style="font-size:24px;margin:6px 0 4px">피해 구제 안내</h1><div class="muted" style="margin-bottom:12px">내 개인정보가 유출됐을 때, 신고·조정·보상이 어떻게 이어지는지 쉽게 정리했어요.</div>'+reliefBody(null)+'</div></main>';
+  return '<main><div class="wrap">'+loadNote()+pgHead('피해 구제 안내','내 개인정보가 유출됐을 때, 신고·조정·보상이 어떻게 이어지는지 쉽게 정리했어요.','pg-relief')+reliefBody(null)+'</div></main>';
 }
 /* ---------- 공개판 회원 기능 (Supabase) ---------- */
 var SB_URL='https://uvtsdamfxdrjwkuildqm.supabase.co',SB_KEY='sb_publishable_OSGe-HcxHinPfc7b46EDTQ_CfCd2P34',sb=null;
@@ -1828,12 +1828,12 @@ vMe=function(){var h=_vMe2();if(!S.static)return h;
   var blk='<div class="card"><h3>차단한 사용자 <span class="badge">'+ks.length+'</span></h3>'+(ks.length?ks.map(function(k){return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span>'+esc(bm[k])+'</span><button class="btn sm sec" data-act="sbunblk" data-u="'+esc(k)+'">차단 해제</button></div>'}).join(''):'<div class="muted">차단한 사용자가 없어요. 모임방 글의 "차단"을 누르면 이 기기에서 그 사용자의 글이 보이지 않아요.</div>')+'</div>';
   var del=S.uid?'<div class="card" style="border-color:#e7b4ad"><h3>계정 삭제</h3><div class="muted" style="margin:6px 0 10px">로그인 계정과 내가 쓴 모임방 글, 집단분쟁조정 참여 의사, 제보 기록이 서버에서 모두 삭제돼요. 되돌릴 수 없어요. 이 기기에만 저장된 점검 기록은 <b>브라우저 데이터 삭제</b>로 지워요. 자세한 안내: <a href="#delete">계정·데이터 삭제 안내</a></div><label class="f" style="max-width:320px">확인을 위해 <b>삭제</b>를 입력하세요<input id="delc" autocomplete="off" placeholder="삭제"></label><button class="btn sec" data-act="acctdel" style="color:#b42318">계정 삭제</button>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'</div>':'';
   return h+blk+del};
-function vDelete(){return '<main><div class="wrap" style="max-width:760px"><h1>계정·데이터 삭제 안내</h1><div class="muted" style="margin-bottom:14px">해킹닥터(J&amp;J Property Co., Ltd.)는 이용자가 직접 계정과 데이터를 삭제할 수 있게 하고 있어요. 로그인 없이도 요청할 수 있는 방법을 함께 안내해요.</div>'
+function vDelete(){return '<main><div class="wrap" style="max-width:760px">'+pgHead('계정·데이터 삭제 안내','','pg-key')+'<div class="muted" style="margin-bottom:14px">해킹닥터(J&amp;J Property Co., Ltd.)는 이용자가 직접 계정과 데이터를 삭제할 수 있게 하고 있어요. 로그인 없이도 요청할 수 있는 방법을 함께 안내해요.</div>'
  +'<div class="card"><h3>1. 직접 삭제 (가장 빠름)</h3><ol style="line-height:1.8;padding-left:20px"><li><a href="#login">로그인</a>하세요 (카카오 또는 구글).</li><li><a href="#me">나의정보</a> 화면 아래 <b>계정 삭제</b>에서 "삭제"를 입력하고 누르세요.</li></ol><div class="muted">삭제되는 것: 로그인 계정, 모임방에 쓴 글, 집단분쟁조정 참여 의사(연락처), 제보 기록.</div></div>'
  +'<div class="card" style="margin-top:12px"><h3>2. 로그인이 안 될 때 (이메일 요청)</h3><div style="line-height:1.7"><a href="mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">costac74888@gmail.com</a> 으로 가입한 방식(카카오/구글)과 닉네임을 보내 주세요. 본인 확인 후 영업일 기준 7일 안에 삭제하고 알려드려요.</div></div>'
  +'<div class="card" style="margin-top:12px"><h3>3. 이 기기에만 저장된 정보</h3><div style="line-height:1.7">가입 사이트 목록, 점검 기록, 차단 목록은 서버로 보내지 않고 이 기기 브라우저에만 있어요. 앱·브라우저의 <b>사이트 데이터 삭제</b>를 하거나 앱을 지우면 함께 사라져요.</div></div>'
  +'<div class="muted" style="margin-top:12px">법령상 보관이 필요한 기록이 있으면 해당 기간 동안만 분리해 보관해요. 자세한 내용은 <a href="privacy.html">개인정보처리방침</a>을 보세요.</div></div></main>'}
-function vDeleted(){return '<main><div class="wrap" style="max-width:560px"><div class="card" style="text-align:center"><h2>계정이 삭제됐어요</h2><div class="muted" style="margin:8px 0 14px">이용해 주셔서 고맙습니다. 사고 기록은 로그인 없이 계속 볼 수 있어요.</div><a class="btn" href="#home">홈으로</a></div></div></main>'}
+function vDeleted(){return '<main><div class="wrap" style="max-width:560px"><div class="card" style="text-align:center"><img class="mimg" src="img/m-ok.webp" alt="" width="92" height="92" onerror="this.remove()"><h2>계정이 삭제됐어요</h2><div class="muted" style="margin:8px 0 14px">이용해 주셔서 고맙습니다. 사고 기록은 로그인 없이 계속 볼 수 있어요.</div><a class="btn" href="#home">홈으로</a></div></div></main>'}
 document.addEventListener('click',function(e){
   if(!S.static)return;var t=e.target.closest('[data-act="sbhide"]');if(!t||!sb)return;e.stopImmediatePropagation();
   sb.from('posts').update({hidden:t.getAttribute('data-v')==='1'}).eq('id',t.getAttribute('data-id')).then(function(){sbLoadAdmin();S.sbPosts={}})},true);
