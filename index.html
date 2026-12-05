@@ -1905,7 +1905,10 @@ vAdmin=function(){
   var ro='<div class="note" style="margin:10px 0">공개 사이트에서는 <b>읽기 전용</b>이에요. 사고·방패 점수, 평가 기준, 기관 공지 수정은 claude.ai 아티팩트의 관리자 화면에서 하고, 매시 25분에 이 사이트로 복사돼요.</div>';
   if(tab==='rep'){
     var rep=S.sbRep||[],st={new:'새 제보',checking:'확인 중',done:'처리 완료',reject:'반려'};
-    pane=rep.length?rep.map(function(r){return '<div class="card" style="margin-bottom:10px"><div class="muted">'+esc(fmtS(Date.parse(r.created_at)))+' · <b>'+esc(r.incident||'')+'</b> · '+esc(r.category)+'</div><div style="white-space:pre-wrap;margin:8px 0">'+esc(r.body)+'</div><select data-act="sbst" data-id="'+r.id+'">'+Object.keys(st).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+st[k]+'</option>'}).join('')+'</select></div>'}).join(''):'<div class="card muted">접수된 제보가 없어요.</div>';
+    var BZC='기업·기관 도입 상담',nb=rep.filter(function(r){return r.category===BZC}).length,nbn=rep.filter(function(r){return r.category===BZC&&r.status==='new'}).length;
+    if(S.repFil==='biz')rep=rep.filter(function(r){return r.category===BZC});else if(S.repFil==='other')rep=rep.filter(function(r){return r.category!==BZC});
+    var fb='<div class="tabs" style="margin:10px 0">'+[['all','전체'],['biz','기업·기관 문의 '+nb+(nbn?' (새 '+nbn+')':'')],['other','그 밖의 접수']].map(function(t){return '<button data-act="rfil" data-v="'+t[0]+'" class="'+((S.repFil||'all')===t[0]?'on':'')+'" style="white-space:nowrap">'+t[1]+'</button>'}).join('')+'</div>';
+    pane=fb+(rep.length?rep.map(function(r){return '<div class="card" style="margin-bottom:10px'+(r.category===BZC?';border-left:4px solid var(--teal)':'')+'"><div class="muted">'+esc(fmtS(Date.parse(r.created_at)))+' · <b>'+esc(r.incident||'')+'</b> · '+(r.category===BZC?'<span class="badge">기업·기관 문의</span>':esc(r.category))+'</div><div style="white-space:pre-wrap;margin:8px 0">'+esc(r.body)+'</div><select data-act="sbst" data-id="'+r.id+'">'+Object.keys(st).map(function(k){return '<option value="'+k+'"'+(r.status===k?' selected':'')+'>'+st[k]+'</option>'}).join('')+'</select></div>'}).join(''):'<div class="card muted">접수된 제보가 없어요.</div>');
   }else if(tab==='post'){
     var ps=(S.sbAllPosts||[]).slice(),pr=S.sbPR||{};
     ps.sort(function(x,y){return ((pr[y.id]&&pr[y.id].n)||0)-((pr[x.id]&&pr[x.id].n)||0)});
@@ -2069,6 +2072,7 @@ document.addEventListener('click',function(e){
   else if(a==='wlshow'){S.cq=v;render()}
   else if(a==='rtab'){S.roomTab=v;S.msg='';render()}
   else if(a==='otab'){S.opsTab=v;render()}
+  else if(a==='rfil'){S.repFil=/^(all|biz|other)$/.test(v)?v:'all';render()}
   else if(a==='ck'){var id=S.route.slice(5),c=ckGet(id),k=t.getAttribute('data-k');c[k]=t.checked;ckSet(id,c);render()}
   else if(a==='done'){var did=t.getAttribute('data-id'),dc=checkList().filter(function(c){return c.id===did})[0];S.done[did]=today0();LSset('hd07-done',S.done);if(dc)histAdd({id:did,t:dc.t,w:chkWhere(dc),r:'확인함'});render()}
   else if(a==='undo'){var uid=t.getAttribute('data-id');delete S.done[uid];LSset('hd07-done',S.done);var hh=histGet(),ix=-1;hh.some(function(x,k){if(x.id===uid&&kp(x.at).slice(0,10)===today0()){ix=k;return true}});if(ix>=0){hh.splice(ix,1);LSset(HK,hh)}render()}
