@@ -427,6 +427,7 @@ td.mono{color:var(--mid);font-size:12px}
 @media(max-width:560px){.ilr{padding:6px 10px;gap:8px}.ilr .ild{min-width:0;font-size:11px;width:44px}.ilr .iln .muted{display:none}.ilr .ilon{font-size:12px;padding:0 8px}}
 .scroll{max-width:100%}.grid>*,.card{min-width:0}.card,.muted,.card a{overflow-wrap:anywhere}
 /* ===== /MZ 스킨 v1 ===== */
+.bzr{display:flex;justify-content:space-between;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid #E3ECEF}.bzr:first-child{border-top:0}.bzl{padding:4px 16px}.bzs{flex:none;font-size:12px;font-weight:800;padding:3px 9px;border-radius:99px;background:#EEF3F5;color:#4B606B;white-space:nowrap}.bzs.on{background:#DDF3EE;color:#0B5F58}.bzchips{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}.bzc{cursor:pointer}.bzc input{position:absolute;opacity:0}.bzc span{display:inline-block;padding:9px 14px;border:1px solid #9FB3BB;border-radius:99px;font-size:14px;font-weight:700;background:#fff}.bzc input:checked+span{background:#0F766E;color:#fff;border-color:#0F766E}.bzc input:focus-visible+span{outline:3px solid #14B8A6}.bzt{border-collapse:collapse;width:100%;font-size:13px;min-width:520px}.bzt th,.bzt td{border:1px solid #DCE5E8;padding:7px 9px;text-align:left}.bzt th{background:#F3F7F8}
 /* ===== 다크 모드 자동생성 시작 ===== */
 html.dark{--ink:#D7E8F2;--mid:#A7B9C3;--soft:#96A8B2;--bg:#121A1C;--line:#182022;--warn:#2A2303;--warnt:#E8AF8F}
 html.dark header.top{background:#171717!important}
@@ -599,6 +600,14 @@ html.dark .appgrid a:nth-child(8) .ib{background:#03182A!important}
 html.dark .gmmore>summary{background:#171717!important}
 html.dark .ilr{border-bottom:1px solid #131A1B!important}
 html.dark .ilr .ilon{background:#0F1F14!important;color:#8BDA9E!important;border:1px solid #1F3D26!important}
+html.dark .bzr{border-top:1px solid #121A1C!important}
+html.dark .bzs{background:#12191C!important;color:#96A8B2!important}
+html.dark .bzs.on{background:#0E201C!important;color:#A6EEE8!important}
+html.dark .bzc span{border:1px solid #46575E!important;background:#171717!important}
+html.dark .bzc input:checked+span{background:#0F766E!important;color:#fff!important;border-color:#91E8E1!important}
+html.dark .bzc input:focus-visible+span{outline:3px solid #53DFCF!important}
+html.dark .bzt th,html.dark .bzt td{border:1px solid #182022!important}
+html.dark .bzt th{background:#121A1C!important}
 html.dark .tabbar,html.dark .topbar,html.dark header.top{background:rgba(16,28,32,.96)!important}html.dark .tabbar a,html.dark .tabbar button{color:#9FB3BB}html.dark .tabbar .on{color:#5EEAD4}html.dark .lounge a,html.dark .lounge a *{color:#0B1F2A!important}html.dark{color-scheme:dark}html.dark .card a:not(.btn):not(.tile),html.dark .note a,html.dark .muted a,html.dark footer a{color:#5EEAD4}html.dark img{filter:brightness(.92)}html.dark body{background:#0E1A1E}
 /* ===== 다크 모드 자동생성 끝 ===== */
 </style>
@@ -612,7 +621,7 @@ html.dark .tabbar,html.dark .topbar,html.dark header.top{background:rgba(16,28,3
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#corp">기업·기관 거래처 확인</a> · <a href="#about">회사소개</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a> · <a href="#" data-act="theme" id="themelink">다크 모드</a><div style="margin-top:8px">일러스트는 AI로 생성한 이미지를 포함합니다.</div></div></footer>
+<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#corp">기업·기관 거래처 확인</a> · <a href="#biz">기업·기관 서비스</a> · <a href="#about">회사소개</a> · <a href="#support">후원·문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a> · <a href="#" data-act="theme" id="themelink">다크 모드</a><div style="margin-top:8px">일러스트는 AI로 생성한 이미지를 포함합니다.</div></div></footer>
 
 <script>
 (function(){
@@ -971,7 +980,7 @@ function wlBanner(){var w=wlGet(),hit=w.filter(function(n){return corpMatch(n).l
 function dualBand(){
   return '<div class="dual" aria-label="이용 유형 선택">'
   +'<div class="dc p has-art"><img class="dcart" src="img/card-personal.webp" alt="" width="180" height="170" loading="lazy" onerror="this.parentNode.classList.remove(\'has-art\');this.remove()"><span class="k">개인 · 피해자</span><h2>내 정보안전확인<br>피해보상을 함께합니다</h2><ul><li>내가 쓰는 사이트 이름으로 사고 이력 확인</li><li>해당되면 지금 할 일·피해자 모임방·집단분쟁 안내</li><li>내 서비스 목록 저장, 새 사고 알림</li></ul><div class="go"><a href="#check">내 사이트 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
-  +'<div class="dc b has-art"><img class="dcart" src="img/card-biz.webp" alt="" width="180" height="180" loading="lazy" onerror="this.parentNode.classList.remove(\'has-art\');this.remove()"><span class="k">기업 · 기관</span><h2>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h2><ul><li>회사명으로 사고 이력 바로 확인</li><li>내 거래처 목록 저장, 새 사고 알림</li><li>모든 사실에 출처 링크</li></ul><div class="go"><a href="#corp">거래처 확인하기</a><a class="s" href="#support">기관 문의</a></div></div></div>';
+  +'<div class="dc b has-art"><img class="dcart" src="img/card-biz.webp" alt="" width="180" height="180" loading="lazy" onerror="this.parentNode.classList.remove(\'has-art\');this.remove()"><span class="k">기업 · 기관</span><h2>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h2><ul><li>회사명으로 사고 이력 바로 확인</li><li>내 거래처 목록 저장, 새 사고 알림</li><li>모든 사실에 출처 링크</li></ul><div class="go"><a href="#corp">거래처 확인하기</a><a class="s" href="#biz">서비스 보기</a></div></div></div>';
 }
 function roomGuide(id,i){
   var n=S.gmCnt&&S.gmCnt[id]||0,noSrc=!(i.sources||[]).some(function(x){return x&&safeUrl(x.u)});
@@ -1010,7 +1019,7 @@ function vCorp(){
   +'<div class="card" style="margin-top:18px"><h3>내 거래처 목록</h3><div class="muted" style="margin-bottom:6px">목록은 이 기기에만 저장돼요(서버로 보내지 않아요). 새 사고가 등록되면 홈에 표시해 드려요. <a href="#me">나의정보</a>에서도 관리할 수 있어요.</div>'+wlH+'</div>'+incListAll(true)
   +'<div class="grid" style="margin-top:14px"><div class="card"><h3>사고 근거 자료</h3><div class="muted" style="line-height:1.7">내부 보고·감사 대응에 쓸 수 있도록 사고 개요, 타임라인, 공식 공지와 처분 원문 링크를 정리해 드려요. 기관 서비스 문의로 신청하세요.</div></div><div class="card"><h3>월간 거래처 리포트</h3><div class="muted" style="line-height:1.7">등록 거래처의 사고 이력을 매월 메일로 보내 드리는 서비스를 준비하고 있어요. 이메일 알림은 이메일로 받으실 담당자 주소를 문의로 접수받아요.</div></div><div class="card"><h3>알림·연동</h3><div class="muted" style="line-height:1.7">이메일 → 카카오 → 앱 푸시 순으로 도입해요. 팀 공유, 일괄 등록(CSV), API 연동은 개별 계약으로 안내해요.</div></div></div>'
   +'<div class="note" style="margin-top:14px"><b>이용 원칙</b> 사실과 출처만 보여 드려요. 기업을 위험 등급으로 평가하거나 점수를 매기지 않아요. 내용이 사실과 다르면 <a href="#support">정정 요청</a>을 해 주세요. 근거를 확인해 반영하고 이력을 남겨요. 이용 요금은 개별 계약으로 안내해요.</div>'
-  +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#support">기관 서비스 문의</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></main>';
+  +'<div style="margin-top:14px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#biz">기업·기관 서비스 보기</a><a class="btn sec" href="#datainfo">데이터·RSS 이용안내</a></div></div></main>';
 }
 
 /* ---------- 개인: 내 사이트 확인 ---------- */
@@ -1062,7 +1071,7 @@ function vHome(){
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">긴급 신고·상담</h2></div><div class="card" style="padding:10px 18px">'
   +[['KISA 개인정보침해 신고','118'],['경찰 사이버범죄','112'],['개인정보분쟁조정위원회','1833-6972']].map(function(c){return '<div class="callrow"><div><div class="muted">'+esc(c[0])+'</div><div class="tel">'+esc(c[1])+'</div></div><a class="callbtn" href="tel:'+esc(c[1].replace(/-/g,''))+'" aria-label="'+esc(c[0])+' 전화"><svg width="22" height="22" viewBox="0 0 24 24" fill="#fff" aria-hidden="true"><path d="M6.600 10.800a15 15 0 006.600 6.600l2.200-2.200a1 1 0 011-.25 11 11 0 003.500.56 1 1 0 011 1V20a1 1 0 01-1 1A17 17 0 013 4a1 1 0 011-1h3.500a1 1 0 011 1c0 1.200.2 2.400.56 3.500a1 1 0 01-.25 1z"/></svg></a></div>'}).join('')
   +'<div class="muted" style="padding:6px 0 10px">'+collectorLine()+'</div></div></div>'
-  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 소개</h2></div><div class="card"><div class="muted" style="margin-bottom:12px">출처를 밝히고, 광고 없이, 피해자에게 비용을 받지 않고 운영하는 것을 목표로 해요.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#about">회사소개</a><a class="btn sec" href="#support">후원·기관 문의</a></div></div></div>'
+  +'<div class="blk"><div class="sechd"><h2 style="margin:0">해킹닥터 소개</h2></div><div class="card"><div class="muted" style="margin-bottom:12px">출처를 밝히고, 광고 없이, 피해자에게 비용을 받지 않고 운영하는 것을 목표로 해요.</div><div style="display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="#about">회사소개</a><a class="btn sec" href="#biz">기업·기관 서비스</a></div></div></div>'
   +'</div></main>';
 }
 
@@ -1132,7 +1141,7 @@ function drawerHtml(){
    +'<button class="mi" data-act="bell"><span>알림</span>'+(n?'<span class="nbadge">'+(n>9?'9+':n)+'</span>':'<span class="muted" style="font-size:13px">새 사고 없음</span>')+'</button>'
    +'<h4>바로가기</h4>'+mi('#home','홈','home')+mi('#data','해킹사고 리스트','data')+mi('#gm','집단분쟁','rooms')+mi('#today','오늘의 할 일','today')+mi('#rooms','피해자 모임방','rooms')+mi('#check','내 사이트 확인','check')+mi('#report','접수센터','report')+'<button type="button" class="mi" data-act="theme" style="width:100%;text-align:left;background:none;border:0;font:inherit">'+(document.documentElement.classList.contains('dark')?'☀️ 라이트 모드':'🌙 다크 모드')+'</button>'+mi('#me','나의정보','me')
    +(window.matchMedia&&matchMedia('(display-mode: standalone)').matches?'':'<h4>앱</h4><button class="mi" data-act="install"><span>앱으로 설치하기</span><span class="muted">›</span></button>')+'<h4>알아두기</h4><button class="mi" data-act="legend"><span>GRD 방패지수 안내</span><span class="muted">›</span></button>'+mi('#hub','공공 정보 허브','hub')+mi('#safe','피싱 문자 예방 안내','safe')+mi('#relief','피해 구제 안내','relief')+mi('#datainfo','데이터·RSS 이용안내','datainfo')
-   +'<h4>문의</h4>'+mi('#support','후원·기관 문의','support')+mi('#support','내용 정정 요청','support2')
+   +'<h4>문의</h4>'+mi('#biz','기업·기관 서비스','biz')+mi('#support','후원·문의','support')+mi('#support','내용 정정 요청','support2')
    +'<h4>약관·정책</h4><a class="mi" href="privacy.html">개인정보처리방침</a><a class="mi" href="terms.html">이용약관·면책</a>'+mi('#delete','계정·데이터 삭제 안내','delete')
    +(isAdm?'<h4>운영</h4>'+mi('#ops','관리자','ops'):'')
    +'<div class="muted" style="font-size:12px;margin:16px 8px 0">해킹닥터 · J&amp;J Property Co., Ltd.</div></aside></div>'}
@@ -1213,7 +1222,7 @@ function mailBox(sub,body,label){
 function mailFromHref(h,t){var m=h.match(/subject=([^&]*)&body=(.*)$/);return m?mailBox(decodeURIComponent(m[1]),decodeURIComponent(m[2]),t):'<a class="btn" href="'+h+'">'+t+'</a>'}
 function orgFix(i){
   var nm=nameOf(i),sub='[해킹닥터] 사고 내용 정정·소명 요청 - '+nm+' ('+i.id+')',body='기관(회사)명: '+nm+'\n사고 페이지: https://hackingdoctor365.co.kr/#room-'+i.id+'\n담당자 성함·직함·연락처:\n정정·소명 요청 내용(어느 부분이 사실과 다른지, 근거 자료):\n';
-  return '<div class="card" style="margin-top:16px"><h3>이 기관의 담당자이신가요?</h3><div class="muted" style="margin-bottom:10px">사고 내용이 사실과 다르거나 새로 알려진 조치가 있다면 근거와 함께 알려 주세요. 확인 후 반영하고 정정 이력을 남겨요. 정정은 후원·구독 여부와 상관없이 같은 기준으로 처리해요.</div>'+mailBox(sub,body,'메일 앱으로 보내기')+'<div style="margin-top:10px"><a class="btn sm sec" href="#support">기관 서비스 안내</a></div></div>';
+  return '<div class="card" style="margin-top:16px"><h3>이 기관의 담당자이신가요?</h3><div class="muted" style="margin-bottom:10px">사고 내용이 사실과 다르거나 새로 알려진 조치가 있다면 근거와 함께 알려 주세요. 확인 후 반영하고 정정 이력을 남겨요. 정정은 후원·구독 여부와 상관없이 같은 기준으로 처리해요.</div>'+mailBox(sub,body,'메일 앱으로 보내기')+'<div style="margin-top:10px"><a class="btn sm sec" href="#biz">기업·기관 서비스 안내</a></div></div>';
 }
 /* ---------- 집단분쟁조정 탭 ---------- */
 var GM_NEED=50,GMK='hd10-gm';
@@ -1574,16 +1583,49 @@ function vAbout(){
   +c('우리가 하는 일','<ul style="margin:6px 0 0;padding-left:18px"><li>공개된 정보 유출·해킹 사고를 한곳에 모아 내가 겪은 사고인지 쉽게 확인하도록 도와요.</li><li>같은 사고를 겪은 분들이 모이는 피해자 모임방과 집단분쟁조정 참여 의사 접수를 안내해요.</li><li>신고·상담·구제 창구와 피싱 예방 방법을 쉬운 말로 정리해요.</li></ul>')
   +c('믿음의 약속','<ul style="margin:6px 0 0;padding-left:18px"><li>모든 사고 정보에는 출처 링크를 달고, 확인되지 않은 내용은 적지 않아요.</li><li>공식 발표, AI 요약, 회원 의견, 광고성 정보는 구분해 표시해요.</li><li>후원·제휴는 사고 정보의 내용과 순서에 영향을 주지 않아요.</li><li>가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장해요.</li><li>해킹닥터는 피해자에게 비용을 받지 않아요.</li></ul>')
   +c('하지 않는 일','<div class="muted">해킹닥터는 수사·조사·분쟁조정 기관이 아니고, 법률 자문이나 대리를 하지 않아요. 개별 사건의 법적 판단은 변호사 등 전문가와 해당 기관에 문의하세요.</div>')
-  +c('함께해요','<div class="muted" style="margin-bottom:10px">내용 정정, 기관·기업 문의, 후원·제휴는 <a href="#support">후원·기관 문의</a>에서 받아요. <a href="privacy.html">개인정보처리방침</a>과 <a href="terms.html">이용약관·면책</a>도 확인해 보세요.</div>')
+  +c('함께해요','<div class="muted" style="margin-bottom:10px">내용 정정, 기관·기업 문의, 후원·제휴는 <a href="#biz">기업·기관 서비스</a>와 <a href="#support">후원·문의</a>에서 받아요. <a href="privacy.html">개인정보처리방침</a>과 <a href="terms.html">이용약관·면책</a>도 확인해 보세요.</div>')
   +'</div></main>';
+}
+function keepv(k){try{return keep[k]||''}catch(e){return ''}}
+/* ---------- 기업·기관 서비스 (#biz) ---------- */
+var BZ_SV=[['alert','거래처 사고 알림'],['report','월간 거래처 리포트'],['evid','근거 자료(감사·내부 보고)'],['fix','우리 사고 정정·소명'],['data','데이터·API 이용']];
+function vBiz(){
+  var mail=keepv('bzmail')||S.sbEmail||'';
+  function row(t,d,st){return '<div class="bzr"><div><b>'+t+'</b><div class="muted">'+d+'</div></div><span class="bzs '+(st==='지금'?'on':'')+'">'+st+'</span></div>'}
+  var done=S.bzMsg,fail=S.bzFail;
+  var form=fail?'<div class="card" style="border:2px solid var(--red)"><h3>바로 접수하지 못했어요</h3><div class="muted" style="margin-bottom:10px">아래 버튼으로 메일을 보내 주시면 같은 내용으로 접수돼요.</div>'+mailBox('[해킹닥터] 기업·기관 도입 상담',fail,'메일 앱으로 보내기')+'</div>':done?'<div class="card" style="text-align:center;border:2px solid var(--teal)"><img class="mimg" src="img/m-yay.webp" alt="" width="92" height="92" onerror="this.remove()"><h3>접수됐어요</h3><div>'+esc(done)+'</div></div>'
+  :'<form id="bzf" class="card" style="display:grid;gap:10px"><label class="f" style="margin:0">회사·기관 이름 *<input name="org" required maxlength="80" data-keep="bzorg" placeholder="예) ○○주식회사"></label>'
+   +'<label class="f" style="margin:0">담당자 이메일 *<input name="contact" type="email" required maxlength="120" data-keep="bzmail" value="'+esc(mail)+'" placeholder="name@company.com"></label>'
+   +'<div class="f" style="margin:0">관심 있는 것 <span class="muted">(여러 개 선택)</span><div class="bzchips">'+BZ_SV.map(function(x,k){return '<label class="bzc"><input type="checkbox" name="sv" value="'+x[1]+'"'+(k===0?' checked':'')+'><span>'+x[1]+'</span></label>'}).join('')+'</div></div>'
+   +'<label class="f" style="margin:0">관리하는 거래처 수<select name="n" data-keep="bzn"><option>잘 모르겠어요</option><option>10곳 이하</option><option>11~50곳</option><option>51~300곳</option><option>300곳 이상</option></select></label>'
+   +'<label class="chk" style="border:0;padding-left:0"><input type="checkbox" name="agree" required checked><span><b>전체 동의</b> · 입력한 회사·이메일은 도입 상담 연락에만 쓰고 제3자에게 제공하지 않으며, 상담이 끝나면 삭제를 요청할 수 있다는 안내를 읽었어요.</span></label>'
+   +'<button class="btn" type="submit">원터치로 도입 상담 신청</button></form>';
+  return '<main><div class="wrap" style="max-width:900px">'+pgHead('기업·기관 서비스','거래처 사고를 가장 먼저 알고, 우리 쪽 2차 피해를 막는 데 필요한 것만 담았어요.','card-biz')
+  +'<h2>이런 곳에 도움이 돼요</h2><div class="grid" style="margin-bottom:16px">'
+  +'<div class="card"><h3>거래처가 많은 기업</h3><div class="muted">협력사·수탁사·SaaS가 사고를 냈는지 가장 먼저 알고, 우리가 할 일을 바로 확인해요.</div></div>'
+  +'<div class="card"><h3>사고를 겪은 기업·기관</h3><div class="muted">사이트에 올라온 내용의 정정·소명 요청, 사고 대응 절차 안내를 받아요.</div></div>'
+  +'<div class="card"><h3>언론·연구·보안업체</h3><div class="muted">사고 목록을 서비스나 보고서에 안정적으로 쓰고 싶을 때 이용해요.</div></div></div>'
+  +'<h2>해 주는 일</h2><div class="card bzl">'
+  +row('거래처 확인·내 거래처 목록','회사명으로 사고 이력·처분·출처 링크 확인. 목록은 이 기기에만 저장돼요.','지금')
+  +row('앱 안·RSS 알림','등록한 거래처에 새 사고가 올라오면 홈에 표시해요.','지금')
+  +row('이메일 알림','담당자 메일로 새 사고와 해야 할 일을 보내 드려요.','시범')
+  +row('월간 거래처 리포트','등록 거래처의 사고 이력을 매월 요약해요.','시범')
+  +row('근거 자료','개요·타임라인·공식 공지·처분 링크를 감사·내부 보고용으로 정리해요.','신청 시 제공')
+  +row('팀 공유·CSV 일괄 등록·API','여러 담당자가 함께 보고, 거래처를 한 번에 올려요.','협의')
+  +'</div>'
+  +'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><ol class="stp"><li><b>우리 정보가 거기 있었는지 확인해요.</b> 위탁·연동·계정 공유 목록에서 그 거래처를 찾아 어떤 정보가 넘어갔는지 봐요.</li><li><b>우리 고객·직원 정보가 포함됐으면 통지·신고 의무를 따져 봐요.</b> 기한이 정해진 경우가 있으니 개인정보 담당자·법무에 바로 알려요.</li><li><b>연동 계정·API 키·비밀번호를 바꾸고</b>, 거래처를 사칭한 메일·문자에 주의하라고 내부에 알려요.</li><li><b>거래 재검토 근거를 남겨요.</b> 사고 개요와 출처 링크를 근거 자료로 저장해 두면 감사·내부 보고가 쉬워요.</li></ol><div class="muted" style="margin-top:8px">해킹닥터는 법률 자문이나 침해사고 분석을 하지 않아요. 판단이 필요하면 전문가와 함께 확인하세요.</div></div>'
+  +'<h2 style="margin-top:22px">요금은 이렇게 정해요</h2><div class="card"><div class="muted" style="margin-bottom:8px">지금은 시범 단계라 <b>거래처 수와 알림 방식</b>에 맞춰 견적을 드리고 계약해요. 미리 정해진 가격표는 없어요.</div>'+row('무료','거래처 제한 없이(이 기기에 저장) · 앱 안·RSS 알림 · 직접 열람','지금')+row('팀','거래처 ~50곳 · 이메일 알림 · 월간 리포트','견적')+row('비즈니스','거래처 ~300곳 · 웹훅 · 근거 자료 · 팀 공유·CSV 일괄 등록','견적')+row('맞춤','300곳 이상 · API 연동 · 계약 조건 협의','협의')+'<div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 구독 여부와 상관없이 같아요. 사고 내용의 정정·소명 요청은 언제나 무료예요.</div></div>'
+  +'<h2 style="margin-top:22px">도입 상담 신청</h2>'+form
+  +'<div class="muted" style="margin-top:12px">후원이나 다른 문의는 <a href="#support">후원·문의</a>에서 받아요.</div></div></main>';
 }
 function vSupport(){
   function btn(h,t){return mailFromHref(h,t)}
   function box(t,d,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3><div class="muted" style="margin-bottom:12px">'+d+'</div>'+b+'</div>'}
-  return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">후원·기관 문의</h1></div>'
-  +'<div class="note" style="margin:16px 0">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 사고 정보와 점검 도구는 누구나 무료로 쓰고, 운영은 후원과 기관·기업 서비스로 꾸려 가려고 해요.</div>'
+  return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">후원·문의</h1></div>'
+  +'<div class="note" style="margin:16px 0">해킹닥터는 광고 없이 운영하는 것을 목표로 해요. 사고 정보와 점검 도구는 누구나 무료로 쓰고, 운영은 후원과 <a href="#biz">기업·기관 서비스</a>로 꾸려 가려고 해요.</div>'
   +box('후원하기','도움이 되셨다면 운영을 도와주세요. <b>후원 방법과 계좌는 문의해 주신 분께 개별로 안내</b>해 드려요. 사이트에 계좌를 공개하지 않아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%ED%9B%84%EC%9B%90%20%EB%AC%B8%EC%9D%98&body=%ED%9B%84%EC%9B%90%20%EB%B0%A9%EB%B2%95%28%EA%B3%84%EC%A2%8C%20%EB%93%B1%29%EC%9D%84%20%EC%95%88%EB%82%B4%ED%95%B4%20%EC%A3%BC%EC%84%B8%EC%9A%94.%0A%EC%84%B1%ED%95%A8/%EB%8B%89%EB%84%A4%EC%9E%84%3A%0A','후원 문의 메일 보내기')+'<div class="muted" style="margin-top:10px">후원금은 회사 수입으로 처리되며 기부금 영수증은 발급하지 않아요.</div>')
-  +box('기관·기업 문의','우리 기관 사고 내용의 정정·소명 요청, 사고 모니터링·대응 안내 구독, 제휴 문의를 받아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B8%B0%EA%B4%80%C2%B7%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98&body=%EA%B8%B0%EA%B4%80%28%ED%9A%8C%EC%82%AC%29%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%84%B1%ED%95%A8%C2%B7%EC%A7%81%ED%95%A8%3A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%28%EC%82%AC%EA%B3%A0%20%EC%A0%95%EC%A0%95%C2%B7%EC%86%8C%EB%AA%85%20/%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B5%AC%EB%8F%85%20/%20%EC%A0%9C%ED%9C%B4%29%3A%0A','기관 문의 메일 보내기'))
+  +box('기업·기관 서비스','거래처 사고 알림, 월간 리포트, 근거 자료, 데이터 이용은 전용 페이지에서 신청해요.','<a class="btn" href="#biz">기업·기관 서비스 보기</a>')
+  +box('제휴·기타 문의','제휴나 위에 없는 문의를 받아요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B8%B0%EA%B4%80%C2%B7%EA%B8%B0%EC%97%85%20%EB%AC%B8%EC%9D%98&body=%EA%B8%B0%EA%B4%80%28%ED%9A%8C%EC%82%AC%29%EB%AA%85%3A%0A%EB%8B%B4%EB%8B%B9%EC%9E%90%20%EC%84%B1%ED%95%A8%C2%B7%EC%A7%81%ED%95%A8%3A%0A%EB%AC%B8%EC%9D%98%20%EB%82%B4%EC%9A%A9%28%EC%82%AC%EA%B3%A0%20%EC%A0%95%EC%A0%95%C2%B7%EC%86%8C%EB%AA%85%20/%20%EB%AA%A8%EB%8B%88%ED%84%B0%EB%A7%81%20%EA%B5%AC%EB%8F%85%20/%20%EC%A0%9C%ED%9C%B4%29%3A%0A','기관 문의 메일 보내기'))
   +box('데이터·RSS·API','새 사고 목록은 <a href="feed.xml" target="_blank" rel="noopener noreferrer">RSS(feed.xml)</a>로 무료로 받을 수 있어요. 언론·연구·보안 기관의 대량 이용이나 연동은 문의해 주세요. 받을 수 있는 자료와 이용 조건은 <a href="#datainfo">데이터·RSS 이용안내</a>에서 볼 수 있어요.',btn('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A','데이터 이용 문의 메일 보내기'))
   +box('내용 정정 요청','사이트의 사고 내용이 사실과 다르거나 새로 알려진 사실이 있다면 알려 주세요. 사고 페이지 주소와 근거 링크를 함께 적어 주시면 빨리 확인해요. 확인 후 반영하고 정정 이력을 남겨요.',mailBox('[해킹닥터] 내용 정정 요청','사고 페이지 주소(또는 기관명):\n어느 부분이 사실과 다른지:\n근거 자료(링크·공지 등):\n회신받을 연락처(선택):\n','메일 앱으로 보내기'))
   +'<div class="card" style="margin-bottom:14px"><h3>운영 원칙</h3><ul style="margin:6px 0 0;padding-left:18px"><li>후원·제휴는 사고 정보의 내용과 순서에 영향을 주지 않아요.</li><li>공식 발표, AI 요약, 회원 의견, 광고성 정보는 구분해 표시해요.</li><li>정정 요청은 확인 후 반영하고, 이력을 남겨요.</li></ul></div>'
@@ -1671,6 +1713,8 @@ document.addEventListener('submit',function(e){
   if(!S.static)return;var f=e.target;
   if(f.id==='sbpf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var inc=f.getAttribute('data-inc'),body=f.body.value.trim();if(!body)return;S.sbBusy=true;
     sb.from('posts').insert({incident:inc,body:body}).then(function(r){S.sbBusy=false;if(r.error){S.msg=sbErr(r.error,'글을 등록하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.')}else{S.msg='';f.body.value='';delete keep.pbody;delete S.sbPosts[inc]}render()})}
+  else if(f.id==='bzf'){e.preventDefault();e.stopImmediatePropagation();if(S.sbBusy)return;var gq=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};var svs=[].slice.call(f.querySelectorAll('input[name=sv]:checked')).map(function(x){return x.value}).join(', ')||'미선택';var bb='[이메일] '+gq('contact')+'\n[관심] '+svs+'\n[거래처 수] '+gq('n');var bs=function(ok){S.sbBusy=false;if(ok){S.bzMsg='입력하신 이메일로 연락드려요.';render()}else{S.bzMsg='';S.bzFail=bb+'\n[회사] '+gq('org');render()}};
+    if(!sb){bs(false);return}S.sbBusy=true;sb.from('reports').insert({incident:gq('org').slice(0,80),category:'기업·기관 도입 상담',body:bb.slice(0,1500)}).then(function(r){bs(!r.error)},function(){bs(false)})}
   else if(f.id==='rf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
     var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
     sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?sbErr(r.error,'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'):'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
@@ -1861,8 +1905,8 @@ function globBody(){
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':r==='about'?'회사소개 | 해킹닥터':r==='gm'?'집단분쟁조정 안내·신청 현황 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='about')h=vAbout();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='gm')h=vGm();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='biz'?'기업·기관 서비스 | 해킹닥터':r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':r==='about'?'회사소개 | 해킹닥터':r==='gm'?'집단분쟁조정 안내·신청 현황 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='about')h=vAbout();else if(r==='biz')h=vBiz();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='gm')h=vGm();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='corp')corpRes();if(r==='check')checkRes();if(r==='me'&&!S.fileLoaded)filesLoad();
