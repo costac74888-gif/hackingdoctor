@@ -978,7 +978,7 @@ function modalHtml(){
     var gi=incById(m.slice(7));if(gi){gmLoad();var gn=S.gmCnt&&S.gmCnt[gi.id]||0,gp=Math.min(100,Math.round(gn*100/GM_NEED)),gmn=S.gmMine&&S.gmMine[gi.id],gf;
       if(!canUse())gf=loginCard('참여 의사를 남기려면 로그인이 필요해요.');
       else if(gmn)gf='<div class="note">참여 의사를 남기셨어요. 연결할 기관이 정해지면 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(gi.id)+'">참여 의사 철회(삭제)</button>';
-      else gf='<form id="gmf" data-inc="'+esc(gi.id)+'" style="display:grid;gap:10px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · 이 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
+      else gf='<form id="gmf" data-inc="'+esc(gi.id)+'" style="display:grid;gap:10px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com" value="'+esc(keep.gmcontact||S.sbEmail||'')+'"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · 이 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
       inner='<h2>'+esc(nameOf(gi))+' 집단분쟁 참여</h2><div style="margin:6px 0 12px"><b>'+(S.gmCnt?gn:'…')+'명</b> / '+GM_NEED+'명 <div style="height:10px;background:#E6EDEF;border-radius:6px;margin-top:6px;overflow:hidden"><div style="height:10px;width:'+gp+'%;background:var(--teal)"></div></div></div>'+(S.msg?'<div class="note" style="margin-bottom:10px">'+esc(S.msg)+'</div>':'')+gf+'<div class="muted" style="margin-top:10px;font-size:13px">참여 의사는 신청이나 선임이 아니에요. <a href="#room-'+esc(gi.id)+'" data-act="gmmore" data-id="'+esc(gi.id)+'">제도·절차 자세히 보기</a></div>'}
   }else if(m==='kakaoinfo'){
     inner='<h2>카카오 로그인 준비 중</h2><p>카카오 계정으로 로그인하는 기능은 해킹닥터 전용 도메인과 서버가 준비되면 연결돼요. 지금은 시험 단계라 플랫폼 계정으로 로그인된 경우에만 글쓰기·추천·평가가 열려요.</p>';
@@ -1067,7 +1067,7 @@ function gmPane(id,i){
   if(S.gmErr)form='';
   else if(!canUse())form=loginCard('참여 의사를 남기려면 로그인이 필요해요.');
   else if(mine)form='<div class="note">참여 의사를 남기셨어요. 50명이 모이고 연결할 기관이 정해지면 입력하신 이메일로 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(id)+'">참여 의사 철회(삭제)</button>';
-  else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · '+nm+' 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(집단분쟁조정 참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
+  else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com" value="'+esc(keep.gmcontact||S.sbEmail||'')+'"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · '+nm+' 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(집단분쟁조정 참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
   var link=i.gmUrl&&safeUrl(i.gmUrl)?'<div style="margin-top:8px"><a href="'+esc(i.gmUrl)+'" target="_blank" rel="noopener noreferrer">진행 중인 집단분쟁조정 공고 ↗</a></div>':'';
   return medCard(i)+'<div class="card" style="border:2px solid var(--teal)"><h3 style="margin-top:0">집단분쟁 참여 신청</h3>'+cnt+form+'</div><details class="gmmore" style="margin-top:12px"><summary>더 알아보기 (제도 설명·자가진단·준비물·절차)</summary>'+medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'+gmWho()
    +'<div class="card" style="margin-top:12px"><h3>1. 나도 해당될까? (자가진단)</h3>'+qs+'<div style="padding:12px 0 0;border-top:1px solid #E6EDEF;line-height:1.7">'+res+'</div></div>'
@@ -1452,9 +1452,9 @@ function initSb(){
   s.onload=function(){try{
     sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
     sb.auth.onAuthStateChange(function(ev,ses){
-      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbProv=(ses.user.app_metadata&&ses.user.app_metadata.provider)||'';S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;sbCheckAdmin();
+      if(ses&&ses.user){var m=ses.user.user_metadata||{};S.uid=ses.user.id;S.sbEmail=String(ses.user.email||(ses.user.user_metadata&&ses.user.user_metadata.email)||'').slice(0,120);S.sbProv=(ses.user.app_metadata&&ses.user.app_metadata.provider)||'';S.sbNick=String(m.name||m.nickname||m.full_name||'회원').slice(0,20);S.canWrite=true;sbCheckAdmin();
         try{var r=sessionStorage.getItem('hd-ret');if(r){sessionStorage.removeItem('hd-ret');if(ev==='SIGNED_IN'&&r!==location.hash)location.hash=r}}catch(x){}}
-      else{S.uid=null;S.sbNick=null;S.canWrite=false;S.sbAdmin=null}
+      else{S.uid=null;S.sbNick=null;S.sbEmail=null;delete keep.gmcontact;S.canWrite=false;S.sbAdmin=null}
       render()});
   }catch(x){sb=null}};
   document.head.appendChild(s);
