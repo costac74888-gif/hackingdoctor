@@ -408,6 +408,8 @@ td.mono{color:var(--mid);font-size:12px}
 .callrow .callbtn{box-shadow:0 4px 12px rgba(15,118,110,.3)}
 @media(max-width:760px){.dc{padding:22px 20px;border-radius:24px}.appgrid .ib{width:56px;height:56px}}
 @media(prefers-reduced-motion:reduce){.dc,.tile,.appgrid a,.lounge a{transition:none}}
+.dc .dcart{position:absolute;right:10px;bottom:6px;width:180px;height:auto;pointer-events:none;z-index:0}.dc.has-art:after{display:none}.dc.has-art ul,.dc.has-art h2{padding-right:0}.dc.has-art ul{max-width:calc(100% - 170px)}.dc>*:not(.dcart){position:relative;z-index:1}
+@media(max-width:760px){.dc .dcart{width:86px;right:8px;bottom:auto;top:12px}.dc.has-art ul{max-width:100%}.dc.has-art h2{max-width:calc(100% - 72px);font-size:23px;word-break:keep-all}}
 /* ===== /MZ 스킨 v1 ===== */
 </style>
 </head>
@@ -778,7 +780,7 @@ function wlBanner(){var w=wlGet(),hit=w.filter(function(n){return corpMatch(n).l
   if(!hit.length)return '';return '<a href="#corp" class="note" style="display:block;margin-bottom:12px;text-decoration:none;font-weight:700">내 거래처 중 '+hit.length+'곳에 등록된 사고가 있어요: '+esc(hit.slice(0,3).join(', '))+(hit.length>3?' 외':'')+' ›</a>'}
 function dualBand(){
   return '<div class="dual" aria-label="이용 유형 선택">'
-  +'<div class="dc p"><span class="k">개인 · 피해자</span><h2>내 정보안전확인<br>피해보상을 함께합니다</h2><ul><li>내가 쓰는 사이트 이름으로 사고 이력 확인</li><li>해당되면 지금 할 일·피해자 모임방·집단분쟁 안내</li><li>내 서비스 목록 저장, 새 사고 알림</li></ul><div class="go"><a href="#check">내 사이트 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
+  +'<div class="dc p has-art"><img class="dcart" src="img/card-personal.webp" alt="" width="180" height="170" loading="lazy" onerror="this.parentNode.classList.remove(\'has-art\');this.remove()"><span class="k">개인 · 피해자</span><h2>내 정보안전확인<br>피해보상을 함께합니다</h2><ul><li>내가 쓰는 사이트 이름으로 사고 이력 확인</li><li>해당되면 지금 할 일·피해자 모임방·집단분쟁 안내</li><li>내 서비스 목록 저장, 새 사고 알림</li></ul><div class="go"><a href="#check">내 사이트 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
   +'<div class="dc b"><span class="k">기업 · 기관</span><h2>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h2><ul><li>회사명으로 사고 이력 바로 확인</li><li>내 거래처 목록 저장, 새 사고 알림</li><li>모든 사실에 출처 링크</li></ul><div class="go"><a href="#corp">거래처 확인하기</a><a class="s" href="#support">기관 문의</a></div></div></div>';
 }
 function roomGuide(id,i){
