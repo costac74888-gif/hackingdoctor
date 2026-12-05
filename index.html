@@ -1384,6 +1384,7 @@ function alertCard(){
   return '<div class="card" id="alerts"><h3>새 사고 알림 받기</h3><div class="muted" style="margin-bottom:8px">알림은 모두 선택 사항이에요. 어떤 방식이든 내가 가입한 사이트 목록은 서버로 보내지 않아요.</div>'
   +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>앱 안 알림</strong> <span class="badge">기본</span><div class="muted">"오늘의 할 일"에 서비스를 등록하면, 해당 기관 사고가 올라올 때 홈과 오늘의 할 일 맨 위에 알려 드려요.</div></div>'
   +'<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>RSS 구독</strong><div class="muted">뉴스 리더 앱(Feedly 등)이나 슬랙에 아래 주소를 등록하면 새 사고가 올라올 때 받아볼 수 있어요. 슬랙은 RSS 앱을 추가한 뒤 채널에서 <b>/feed subscribe 주소</b>를 보내면 돼요. 개인정보 없이 쓸 수 있어요.</div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px;align-items:center"><input id="feedurl" readonly value="'+feed+'" aria-label="RSS 주소" style="flex:1 1 220px;min-height:42px;padding:0 12px;border:1px solid #9FB3BB;border-radius:10px;background:#F6F9FA"><button class="btn sm" type="button" data-act="feedcopy">주소 복사</button><a class="btn sm sec" href="feed.xml" target="_blank" rel="noopener noreferrer">미리 보기 ↗</a><a class="btn sm sec" href="#datainfo">이용안내</a></div><div id="feedmsg" class="muted" role="status" aria-live="polite" style="margin-top:6px"></div></div>'
+  +pushCard()
   +'</div>';
 }
 function histCard(){
@@ -2182,6 +2183,40 @@ document.addEventListener('click',function(e){var a=e.target.closest&&e.target.c
    .then(function(){clearTimeout(tm);go()});
 });
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="theme"]');if(!t)return;e.preventDefault();e.stopImmediatePropagation();var d=document.documentElement.classList.toggle('dark');try{localStorage.setItem('hd-theme',d?'dark':'light')}catch(x){}var m=document.querySelector('meta[name=theme-color]');if(m)m.setAttribute('content',d?'#0E1A1E':'#0F766E');var l=document.getElementById('themelink');if(l)l.textContent=d?'라이트 모드':'다크 모드';if(S.modal==='menu'){S.modal=null}render()},true);
+/* ---------- 폰 알림(웹 푸시): 켜져 있는 경우에만 보임. 거래처 목록은 이 기기 안에서만 비교한다 ---------- */
+var PUSH={key:null,on:false,mode:'mine',msg:'',inited:false,iosNeed:false};
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext}
+function pRpc(fn,a){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw new Error(fn+' '+r.status);return r.json()})}
+function pIdb(){return new Promise(function(res,rej){var q=indexedDB.open('hd-push',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+function pSet(k,v){return pIdb().then(function(d){return new Promise(function(res){var t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+function pGet(k){return pIdb().then(function(d){return new Promise(function(res){var r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=function(){res(r.result)};r.onerror=function(){res(undefined)}})}).catch(function(){return undefined})}
+function pMirror(){if(!PUSH.on)return;var n=[];try{(S.svc||[]).forEach(function(x){n.push(x)});wlGet().forEach(function(x){n.push(x)})}catch(e){}pSet('names',n);pSet('mode',PUSH.mode)}
+function pKey(b){var p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function pushInit(){
+  if(PUSH.inited||!pushOK())return;PUSH.inited=true;
+  var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+  pRpc('push_pubkey').then(function(k){if(typeof k!=='string'||k.length<40)return;PUSH.key=k;PUSH.iosNeed=ios;
+    return pGet('mode').then(function(m){if(m==='all'||m==='mine')PUSH.mode=m;return navigator.serviceWorker.ready}).then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){PUSH.on=!!sub&&Notification.permission==='granted';if(PUSH.on)pMirror();render()})}).catch(function(){});
+}
+function pushCard(){
+  if(!PUSH.key)return '';
+  var head='<div style="padding:10px 0;border-top:1px solid #E6EDEF"><strong>폰 알림</strong>',msg=PUSH.msg?'<div class="muted" role="status" aria-live="polite" style="margin-top:6px">'+esc(PUSH.msg)+'</div>':'';
+  if(PUSH.iosNeed)return head+'<div class="muted">아이폰은 공유 버튼에서 “홈 화면에 추가”를 한 뒤, 홈 화면의 해킹닥터를 열어서 켤 수 있어요.</div></div>';
+  if(Notification.permission==='denied')return head+'<div class="muted">이 브라우저에서 알림이 막혀 있어요. 주소창 왼쪽 설정에서 알림을 허용으로 바꾼 뒤 다시 열어 주세요.</div></div>';
+  if(!PUSH.on)return head+'<div class="muted">사이트를 닫아도 새 사고가 올라오면 알려 드려요. 내 서비스·거래처에 해당하는지는 이 기기 안에서만 비교하고, 목록은 서버로 보내지 않아요.</div><div style="margin-top:8px"><button class="btn sm" type="button" data-act="pushon">알림 켜기</button></div>'+msg+'</div>';
+  return head+' <span class="badge">켜짐</span><div class="muted">새 사고가 올라오면 알려 드려요.</div><div style="display:grid;gap:6px;margin-top:8px"><label class="chk" style="border:0;padding:0"><input type="radio" name="pmode" data-act="pushmode" value="mine"'+(PUSH.mode==='mine'?' checked':'')+'><span>내 서비스·거래처에 해당할 때만</span></label><label class="chk" style="border:0;padding:0"><input type="radio" name="pmode" data-act="pushmode" value="all"'+(PUSH.mode==='all'?' checked':'')+'><span>모든 새 사고</span></label></div><div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:8px"><button class="btn sm sec" type="button" data-act="pushtest">테스트 알림</button><button class="btn sm sec" type="button" data-act="pushoff">끄기</button></div>'+msg+'</div>';
+}
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act^="push"]');if(!t)return;var a=t.getAttribute('data-act');if(!/^push(on|off|mode|test)$/.test(a))return;
+  var done=function(m){PUSH.msg=m||'';render()};
+  if(a==='pushmode'){PUSH.mode=t.value==='all'?'all':'mine';pSet('mode',PUSH.mode);return}
+  e.preventDefault();
+  if(a==='pushon'){Notification.requestPermission().then(function(p){if(p!=='granted'){done('알림이 허용되지 않았어요.');return}
+    return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(old){return old?old.unsubscribe().then(function(){return reg}):reg})}).then(function(reg){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pKey(PUSH.key)})}).then(function(sub){var j=sub.toJSON();return pRpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}).then(function(ok){if(!ok){sub.unsubscribe();throw new Error('full')}})}).then(function(){PUSH.on=true;pMirror();done('켜졌어요. 아래 테스트 알림으로 확인해 보세요.')})}).catch(function(){done('알림을 켜지 못했어요. 잠시 뒤 다시 눌러 주세요.')})}
+  else if(a==='pushoff'){navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){if(!sub)return;var u=sub.endpoint;return sub.unsubscribe().then(function(){return pRpc('push_unsubscribe',{p_endpoint:u}).catch(function(){})})}).then(function(){PUSH.on=false;done('꺼졌어요.')}).catch(function(){done('끄지 못했어요. 브라우저 설정에서 알림을 막아 주세요.')})}
+  else if(a==='pushtest'){navigator.serviceWorker.ready.then(function(reg){return reg.showNotification('해킹닥터 알림 테스트',{body:'이 기기에서 알림이 잘 보여요.',icon:'icon-192.png',tag:'hd-test',data:{u:'#home'}})}).then(function(){done('')}).catch(function(){done('테스트 알림을 보이지 못했어요.')})}
+},true);
+(function(){var r0=render;render=function(){var x=r0.apply(this,arguments);try{pMirror()}catch(e){}return x}})();
+window.addEventListener('load',function(){setTimeout(pushInit,1500)});
 function boot(){
   route();
   var timer=setTimeout(function(){if(!S.loaded){S.slow=true;render()}},10000);
