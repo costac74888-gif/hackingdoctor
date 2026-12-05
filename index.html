@@ -840,7 +840,7 @@ function fileGet(id){idb(function(e,db){if(e)return;var q=db.transaction('files'
 function fmtSize(n){return n>1048576?(n/1048576).toFixed(1)+'MB':Math.max(1,Math.round(n/1024))+'KB'}
 
 /* ---------- v1.1: 이름·홈페이지·최초공개·공지 ---------- */
-function nameOf(i){return String(i.name||'').replace(/\s*[\(（][^)）]*[\)）]/g,'').replace(/\s*[–-]\s*다수 고객사\s*$/,'').trim()||String(i.name||'')}
+function nameOf(i){var n=String(i.name||'').replace(/\s*[\(（][^)）]*[\)）]/g,'').replace(/\s*[–-]\s*다수 고객사\s*$/,'').trim()||String(i.name||''),b=String(i.brand||'').trim();return b&&n.indexOf(b)<0?n+' ('+b+')':n}
 function homeUrl(i){var u=safeUrl(i.site);return u?{u:u,ok:true}:{u:'https://www.google.com/search?q='+encodeURIComponent(nameOf(i)+' 공식 홈페이지'),ok:false}}
 function firstTs(i){if(i.firstAt){var t=typeof i.firstAt==='number'?i.firstAt:Date.parse(i.firstAt);if(t)return t}return 0}
 function sortKey(i){return firstTs(i)||Date.parse((i.date||'')+'T00:00:00+09:00')||0}
@@ -1003,7 +1003,7 @@ function gmWho(){
 }
 var WLK='hd12-wl';
 function wlGet(){var a=LS(WLK,[]);return Array.isArray(a)?a:[]}
-function corpMatch(q){q=String(q||'').trim().toLowerCase();if(!q)return [];return sortInc(S.inc).filter(function(i){return ((i.name||'')+' '+(i.org||'')+' '+(i.aliases||'')+' '+(i.site||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0})}
+function corpMatch(q){q=String(q||'').trim().toLowerCase();if(!q)return [];return sortInc(S.inc).filter(function(i){return ((i.name||'')+' '+(i.org||'')+' '+(i.aliases||'')+' '+(i.brand||'')+' '+(i.site||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0})}
 function corpCard(i){
   var ok=i.status==='공식 확인',has=(i.sources||[]).some(function(x){return x&&safeUrl(x.u)});
   return '<div class="cr"><div class="hd"><span><strong style="font-size:17px">'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+statusBadge(i.status)+'</div>'
@@ -1088,7 +1088,7 @@ function filtered(){
   if(f.status==='ok')list=list.filter(function(i){return i.status==='공식 확인'});
   if(f.status==='pend')list=list.filter(function(i){return i.status!=='공식 확인'});
   var q=(f.q||'').trim().toLowerCase();
-  if(q)list=list.filter(function(i){return ((i.name||'')+' '+(i.sector||'')+' '+(i.leaked||'')+' '+(i.aliases||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0});
+  if(q)list=list.filter(function(i){return ((i.name||'')+' '+(i.sector||'')+' '+(i.leaked||'')+' '+(i.aliases||'')+' '+(i.brand||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0});
   return list;
 }
 var SORTDEF={new:-1,name:1,count:-1,cat:1,size:-1,stat:1};
@@ -1961,7 +1961,7 @@ function render(scrollTop){
   if(scrollTop)window.scrollTo(0,0);
 }
 function searchRes(){var el=$('#sres');if(!el)return;var q=S.q.trim().toLowerCase();if(!q){el.innerHTML='';return}
-  var m=sortInc(S.inc).filter(function(i){return (i.name+' '+(i.org||'')+' '+(i.sector||'')+' '+(i.aliases||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0}).slice(0,6);
+  var m=sortInc(S.inc).filter(function(i){return (i.name+' '+(i.org||'')+' '+(i.sector||'')+' '+(i.aliases||'')+' '+(i.brand||'')+' '+(i.summary||'')).toLowerCase().indexOf(q)>=0}).slice(0,6);
   el.innerHTML=m.length?'<div class="card" style="padding:8px 16px">'+m.map(function(i){return '<div style="padding:10px 0;border-top:1px solid #E6EDEF;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span><strong>'+esc(nameOf(i))+'</strong> <span class="muted">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</span></span>'+(isRoom(i)?'<a href="#room-'+esc(i.id)+'">모임방 입장</a>':'<a href="#data">목록에서 보기</a>')+'</div>'}).join('')+'</div>':'<div class="info" style="text-align:center"><img class="mimg" src="img/m-worry.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>검색 결과가 없습니다. 피해가 의심되면 <a href="#report">접수센터</a>에 알려 주세요.</div>';
 }
 
