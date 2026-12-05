@@ -2237,6 +2237,17 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
   else if(a==='pushtest'){navigator.serviceWorker.ready.then(function(reg){return reg.showNotification('해킹닥터 알림 테스트',{body:'이 기기에서 알림이 잘 보여요.',icon:'icon-192.png',tag:'hd-test',data:{u:'#home'}})}).then(function(){done('테스트 알림을 보냈어요. 안 보이면 폰의 알림 설정(방해 금지 모드, 이 브라우저의 알림 허용)을 확인해 주세요.')}).catch(function(){done('테스트 알림을 보이지 못했어요. 폰 설정에서 이 브라우저의 알림을 허용해 주세요.')})}
 },true);
 (function(){var r0=render;render=function(){var x=r0.apply(this,arguments);try{pMirror()}catch(e){}return x}})();
+/* ---------- 동의 기록(서버) ---------- */
+function consentSync(){
+  if(!sb||!S.uid||S.consentBusy||S.consentFail)return;var raw=null;try{raw=JSON.parse(localStorage.getItem('hd-agree')||'null')}catch(e){}
+  if(!raw||!raw.at)return;var sent=null;try{sent=localStorage.getItem('hd-agree-sent')}catch(e){}if(String(sent)===String(raw.at))return;
+  S.consentBusy=true;
+  sb.from('legal_docs').select('slug,updated_at').in('slug',['terms','privacy']).then(function(r){
+    var t=null,p=null;(r.data||[]).forEach(function(d){if(d.slug==='terms')t=d.updated_at;if(d.slug==='privacy')p=d.updated_at});
+    return sb.from('consents').insert({kind:'login',terms_at:t,privacy_at:p,agreed_at:new Date(raw.at).toISOString(),ua:String(navigator.userAgent||'').slice(0,200)})}).then(function(r){
+    S.consentBusy=false;if(r&&!r.error){try{localStorage.setItem('hd-agree-sent',String(raw.at))}catch(e){}}else S.consentFail=true},function(){S.consentBusy=false;S.consentFail=true})}
+(function(){var r1=render;render=function(){var x=r1.apply(this,arguments);try{consentSync()}catch(e){}return x}})();
+
 window.addEventListener('load',function(){setTimeout(pushInit,1500)});
 function boot(){
   route();
