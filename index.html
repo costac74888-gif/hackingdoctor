@@ -319,6 +319,11 @@ td.mono{color:var(--mid);font-size:12px}
  .xl table.dt td:nth-child(9),.xl table.dt td:nth-child(10){display:none!important}
  .xl table.dt td[colspan]{display:block!important;flex:1 1 100%}
 }
+.mest{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.mest a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;text-align:center}
+.mest .u{font-size:13px;font-weight:700;color:var(--mid)}
+.mest .num{font-size:26px;font-weight:900;line-height:1.2;color:var(--teal)}
+.mest .s{font-size:12px;color:var(--mid)}
 .kgrid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
 .kpi .kv{font-size:26px;font-weight:900;letter-spacing:-.5px;line-height:1.3}
 .bar2{display:grid;grid-template-columns:90px 1fr 34px;gap:8px;align-items:center;font-size:13px;margin:6px 0}
@@ -534,6 +539,7 @@ html.dark .xl table.dt td:nth-child(1){color:#8799A2!important}
 html.dark .xl table.dt td:nth-child(6){color:#8799A2!important}
 html.dark .xl table.dt td:nth-child(8){color:#A5B8C0!important}
 html.dark .xl table.dt td:nth-child(8):before{color:#606D73!important}}
+html.dark .mest a{background:#171717!important}
 html.dark .xl input,html.dark .xl select{border:1px solid #283639!important;background:#171717!important}
 html.dark .tl-a:hover,html.dark .tl-a:focus{color:#A6EEE8!important}
 html.dark .dc{color:#fff!important}
@@ -1307,6 +1313,10 @@ function vReport(){
 /* ---------- 나의정보 ---------- */
 function vMe(){
   var me=LS(MEKEY,{}),rooms=myRooms(),reps=CH.filter(function(c){return S.rep[c.id]});
+  gmLoad();
+  var gmN=S.uid?(S.gmMine?Object.keys(S.gmMine).length:'–'):0;
+  var tile=function(h,u,n,t){return '<a href="'+h+'"><span class="u">'+u+'</span><span class="num">'+n+'</span><span class="s">'+t+'</span></a>'};
+  var stats='<div class="mest">'+tile('#rooms','참여 모임',rooms.length,'개')+tile('#gm','집단분쟁',gmN,'건 참여')+tile('#corp',' 거래처',wlGet().length,'곳')+tile('#check','내 사이트',S.svc.length,'곳')+tile('#report','신고 체크',reps.length+'/'+CH.length,'곳')+tile('#me','보관함',(S.files||[]).length,'개')+'</div>';
   var acct='<div class="card"><h3>내 정보</h3><div class="muted" style="margin-bottom:10px">로그인: '+(S.uid?'확인됨':'아직 로그인 전')+'</div><form id="mef" style="display:grid;gap:10px;max-width:420px"><label class="f" style="margin:0">닉네임<input name="nick" maxlength="30" value="'+esc(me.nick||'')+'" placeholder="익명"></label><label class="f" style="margin:0">알림 받을 이메일 (선택)<input name="email" type="email" maxlength="120" value="'+esc(me.email||'')+'" placeholder="name@example.com"></label><button class="btn" type="submit">저장</button></form>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'<div class="muted" style="margin-top:8px">닉네임·이메일은 이 기기에 저장돼요. 계정 연동 뒤 서버에 안전하게 옮겨요.</div></div>';
   var rm='<div class="card"><h3>참여 모임 <span class="badge">'+rooms.length+'</span></h3>'+(rooms.length?rooms.map(function(id){var i=incById(id);return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span><a href="#room-'+esc(id)+'"><strong>'+esc(nameOf(i))+'</strong></a> '+penShields(i)+'<div class="muted">'+firstStr(i)+'</div></span><button class="btn sm sec" data-act="unjoin" data-id="'+esc(id)+'">나가기</button></div>'}).join(''):'<div class="muted">참여 중인 모임이 없어요. 사고 리스트에서 모임방에 입장해 보세요. <a href="#data">리스트 보기</a></div>')+'</div>';
   var rp='<div class="card"><h3>신고 체크 현황 <span class="badge">'+reps.length+' / '+CH.length+'</span></h3>'+(reps.length?reps.map(function(c){return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span><strong>'+esc(c.n)+'</strong><div class="muted">신고함 · '+esc(new Date(S.rep[c.id].at).toLocaleString('ko-KR'))+'</div></span><a class="btn sm sec" href="'+esc(c.u)+'" target="_blank" rel="noopener noreferrer">다시 열기 ↗</a></div>'}).join(''):'<div class="muted">아직 체크한 신고가 없어요. <a href="#report">접수센터</a>에서 신고 후 체크해 두면 여기에 모여요.</div>')+'</div>';
@@ -1314,7 +1324,7 @@ function vMe(){
    +(S.fileErr?'<div class="note">이 브라우저에서는 보관함을 쓸 수 없어요.</div>':'<label class="btn" style="cursor:pointer;display:inline-flex">+ 파일 추가<input id="fup" type="file" multiple style="display:none"></label>')
    +((S.files||[]).length?'<div style="margin-top:10px">'+S.files.map(function(f){var i=f.inc?incById(f.inc):null;return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center;gap:8px"><span style="min-width:0"><strong style="word-break:break-all">'+esc(f.name)+'</strong><div class="muted">'+fmtSize(f.size)+' · '+esc(fmtS(f.at))+(i?' · '+esc(nameOf(i)):'')+'</div></span><span style="display:flex;gap:6px;flex:0 0 auto"><button class="btn sm sec" data-act="fget" data-id="'+f.id+'">열기</button><button class="btn sm sec" data-act="fdel" data-id="'+f.id+'">삭제</button></span></div>'}).join('')+'</div>':'<div class="muted" style="margin-top:10px">'+(S.fileLoaded?'보관된 파일이 없어요.':'불러오는 중…')+'</div>')+'<div class="note" style="margin-top:12px">공용 PC에서는 사용하지 마세요. 브라우저 데이터를 지우면 파일도 사라져요.</div></div>';
   var svc='<div class="card"><h3>내 점검 서비스</h3><div class="muted">내 서비스 등록과 점검 기록은 <a href="#today">오늘의 할 일</a>에서 관리해요 ('+S.svc.length+'개 등록).</div></div>';
-  return '<main><div class="wrap" style="max-width:860px">'+pgHead('나의정보','내 서비스·점검 기록·알림은 이 기기에서 관리해요.','m-ok')+'<div style="display:grid;gap:14px;margin-top:12px">'+acct+rm+alertCard()+rp+fl+histCard()+svc+'</div></div></main>';
+  return '<main><div class="wrap" style="max-width:860px">'+pgHead('나의정보','내 서비스·점검 기록·알림은 이 기기에서 관리해요.','m-ok')+'<div style="display:grid;gap:14px;margin-top:12px">'+stats+rm+alertCard()+rp+fl+histCard()+svc+acct+'</div></div></main>';
 }
 
 /* ---------- 홈: 두 박스 티커 ---------- */
