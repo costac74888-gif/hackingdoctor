@@ -1,13 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sat, 05 Dec 2026 21:26:12 +0900</lastBuildDate><item><title>[새 사고] 11번가</title><link>https://hackingdoctor365.co.kr/#room-11st</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-11st</guid><pubDate>Sat, 05 Dec 2026 17:08:02 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>오픈마켓 11번가가 외부의 비정상적인 시스템 접근으로 판매자와 고객 7,485명의 개인정보가 유출됐다고 12월 5일 보도됐습니다. 회사는 12월 4일 개인정보위·KISA에 신고하고 대상자에게 통지했습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 00:26:18 +0900</lastBuildDate><item><title>[새 사고] 11번가</title><link>https://hackingdoctor365.co.kr/#room-11st</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-11st</guid><pubDate>Sat, 05 Dec 2026 17:08:02 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>오픈마켓 11번가가 외부의 비정상적인 시스템 접근으로 판매자와 고객 7,485명의 개인정보가 유출됐다고 12월 5일 보도됐습니다. 회사는 12월 4일 개인정보위·KISA에 신고하고 대상자에게 통지했습니다.
 
 해야 할 일: 11번가·판매자를 사칭한 주문·정산 문자의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 17:03:05 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 내부 업무 시스템과 진단 서비스에 비정상 접근이 있어 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔다고 12월 5일 보도됐습니다. 고객 정보에는 자녀 이름·생년월일·진단 이력이 포함됐습니다.
-
-해야 할 일: 웅진씽크빅·학습지 교사를 사칭해 자녀 학습 정보를 언급하는 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjinthinkbig</description></item><item><title>[새 사고] 사이먼글로벌보험중개</title><link>https://hackingdoctor365.co.kr/#room-simonglobal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-simonglobal</guid><pubDate>Sat, 05 Dec 2026 16:35:05 +0900</pubDate><category>보험</category><category>확인 중</category><description>보험중개사 사이먼글로벌보험중개가 운영하는 단체상해보험 앱의 인증 취약점을 통해 외부 공격자가 개인정보에 접근한 사실이 확인됐습니다. 회사는 12월 3일 사과문을 공개했고, 공격은 2025년에 있었던 것으로 보도됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-11st</description></item><item><title>[새 사고] 사이먼글로벌보험중개</title><link>https://hackingdoctor365.co.kr/#room-simonglobal</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-simonglobal</guid><pubDate>Sat, 05 Dec 2026 16:35:05 +0900</pubDate><category>보험</category><category>확인 중</category><description>보험중개사 사이먼글로벌보험중개가 운영하는 단체상해보험 앱의 인증 취약점을 통해 외부 공격자가 개인정보에 접근한 사실이 확인됐습니다. 회사는 12월 3일 사과문을 공개했고, 공격은 2025년에 있었던 것으로 보도됐습니다.
 
 해야 할 일: 보험사·금융기관을 사칭한 전화·문자에 주의하세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
@@ -15,7 +11,11 @@
 
 해야 할 일: 오로라·다날을 사칭한 문자·이메일의 링크를 누르지 마세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danal_aurora</description></item><item><title>[새 사고] 언더아머</title><link>https://hackingdoctor365.co.kr/#room-underarmour</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-underarmour</guid><pubDate>Sat, 05 Dec 2026 06:00:07 +0900</pubDate><category>패션·스포츠</category><category>확인 중</category><description>글로벌 스포츠 브랜드 언더아머가 외부 서비스 제공업체의 보안 사고로 일부 고객의 이름·이메일·주문 정보 등이 유출됐다고 고객에게 이메일로 알렸다고 2026년 12월 5일 보도됐습니다. 2026년 3월 공개된 IT 시스템 침입 사고에 이은 두 번째 사고이며, 앞선 사고는 개인정보위가 조사 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danal_aurora</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 10:18:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 내부 업무 시스템과 진단 서비스에 비정상 접근이 있어 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔다고 12월 5일 보도됐습니다. 고객 정보에는 자녀 이름·생년월일·진단 이력이 포함됐습니다.
+
+해야 할 일: 웅진씽크빅·학습지 교사를 사칭해 자녀 학습 정보를 언급하는 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-woongjinthinkbig</description></item><item><title>[새 사고] 언더아머</title><link>https://hackingdoctor365.co.kr/#room-underarmour</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-underarmour</guid><pubDate>Sat, 05 Dec 2026 06:00:07 +0900</pubDate><category>패션·스포츠</category><category>확인 중</category><description>글로벌 스포츠 브랜드 언더아머가 외부 서비스 제공업체의 보안 사고로 일부 고객의 이름·이메일·주문 정보 등이 유출됐다고 고객에게 이메일로 알렸다고 2026년 12월 5일 보도됐습니다. 2026년 3월 공개된 IT 시스템 침입 사고에 이은 두 번째 사고이며, 앞선 사고는 개인정보위가 조사 중입니다.
 
 해야 할 일: 언더아머를 사칭해 개인정보 입력이나 링크 클릭, 파일 열기를 요구하는 연락에 주의하세요
 
