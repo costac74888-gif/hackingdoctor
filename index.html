@@ -699,7 +699,7 @@ function wlBanner(){var w=wlGet(),hit=w.filter(function(n){return corpMatch(n).l
   if(!hit.length)return '';return '<a href="#corp" class="note" style="display:block;margin-bottom:12px;text-decoration:none;font-weight:700">내 거래처 중 '+hit.length+'곳에 등록된 사고가 있어요: '+esc(hit.slice(0,3).join(', '))+(hit.length>3?' 외':'')+' ›</a>'}
 function dualBand(){
   return '<div class="dual" aria-label="이용 유형 선택">'
-  +'<div class="dc p"><span class="k">개인 · 피해자</span><h2>내 피해 보상이<br>먼저입니다</h2><ul><li>내가 해당되는지 30초 자가진단</li><li>같은 사고 피해자 모임방</li><li>집단분쟁조정, 어떻게 모이고 신청하나</li></ul><div class="go"><a href="#rooms">내 피해 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
+  +'<div class="dc p"><span class="k">개인 · 피해자</span><h2>내 정보안전확인<br>피해보상을 함께합니다</h2><ul><li>내가 해당되는지 30초 자가진단</li><li>같은 사고 피해자 모임방</li><li>집단분쟁조정, 어떻게 모이고 신청하나</li></ul><div class="go"><a href="#rooms">내 피해 확인하기</a><a class="s" href="#report">해킹 피해 접수</a></div></div>'
   +'<div class="dc b"><span class="k">기업 · 기관</span><h2>거래처가 해킹당하면,<br>가장 먼저 아는 방법</h2><ul><li>회사명으로 사고 이력 바로 확인</li><li>내 거래처 목록 저장, 새 사고 알림</li><li>모든 사실에 출처 링크</li></ul><div class="go"><a href="#corp">거래처 확인하기</a><a class="s" href="#support">기관 문의</a></div></div></div>';
 }
 function roomGuide(id,i){
@@ -752,7 +752,7 @@ function vHome(){
   +'<form class="search" id="sf" role="search" style="margin:14px 0 8px"><label for="q" style="position:absolute;left:-9999px">사고 검색</label><input id="q" type="search" placeholder="기업명·서비스명·사고명 검색" value="'+esc(S.q)+'" autocomplete="off"></form><div id="sres" style="max-width:760px"></div>'
   +'<div style="max-width:560px;margin:14px 0 18px">'+statCard()+'</div></div></section>'
   +'<main style="padding-top:18px"><div class="wrap">'+loadNote()+wlBanner()+dualBand()
-  +'<div class="tags" aria-label="인기 바로가기"><span class="muted" style="font-weight:700;color:var(--teal2)">인기</span><a href="#report"><b>#</b> 해킹 피해 접수</a><a href="#today" data-el="pwbox"><b>#</b> 비밀번호 유출 확인</a><a href="#today" data-el="mc-m1"><b>#</b> 다크웹 털린 정보</a><a href="#today" data-el="mc-g1"><b>#</b> 해외 유출 확인</a><a href="#today" data-el="mc-g2"><b>#</b> 스미싱 링크 확인</a><a href="#today" data-el="mc-g3"><b>#</b> 사기 조회</a><a href="#hub"><b>#</b> 명의도용 확인</a><a href="#me" data-el="alerts"><b>#</b> 알림 받기</a><a href="#data"><b>#</b> 사고 검색</a></div>'
+  +'<div class="tags" aria-label="인기 바로가기"><span class="muted" style="font-weight:700;color:var(--teal2)">인기</span><a href="#rooms"><b>#</b> 집단분쟁조정</a><a href="#corp"><b>#</b> 거래처 해킹사고</a><a href="#report"><b>#</b> 해킹 피해 접수</a><a href="#today" data-el="pwbox"><b>#</b> 비밀번호 유출 확인</a><a href="#today" data-el="mc-m1"><b>#</b> 다크웹 털린 정보</a><a href="#today" data-el="mc-g1"><b>#</b> 해외 유출 확인</a><a href="#today" data-el="mc-g2"><b>#</b> 스미싱 링크 확인</a><a href="#today" data-el="mc-g3"><b>#</b> 사기 조회</a><a href="#hub"><b>#</b> 명의도용 확인</a><a href="#me" data-el="alerts"><b>#</b> 알림 받기</a><a href="#data"><b>#</b> 사고 검색</a></div>'
   +'<div class="tiles"><a class="tile red" href="#report"><span><small>피해가 의심될 때</small><strong>해킹 접수</strong></span>'+shieldSvg(34)+'</a><a class="tile" href="#today"><span><small>정기 점검</small><strong>오늘의 할 일</strong></span>'+icon('cal',34)+'</a></div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">서비스 바로가기</h2></div>'+gridH+'</div>'
   +'<div class="blk"><div class="sechd"><h2 style="margin:0">사이버사고센터</h2><a href="#data" style="font-weight:700">전체 보기 ›</a></div>'+tickBoxes()+'</div>'
