@@ -430,7 +430,7 @@ td.mono{color:var(--mid);font-size:12px}
 <div id="app" aria-live="polite"></div>
 <nav id="tabbar" class="tabbar" aria-label="하단 메뉴"></nav>
 <div id="modalroot"></div>
-<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#corp">기업·기관 거래처 확인</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a><div style="margin-top:8px">운영: 제이앤제이프로퍼티 주식회사 · 일러스트는 AI로 생성한 이미지를 포함합니다.</div></div></footer>
+<footer><div class="wrap"><div style="margin-bottom:8px">해킹닥터는 털릴 정보를 처음부터 만들지 않도록 설계했습니다. 가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장됩니다.</div>해킹닥터 v2.0 · <a href="#safe">피싱 예방 안내</a> · <a href="#relief">피해 구제 안내</a> · <a href="#corp">기업·기관 거래처 확인</a> · <a href="#about">회사소개</a> · <a href="#support">후원·기관 문의</a> · <a href="#datainfo">데이터·RSS 이용안내</a> · <a href="privacy.html">개인정보처리방침</a> · <a href="#delete">계정 삭제 안내</a> · <a href="terms.html">이용약관·면책</a> · <a href="#support">내용 정정 요청</a><div style="margin-top:8px">일러스트는 AI로 생성한 이미지를 포함합니다.</div></div></footer>
 
 <script>
 (function(){
@@ -1373,6 +1373,16 @@ function vDataInfo(){
   +'<div class="card"><h3>문의</h3><div class="muted" style="margin-bottom:10px">이용 목적과 예상 이용량을 알려 주세요. 후원·기관 서비스는 <a href="#support">후원·기관 문의</a>에서 안내해요.</div>'+mailFromHref('mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EB%8D%B0%EC%9D%B4%ED%84%B0%C2%B7API%20%EC%9D%B4%EC%9A%A9%20%EB%AC%B8%EC%9D%98&body=%EC%86%8C%EC%86%8D%C2%B7%EC%9D%B4%EC%9A%A9%20%EB%AA%A9%EC%A0%81%3A%0A%EC%9D%B4%EC%9A%A9%20%EB%B0%A9%EC%8B%9D%28RSS/data.json/%EC%8B%A4%EC%8B%9C%EA%B0%84%20%EC%97%B0%EB%8F%99%20%EB%93%B1%29%3A%0A%EC%98%88%EC%83%81%20%EC%9D%B4%EC%9A%A9%EB%9F%89%3A%0A','데이터 이용 문의 메일 보내기')+'</div>'
   +'</div></main>';
 }
+function vAbout(){
+  function c(t,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3>'+b+'</div>'}
+  return '<main><div class="wrap" style="max-width:760px"><div style="display:flex;gap:12px;align-items:center">'+logoMark(40)+'<h1 style="margin:0">회사소개</h1></div>'
+  +'<div class="note" style="margin:16px 0">해킹닥터는 <b>제이앤제이프로퍼티 주식회사</b>가 운영해요. 조금 더 나은 세상을 위해 작은 힘이나마 보태고, 신뢰와 보답으로 함께 즐거운 회사가 되려고 해요.</div>'
+  +c('우리가 하는 일','<ul style="margin:6px 0 0;padding-left:18px"><li>공개된 정보 유출·해킹 사고를 한곳에 모아 내가 겪은 사고인지 쉽게 확인하도록 도와요.</li><li>같은 사고를 겪은 분들이 모이는 피해자 모임방과 집단분쟁조정 참여 의사 접수를 안내해요.</li><li>신고·상담·구제 창구와 피싱 예방 방법을 쉬운 말로 정리해요.</li></ul>')
+  +c('믿음의 약속','<ul style="margin:6px 0 0;padding-left:18px"><li>모든 사고 정보에는 출처 링크를 달고, 확인되지 않은 내용은 적지 않아요.</li><li>공식 발표, AI 요약, 회원 의견, 광고성 정보는 구분해 표시해요.</li><li>후원·제휴는 사고 정보의 내용과 순서에 영향을 주지 않아요.</li><li>가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장해요.</li><li>해킹닥터는 피해자에게 비용을 받지 않아요.</li></ul>')
+  +c('하지 않는 일','<div class="muted">해킹닥터는 수사·조사·분쟁조정 기관이 아니고, 법률 자문이나 대리를 하지 않아요. 개별 사건의 법적 판단은 변호사 등 전문가와 해당 기관에 문의하세요.</div>')
+  +c('함께해요','<div class="muted" style="margin-bottom:10px">내용 정정, 기관·기업 문의, 후원·제휴는 <a href="#support">후원·기관 문의</a>에서 받아요. <a href="privacy.html">개인정보처리방침</a>과 <a href="terms.html">이용약관·면책</a>도 확인해 보세요.</div>')
+  +'</div></main>';
+}
 function vSupport(){
   function btn(h,t){return mailFromHref(h,t)}
   function box(t,d,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3><div class="muted" style="margin-bottom:12px">'+d+'</div>'+b+'</div>'}
@@ -1657,8 +1667,8 @@ function globBody(){
 function render(scrollTop){
   snap();nav();
   var r=S.route,h;
-  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':r==='gm'?'집단분쟁조정 안내·신청 현황 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
-  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='gm')h=vGm();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
+  try{var ri=r.indexOf('room-')===0?incById(r.slice(5)):null;document.title=ri?nameOf(ri)+' 개인정보 유출 내 피해 확인·보상·집단분쟁조정 | 해킹닥터':(r==='corp'?'거래처 해킹 사고 확인 | 해킹닥터':r==='about'?'회사소개 | 해킹닥터':r==='gm'?'집단분쟁조정 안내·신청 현황 | 해킹닥터':'해킹닥터 HACKING DOCTOR')}catch(e){}
+  if(r==='home')h=vHome();else if(r==='data')h=vData();else if(r==='rooms')h=vRooms();else if(r==='report')h=vReport();else if(r==='ops')h=vAdmin();else if(r==='login')h=vLogin();else if(r==='hub')h=vHub();else if(r==='relief')h=vRelief();else if(r==='safe')h=vSafe();else if(r==='delete')h=vDelete();else if(r==='deleted')h=vDeleted();else if(r==='support')h=vSupport();else if(r==='about')h=vAbout();else if(r==='datainfo')h=vDataInfo();else if(r==='corp')h=vCorp();else if(r==='check')h=vCheck();else if(r==='gm')h=vGm();else if(r==='today')h=vToday();else if(r==='me')h=vMe();else if(r.indexOf('room-')===0)h=vRoom(r.slice(5));else h=vHome();
   if(S._morph){S._morph=false;morphInto($('#app'),h);bellUpdate();return}
   $('#app').innerHTML=h;$('#modalroot').innerHTML=modalHtml();restore();bellUpdate();
   if(r==='home')searchRes();if(r==='corp')corpRes();if(r==='check')checkRes();if(r==='me'&&!S.fileLoaded)filesLoad();
