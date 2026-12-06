@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 12:26:12 +0900</lastBuildDate><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 20:22:28 +0900</lastBuildDate><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 16:04:24 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
+
+해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongsocheong</description></item><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
 
 해야 할 일: 옴니커넥트·마인드게이즈를 사칭해 비밀번호·인증번호·송금을 요구하는 이메일·문자·전화에 응하지 마세요 / 같거나 비슷한 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
@@ -185,8 +189,4 @@
 
 해야 할 일: KT스카이라이프를 사칭한 문자·전화에 주의하고, 링크는 열지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ktskylife</description></item><item><title>[새 사고] 한국거래소</title><link>https://hackingdoctor365.co.kr/#room-krx</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-krx</guid><pubDate>Mon, 30 Nov 2026 10:06:34 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국거래소 상장공시시스템에 악성코드가 심겨 시스템에 저장된 일부 개인정보가 유출됐습니다. 거래소는 11월 27일 유출을 확인하고 29일 홈페이지에 사과문을 올린 뒤 대상자에게 이메일 등으로 개별 통지했습니다.
-
-해야 할 일: 거래소를 사칭한 전화·문자·이메일의 링크를 누르지 마세요 / 공시시스템 계정 비밀번호를 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-krx</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ktskylife</description></item></channel></rss>
