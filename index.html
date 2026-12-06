@@ -1077,7 +1077,7 @@ function mineBox(label,names,href,empty){
   names.forEach(function(n){corpMatch(n).forEach(function(i){if(!seen[i.id]){seen[i.id]=1;hit++}})});
   return '<a href="'+href+'" class="mb'+(hit?' hit':'')+'"><span class="u">'+label+'</span><span class="num">'+(has?hit:'–')+'</span><span class="s">'+(has?'등록 '+names.length+'곳 중':empty)+'</span></a>'}
 function statCard(){
-  var all=sortInc(S.inc),yr=all.filter(inWindow).length,rooms=all.filter(isRoom).length,part=S.posts.length;
+  var all=sortInc(S.inc),yr=all.filter(inWindow).length,rooms=all.filter(function(i){return isRoom(i)&&inWindow(i)}).length,part=S.posts.length;
   var lat=all[0],tk=all.slice(0,10),bell='<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" style="flex:none"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>',
     ma=myAlerts().slice(0,8),mine=ma.map(function(x){return '<a class="tkitem my" href="'+esc(x.href)+'"><b class="'+x.cls+'">'+esc(x.kind)+'</b> '+esc(x.text)+'</a>'}).join(''),
     items=mine+tk.map(function(i){return '<a class="tkitem" href="#room-'+esc(i.id)+'"><b>새 사고</b> · '+esc((i.name||'').split(' (')[0])+' <span class="tkd">'+esc(i.date||'')+'</span></a>'}).join(''),
@@ -1287,7 +1287,7 @@ function modalHtml(){
 }
 
 /* ---------- 모임방 목록 ---------- */
-function vRooms(){var rooms=sortInc(S.inc).filter(isRoom).sort(function(a,b){return (b.victims||0)-(a.victims||0)}),pend=sortInc(S.inc).filter(function(i){return !isRoom(i)&&i.status!=='공식 확인'||(!isRoom(i)&&i.victims==null)});
+function vRooms(){var rooms=sortInc(S.inc).filter(function(i){return isRoom(i)&&inWindow(i)}).sort(function(a,b){return (b.victims||0)-(a.victims||0)}),pend=sortInc(S.inc).filter(function(i){return !isRoom(i)&&i.status!=='공식 확인'||(!isRoom(i)&&i.victims==null)});
   return '<main><div class="wrap">'+pgHead('피해자 모임방','같은 일을 겪은 분들과 함께해요.','lg-room')+'<div class="muted" style="margin-bottom:14px">공식 보도된 모든 사고에 방이 열려 있습니다. 피해자 '+ROOM_MIN.toLocaleString('ko-KR')+'명 이상은 “대형 사고”로 표시되고, 규모가 확정되지 않은 사고는 확정 후 표시가 바뀝니다.</div>'+loadNote()+'<div class="grid">'+rooms.map(roomCard).join('')+'</div>'
   +(pend.length?'<h2 style="margin-top:30px">방 개설 대기 (규모 확정 전)</h2><div class="grid">'+pend.map(function(i){return '<div class="card"><span class="badge warn">규모 확정 대기</span><h3 style="margin-top:10px">'+esc(nameOf(i))+'</h3><div class="muted">'+esc(i.summary||'')+'</div></div>'}).join('')+'</div>':'')+'</div></main>'}
 
