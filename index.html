@@ -397,6 +397,11 @@ td.mono{color:var(--mid);font-size:12px}
 @media(min-width:960px){.hero2 .heroart{display:block;position:absolute;right:max(24px,calc((100vw - 1100px)/2));top:10px;bottom:0;width:420px;pointer-events:none}.hero2 .heroart img{width:420px;height:auto;display:block}}
 @media(max-width:959px){.hero2 .heroart{display:block;position:absolute;right:-6px;top:28px;width:104px;pointer-events:none}.hero2 .heroart img{width:104px;height:auto;display:block}.hero2 .wrap>.muted:first-child{max-width:calc(100% - 96px);font-size:13px}.hero2 h1{max-width:calc(100% - 84px);font-size:21px!important;line-height:1.35;word-break:keep-all}}
 .hero2 h1{letter-spacing:-.02em}
+.logo{white-space:nowrap;flex:none}nav.dn a{font-size:13px;padding:10px 5px}@media(max-width:1240px){nav.dn{flex-wrap:wrap}.bar:has(nav.dn){flex-wrap:wrap}}
+nav{flex-wrap:nowrap;gap:0}.bar{flex-wrap:nowrap;gap:8px 14px}.hdr-r{flex:none;display:flex;align-items:center}nav a{padding:10px 7px;font-size:14.5px}
+@media(max-width:1240px){nav a{padding:10px 5px;font-size:14px}.cyl .cyt{display:none}}
+@media(min-width:960px){.hero2{padding:20px 0 6px!important}.hero2 h1{font-size:36px!important;line-height:1.25}.hero2 .heroart{width:330px!important;top:6px!important;right:max(24px,calc((100vw - 1100px)/2 + 20px))!important}.hero2 .heroart img{width:330px!important}.statcard{margin-top:30px}.statrow{padding:26px 8px 12px}.statrow .num{font-size:32px}.statrow .u{font-size:14px}.cylstrip{padding:7px 16px}}
+
 .dual{gap:16px}
 .dc{border-radius:28px;padding:26px 24px;box-shadow:0 10px 28px rgba(76,56,180,.18);transition:transform .2s}.dc:hover{transform:translateY(-2px)}
 .dc.p{background:linear-gradient(135deg,#6D4AE0 0%,#7C5CF0 55%,#9B7BFA 100%)}
@@ -1025,7 +1030,7 @@ function tabbar(){var r=S.route,ic={home:'<path d="M3 11l9-7 9 7v9a1 1 0 01-1 1h
 function nav(){tabbar();
   var r=S.route,items=[['data','해킹사고 리스트'],['gm','집단분쟁'],['today','오늘의 할 일'],['hub','공공 정보 허브'],['rooms','피해자 모임방'],['report','접수센터'],['me','나의정보'],['login',S.uid?(S.static&&S.sbNick?esc(S.sbNick.length>5?S.sbNick.slice(0,5)+'…':S.sbNick)+' 님':'내 계정'):'로그인']];
   if(S.static?S.sbAdmin===true:S.canEdit)items.push(['ops','관리자']);
-  $('#nav').innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
+  $('#nav').className=items.length>8?'dn':'';$('#nav').innerHTML=items.map(function(x){var on=r===x[0]||(x[0]==='rooms'&&r.indexOf('room-')===0);return '<a href="#'+x[0]+'" class="'+(on?'on':'')+'"'+(on?' aria-current="page"':'')+'>'+x[1]+'</a>'}).join('');
 }
 
 /* ---------- 공통 조각 ---------- */
@@ -2011,7 +2016,7 @@ vMe=function(){var h=_vMe();if(!S.static)return h;
   return h};
 
 var _nav2=nav;
-nav=function(){_nav2();if(S.static&&S.uid){var n=$('#nav');if(n)n.insertAdjacentHTML('beforeend','<a href="#" onclick="return false" data-act="sblogout" style="color:#4B606B">로그아웃</a>')}};
+nav=function(){_nav2();if(S.static&&S.uid){var n=$('#nav');if(n)n.insertAdjacentHTML('beforeend','<a href="#" onclick="return false" data-act="sblogout" style="color:#4B606B">로그아웃</a>');n.className='dn'}};
 
 /* ---------- /admin 전체 관리자 화면 (구글 운영자) ---------- */
 var _vAdmin3=vAdmin;
