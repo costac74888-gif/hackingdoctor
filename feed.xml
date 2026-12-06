@@ -1,9 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 20:22:28 +0900</lastBuildDate><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 16:04:24 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 22:26:22 +0900</lastBuildDate><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
 
 해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongsocheong</description></item><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gongsocheong</description></item><item><title>[새 사고] 해비치호텔앤드리조트</title><link>https://hackingdoctor365.co.kr/#room-haevichi</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haevichi</guid><pubDate>Sun, 06 Dec 2026 13:41:33 +0900</pubDate><category>호텔·레저</category><category>확인 중</category><description>해비치호텔앤드리조트의 업무 시스템에 외부인이 보안 취약점을 이용해 불법 접근해 호텔·골프장 4개 사업장 회원의 성명·생년월일 등이 열람 가능한 상태였다고 12월 6일 보도됐습니다. 회사는 외부 반출은 확인되지 않았다고 밝혔고 정밀 조사 중입니다.
+
+해야 할 일: 해비치를 사칭한 문자·이메일의 링크를 누르지 마세요 / 회원번호·생년월일이 포함됐으므로 사칭 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
 
 해야 할 일: 옴니커넥트·마인드게이즈를 사칭해 비밀번호·인증번호·송금을 요구하는 이메일·문자·전화에 응하지 마세요 / 같거나 비슷한 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
@@ -185,8 +189,4 @@
 
 해야 할 일: 같은 비밀번호를 다른 사이트에서 쓰고 있다면 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-publog</description></item><item><title>[새 사고] KT스카이라이프</title><link>https://hackingdoctor365.co.kr/#room-ktskylife</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ktskylife</guid><pubDate>Mon, 30 Nov 2026 12:08:00 +0900</pubDate><category>통신·방송</category><category>확인 중</category><description>위성방송 사업자 KT스카이라이프의 업무시스템에 11월 27일 외부의 비인가 접근이 있었고, 일부 고객 개인정보가 유출된 사실이 확인됐습니다. 회사는 11월 30일 공지했으며 유출 규모는 아직 파악 중입니다.
-
-해야 할 일: KT스카이라이프를 사칭한 문자·전화에 주의하고, 링크는 열지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ktskylife</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-publog</description></item></channel></rss>
