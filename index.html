@@ -246,6 +246,7 @@ td.mono{color:var(--mid);font-size:12px}
 .cf{display:flex;gap:8px;padding:10px 0}
 .cf input{flex:1;min-height:38px;border:1px solid #C5D5D8;border-radius:10px;padding:0 12px}
 .bwrite{border-top:2px solid var(--line);margin-top:10px;padding-top:14px}
+.rt{display:grid;gap:10px;margin:4px 0 14px}.rti{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.rtn{width:34px;height:34px;border-radius:50%;background:#DDF3EE;color:#0B5F58;font-weight:900;display:flex;align-items:center;justify-content:center}.rti b{display:block}.rti .muted{font-size:13px;margin-top:2px}.rtgo{flex:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:99px;background:#0F766E;color:#fff!important;text-decoration:none;white-space:nowrap}.rtw{border:1px solid #F3C3C0;background:#FFF4F3;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px}.rtt{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}.rtt th,.rtt td{border:1px solid #DCE5E8;padding:9px 10px;text-align:left;vertical-align:top}.rtt th{background:#F3F7F8}.rtt td a{font-weight:700}.rts{margin:10px 0 0;padding-left:20px;line-height:1.8}.rtsrc{font-size:12px;margin-top:10px}@media(max-width:560px){.rti{grid-template-columns:30px 1fr}.rti .rtgo{grid-column:2;justify-self:start}}
 .scn{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 16px}
 .scn summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;list-style:none}
 .scn summary::-webkit-details-marker{display:none}
@@ -525,6 +526,12 @@ html.dark .vb.on{background:#101E1C!important}
 html.dark .cm{background:#101A1D!important}
 html.dark .cr{border-bottom:1px solid #13191B!important}
 html.dark .cf input{border:1px solid #283639!important}
+html.dark .rti{background:#171717!important}
+html.dark .rtn{background:#0E201C!important;color:#A6EEE8!important}
+html.dark .rtgo{background:#0F766E!important;color:#fff!important}
+html.dark .rtw{border:1px solid #3B1210!important;background:#2A0703!important}
+html.dark .rtt th,html.dark .rtt td{border:1px solid #182022!important}
+html.dark .rtt th{background:#121A1C!important}
 html.dark .scn{background:#171717!important}
 html.dark .lk{border-bottom:1px solid #305C58!important}
 html.dark .chrow{border-top:1px solid #13191B!important}
@@ -822,10 +829,31 @@ var SCEN=[
 ['기관에서 “유출됐다”는 안내를 받았어요',['안내 메일·문자는 지우지 말고 <a href="#me">나의정보 보관함</a>에 저장해요','같은 비밀번호를 쓰는 서비스의 비밀번호부터 바꿔요','침해 사실을 알리려면 {kisa}','보상을 요구하려면 {kopico}']],
 ['돈이 빠져나갔거나 송금해 버렸어요',['지금 바로 거래 금융회사 고객센터에 지급정지를 요청해요 (가장 먼저)','경찰에 신고: {ecrm} (긴급하면 112)','금융 피해 상담: {fss}']],
 ['계정이 털렸거나 로그인 알림이 와요',['해당 서비스에서 비밀번호 변경·2단계 인증·로그인 기기 정리','침해 신고: {kisa}','금전 피해까지 났다면 {ecrm}']],
-['수상한 문자·전화(스미싱·피싱)를 받았어요',['링크·QR은 누르지 말고 문자는 지우지 않고 보관해요','신고·상담: {kisa} 또는 {navi}','링크를 눌렀거나 송금했다면 {ecrm}과 거래 금융회사에 즉시 연락해요']],
+['수상한 문자·전화(스미싱·피싱)를 받았어요',['링크·QR은 누르지 말고 문자는 지우지 않고 보관해요','신고: 경찰청 피싱 통합 신고 <a class="lk" href="tel:1394">1394</a>, 침해 상담은 {kisa}','링크를 눌렀거나 송금했다면 {ecrm}과 거래 금융회사에 즉시 연락해요']],
 ['은행·카드·보험사에서 유출됐어요',['금융회사의 개인신용정보 침해는 {fss}에 문의·신고해요','침해 신고도 하려면 {kisa}']],
 ['잘 모르겠어요',['118에 전화하면 상담원이 안내해 줘요. 전화 상담은 안내로 끝나고, 정식 신고는 인터넷 접수가 원칙이에요','한곳에서 찾으려면 {navi}']]
 ];
+
+/* ---------- 신고 경로 (개인·기업) — 근거: 개인정보위 유출신고 안내, KISA 신고 안내, 정부 보이스피싱 대응 발표 · 2026-12-06 확인 ---------- */
+var RT_P=[
+['돈이 이미 빠져나갔어요','거래 금융회사 고객센터에 지급정지를 먼저 요청하고 경찰에 신고해요.','112 전화','tel:112'],
+['수상한 전화·문자·메일을 받았어요','아직 돈 피해가 없다면 경찰청 피싱 통합 신고번호로. 링크·첨부는 열지 마세요.','1394 전화','tel:1394'],
+['유출 안내를 받았거나 내 정보가 침해됐어요','KISA 개인정보침해 신고센터(☎118)에 신고·상담해요.','신고센터 ↗','https://privacy.kisa.or.kr'],
+['보상을 받고 싶어요','개인정보 분쟁조정위원회에 조정을 신청해요. 50명 이상이면 집단분쟁조정도 돼요.','분쟁조정 ↗','https://www.kopico.go.kr']
+];
+var RT_SRC='근거: 개인정보보호위원회 유출신고 안내(pipc.go.kr), KISA 개인정보 침해사고 신고 안내(kisa.or.kr/1030402), 개인정보 보호법 제34조·제62조, 정보통신망법 제48조의3, 신용정보법 제39조의4, 전자금융거래법 제21조의5 · 2026-12-06 확인. 법령 개정으로 바뀔 수 있으니 신고 전 각 기관 안내를 확인하세요.';
+function rtA(u,t){return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(t)+' ↗</a>'}
+function routeP(){return '<div class="rt">'+RT_P.map(function(r,k){var ext=/^https/.test(r[3]);return '<div class="rti"><span class="rtn">'+(k+1)+'</span><div><b>'+esc(r[0])+'</b><div class="muted">'+esc(r[1])+'</div></div><a class="rtgo" href="'+esc(r[3])+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'>'+esc(r[2])+'</a></div>'}).join('')+'</div>'}
+function routeB(){
+  var off=Date.now()<Date.parse('2026-12-31T22:00:00+09:00');
+  return (off?'<div class="rtw"><b>지금 유출신고 시스템 점검 중</b> (2026-11-11 14:00 ~ 12-31 22:00). 이 기간에는 <b>유출신고서와 사업자등록증을 brss@korea.kr로 이메일 제출</b>하세요. 신고서 양식은 '+rtA('https://pipc.go.kr/np/default/page.do?mCode=D030040000','개인정보위 유출신고 안내')+'에서 받아요.</div>':'')
+  +'<div style="font-weight:800;margin-bottom:6px">① 업종에 따라 신고처가 정해져 있어요</div><div class="scroll"><table class="rtt"><thead><tr><th>구분</th><th>개인정보 유출 신고 (72시간 이내)</th><th>해킹(침해사고) 신고</th></tr></thead><tbody>'
+  +'<tr><td><b>일반 기업</b></td><td>개인정보위 '+rtA('https://brss.pipc.go.kr','brss.pipc.go.kr')+'</td><td>KISA '+rtA('https://www.boho.or.kr','boho.or.kr')+' · 24시간 이내</td></tr>'
+  +'<tr><td><b>공공기관</b></td><td>개인정보위 '+rtA('https://brss.pipc.go.kr','brss.pipc.go.kr')+'</td><td>국가정보원 '+rtA('https://www.ncsc.go.kr','국가사이버안보센터')+'</td></tr>'
+  +'<tr><td><b>은행·증권·보험 등 금융회사</b></td><td>금융감독원 '+rtA('https://www.fss.or.kr/s1332','fss.or.kr/s1332')+' · ☎1332</td><td>금융위원회 (전자금융거래법 제21조의5)</td></tr>'
+  +'</tbody></table></div><div class="muted" style="font-size:13px;margin-top:6px">유출 신고 대상: 1천 명 이상 유출, 민감정보·고유식별정보 유출, 외부 불법 접근(해킹)에 의한 유출 중 하나. 금융위 감독을 받는 곳의 개인신용정보는 1만 명 이상 유출 시 금융당국에 신고해요.</div>'
+  +'<ol class="rts"><li><b>② 해킹으로 유출됐다면 두 건 모두</b> 신고해요. 유출 신고(개인정보위)와 침해사고 신고(KISA 등)는 별개예요.</li><li><b>③ 이용자 통지도 따로</b> 해요. 1명이라도 유출되면 알게 된 때부터 72시간 이내에 서면·이메일·문자 등으로 알려야 해요.</li></ol>'}
+function routeSrc(){return '<div class="muted rtsrc">'+esc(RT_SRC)+'</div>'}
 function stepHtml(t){return t.replace(/\{(\w+)\}/g,function(m,id){return chLink(id)})}
 var REPKEY='hd10-rep',ROOMKEY='hd10-rooms',MEKEY='hd10-me';
 function myRooms(){var m={};(S.rooms||[]).forEach(function(r){m[r]=1});S.posts.forEach(function(p){if(S.uid&&p.uid===S.uid)m[p.incident]=1});S.comments.forEach(function(c){if(S.uid&&c.uid===S.uid)m[c.incident]=1});S.ratings.forEach(function(r){if(r._id===S.uid)Object.keys(r.m||{}).forEach(function(k){m[k]=1})});return Object.keys(m).filter(function(id){return incById(id)})}
@@ -1317,7 +1345,7 @@ function vReport(){
   var scen=SCEN.map(function(s,k){return '<details class="scn"'+(k===0?' open':'')+'><summary>'+esc(s[0])+'</summary><ol class="stp">'+s[1].map(function(t){return '<li>'+stepHtml(t)+'</li>'}).join('')+'</ol></details>'}).join('');
   return '<main><div class="wrap" style="max-width:900px">'+pgHead('해킹접수센터','피해를 알리고 공식 신고 창구로 이어 드려요.','lg-phish')
   +'<div class="note" style="margin-bottom:16px"><strong>먼저 공식 창구에 신고하세요.</strong> 해킹닥터의 제보는 공식 신고를 대신하지 않으며 법적 효력이 없어요. 신고하면 아래 칸을 체크해 두세요. <a href="#me">나의정보</a>에 저장돼요.</div>'
-  +'<h2>1. 어떤 경우에 어디로 신고하나요?</h2><div class="muted" style="margin-bottom:10px">내 상황을 눌러 보세요.</div>'+scen
+  +'<h2>1. 어떤 경우에 어디로 신고하나요?</h2><div class="muted" style="margin-bottom:10px">상황마다 신고처는 한 곳이에요. 내 상황을 고르세요.</div>'+routeP()+'<div style="font-weight:800;margin:6px 0 8px">상황별로 할 일 자세히</div>'+scen
   +'<div class="card" style="margin:14px 0"><h3>여러 곳이 있는데 다 신고해야 하나요?</h3><div style="line-height:1.8">아니요. 창구마다 하는 일이 달라서 <b>내 상황에 맞는 곳만</b> 하면 돼요.<br>• 침해 신고·시정 → KISA(118) &nbsp;• 범죄 수사 → 경찰(ECRM·182) &nbsp;• 금융 피해 → 금융회사·금융감독원(1332) &nbsp;• 보상 요구 → 개인정보 분쟁조정(1833-6972)<br><b>돈이 빠져나갔다면 지급정지 요청이 가장 먼저</b>예요. 경찰에서 사건사고사실확인원을 받아 3영업일 안에 금융회사에 내야 한다는 안내도 있어요.</div></div>'
   +'<h2 style="margin-top:22px">2. 공식 신고 창구 바로가기</h2><div class="card" style="padding:4px 16px">'+CH.map(repRow).join('')+'</div>'
   +'<div class="muted" style="margin:8px 0 22px">주소는 각 기관 안내 페이지에서 확인한 공식 주소예요. 체크 표시는 이 기기에만 저장돼요.</div>'
@@ -1531,7 +1559,7 @@ function vHub(){
   }
   var notices=(S.stats&&S.stats.notices)||[];
   var nb=notices.length?'<h2 style="margin-top:30px">공식 안내·주의 사항</h2><div class="grid">'+notices.map(function(n){return '<div class="card"><span class="badge '+(n.k==='주의'?'red':'blue')+'">'+esc(n.k||'안내')+'</span><h3 style="margin-top:8px">'+esc(n.t)+'</h3><div class="muted">'+esc(n.d||'')+'</div><div class="muted" style="margin-top:8px">출처: '+srcLinks([n.s||{n:'개인정보보호위원회'}])+' · '+esc(n.at?fmtS(n.at):(n.date||''))+'</div></div>'}).join('')+'</div>':'';
-  return '<main><div class="wrap">'+pgHead('공공 정보 허브','어디에 물어볼지 막막할 때 여기서 골라 가세요. 공공기관의 신고·상담·점검 서비스를 쉬운 말로 모았어요. 해킹닥터가 대신 신고하지는 않아요.','lg-key')+mustCorner()+'<h2 style="margin-bottom:10px">기관별로 찾아보기</h2>'
+  return '<main><div class="wrap">'+pgHead('공공 정보 허브','어디에 물어볼지 막막할 때 여기서 골라 가세요. 공공기관의 신고·상담·점검 서비스를 쉬운 말로 모았어요. 해킹닥터가 대신 신고하지는 않아요.','lg-key')+'<section class="card" style="margin-bottom:18px;border-radius:16px;border:2px solid var(--teal)"><h2 style="font-size:20px;margin-bottom:4px">신고 경로 한눈에</h2><div class="muted" style="margin-bottom:12px">헷갈리지 않게 경우마다 정확한 한 곳만 골랐어요.</div><details class="scn" open><summary>개인 (피해를 입었어요)</summary>'+routeP()+'<div style="margin:-4px 0 12px"><a href="#report">해킹접수센터에서 상황별로 자세히 보기 →</a></div></details><details class="scn"><summary>기업·기관 (우리 쪽에서 사고가 났어요)</summary><div style="padding-bottom:12px">'+routeB()+'<div style="margin-top:8px"><a href="#biz">기업·기관 서비스에서 보기 →</a></div></div></details>'+routeSrc()+'</section>'+mustCorner()+'<h2 style="margin-bottom:10px">기관별로 찾아보기</h2>'
   +'<div class="search" style="margin:16px 0 18px"><label for="rq" style="position:absolute;left:-9999px">허브 검색</label><input id="rq" type="search" placeholder="예) 신고, 명의도용, 분쟁조정, 안내서" value="'+esc(S.resQ)+'" autocomplete="off"></div>'
   +(S.res.length?cards||'<div class="info" style="text-align:center"><img class="mimg" src="img/m-worry.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>검색 결과가 없습니다.</div>':'<div class="info">'+(S.loaded?'등록된 항목이 없습니다.':'불러오는 중…')+'</div>')+nb+stHtml
   +'</div></main>';
@@ -1638,6 +1666,7 @@ function vBiz(){
   +row('사고 대응 가이드','거래처가 사고를 냈을 때 해야 할 일을 24시간·72시간 순서로 안내하고, 고객 안내문 틀을 드려요.','지금')
   +row('우리 사고 정정·소명','사이트에 올라온 우리 기관 사고 내용이 사실과 다르면 근거와 함께 알려 주세요. 구독과 상관없이 무료예요.','지금')
   +'</div>'
+  +'<h2 style="margin-top:22px">우리 기관에서 유출·해킹이 났다면: 신고 경로</h2><div class="card">'+routeB()+routeSrc()+'</div>'
   +''+'<h2 style="margin-top:22px">거래처가 사고를 냈다면, 우리 쪽 2차 피해는?</h2><div class="card"><div class="grid" style="margin-bottom:10px"><div><b>개인정보 책임</b><div class="muted">맡긴 고객·직원 정보가 있으면 통지·신고 의무와 손해배상 책임이 우리에게도 생길 수 있어요.</div></div><div><b>연쇄 침해</b><div class="muted">준 계정·API 키가 같이 노출되면 우리 시스템으로 번질 수 있어요.</div></div><div><b>사칭 사기</b><div class="muted">거래처를 사칭한 청구서·계좌 변경 요청이 와요.</div></div><div><b>서비스 중단</b><div class="muted">그 서비스가 멈추면 우리 서비스도 멈춰요.</div></div></div><a class="btn" href="#resp">대응 가이드 열기</a><div class="muted" style="margin-top:8px">맡긴 것을 고르면 24시간·72시간·그 뒤에 할 일과 고객 안내문 틀을 보여 드려요. 법률 자문이나 침해사고 분석은 하지 않아요.</div></div>'
   +'<h2 style="margin-top:22px">비용</h2><div class="card"><div>지금 제공하는 기능은 모두 <b>무료</b>예요. 사고 정보, 거래처 확인·목록, 앱 안·폰·RSS 알림, 사고 대응 가이드, 정정·소명 요청을 비용 없이 쓸 수 있어요.</div><div class="muted" style="margin-top:8px">사고 정보의 내용·순서·방패지수는 비용과 상관없이 같아요.</div></div>'
   +'<h2 style="margin-top:22px">기업형 요금 상담 신청</h2>'+form
