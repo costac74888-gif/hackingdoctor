@@ -1381,6 +1381,7 @@ function gmPane(id,i){
 }
 function vRoom(id){
   var i=incById(id);
+  if(!i&&S.loaded&&S.static&&S._rf!==id){S._rf=id;setTimeout(staticLoad,0);return '<main><div class="wrap">'+loadNote()+'<div class="note">최신 사고 정보를 불러오는 중이에요…</div></div></main>'}
   if(!i)return '<main><div class="wrap">'+loadNote()+(S.loaded?'<div class="note">해당 사고를 찾을 수 없습니다. <a href="#rooms">모임방 목록</a></div>':'')+'</div></main>';
   var opened=isRoom(i),tl=timelineOf(i).slice().sort(function(a,b){return tlSortKey(b)-tlSortKey(a)}),items=BASE.concat(i.extras||[]),ck=ckGet(id),joined=myRooms().indexOf(id)>=0;
   var tabs='<div class="tabs" role="tablist">'+[['tl','공식 타임라인'],['off','기관 공지'],['todo','내가 해야 할 일'],['relief','피해 구제 방법'],['gm','집단분쟁조정'],['bbs','피해자 게시판'],['rate','GRD 방패지수 평가'],['src','출처']].map(function(t){return '<button role="tab" data-act="rtab" data-v="'+t[0]+'" class="'+(S.roomTab===t[0]?'on':'')+'">'+t[1]+'</button>'}).join('')+'</div>';
