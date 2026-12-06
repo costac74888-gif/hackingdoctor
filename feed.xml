@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 00:26:18 +0900</lastBuildDate><item><title>[새 사고] 11번가</title><link>https://hackingdoctor365.co.kr/#room-11st</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-11st</guid><pubDate>Sat, 05 Dec 2026 17:08:02 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>오픈마켓 11번가가 외부의 비정상적인 시스템 접근으로 판매자와 고객 7,485명의 개인정보가 유출됐다고 12월 5일 보도됐습니다. 회사는 12월 4일 개인정보위·KISA에 신고하고 대상자에게 통지했습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Sun, 06 Dec 2026 12:26:12 +0900</lastBuildDate><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
+
+해야 할 일: 옴니커넥트·마인드게이즈를 사칭해 비밀번호·인증번호·송금을 요구하는 이메일·문자·전화에 응하지 마세요 / 같거나 비슷한 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-omniconnect</description></item><item><title>[새 사고] 11번가</title><link>https://hackingdoctor365.co.kr/#room-11st</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-11st</guid><pubDate>Sat, 05 Dec 2026 17:08:02 +0900</pubDate><category>이커머스</category><category>확인 중</category><description>오픈마켓 11번가가 외부의 비정상적인 시스템 접근으로 판매자와 고객 7,485명의 개인정보가 유출됐다고 12월 5일 보도됐습니다. 회사는 12월 4일 개인정보위·KISA에 신고하고 대상자에게 통지했습니다.
 
 해야 할 일: 11번가·판매자를 사칭한 주문·정산 문자의 링크를 누르지 마세요
 
@@ -185,8 +189,4 @@
 
 해야 할 일: 거래소를 사칭한 전화·문자·이메일의 링크를 누르지 마세요 / 공시시스템 계정 비밀번호를 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-krx</description></item><item><title>[새 사고] 인터넷우체국</title><link>https://hackingdoctor365.co.kr/#room-epost</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-epost</guid><pubDate>Mon, 30 Nov 2026 00:00:00 +0900</pubDate><category>공공</category><category>공식 확인</category><description>해외 IP를 이용한 해킹으로 등기우편물 고객의 성명·주소·전화번호가 조회됐습니다. 우정사업본부는 2026-11-30 총 73만여 건으로 집계했다고 밝혔습니다.
-
-해야 할 일: 우체국이 보낸 우편물이라는 문자도 링크를 누르지 말고 등기번호를 인터넷우체국에서 직접 조회하세요 / 주소·전화번호가 유출됐으므로 택배 사칭 스미싱에 특히 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-epost</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-krx</description></item></channel></rss>
