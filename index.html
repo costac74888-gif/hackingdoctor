@@ -1018,7 +1018,7 @@ function vAdmin(){
     var ps=S.posts.slice().sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,60);
     pane='<div class="card">'+(ps.length?ps.map(function(p){return '<div class="post" style="display:flex;gap:10px;justify-content:space-between"><div><div class="muted">'+esc(p.incident)+' · '+esc(p.nick||'익명')+' · '+esc(fmtS(p.at))+'</div><div style="white-space:pre-wrap">'+esc(p.body)+'</div></div><button class="btn sm sec" data-act="pdel" data-id="'+esc(p._id)+'">삭제</button></div>'}).join(''):'<div class="muted">게시글이 없습니다.</div>')+'</div>';
   }else{
-    pane='<div class="card"><h3>시간별 수집</h3><div style="line-height:2">수집 주기: <b>1시간 간격</b><br>마지막 수집 '+esc(fmtTime(m.lastRunAt))+'<br>다음 예정 '+esc(fmtTime(m.nextRunAt))+'<br>누적 실행 '+esc(m.runs||0)+'회<br>최근 메모: '+esc(m.note||'없음')+'</div><div class="muted" style="margin-top:10px;line-height:1.7">수집기가 확인하는 것: ① 개인정보위·과기정통부·KISA·금융당국 공식 자료와 주요 언론의 새 사고·타임라인 ② 각 사고의 최초 보도 입력 시각(초 단위) ③ 사고 기관 홈페이지의 공지·보도자료 → “기관 공지”에 등록 ④ 허브 링크 상태. 메일·문자로만 가는 개별 안내는 확인할 수 없어요.</div></div>';
+    pane='<div class="card"><h3>시간별 수집</h3><div style="line-height:2">수집 주기: <b>1시간 간격</b><br>마지막 수집 '+esc(fmtTime(m.lastRunAt))+'<br>다음 예정 '+esc(fmtTime(m.nextRunAt))+'<br>누적 실행 '+esc(m.runs||0)+'회</div>'+runStat(m)+'<div style="line-height:2">최근 메모: '+esc(m.note||'없음')+'</div><div class="muted" style="margin-top:10px;line-height:1.7">수집기가 확인하는 것: ① 개인정보위·과기정통부·KISA·금융당국 공식 자료와 주요 언론의 새 사고·타임라인 ② 각 사고의 최초 보도 입력 시각(초 단위) ③ 사고 기관 홈페이지의 공지·보도자료 → “기관 공지”에 등록 ④ 허브 링크 상태. 메일·문자로만 가는 개별 안내는 확인할 수 없어요.</div></div>';
   }
   return '<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">점수 입력 · 기관 공지 · 접수 검토 · 수집 상태</div>'+tabs+pane+'</div></main>';
 }
@@ -1034,6 +1034,10 @@ function nav(){tabbar();
 }
 
 /* ---------- 공통 조각 ---------- */
+function runStat(m){var n=String((m&&m.note)||''),g=function(r){var x=n.match(r);return x||null},o=[];
+  var me=g(/언론 점검:\s*(\d+)곳 중 (\d+)곳/),br=g(/속보 탐지:\s*검색 (\d+)회(?:[^0-9]{0,6}신규 후보 (\d+)건)?/),bd=g(/기관 게시판 점검:\s*(\d+)곳/),ni=g(/신규 사고 (\d+)건/);
+  if(me)o.push(['언론 점검',me[2]+' / '+me[1]+'곳']);if(br)o.push(['속보 탐지 검색',br[1]+'회'+(br[2]!=null?' · 새 후보 '+br[2]+'건':'')]);if(bd)o.push(['기관 게시판',bd[1]+'곳 확인']);if(ni)o.push(['새로 올린 사고',ni[1]+'건']);
+  return o.length?'<div style="display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 4px">'+o.map(function(x){return '<span class="badge blue" style="font-weight:600">'+esc(x[0])+' '+esc(x[1])+'</span>'}).join('')+'</div>':''}
 function collectorLine(){var m=S.meta||{};return '수집 1시간 간격 · 마지막 수집 '+esc(fmtTime(m.lastRunAt))+(m.nextRunAt?' · 다음 수집 '+esc(fmtTime(m.nextRunAt)):'')+(m.runs?' · 누적 '+esc(m.runs)+'회':'')}
 function officialBox(){return '<div class="card"><h3>공식 신고·상담 창구</h3><div class="muted" style="margin-bottom:6px">누르면 신고 페이지로 바로 연결돼요. 신고하셨다면 체크해 두세요. <a href="#me">나의정보</a>에 저장돼요. 해킹닥터의 접수는 공식 신고를 대신하지 않아요.</div>'+CH.map(repRow).join('')+'<div class="muted" style="margin-top:8px">어디에 신고해야 할지 모르겠다면 <a href="#report">접수센터 안내</a>를, 보상 절차가 궁금하면 <a href="#relief">피해 구제 안내</a>를 보세요.</div></div>'}
 function roomCard(i){return '<a class="card" href="#room-'+esc(i.id)+'" style="display:block;color:inherit"><div style="display:flex;justify-content:space-between;gap:8px;align-items:center"><span class="badge blue">'+(isBig(i)?'대형 사고 · 1만 명 이상':'모임방 열림')+'</span>'+redGem()+'</div><h3 style="margin-top:10px">'+esc(nameOf(i))+'</h3><div class="muted">'+esc(i.sector||'')+' · '+firstStr(i)+' '+esc(i.dateKind||'')+'</div>'+(procsFor(i).length?'<div style="margin-top:8px">'+procChips(i,2,true)+'</div>':'')+'<div style="font-weight:700;margin-top:8px;font-size:15px">'+esc(victimsLabel(i))+'</div><div class="muted" style="margin-top:6px">'+esc(i.summary||'')+'</div></a>'}
@@ -1481,7 +1485,7 @@ function vOps(){
     var ps=S.posts.slice().sort(function(a,b){return (b.at||0)-(a.at||0)}).slice(0,60);
     pane='<div class="card">'+(ps.length?ps.map(function(p){return '<div class="post" style="display:flex;gap:10px;justify-content:space-between"><div><div class="muted">'+esc(p.incident)+' · '+esc(p.nick||'익명')+' · '+esc(fmtTime(p.at))+'</div><div style="white-space:pre-wrap">'+esc(p.body)+'</div></div><button class="btn sm sec" data-act="pdel" data-id="'+esc(p._id)+'">삭제</button></div>'}).join(''):'<div class="muted">게시글이 없습니다.</div>')+'</div>';
   }else{
-    pane='<div class="card"><h3>시간별 수집</h3><div style="line-height:2">마지막 수집 '+esc(fmtTime(m.lastRunAt))+'<br>다음 예정 '+esc(fmtTime(m.nextRunAt))+'<br>누적 실행 '+esc(m.runs||0)+'회<br>최근 메모: '+esc(m.note||'없음')+'</div><div class="muted" style="margin-top:10px">수집기는 공식 자료(개인정보위·과기정통부·KISA·금융당국·기관 공지)와 주요 언론을 확인해 사고와 타임라인을 갱신합니다. 기관 실명 기록은 공식 출처 URL이 있을 때만 올립니다.</div></div>';
+    pane='<div class="card"><h3>시간별 수집</h3><div style="line-height:2">마지막 수집 '+esc(fmtTime(m.lastRunAt))+'<br>다음 예정 '+esc(fmtTime(m.nextRunAt))+'<br>누적 실행 '+esc(m.runs||0)+'회</div>'+runStat(m)+'<div style="line-height:2">최근 메모: '+esc(m.note||'없음')+'</div><div class="muted" style="margin-top:10px">수집기는 공식 자료(개인정보위·과기정통부·KISA·금융당국·기관 공지)와 주요 언론을 확인해 사고와 타임라인을 갱신합니다. 기관 실명 기록은 공식 출처 URL이 있을 때만 올립니다.</div></div>';
   }
   return '<main><div class="wrap"><h1>운영센터</h1><div class="muted">접수 검토, 게시글 관리, 수집 상태</div>'+tabs+pane+'</div></main>';
 }
