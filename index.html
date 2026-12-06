@@ -246,6 +246,7 @@ td.mono{color:var(--mid);font-size:12px}
 .cf{display:flex;gap:8px;padding:10px 0}
 .cf input{flex:1;min-height:38px;border:1px solid #C5D5D8;border-radius:10px;padding:0 12px}
 .bwrite{border-top:2px solid var(--line);margin-top:10px;padding-top:14px}
+.rpw{border:2px solid var(--teal);margin-bottom:14px}.rpg{display:grid;grid-template-columns:1fr 1fr;gap:18px}.rpw h3{font-size:16px;margin-bottom:6px}.rpw ul{margin:0;padding-left:18px;line-height:1.7;font-size:14px}.rpw li{margin-bottom:6px}.rpn{background:#F3FAF8;border:1px dashed #8FCFC4;border-radius:12px;padding:12px 14px;margin-bottom:12px}.rpn textarea{min-height:90px}@media(max-width:720px){.rpg{grid-template-columns:1fr}}
 .rt{display:grid;gap:10px;margin:4px 0 14px}.rti{display:grid;grid-template-columns:34px 1fr auto;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:14px;padding:14px 16px}.rtn{width:34px;height:34px;border-radius:50%;background:#DDF3EE;color:#0B5F58;font-weight:900;display:flex;align-items:center;justify-content:center}.rti b{display:block}.rti .muted{font-size:13px;margin-top:2px}.rtgo{flex:none;font-weight:800;font-size:14px;padding:9px 14px;border-radius:99px;background:#0F766E;color:#fff!important;text-decoration:none;white-space:nowrap}.rtw{border:1px solid #F3C3C0;background:#FFF4F3;border-radius:12px;padding:12px 14px;margin-bottom:12px;font-size:14px}.rtt{border-collapse:collapse;width:100%;font-size:14px;min-width:560px}.rtt th,.rtt td{border:1px solid #DCE5E8;padding:9px 10px;text-align:left;vertical-align:top}.rtt th{background:#F3F7F8}.rtt td a{font-weight:700}.rts{margin:10px 0 0;padding:0;list-style:none;line-height:1.8}.rtsrc{font-size:12px;margin-top:10px}@media(max-width:560px){.rti{grid-template-columns:30px 1fr}.rti .rtgo{grid-column:2;justify-self:start}}
 .scn{background:#fff;border:1px solid var(--line);border-radius:14px;margin-bottom:8px;padding:0 16px}
 .scn summary{cursor:pointer;min-height:52px;display:flex;align-items:center;font-weight:700;list-style:none}
@@ -526,6 +527,7 @@ html.dark .vb.on{background:#101E1C!important}
 html.dark .cm{background:#101A1D!important}
 html.dark .cr{border-bottom:1px solid #13191B!important}
 html.dark .cf input{border:1px solid #283639!important}
+html.dark .rpn{background:#0F1F1A!important;border:1px dashed #356B62!important}
 html.dark .rti{background:#171717!important}
 html.dark .rtn{background:#0E201C!important;color:#A6EEE8!important}
 html.dark .rtgo{background:#0F766E!important;color:#fff!important}
@@ -854,6 +856,38 @@ function routeB(){
   +'</tbody></table></div><div class="muted" style="font-size:13px;margin-top:6px">유출 신고 대상: 1천 명 이상 유출, 민감정보·고유식별정보 유출, 외부 불법 접근(해킹)에 의한 유출 중 하나. 금융위 감독을 받는 곳의 개인신용정보는 1만 명 이상 유출 시 금융당국에 신고해요.</div>'
   +'<ul class="rts"><li><b>② 해킹으로 유출됐다면 두 건 모두</b> 신고해요. 유출 신고(개인정보위)와 침해사고 신고(KISA 등)는 별개예요.</li><li><b>③ 이용자 통지도 따로</b> 해요. 1명이라도 유출되면 알게 된 때부터 72시간 이내에 서면·이메일·문자 등으로 알려야 해요.</li></ul>'}
 function routeSrc(){return '<div class="muted rtsrc">'+esc(RT_SRC)+'</div>'}
+
+/* ---------- 제보: 유출 안내 문자 가림·자동 추출 (이 기기 안에서만 처리) ---------- */
+function rpMask(t){
+  t=String(t||'');
+  t=t.replace(/https?:\/\/([^\/\s]+)[^\s]*/g,function(m,h){return 'https://'+h+'/…'});
+  t=t.replace(/\b\d{6}\s?-?\s?[1-8]\d{6}\b/g,'******-*******');
+  t=t.replace(/\b(?:\d{4}[- ]?){3}\d{4}\b/g,'****-****-****-****');
+  t=t.replace(/\b01[016789][- .]?\d{3,4}[- .]?\d{4}\b/g,'010-****-****');
+  t=t.replace(/[A-Za-z0-9._%+\-]+@([A-Za-z0-9.\-]+\.[A-Za-z]{2,})/g,'***@$1');
+  t=t.replace(/\b\d[\d\-]{9,}\d\b/g,function(m){return m.replace(/\d/g,'*')});
+  t=t.replace(/(^|[\s,.:\]\)])([가-힣]{2,4})(\s?)(고객님|회원님|님)/g,function(m,p,n,sp,h){return /^(고객|회원|안녕|여러분|모든|우리|저희)$/.test(n)||/(으로|에게|께서|에서|으로써|하는|했던|이며|이고|[은는이가을를의도와과로에])$/.test(n)?m:p+'○○○'+sp+h});
+  return t}
+var RP_ITEMS=['이름','성명','휴대전화','전화번호','연락처','이메일','주소','생년월일','주민등록번호','외국인등록번호','여권번호','운전면허','계좌','카드','비밀번호','아이디','배송지','결제','주문'];
+function rpExtract(t){
+  var o={},m;
+  var br=(t.match(/\[([^\]\n]{2,30})\]/g)||[]).map(function(x){return x.slice(1,-1).trim()}).filter(function(x){return !/발신|광고|안내|공지|알림|web/i.test(x)});
+  if(br.length)o.org=br[0];
+  else if((m=t.match(/안녕하세요[.,!\s]*([가-힣A-Za-z0-9()&·]{2,20})\s?입니다/)))o.org=m[1];
+  else if((m=t.match(/((?:\(주\)|㈜|주식회사)\s?[가-힣A-Za-z0-9&]{2,20})/)))o.org=m[1];
+  if((m=t.match(/(20\d\d)\s*[.\-\/년]\s*(\d{1,2})\s*[.\-\/월]\s*(\d{1,2})/)))o.when=m[1]+'-'+('0'+m[2]).slice(-2)+'-'+('0'+m[3]).slice(-2);
+  o.items=RP_ITEMS.filter(function(k){return t.indexOf(k)>=0});
+  return o}
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('[data-act="rmask"]');if(!b)return;e.preventDefault();
+  var f=document.getElementById('rf'),ta=document.getElementById('rnotice'),nx=document.getElementById('rnx');if(!f||!ta)return;
+  var raw=ta.value.trim();if(!raw){if(nx)nx.textContent='먼저 받은 안내 문자·메일을 붙여넣어 주세요.';return}
+  var mk=rpMask(raw),x=rpExtract(raw);ta.value=mk;keep.rnotice=mk;
+  var set=function(n,v){var el=f.elements[n];if(el&&v&&!String(el.value||'').trim()){el.value=v;var k=el.getAttribute('data-keep');if(k)keep[k]=v}};
+  set('org',x.org);set('when',x.when);
+  set('detail','유출 안내를 받았어요.'+(x.items.length?' 안내에 적힌 유출 항목: '+x.items.join(', ')+'.':''));
+  if(f.elements.basis)f.elements.basis.value='기관 공지·안내를 받았음';if(f.elements.type)f.elements.type.value='개인정보 유출 의심';
+  if(nx)nx.innerHTML='개인정보를 가렸어요. 아래 칸을 확인하고 고쳐 주세요.'+(x.org?' · 기관: <b>'+esc(x.org)+'</b>':' · 기관명은 직접 적어 주세요')+(x.when?' · 날짜: '+esc(x.when):'')+(x.items.length?' · 항목: '+esc(x.items.join(', ')):'');
+},true);
 function stepHtml(t){return t.replace(/\{(\w+)\}/g,function(m,id){return chLink(id)})}
 var REPKEY='hd10-rep',ROOMKEY='hd10-rooms',MEKEY='hd10-me';
 function myRooms(){var m={};(S.rooms||[]).forEach(function(r){m[r]=1});S.posts.forEach(function(p){if(S.uid&&p.uid===S.uid)m[p.incident]=1});S.comments.forEach(function(c){if(S.uid&&c.uid===S.uid)m[c.incident]=1});S.ratings.forEach(function(r){if(r._id===S.uid)Object.keys(r.m||{}).forEach(function(k){m[k]=1})});return Object.keys(m).filter(function(id){return incById(id)})}
@@ -1349,9 +1383,10 @@ function vReport(){
   +'<div class="card" style="margin:14px 0"><h3>여러 곳이 있는데 다 신고해야 하나요?</h3><div style="line-height:1.8">아니요. 창구마다 하는 일이 달라서 <b>내 상황에 맞는 곳만</b> 하면 돼요.<br>• 침해 신고·시정 → KISA(118) &nbsp;• 범죄 수사 → 경찰(ECRM·182) &nbsp;• 금융 피해 → 금융회사·금융감독원(1332) &nbsp;• 보상 요구 → 개인정보 분쟁조정(1833-6972)<br><b>돈이 빠져나갔다면 지급정지 요청이 가장 먼저</b>예요. 경찰에서 사건사고사실확인원을 받아 3영업일 안에 금융회사에 내야 한다는 안내도 있어요.</div></div>'
   +'<h2 style="margin-top:22px">2. 공식 신고 창구 바로가기</h2><div class="card" style="padding:4px 16px">'+CH.map(repRow).join('')+'</div>'
   +'<div class="muted" style="margin:8px 0 22px">주소는 각 기관 안내 페이지에서 확인한 공식 주소예요. 체크 표시는 이 기기에만 저장돼요.</div>'
-  +'<h2>3. 해킹닥터에 제보하기</h2><div class="muted" style="margin-bottom:12px">아직 보도되지 않았더라도 피해를 당했다고 생각되면 알려 주세요. 기관명과 내용만 쓰면 돼요.</div>'
+  +'<h2>3. 해킹닥터에 제보하기</h2><div class="muted" style="margin-bottom:12px">아직 보도되지 않았더라도 유출 안내를 받았거나 피해가 의심되면 알려 주세요.</div>'
+  +'<div class="card rpw"><div class="rpg"><div><h3>왜 제보가 필요한가요?</h3><ul><li><b>추가 피해를 막아요.</b> 유출 안내 문자는 피해자 본인에게만 가요. 보도되지 않은 사고는 다른 피해자가 모른 채 같은 비밀번호를 계속 쓰거나 사칭 문자에 속을 수 있어요. 여러분의 제보가 2차·3차 피해를 막는 첫 신호가 돼요.</li><li><b>기관의 대응을 앞당겨요.</b> 서로 다른 분들의 제보가 같은 기관으로 모이면 공식 자료와 교차 확인해요. 확인되면 피해자 모임방과 대응 안내로 이어지고, 기관이 공지·통지·피해 지원에 나서도록 돕는 근거가 돼요.</li></ul></div><div><h3>제보는 이렇게 보호돼요</h3><ul><li><b>사이트에 공개하지 않아요.</b> 제보 내용은 운영자 검토에만 써요.</li><li><b>확인 전에는 기관명도 공개하지 않아요.</b> 기관 공지·정부 발표·보도 등 공식 자료로 확인하고 운영자가 승인한 뒤에만 사고로 등록해요.</li><li><b>개인정보는 보내기 전에 가려져요.</b> 붙여넣은 안내 문자의 이름·휴대전화·이메일·주민번호·카드·계좌번호와 링크 주소 뒷부분은 이 기기 안에서 지운 뒤 전송돼요.</li><li><b>연락처는 선택이에요.</b> 남기면 사실 확인 질문에만 써요.</li></ul></div></div></div>'
   +(S.msg?'<div class="card" style="border:2px solid var(--teal);margin-bottom:16px;text-align:center">'+(/접수되었/.test(S.msg)?'<img class="mimg" src="img/m-ok.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>':'')+'<h3>알림</h3><div>'+esc(S.msg)+'</div></div>':'')
-  +(S.canWrite===false?'<div class="note">현재 계정은 읽기 전용이라 접수할 수 없습니다.</div>':'<form id="rf" class="card"><label class="f">기관·서비스 이름 *<input name="org" required maxlength="80" data-keep="rorg" placeholder="예) 쿠팡"></label><label class="f">무슨 일이 있었나요? *<textarea name="detail" required maxlength="1500" data-keep="rdetail" placeholder="주민등록번호·비밀번호·카드번호는 쓰지 마세요"></textarea></label><details class="gmmore" style="margin:6px 0 10px"><summary style="padding:10px 14px;font-size:14px">더 알려 주기 (선택)</summary><div style="display:grid;gap:4px"><label class="f">접수 종류<select name="kind" data-keep="rkind"><option>피해 제보</option><option>기관 정정·이의 요청</option></select></label><label class="f">사고 유형<select name="type" data-keep="rtype"><option>개인정보 유출 의심</option><option>계정 탈취·로그인 이상</option><option>피싱·스미싱</option><option>랜섬웨어·서비스 장애</option><option>금융 피해</option><option>기타</option></select></label><label class="f">의심되는 시점<input name="when" maxlength="60" placeholder="예) 2026-12-01 저녁" data-keep="rwhen"></label><label class="f">근거<select name="basis" data-keep="rbasis"><option>기관 공지·안내를 받았음</option><option>로그인·결제 알림이 왔음</option><option>의심 문자·전화를 받았음</option><option>직접 확인한 정황</option><option>기타</option></select></label><label class="f">연락 가능한 이메일 (확인 질문용)<input name="contact" type="email" maxlength="120" data-keep="rcontact"></label></div></details><label class="chk" style="border:0;padding-left:0"><input type="checkbox" name="agree" required checked><span><b>전체 동의</b> · 접수 내용은 담당자 검토에만 쓰이고, 확인 전에는 기관명을 공개하지 않는다는 안내를 읽었어요.</span></label><button class="btn" type="submit" style="margin-top:8px">원터치로 제보하기</button></form>')
+  +(S.canWrite===false?'<div class="note">현재 계정은 읽기 전용이라 접수할 수 없습니다.</div>':'<form id="rf" class="card"><div class="rpn"><label class="f" style="margin:0">받은 유출 안내 문자·메일이 있나요? <span class="muted">(선택)</span><textarea id="rnotice" name="notice" maxlength="2000" data-keep="rnotice" placeholder="안내 문자·메일 내용을 그대로 붙여넣으세요. 보내기 전에 이 기기 안에서 이름·전화번호 등을 가려요."></textarea></label><button class="btn sec sm" type="button" data-act="rmask" style="margin-top:8px">개인정보 가리고 자동으로 채우기</button><div id="rnx" class="muted" style="margin-top:8px;font-size:13px"></div></div><label class="f">기관·서비스 이름 *<input name="org" required maxlength="80" data-keep="rorg" placeholder="예) 쿠팡"></label><label class="f">무슨 일이 있었나요? *<textarea name="detail" required maxlength="1500" data-keep="rdetail" placeholder="주민등록번호·비밀번호·카드번호는 쓰지 마세요"></textarea></label><details class="gmmore" style="margin:6px 0 10px"><summary style="padding:10px 14px;font-size:14px">더 알려 주기 (선택)</summary><div style="display:grid;gap:4px"><label class="f">접수 종류<select name="kind" data-keep="rkind"><option>피해 제보</option><option>기관 정정·이의 요청</option></select></label><label class="f">사고 유형<select name="type" data-keep="rtype"><option>개인정보 유출 의심</option><option>계정 탈취·로그인 이상</option><option>피싱·스미싱</option><option>랜섬웨어·서비스 장애</option><option>금융 피해</option><option>기타</option></select></label><label class="f">의심되는 시점<input name="when" maxlength="60" placeholder="예) 2026-12-01 저녁" data-keep="rwhen"></label><label class="f">근거<select name="basis" data-keep="rbasis"><option>기관 공지·안내를 받았음</option><option>로그인·결제 알림이 왔음</option><option>의심 문자·전화를 받았음</option><option>직접 확인한 정황</option><option>기타</option></select></label><label class="f">연락 가능한 이메일 (확인 질문용)<input name="contact" type="email" maxlength="120" data-keep="rcontact"></label></div></details><label class="chk" style="border:0;padding-left:0"><input type="checkbox" name="agree" required checked><span><b>전체 동의</b> · 접수 내용은 담당자 검토에만 쓰이고, 확인 전에는 기관명을 공개하지 않는다는 안내를 읽었어요.</span></label><button class="btn" type="submit" style="margin-top:8px">원터치로 제보하기</button></form>')
   +'</div></main>';
 }
 
@@ -1800,8 +1835,8 @@ document.addEventListener('submit',function(e){
   else if(f.id==='bzf'){e.preventDefault();e.stopImmediatePropagation();if(S.sbBusy)return;var gq=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};var svs=[].slice.call(f.querySelectorAll('input[name=sv]:checked')).map(function(x){return x.value}).join(', ')||'미선택';var bb='[이메일] '+gq('contact')+'\n[관심] '+svs+'\n[거래처 수] '+gq('n')+'곳';var bs=function(ok){S.sbBusy=false;if(ok){S.bzMsg='입력하신 이메일로 연락드려요.';render()}else{S.bzMsg='';S.bzFail=bb+'\n[회사] '+gq('org');render()}};
     if(!sb){bs(false);return}S.sbBusy=true;sb.from('reports').insert({incident:gq('org').slice(0,80),category:'기업·기관 도입 상담',body:bb.slice(0,1500)}).then(function(r){bs(!r.error)},function(){bs(false)})}
   else if(f.id==='rf'){e.preventDefault();e.stopImmediatePropagation();if(!sb||S.sbBusy)return;var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''};
-    var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail');S.sbBusy=true;
-    sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;S.msg=r.error?sbErr(r.error,'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'):'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
+    var nt=rpMask(g('notice'));var body='[시점] '+g('when')+'\n[근거] '+g('basis')+'\n[연락 이메일] '+(g('contact')||'없음')+'\n\n'+g('detail')+(nt?'\n\n[받은 안내 (가림 처리)]\n'+nt.slice(0,2000):'');S.sbBusy=true;
+    sb.from('reports').insert({incident:g('org').slice(0,80),category:(g('kind')+' · '+g('type')).slice(0,40),body:body.slice(0,3000)}).then(function(r){S.sbBusy=false;if(!r.error)['rorg','rwhen','rdetail','rcontact','rnotice'].forEach(function(k){keep[k]=''});S.msg=r.error?sbErr(r.error,'제보를 저장하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.'):'제보가 접수됐어요. 운영자가 공식 출처와 교차 확인한 뒤에만 공개하고, 확인 전에는 기관명을 공개하지 않아요.';render()})}
 },true);
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-act="rnow"],[data-act="rq"],[data-act="rck"],[data-act="rreset"],[data-act="rcopy"]');if(!t)return;var a=t.getAttribute('data-act'),st=rGet();
   if(a==='rnow'){st.t=Date.now();rSet(st);render()}
@@ -2205,9 +2240,9 @@ document.addEventListener('submit',function(e){
   }else if(f.id==='rf'){
     var org=String(d.get('org')||'').trim(),det=String(d.get('detail')||'').trim();if(!org||!det)return;
     if(!S.uid){S.msg='계정을 확인하지 못해 접수할 수 없습니다. 로그인 상태를 확인해 주세요.';render(true);return}
-    var item={rid:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:String(d.get('kind')),org:org.slice(0,80),type:String(d.get('type')),when:String(d.get('when')||'').slice(0,60),detail:det.slice(0,1500),basis:String(d.get('basis')),contact:String(d.get('contact')||'').slice(0,120),at:Date.now()};
+    var item={rid:'r'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),kind:String(d.get('kind')),org:org.slice(0,80),type:String(d.get('type')),when:String(d.get('when')||'').slice(0,60),detail:(det+(String(d.get('notice')||'').trim()?'\n\n[받은 안내 (가림 처리)]\n'+rpMask(String(d.get('notice'))).slice(0,1500):'')).slice(0,3000),basis:String(d.get('basis')),contact:String(d.get('contact')||'').slice(0,120),at:Date.now()};
     var ref=S.db.doc('reports/'+S.uid);
-    ref.get().then(function(sn){var items=(sn.exists&&sn.data().items)||[];return ref.set({items:items.concat([item]).slice(-100)})}).then(function(){['rorg','rwhen','rdetail','rcontact'].forEach(function(k){keep[k]=''});S.msg='접수되었습니다. 담당자가 공식 출처와 교차 확인합니다. 확인 전에는 기관명이 공개되지 않습니다.';render(true)}).catch(function(){S.msg='접수하지 못했습니다. 권한을 확인해 주세요.';render(true)});
+    ref.get().then(function(sn){var items=(sn.exists&&sn.data().items)||[];return ref.set({items:items.concat([item]).slice(-100)})}).then(function(){['rorg','rwhen','rdetail','rcontact','rnotice'].forEach(function(k){keep[k]=''});S.msg='접수되었습니다. 담당자가 공식 출처와 교차 확인합니다. 확인 전에는 기관명이 공개되지 않습니다.';render(true)}).catch(function(){S.msg='접수하지 못했습니다. 권한을 확인해 주세요.';render(true)});
   }
 });
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&S.modal){S.modal=null;render()}else if((e.key==='Enter'||e.key===' ')&&e.target&&e.target.getAttribute&&e.target.getAttribute('data-act')==='fsorth'){e.preventDefault();e.target.click()}});
