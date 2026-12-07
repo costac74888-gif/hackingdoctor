@@ -437,6 +437,38 @@ nav{flex-wrap:nowrap;gap:0}.bar{flex-wrap:nowrap;gap:8px 14px}.hdr-r{flex:none;d
 .cmpt1 ol{margin:0;padding-left:20px;line-height:1.7;font-size:14px}
 .cmpe{background:#F2F8F8;border-radius:12px;padding:10px 12px;line-height:1.6;font-size:13.5px}.cmpt1.grp .cmpe{background:#EAE5FF}
 .cmpb{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
+
+.gmlist{display:flex;flex-direction:column;border-top:1px solid #DDD6FE}
+.gml{display:flex;align-items:center;gap:8px;padding:10px 2px;border-bottom:1px solid #E6E1FB;color:inherit;text-decoration:none}
+.gml .gmn{flex:1 1 0;min-width:0;font-weight:700;font-size:14.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gml .gmn em{font-style:normal;font-size:11px;font-weight:800;color:#5B3FC4;background:#E9E3FF;border-radius:99px;padding:2px 7px;margin-left:4px}
+.gml .gmc{flex:none;font-size:12.5px;color:#5b707a}
+.gml .gmgo{flex:none;font-weight:800;font-size:13px;color:#5B3FC4}
+/* 모바일: 사고리스트·집단분쟁리스트를 박스형이 아닌 게시판형(촘촘한 줄 목록)으로 */
+@media(max-width:560px){
+ .xl{border:0!important;border-top:2px solid #0F766E!important;border-radius:0!important}
+ .xl table.dt tr{border:0!important;border-bottom:1px solid #E3EAED!important;border-radius:0!important;box-shadow:none!important;margin:0!important;padding:9px 2px!important;gap:1px 8px!important;background:transparent!important;align-items:center}
+ .xl table.dt tr::before{content:'';flex:0 0 100%;order:3;height:0;margin:0}
+ .xl table.dt td:nth-child(2){order:1;font-size:15px!important;font-weight:700!important;flex:1 1 0!important}
+ .xl table.dt td:nth-child(3){order:2;flex:0 0 auto!important}
+ .xl table.dt td:nth-child(11){display:none!important}
+ .xl table.dt td:nth-child(1){order:4;flex:0 0 auto!important;font-size:12px!important;color:#6b7e87!important}
+ .xl table.dt td:nth-child(5){order:5;flex:0 0 auto!important;font-size:12px!important}
+ .xl table.dt td:nth-child(6){order:6;flex:0 0 auto!important;font-size:12px!important;color:#6b7e87!important}
+ .xl table.dt td:nth-child(7){order:2;flex:0 0 auto!important;font-size:12px!important}
+ .xl table.dt td:nth-child(4),.xl table.dt td:nth-child(8),.xl table.dt td:nth-child(9),.xl table.dt td:nth-child(10){display:none!important}
+ .xl table.dt td:nth-child(5) .badge{font-size:11px;padding:1px 7px}
+ .xl.gx table.dt td:nth-child(n){order:9;flex:0 0 auto!important;font-size:12px!important;color:#6b7e87!important;display:block!important}
+ .xl.gx table.dt td:nth-child(2){order:1;flex:1 1 0!important;font-size:15px!important;font-weight:700!important;color:#0b1f2a!important}
+ .xl.gx table.dt td:nth-child(9){display:none!important}
+ .xl.gx table.dt td:nth-child(6){order:4;color:#0b1f2a!important}
+ .xl.gx table.dt td:nth-child(5){order:5}
+ .xl.gx table.dt td:nth-child(4){order:6}
+ .xl.gx table.dt td:nth-child(1){order:7}
+ .xl.gx table.dt td:nth-child(3),.xl.gx table.dt td:nth-child(7),.xl.gx table.dt td:nth-child(8){display:none!important}
+ .xl.gx table.dt td:nth-child(4):before{content:'모임 '!important;color:#8a9aa1}
+ .xl.gx table.dt td:nth-child(5):before{content:'참여 '!important;color:#8a9aa1}
+}
 @media(min-width:960px){.hero2{padding:20px 0 6px!important}.hero2 h1{font-size:36px!important;line-height:1.25}.hero2 .heroart{width:330px!important;top:6px!important;right:max(24px,calc((100vw - 1100px)/2 + 20px))!important}.hero2 .heroart img{width:330px!important}.statcard{margin-top:30px}.statrow{padding:26px 8px 12px}.statrow .num{font-size:32px}.statrow .u{font-size:14px}.cylstrip{padding:7px 16px}}
 
 .dual{gap:16px}
@@ -664,6 +696,20 @@ html.dark .cmpt1.grp{background:#0B032A!important;border-color:#0B042A!important
 html.dark .cmpt1.grp .cmpk{color:#5D45B6!important}
 html.dark .cmpe{background:#111D1D!important}
 html.dark .cmpt1.grp .cmpe{background:#0B032A!important}
+html.dark .gmlist{border-top:1px solid #0B042A!important}
+html.dark .gml{border-bottom:1px solid #0E0826!important}
+html.dark .gml .gmn em{color:#5D45B6!important;background:#0C032A!important}
+html.dark .gml .gmc{color:#8799A2!important}
+html.dark .gml .gmgo{color:#5D45B6!important}
+@media(max-width:560px){html.dark .xl{border-top:2px solid #91E8E1!important}
+html.dark .xl table.dt tr{border-bottom:1px solid #13191B!important}
+html.dark .xl table.dt td:nth-child(1){color:#7A8A92!important}
+html.dark .xl table.dt td:nth-child(6){color:#7A8A92!important}
+html.dark .xl.gx table.dt td:nth-child(n){color:#7A8A92!important}
+html.dark .xl.gx table.dt td:nth-child(2){color:#D7E8F2!important}
+html.dark .xl.gx table.dt td:nth-child(6){color:#D7E8F2!important}
+html.dark .xl.gx table.dt td:nth-child(4):before{color:#606D73!important}
+html.dark .xl.gx table.dt td:nth-child(5):before{color:#606D73!important}}
 html.dark .dc.p{background:linear-gradient(135deg,#482AAA 0%,#351A98 55%,#2A0F7A 100%)!important}
 html.dark .dc.b{background:linear-gradient(135deg,#3572D5 0%,#2576C4 55%,#34AFCC 100%)!important}
 html.dark .tags a{background:#0F0925!important;color:#6D5FBD!important}
@@ -1902,10 +1948,12 @@ function vComp(){
   var cases=CMP_CASES.map(function(c){return '<div class="cmpc"><div class="cmpt"><span class="badge">'+c.y+'년 사례집</span><b>'+esc(c.t)+'</b></div><div class="cmpa">'+esc(c.a)+'<small>'+(c.ok?'조정 성립':'기관이 조정안을 수락하지 않아 성립 안 됨')+'</small></div><div class="muted cmpn">'+esc(c.n)+'</div></div>'}).join('');
   var facts='<div class="cmpf">'+CMP_FACT.map(function(f){return '<div><b>'+esc(f[0])+'</b><span class="muted">'+esc(f[1])+'</span></div>'}).join('')+'</div>';
   var evid=CMP_EVID.map(function(x,k){return '<label class="cmpck"><input type="checkbox" data-act="cmpck" data-k="'+k+'"'+(ev[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');
-  var mineR=(myRooms()||[]).map(incById).filter(function(x){return x&&inWindow(x)}).slice(0,3);
-  var gbtn=mineR.length?mineR.map(function(x){return '<a class="btn" href="#room-'+esc(x.id)+'" data-tab="gm">'+esc(nameOf(x))+' 집단분쟁 참여 ›</a>'}).join('')+'<a class="btn sec" href="#gm">다른 사고 보기</a>':'<a class="btn" href="#gm">내 사고에서 집단분쟁 참여하기 ›</a>';
+  gmLoad();
+  var mineSet={};(myRooms()||[]).forEach(function(r){mineSet[r]=1});
+  var rec=gmRows().filter(function(r){return r.k==='recruit'&&inWindow(r.i)}).sort(function(a,b){return (mineSet[b.i.id]?1:0)-(mineSet[a.i.id]?1:0)||b.n-a.n});
+  var gbtn='<div class="gmlist">'+(rec.length?rec.map(function(r){var pct=Math.min(100,Math.round(r.n*100/GM_NEED));return '<a class="gml" href="#room-'+esc(r.i.id)+'" data-tab="gm"><span class="gmn">'+esc(nameOf(r.i))+(mineSet[r.i.id]?' <em>참여 중</em>':'')+'</span><span class="gmc">'+(S.gmCnt?r.n:'…')+'명 · '+pct+'%</span><span class="gmgo">참여 ›</span></a>'}).join(''):'<div class="muted" style="padding:10px 0">지금 참여 의사를 모으는 사고가 없어요.</div>')+'</div><a class="btn sec" href="#gm" style="align-self:flex-start">공식 진행·종결 현황 전체 보기 ›</a>';
   var flow='<div class="cmptwo"><div class="cmpt1"><span class="cmpk">혼자 신청 · 개인 분쟁조정</span><ol><li>신청서에 일시·침해 내용·경과를 적고 증빙을 붙여요</li><li>접수일로부터 영업일 기준 60일 이내가 원칙(연장될 수 있어요)</li><li>조정안을 받으면 15일 안에 수락 여부를 알려요(거부도 알려야 해요)</li></ol><div class="cmpe"><b>효력</b> 양쪽이 수락하면 재판상 화해 효력이 생겨요. 한쪽이라도 수락하지 않으면 법적 효력이 없고, 그 뒤는 민사소송 등으로 이어가야 해요.</div><div class="cmpb"><a class="btn" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">개인정보 분쟁조정위원회에서 신청 ↗</a><a class="btn sec" href="tel:18336972">1833-6972</a></div></div>'
-  +'<div class="cmpt1 grp"><span class="cmpk">함께 신청 · 집단분쟁조정</span><ol><li>같은 사고의 피해자가 50명 이상이고 쟁점이 같아야 해요</li><li>위원회가 개시하면 14일 이상 공고해요. 이 기간 안에 문서로 참가를 신청해요</li><li>신청기간이 끝나고 10일 안에 참가 인정 여부를 문서로 알려줘요</li></ol><div class="cmpe"><b>효력</b> 일반 조정과 같아요. 수락한 사람에게만 재판상 화해 효력이 미쳐요. 기관이 수락하지 않으면 조정은 끝나고, 단체소송은 침해 중지·금지만 청구할 수 있어요.</div><div class="cmpb">'+gbtn+'</div><div class="muted" style="font-size:12.5px;margin-top:6px">해킹닥터의 ‘참여 의사’는 인원을 세고 알림을 드리는 접수예요. 실제 참가는 위원회 공고 기간 안에 본인이 신청해야 해요.</div></div></div>';
+  +'<div class="cmpt1 grp"><span class="cmpk">함께 신청 · 집단분쟁조정</span><ol><li>같은 사고의 피해자가 50명 이상이고 쟁점이 같아야 해요</li><li>위원회가 개시하면 14일 이상 공고해요. 이 기간 안에 문서로 참가를 신청해요</li><li>신청기간이 끝나고 10일 안에 참가 인정 여부를 문서로 알려줘요</li></ol><div class="cmpe"><b>효력</b> 일반 조정과 같아요. 수락한 사람에게만 재판상 화해 효력이 미쳐요. 기관이 수락하지 않으면 조정은 끝나고, 단체소송은 침해 중지·금지만 청구할 수 있어요.</div>'+gbtn+'<div class="muted" style="font-size:12.5px;margin-top:6px">해킹닥터의 ‘참여 의사’는 인원을 세고 알림을 드리는 접수예요. 실제 참가는 위원회 공고 기간 안에 본인이 신청해야 해요.</div></div></div>';
   var where='<table class="dt" style="width:100%"><thead><tr><th>이런 문제라면</th><th>알아볼 곳</th><th>전화</th></tr></thead><tbody>'+CMP_WHERE.map(function(w){return '<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td><td><a href="tel:'+esc(w[2].replace(/-/g,''))+'">'+esc(w[2])+'</a></td></tr>'}).join('')+'</tbody></table>';
   return '<main><div class="wrap">'+loadNote()+pgHead('보상 사례 길잡이','개인정보 분쟁조정위원회가 제시한 금액과 그 이유를 쉽게 정리했어요. 내 사건의 금액을 약속하는 자료가 아니에요.','pg-relief')
   +'<div class="note" style="margin-bottom:12px">아래 금액은 「개인정보 분쟁조정 사례집」에 실린 <b>개별 사건의 조정안</b>이에요(기관명은 비공개). 사건마다 유출 항목·기간·사후조치가 달라 같은 금액이 나온다는 뜻이 아니고, 기관이 수락해야 조정이 성립해요. 법률 자문이 아니에요.</div>'
