@@ -1,9 +1,29 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 07 Dec 2026 22:26:40 +0900</lastBuildDate><item><title>[새 사고] 파르나스호텔</title><link>https://hackingdoctor365.co.kr/#room-parnas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas</guid><pubDate>Mon, 07 Dec 2026 19:45:49 +0900</pubDate><category>호텔·숙박</category><category>확인 중</category><description>파르나스호텔이 식음 예약 시스템에 대한 무단 조회를 12월 4일 인지했고, 식음 예약 고객의 이름·전화번호가 유출된 사실을 12월 7일 알렸다고 보도됐습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 06:31:15 +0900</lastBuildDate><item><title>[새 사고] 레고랜드 코리아</title><link>https://hackingdoctor365.co.kr/#room-legoland_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-legoland_korea</guid><pubDate>Mon, 07 Dec 2026 23:02:00 +0900</pubDate><category>관광·레저</category><category>확인 중</category><description>레고랜드 코리아의 예약 시스템 운영사(Accesso)에서 외부 무단 접근이 두 차례 있었고, 11월 16일에 이어 12월 7일 홈페이지에 고객 정보 열람 사실을 알렸다고 보도됐습니다.
+
+해야 할 일: 레고랜드·예약 대행을 사칭한 메일·문자의 링크를 누르지 마세요 / 이용권 바코드 이미지를 다른 사람에게 보내지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-legoland_korea</description></item><item><title>[새 사고] 부산시설공단</title><link>https://hackingdoctor365.co.kr/#room-busan_sisul</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-busan_sisul</guid><pubDate>Mon, 07 Dec 2026 22:51:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>부산시설공단이 공영주차장의 이전 주차정보 시스템에서 악성코드로 인한 개인정보 유출 의심 정황을 확인해 12월 7일 홈페이지에 알렸다고 보도됐습니다.
+
+해야 할 일: 주차요금 정산·미납을 사칭한 문자의 링크를 누르지 마세요 / 주차장에서 쓴 카드의 결제 내역을 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-busan_sisul</description></item><item><title>[새 사고] 부산디자인진흥원</title><link>https://hackingdoctor365.co.kr/#room-busan_design</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-busan_design</guid><pubDate>Mon, 07 Dec 2026 22:40:00 +0900</pubDate><category>공공</category><category>확인 중</category><description>부산디자인진흥원이 운영하는 아시아디자인플랫폼에 침해가 있어 회원 정보 유출 가능성을 12월 4일 공고하고 서비스를 중단했다고 보도됐습니다.
+
+해야 할 일: 같은 비밀번호를 쓰는 다른 사이트의 비밀번호를 바꾸고 2단계 인증을 설정하세요 / 진흥원을 사칭한 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-busan_design</description></item><item><title>[새 사고] 행복ICT</title><link>https://hackingdoctor365.co.kr/#room-haengbok_ict</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haengbok_ict</guid><pubDate>Mon, 07 Dec 2026 22:30:00 +0900</pubDate><category>유통·IT</category><category>확인 중</category><description>행복ICT가 운영하는 스마트로컬푸드 시스템에 비정상 접근이 있어 세종로컬푸드·김포로컬푸드 회원과 판매자 정보가 유출됐을 가능성을 12월 7일 알렸다고 보도됐습니다. 실제 반출 여부와 규모는 조사 중입니다.
+
+해야 할 일: 로컬푸드 직매장·정산을 사칭한 문자·전화에 주의하세요 / 판매자는 정산 계좌의 거래 내역을 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haengbok_ict</description></item><item><title>[새 사고] 파르나스호텔</title><link>https://hackingdoctor365.co.kr/#room-parnas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas</guid><pubDate>Mon, 07 Dec 2026 19:45:49 +0900</pubDate><category>호텔·숙박</category><category>확인 중</category><description>파르나스호텔이 식음 예약 시스템에 대한 무단 조회를 12월 4일 인지했고, 식음 예약 고객의 이름·전화번호가 유출된 사실을 12월 7일 알렸다고 보도됐습니다.
 
 해야 할 일: 파르나스호텔을 사칭한 문자·전화의 링크 클릭과 개인정보 제공에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item><item><title>[새 사고] 페이소프트</title><link>https://hackingdoctor365.co.kr/#room-paysoft</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-paysoft</guid><pubDate>Mon, 07 Dec 2026 17:14:26 +0900</pubDate><category>IT·결제</category><category>확인 중</category><description>정기결제 서비스 업체 페이소프트에서 외부 침입으로 결제 동의서 이미지 파일이 유출돼 6,694명의 정보가 노출됐다고 12월 7일 보도됐습니다. 회사는 12월 1일 KISA와 개인정보위에 신고하고 12월 3일까지 대상 납부자에게 문자를 보냈습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item><item><title>[새 사고] 대웅그룹</title><link>https://hackingdoctor365.co.kr/#room-daewoong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-daewoong</guid><pubDate>Mon, 07 Dec 2026 17:24:00 +0900</pubDate><category>제약</category><category>확인 중</category><description>대웅그룹 일부 시스템에서 11월 30일 비인가 접근 정황이 확인됐고, 임직원 중심의 개인정보 유출 가능성을 파악해 개인정보위에 신고했다고 12월 7일 보도됐습니다.
+
+해야 할 일: 회사 직원·IT 담당자를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-daewoong</description></item><item><title>[새 사고] 페이소프트</title><link>https://hackingdoctor365.co.kr/#room-paysoft</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-paysoft</guid><pubDate>Mon, 07 Dec 2026 17:14:26 +0900</pubDate><category>IT·결제</category><category>확인 중</category><description>정기결제 서비스 업체 페이소프트에서 외부 침입으로 결제 동의서 이미지 파일이 유출돼 6,694명의 정보가 노출됐다고 12월 7일 보도됐습니다. 회사는 12월 1일 KISA와 개인정보위에 신고하고 12월 3일까지 대상 납부자에게 문자를 보냈습니다.
 
 해야 할 일: 페이소프트·가맹 기관을 사칭한 결제·환불 안내 문자의 링크를 누르지 마세요 / 카드번호·생년월일이 포함됐을 수 있으니 카드 이상 거래 알림을 확인하세요
 
@@ -27,7 +47,11 @@
 
 해야 할 일: DHL을 사칭한 이메일·메신저의 링크와 첨부파일에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol_staff</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol_staff</guid><pubDate>Mon, 07 Dec 2026 00:00:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션 내부 시스템에 11월 27일 외부 비인가 접근이 있어 임직원 정보가 유출됐고, 개인정보위에 신고가 접수됐다고 12월 7일 보도됐습니다. 12월 6일 생산 중단을 일으킨 사이버 공격과는 별도의 사고로 기록합니다.
+
+해야 할 일: LG에너지솔루션 임직원을 사칭한 전화·메일에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol_staff</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
 
 해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
 
@@ -173,24 +197,4 @@
 
 해야 할 일: 익명 게시글·위치 기록까지 유출 대상이라 지인 사칭·협박성 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-amanda</description></item><item><title>[새 사고] 카카오VX</title><link>https://hackingdoctor365.co.kr/#room-kakaovx</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-kakaovx</guid><pubDate>Wed, 02 Dec 2026 07:57:07 +0900</pubDate><category>유통·쇼핑</category><category>확인 중</category><description>카카오VX가 운영하는 골프용품 쇼핑몰 브이엑스몰에 외부 무단 접속이 발생해 일부 고객의 주문·배송 정보가 유출됐다고 2026-12-01 통지했습니다. 피해 규모는 조사 중입니다.
-
-해야 할 일: 주문·배송 안내를 사칭한 스미싱 문자의 링크를 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-kakaovx</description></item><item><title>[새 사고] 굿닥</title><link>https://hackingdoctor365.co.kr/#room-goodoc</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-goodoc</guid><pubDate>Wed, 02 Dec 2026 07:53:33 +0900</pubDate><category>의료·IT</category><category>공식 확인</category><description>병원 예약·접수 앱 굿닥의 예약관리 시스템이 API 인증 취약점을 통해 외부에서 무단 접근당해 이용자 9만 3천여 명의 정보가 유출됐다고 2026-12-03 보도됐습니다.
-
-해야 할 일: 병원·굿닥을 사칭한 예약 확인·결제 문자의 링크는 누르지 마세요 / 자녀 정보가 함께 등록됐다면 법정대리인 연락처로 오는 피싱에도 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-goodoc</description></item><item><title>[새 사고] 보람상조리더스</title><link>https://hackingdoctor365.co.kr/#room-boramleaders</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-boramleaders</guid><pubDate>Wed, 02 Dec 2026 00:06:21 +0900</pubDate><category>상조·서비스</category><category>확인 중</category><description>보람상조리더스 업무시스템이 11월 26일 새벽 외부 해킹을 당해 사원번호·이름·생년월일·연락처와 급여 계좌 정보가 유출됐다고 회사가 11월 29일 통지문을 공지했습니다.
-
-해야 할 일: 보람상조를 사칭한 전화·문자에 인증번호나 금융정보를 알려주지 마세요 / 급여 계좌로 들어오는 이상 거래 알림을 확인하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-boramleaders</description></item><item><title>[새 사고] 동신대학교</title><link>https://hackingdoctor365.co.kr/#room-dongsin_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-dongsin_univ</guid><pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate><category>교육</category><category>공식 확인</category><description>개인정보위가 2026-12-02 공표한 행정처분 결과입니다. 안전조치의무 위반(보호법 제29조)으로 2026-11-11 과징금 2,970만 원, 시정명령, 공표명령이 내려졌습니다.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dongsin_univ</description></item><item><title>[새 사고] 경기도평생교육진흥원</title><link>https://hackingdoctor365.co.kr/#room-gyeonggi_edu</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gyeonggi_edu</guid><pubDate>Wed, 02 Dec 2026 00:00:00 +0900</pubDate><category>공공·교육</category><category>공식 확인</category><description>개인정보위가 2026-12-02 공표한 행정처분 결과입니다. 안전조치의무 위반(보호법 제29조)으로 2026-11-11 과징금 4,280만 원과 공표명령이 내려졌습니다.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-gyeonggi_edu</description></item><item><title>[새 사고] 동아대학교</title><link>https://hackingdoctor365.co.kr/#room-donga_univ</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-donga_univ</guid><pubDate>Tue, 01 Dec 2026 20:02:58 +0900</pubDate><category>교육</category><category>공식 확인</category><description>동아대학교 도서관 전자책 대여 시스템이 해킹돼 학번·교직원 번호, 이름, 접속 기록 등 6만 5천여 건이 유출됐다고 대학이 11월 26일 홈페이지에 공지했습니다. 원인은 대학과 전자책 서비스 업체가 조사 중입니다.
-
-해야 할 일: 학교 계정과 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 바꾸세요 / 대학·도서관을 사칭한 문자·메일의 링크를 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-donga_univ</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-amanda</description></item></channel></rss>
