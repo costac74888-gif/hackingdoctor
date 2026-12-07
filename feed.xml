@@ -1,9 +1,17 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 07 Dec 2026 17:26:20 +0900</lastBuildDate><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐습니다. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 07 Dec 2026 19:01:32 +0900</lastBuildDate><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐습니다. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔습니다.
 
 해야 할 일: LF몰을 사칭한 문자·이메일의 링크를 누르지 마세요 / LF몰과 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lfmall</description></item><item><title>[새 사고] NHN클라우드</title><link>https://hackingdoctor365.co.kr/#room-nhncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhncloud</guid><pubDate>Mon, 07 Dec 2026 07:42:57 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>NHN클라우드가 광주리전 컨테이너 환경에 외부인의 비인가 접근과 악성코드 설치가 있었다고 12월 7일 밝혔습니다. 현재까지 개인정보 유출은 확인되지 않았고 KISA에 침해사고를 신고했습니다. 일부 고객 가상 서버가 외부 서버와 통신한 흔적이 발견돼 조사가 이어지고 있습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lfmall</description></item><item><title>[새 사고] LG CNS</title><link>https://hackingdoctor365.co.kr/#room-lgcns</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgcns</guid><pubDate>Mon, 07 Dec 2026 12:07:24 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>LG CNS가 운영하는 일부 LG 계열사 클라우드PC 환경에서 침해 의심 정황이 확인돼 시스템을 차단하고 접속을 일시 중단했다고 12월 7일 밝혔습니다. 개인정보 유출은 확인되지 않았고, 일부 시스템은 복구됐습니다.
+
+해야 할 일: 사칭 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 의심 사고입니다. 조사 결과에 따라 달라질 수 있습니다
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgcns</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol</guid><pubDate>Mon, 07 Dec 2026 11:42:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션이 12월 6일 새벽 외부 사이버 공격을 확인하고 국내외 네트워크를 차단해 오창 공장 등 15개 생산시설의 가동이 멈췄다고 12월 7일 공시했습니다. 회사는 랜섬웨어로 추정하며, 개인정보 유출은 확인되지 않았다고 밝혔습니다.
+
+해야 할 일: LG에너지솔루션 임직원·협력사를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 사이버 공격 사고입니다. 조사 결과에 따라 달라질 수 있습니다
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol</description></item><item><title>[새 사고] NHN클라우드</title><link>https://hackingdoctor365.co.kr/#room-nhncloud</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhncloud</guid><pubDate>Mon, 07 Dec 2026 07:42:57 +0900</pubDate><category>IT·클라우드</category><category>확인 중</category><description>NHN클라우드가 광주리전 컨테이너 환경에 외부인의 비인가 접근과 악성코드 설치가 있었다고 12월 7일 밝혔습니다. 현재까지 개인정보 유출은 확인되지 않았고 KISA에 침해사고를 신고했습니다. 일부 고객 가상 서버가 외부 서버와 통신한 흔적이 발견돼 조사가 이어지고 있습니다.
 
 해야 할 일: NHN클라우드를 쓰는 서비스라면 접속 키·계정 비밀번호를 점검하고 공식 공지를 확인하세요 / NHN클라우드를 사칭한 안내 메일·문자의 링크는 누르지 마세요
 
@@ -181,12 +189,4 @@
 
 모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mangopay</description></item><item><title>[새 사고] 엔터인</title><link>https://hackingdoctor365.co.kr/#room-enterin</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-enterin</guid><pubDate>Tue, 01 Dec 2026 18:54:44 +0900</pubDate><category>IT·소프트웨어</category><category>공식 확인</category><description>기업용 ERP 소프트웨어 개발사 엔터인의 데모 웹사이트에 악성코드가 삽입돼 임직원·거래처 등의 개인정보 약 7천 건이 유출됐습니다. 회사는 이메일로 개별 통지하고 KISA에 신고했습니다.
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-enterin</description></item><item><title>[새 사고] 한화생명</title><link>https://hackingdoctor365.co.kr/#room-hanwhalife</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-hanwhalife</guid><pubDate>Tue, 01 Dec 2026 17:48:53 +0900</pubDate><category>보험</category><category>공식 확인</category><description>외부 비인가자가 다이렉트 홈페이지에 접근해 고객·설계사 정보가 유출된 사실을 12월 1일 공표했습니다. 회사는 공격 IP를 차단하고 홈페이지 서비스를 중단했으며 KISA와 금융당국에 신고했습니다.
-
-해야 할 일: 한화생명을 사칭한 문자·전화의 링크는 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-hanwhalife</description></item><item><title>[새 사고] 옵스나우</title><link>https://hackingdoctor365.co.kr/#room-opsnow</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-opsnow</guid><pubDate>Tue, 01 Dec 2026 13:39:14 +0900</pubDate><category>클라우드 관리(SaaS)</category><category>확인 중</category><description>멀티 클라우드 관리 플랫폼 옵스나우에 외부 공격자가 관리자로 가장해 접근해 일부 고객의 이름·이메일·회사명과 AWS·애저·GCP 연동 정보 일부가 유출됐습니다. 피해 고객 수는 공개되지 않았습니다.
-
-해야 할 일: 연동한 AWS·Azure·GCP 계정의 접근 권한과 접속 기록을 점검하고, 노출됐을 수 있는 키는 교체하세요 / 옵스나우를 사칭한 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-opsnow</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-enterin</description></item></channel></rss>
