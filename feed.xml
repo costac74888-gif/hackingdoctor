@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 06:31:15 +0900</lastBuildDate><item><title>[새 사고] 레고랜드 코리아</title><link>https://hackingdoctor365.co.kr/#room-legoland_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-legoland_korea</guid><pubDate>Mon, 07 Dec 2026 23:02:00 +0900</pubDate><category>관광·레저</category><category>확인 중</category><description>레고랜드 코리아의 예약 시스템 운영사(Accesso)에서 외부 무단 접근이 두 차례 있었고, 11월 16일에 이어 12월 7일 홈페이지에 고객 정보 열람 사실을 알렸다고 보도됐습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 07:26:06 +0900</lastBuildDate><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐습니다. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌습니다.
+
+해야 할 일: 학교 계정 비밀번호를 바꾸고, 성적·학사 정보를 언급하는 낯선 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ksa_busan</description></item><item><title>[새 사고] 레고랜드 코리아</title><link>https://hackingdoctor365.co.kr/#room-legoland_korea</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-legoland_korea</guid><pubDate>Mon, 07 Dec 2026 23:02:00 +0900</pubDate><category>관광·레저</category><category>확인 중</category><description>레고랜드 코리아의 예약 시스템 운영사(Accesso)에서 외부 무단 접근이 두 차례 있었고, 11월 16일에 이어 12월 7일 홈페이지에 고객 정보 열람 사실을 알렸다고 보도됐습니다.
 
 해야 할 일: 레고랜드·예약 대행을 사칭한 메일·문자의 링크를 누르지 마세요 / 이용권 바코드 이미지를 다른 사람에게 보내지 마세요
 
@@ -35,7 +39,11 @@
 
 해야 할 일: 사칭 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 침해 의심 사고입니다. 조사 결과에 따라 달라질 수 있습니다
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgcns</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol</guid><pubDate>Mon, 07 Dec 2026 11:42:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션이 12월 6일 새벽 외부 사이버 공격을 확인하고 국내외 네트워크를 차단해 오창 공장 등 15개 생산시설의 가동이 멈췄다고 12월 7일 공시했습니다. 회사는 랜섬웨어로 추정하며, 개인정보 유출은 확인되지 않았다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgcns</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol_staff</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol_staff</guid><pubDate>Mon, 07 Dec 2026 12:06:54 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션 내부 시스템에 11월 27일 외부 비인가 접근이 있어 임직원 정보가 유출됐고, 개인정보위에 신고가 접수됐다고 12월 7일 보도됐습니다. 12월 6일 생산 중단을 일으킨 사이버 공격과는 별도의 사고로 기록합니다.
+
+해야 할 일: LG에너지솔루션 임직원을 사칭한 전화·메일에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol_staff</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol</guid><pubDate>Mon, 07 Dec 2026 11:42:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션이 12월 6일 새벽 외부 사이버 공격을 확인하고 국내외 네트워크를 차단해 오창 공장 등 15개 생산시설의 가동이 멈췄다고 12월 7일 공시했습니다. 회사는 랜섬웨어로 추정하며, 개인정보 유출은 확인되지 않았다고 밝혔습니다.
 
 해야 할 일: LG에너지솔루션 임직원·협력사를 사칭한 메일·문자의 링크와 첨부파일을 열지 마세요 / 이번 사고는 개인정보 유출이 확인되지 않은 사이버 공격 사고입니다. 조사 결과에 따라 달라질 수 있습니다
 
@@ -47,11 +55,7 @@
 
 해야 할 일: DHL을 사칭한 이메일·메신저의 링크와 첨부파일에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] LG에너지솔루션</title><link>https://hackingdoctor365.co.kr/#room-lgensol_staff</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lgensol_staff</guid><pubDate>Mon, 07 Dec 2026 00:00:00 +0900</pubDate><category>제조·배터리</category><category>확인 중</category><description>LG에너지솔루션 내부 시스템에 11월 27일 외부 비인가 접근이 있어 임직원 정보가 유출됐고, 개인정보위에 신고가 접수됐다고 12월 7일 보도됐습니다. 12월 6일 생산 중단을 일으킨 사이버 공격과는 별도의 사고로 기록합니다.
-
-해야 할 일: LG에너지솔루션 임직원을 사칭한 전화·메일에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-lgensol_staff</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-dhl_korea</description></item><item><title>[새 사고] 공소청</title><link>https://hackingdoctor365.co.kr/#room-gongsocheong</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-gongsocheong</guid><pubDate>Sun, 06 Dec 2026 15:50:03 +0900</pubDate><category>공공·사법</category><category>확인 중</category><description>공소청 직원이 연수시설·예식장 등 복지시설을 예약할 때 쓰는 복지 사이트(복지징검다리)에 외부 비정상 접근이 있어 전·현직 직원 1만 3,927명의 정보가 유출됐다고 12월 6일 보도됐습니다. 기관은 내부 업무시스템과 분리된 사이트라 사건 처리에는 영향이 없다고 밝혔습니다.
 
 해야 할 일: 공소청·검찰 직원을 사칭한 전화·문자(보이스피싱, 표적형 피싱)에 주의하고, 금전 이체나 특정 사이트 접속을 유도하는 연락에는 응하지 마세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: 유폰을 사칭해 결제·계좌 정보를 묻는 문자·전화에 주의하세요 / 같은 비밀번호를 쓰는 다른 서비스 계정도 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-uphone</description></item><item><title>[새 사고] 아만다</title><link>https://hackingdoctor365.co.kr/#room-amanda</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-amanda</guid><pubDate>Wed, 02 Dec 2026 13:17:53 +0900</pubDate><category>플랫폼</category><category>확인 중</category><description>소개팅 앱 아만다(운영사 링크허브)에 11월 25~29일 관리자 기능 취약점을 노린 침입이 있었고, 회원 연락처·프로필과 익명 게시글·위치 기반 활동 기록 등이 유출됐습니다. 회사는 12월 1일 사고를 공개했습니다.
-
-해야 할 일: 익명 게시글·위치 기록까지 유출 대상이라 지인 사칭·협박성 연락에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-amanda</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-uphone</description></item></channel></rss>
