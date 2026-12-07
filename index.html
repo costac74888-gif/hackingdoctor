@@ -323,6 +323,27 @@ td.mono{color:var(--mid);font-size:12px}
  .xl table.dt td:nth-child(9),.xl table.dt td:nth-child(10){display:none!important}
  .xl table.dt td[colspan]{display:block!important;flex:1 1 100%}
 }
+/* 사고 리스트: 폰 세로에서도 표 유지, 고정 높이 상자 안에서 상하·좌우 스크롤 */
+@media(max-width:560px){
+ .xl.inc{display:block!important;max-height:64vh!important;border:1px solid #C9D6DA!important;border-radius:12px!important;background:#fff!important;overflow:auto!important;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+ .xl.inc+.swipehint,.xl.inc~.swipehint{display:block!important}
+ .xl.inc table.dt{display:table!important;table-layout:fixed!important;min-width:1110px!important;width:100%!important;font-size:13px}
+ .xl.inc table.dt colgroup{display:table-column-group!important}
+ .xl.inc table.dt thead{display:table-header-group!important}
+ .xl.inc table.dt tbody{display:table-row-group!important}
+ .xl.inc table.dt tr{display:table-row!important;border:0!important;border-radius:0!important;padding:0!important;margin:0!important;box-shadow:none!important;background:transparent!important}
+ .xl.inc table.dt td{display:table-cell!important;order:0!important;flex:none!important;width:auto!important;height:42px!important;line-height:42px!important;padding:0 10px!important;white-space:nowrap!important;overflow:hidden!important;text-overflow:ellipsis!important;border-bottom:1px solid #E6EDEF!important;border-right:1px solid #EEF3F5!important;background:#fff!important;font-size:13px!important;font-weight:400!important;color:inherit!important;-webkit-line-clamp:unset!important;vertical-align:middle;position:static}
+ .xl.inc table.dt td:before{content:none!important}
+ .xl.inc table.dt td:nth-child(1) br{display:inline}
+ .xl.inc table.dt td.tcell,.xl.inc table.dt td.pcol{height:auto!important;line-height:1.3!important;white-space:normal!important;padding:6px 10px!important}
+ .xl.inc table.dt td.pnone,.xl.inc table.dt td:nth-child(9),.xl.inc table.dt td:nth-child(10){display:table-cell!important}
+ .xl.inc table.dt td:nth-child(2) .cell{height:42px;white-space:nowrap}
+ .xl.inc th.stk,.xl.inc td.stk{position:sticky!important;left:0!important;z-index:1;box-shadow:2px 0 4px rgba(11,31,42,.08)!important}
+ .xl.inc th.stk{z-index:3!important}
+ .xl.inc th.rcol,.xl.inc td.rcol{position:sticky!important;right:0!important;z-index:1;box-shadow:-1px 0 0 #E6EDEF!important;text-align:center}
+ .xl.inc th.rcol{z-index:3!important}
+ .xl.inc table.dt td[colspan]{display:table-cell!important;white-space:normal!important;height:auto!important;line-height:1.5!important;padding:20px!important}
+}
 .mest{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
 .mest a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:14px 6px;background:#fff;border:1px solid var(--line);border-radius:16px;text-decoration:none;color:inherit;text-align:center}
 .mest .u{font-size:13px;font-weight:700;color:var(--mid)}
@@ -1348,7 +1369,7 @@ function vData(){
     var rows=list.length?list.map(function(i){var lk=(i.leaked||''),oc=(i.outcome||'확인 중');
       return '<tr><td class="mono tcell">'+firstTwo(i)+'</td><td class="stk"><div class="cell"><span class="nm">'+orgLink(i)+'</span>'+oldBadge(i)+'</div></td><td>'+penShields(i)+'</td><td class="pcol'+(procsFor(i).length?'':' pnone')+'">'+(procsFor(i).length?procChips(i,3,false,false,true):'<span class="muted">–</span>')+'</td><td><span class="badge">'+esc(catOf(i))+'</span></td><td class="szc" title="'+esc(victimsLabel(i))+'">'+esc(sizeStr(i))+'</td><td>'+statBtn(i)+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+srcIcon(i)+'</td><td class="rcol">'+enterSm(i)+'</td></tr>'}).join(''):'<tr><td colspan="11" class="muted" style="padding:20px">'+(S.loaded?'조건에 맞는 사고가 없습니다.':'불러오는 중…')+'</td></tr>';
     var cg='<colgroup><col style="width:98px"><col style="width:124px"><col style="width:104px"><col style="width:138px"><col style="width:96px"><col style="width:90px"><col style="width:162px"><col><col><col style="width:58px"><col style="width:72px"></colgroup>';
-    var table='<div class="xl"><table class="dt">'+cg+'<thead><tr>'+th('최초 공개','new')+th('기관','name','stk')+th('GRD 방패지수','count')+th('후속 절차')+th('분류','cat')+th('피해 규모','size')+th('상태','stat')+th('유출 항목')+th('처분·보상')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
+    var table='<div class="xl inc"><table class="dt">'+cg+'<thead><tr>'+th('최초 공개','new')+th('기관','name','stk')+th('GRD 방패지수','count')+th('후속 절차')+th('분류','cat')+th('피해 규모','size')+th('상태','stat')+th('유출 항목')+th('처분·보상')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
     body='<div class="layout">'+side+'<div style="min-width:0">'+chips+filt+table+'</div></div>';
   }
   return '<main style="padding-top:16px"><div class="wrap wide">'+pgHead('해킹사고 리스트 <i class="live">live</i>','국내외 공개 해킹·유출 사고를 출처와 함께 한곳에서 확인해요.','ic-list')+tabs+(S.region==='국외'?'':legend)+loadNote()+body+'</div></main>';
