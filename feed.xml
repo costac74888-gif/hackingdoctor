@@ -1,5 +1,13 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 07 Dec 2026 19:01:32 +0900</lastBuildDate><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐습니다. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Mon, 07 Dec 2026 22:26:40 +0900</lastBuildDate><item><title>[새 사고] 파르나스호텔</title><link>https://hackingdoctor365.co.kr/#room-parnas</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-parnas</guid><pubDate>Mon, 07 Dec 2026 19:45:49 +0900</pubDate><category>호텔·숙박</category><category>확인 중</category><description>파르나스호텔이 식음 예약 시스템에 대한 무단 조회를 12월 4일 인지했고, 식음 예약 고객의 이름·전화번호가 유출된 사실을 12월 7일 알렸다고 보도됐습니다.
+
+해야 할 일: 파르나스호텔을 사칭한 문자·전화의 링크 클릭과 개인정보 제공에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-parnas</description></item><item><title>[새 사고] 페이소프트</title><link>https://hackingdoctor365.co.kr/#room-paysoft</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-paysoft</guid><pubDate>Mon, 07 Dec 2026 17:14:26 +0900</pubDate><category>IT·결제</category><category>확인 중</category><description>정기결제 서비스 업체 페이소프트에서 외부 침입으로 결제 동의서 이미지 파일이 유출돼 6,694명의 정보가 노출됐다고 12월 7일 보도됐습니다. 회사는 12월 1일 KISA와 개인정보위에 신고하고 12월 3일까지 대상 납부자에게 문자를 보냈습니다.
+
+해야 할 일: 페이소프트·가맹 기관을 사칭한 결제·환불 안내 문자의 링크를 누르지 마세요 / 카드번호·생년월일이 포함됐을 수 있으니 카드 이상 거래 알림을 확인하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-paysoft</description></item><item><title>[새 사고] LF</title><link>https://hackingdoctor365.co.kr/#room-lfmall</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-lfmall</guid><pubDate>Mon, 07 Dec 2026 14:25:00 +0900</pubDate><category>패션·커머스</category><category>확인 중</category><description>LF가 운영하는 LF몰에 외부 제3자의 비인가 접근이 있어 고객 15만 3,376명의 개인정보가 유출됐다고 12월 7일 보도됐습니다. 회사는 개인정보위·KISA·수사기관에 신고하고 대상 고객에게 개별 통지했으며, 2차 피해는 아직 확인되지 않았다고 밝혔습니다.
 
 해야 할 일: LF몰을 사칭한 문자·이메일의 링크를 누르지 마세요 / LF몰과 같은 비밀번호를 쓰는 다른 서비스 비밀번호도 바꾸세요
 
@@ -185,8 +193,4 @@
 
 해야 할 일: 학교 계정과 같은 비밀번호를 쓰는 다른 서비스의 비밀번호를 바꾸세요 / 대학·도서관을 사칭한 문자·메일의 링크를 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-donga_univ</description></item><item><title>[새 사고] 망고페이</title><link>https://hackingdoctor365.co.kr/#room-mangopay</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-mangopay</guid><pubDate>Tue, 01 Dec 2026 19:55:15 +0900</pubDate><category>IT·결제</category><category>공식 확인</category><description>결제대행 서비스 망고페이가 11월 두 차례 해킹으로 결제·청구 고객 정보가 유출됐다고 밝히고 12월 1일 피해자 안내를 마쳤습니다. 11월 28일 개인정보위와 KISA에 신고했습니다.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-mangopay</description></item><item><title>[새 사고] 엔터인</title><link>https://hackingdoctor365.co.kr/#room-enterin</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-enterin</guid><pubDate>Tue, 01 Dec 2026 18:54:44 +0900</pubDate><category>IT·소프트웨어</category><category>공식 확인</category><description>기업용 ERP 소프트웨어 개발사 엔터인의 데모 웹사이트에 악성코드가 삽입돼 임직원·거래처 등의 개인정보 약 7천 건이 유출됐습니다. 회사는 이메일로 개별 통지하고 KISA에 신고했습니다.
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-enterin</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-donga_univ</description></item></channel></rss>
