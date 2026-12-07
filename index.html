@@ -428,6 +428,15 @@ nav{flex-wrap:nowrap;gap:0}.bar{flex-wrap:nowrap;gap:8px 14px}.hdr-r{flex:none;d
 .cmpjoin{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;padding:20px 22px;border-radius:22px;background:#EEF4FF;border:1px solid #D5E3FB}
 .cmpjoin strong{display:block;font-size:19px;margin-bottom:4px}.cmpjoin span{color:#4B5B66;font-size:14px;line-height:1.6}
 .cmpjoin .cj-b{display:flex;gap:8px;flex-wrap:wrap}
+
+.cmptwo{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:760px){.cmptwo{grid-template-columns:1fr}}
+.cmpt1{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+.cmpt1.grp{background:#F3F0FF;border-color:#DDD6FE}
+.cmpk{font-weight:800;font-size:15px;color:var(--teal2)}.cmpt1.grp .cmpk{color:#5B3FC4}
+.cmpt1 ol{margin:0;padding-left:20px;line-height:1.7;font-size:14px}
+.cmpe{background:#F2F8F8;border-radius:12px;padding:10px 12px;line-height:1.6;font-size:13.5px}.cmpt1.grp .cmpe{background:#EAE5FF}
+.cmpb{display:flex;gap:8px;flex-wrap:wrap;margin-top:2px}
 @media(min-width:960px){.hero2{padding:20px 0 6px!important}.hero2 h1{font-size:36px!important;line-height:1.25}.hero2 .heroart{width:330px!important;top:6px!important;right:max(24px,calc((100vw - 1100px)/2 + 20px))!important}.hero2 .heroart img{width:330px!important}.statcard{margin-top:30px}.statrow{padding:26px 8px 12px}.statrow .num{font-size:32px}.statrow .u{font-size:14px}.cylstrip{padding:7px 16px}}
 
 .dual{gap:16px}
@@ -650,6 +659,11 @@ html.dark .cmpflow div{background:#111D1D!important}
 html.dark .cmpck{border-top:1px solid #13191B!important}
 html.dark .cmpjoin{background:#03112A!important;border:1px solid #071327!important}
 html.dark .cmpjoin span{color:#9BA9B2!important}
+html.dark .cmpt1{background:#171717!important}
+html.dark .cmpt1.grp{background:#0B032A!important;border-color:#0B042A!important}
+html.dark .cmpt1.grp .cmpk{color:#5D45B6!important}
+html.dark .cmpe{background:#111D1D!important}
+html.dark .cmpt1.grp .cmpe{background:#0B032A!important}
 html.dark .dc.p{background:linear-gradient(135deg,#482AAA 0%,#351A98 55%,#2A0F7A 100%)!important}
 html.dark .dc.b{background:linear-gradient(135deg,#3572D5 0%,#2576C4 55%,#34AFCC 100%)!important}
 html.dark .tags a{background:#0F0925!important;color:#6D5FBD!important}
@@ -1888,14 +1902,16 @@ function vComp(){
   var cases=CMP_CASES.map(function(c){return '<div class="cmpc"><div class="cmpt"><span class="badge">'+c.y+'년 사례집</span><b>'+esc(c.t)+'</b></div><div class="cmpa">'+esc(c.a)+'<small>'+(c.ok?'조정 성립':'기관이 조정안을 수락하지 않아 성립 안 됨')+'</small></div><div class="muted cmpn">'+esc(c.n)+'</div></div>'}).join('');
   var facts='<div class="cmpf">'+CMP_FACT.map(function(f){return '<div><b>'+esc(f[0])+'</b><span class="muted">'+esc(f[1])+'</span></div>'}).join('')+'</div>';
   var evid=CMP_EVID.map(function(x,k){return '<label class="cmpck"><input type="checkbox" data-act="cmpck" data-k="'+k+'"'+(ev[k]?' checked':'')+'><span>'+esc(x)+'</span></label>'}).join('');
-  var flow='<div class="cmpflow"><div><b>1 신청</b><span class="muted">신청서에 일시·침해 내용·경과를 적고 증빙을 붙여요</span></div><div><b>2 조정안</b><span class="muted">접수일로부터 영업일 기준 60일 이내가 원칙(연장될 수 있어요)</span></div><div><b>3 수락 여부</b><span class="muted">거부할 때도 조정안을 받은 날부터 15일 안에 알려야 해요</span></div><div><b>4 효력</b><span class="muted">양쪽이 수락하면 재판상 화해 효력, 한쪽이라도 수락하지 않으면 법적 효력이 없어요</span></div></div>';
+  var mineR=(myRooms()||[]).map(incById).filter(function(x){return x&&inWindow(x)}).slice(0,3);
+  var gbtn=mineR.length?mineR.map(function(x){return '<a class="btn" href="#room-'+esc(x.id)+'" data-tab="gm">'+esc(nameOf(x))+' 집단분쟁 참여 ›</a>'}).join('')+'<a class="btn sec" href="#gm">다른 사고 보기</a>':'<a class="btn" href="#gm">내 사고에서 집단분쟁 참여하기 ›</a>';
+  var flow='<div class="cmptwo"><div class="cmpt1"><span class="cmpk">혼자 신청 · 개인 분쟁조정</span><ol><li>신청서에 일시·침해 내용·경과를 적고 증빙을 붙여요</li><li>접수일로부터 영업일 기준 60일 이내가 원칙(연장될 수 있어요)</li><li>조정안을 받으면 15일 안에 수락 여부를 알려요(거부도 알려야 해요)</li></ol><div class="cmpe"><b>효력</b> 양쪽이 수락하면 재판상 화해 효력이 생겨요. 한쪽이라도 수락하지 않으면 법적 효력이 없고, 그 뒤는 민사소송 등으로 이어가야 해요.</div><div class="cmpb"><a class="btn" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">개인정보 분쟁조정위원회에서 신청 ↗</a><a class="btn sec" href="tel:18336972">1833-6972</a></div></div>'
+  +'<div class="cmpt1 grp"><span class="cmpk">함께 신청 · 집단분쟁조정</span><ol><li>같은 사고의 피해자가 50명 이상이고 쟁점이 같아야 해요</li><li>위원회가 개시하면 14일 이상 공고해요. 이 기간 안에 문서로 참가를 신청해요</li><li>신청기간이 끝나고 10일 안에 참가 인정 여부를 문서로 알려줘요</li></ol><div class="cmpe"><b>효력</b> 일반 조정과 같아요. 수락한 사람에게만 재판상 화해 효력이 미쳐요. 기관이 수락하지 않으면 조정은 끝나고, 단체소송은 침해 중지·금지만 청구할 수 있어요.</div><div class="cmpb">'+gbtn+'</div><div class="muted" style="font-size:12.5px;margin-top:6px">해킹닥터의 ‘참여 의사’는 인원을 세고 알림을 드리는 접수예요. 실제 참가는 위원회 공고 기간 안에 본인이 신청해야 해요.</div></div></div>';
   var where='<table class="dt" style="width:100%"><thead><tr><th>이런 문제라면</th><th>알아볼 곳</th><th>전화</th></tr></thead><tbody>'+CMP_WHERE.map(function(w){return '<tr><td>'+esc(w[0])+'</td><td>'+esc(w[1])+'</td><td><a href="tel:'+esc(w[2].replace(/-/g,''))+'">'+esc(w[2])+'</a></td></tr>'}).join('')+'</tbody></table>';
   return '<main><div class="wrap">'+loadNote()+pgHead('보상 사례 길잡이','개인정보 분쟁조정위원회가 제시한 금액과 그 이유를 쉽게 정리했어요. 내 사건의 금액을 약속하는 자료가 아니에요.','pg-relief')
   +'<div class="note" style="margin-bottom:12px">아래 금액은 「개인정보 분쟁조정 사례집」에 실린 <b>개별 사건의 조정안</b>이에요(기관명은 비공개). 사건마다 유출 항목·기간·사후조치가 달라 같은 금액이 나온다는 뜻이 아니고, 기관이 수락해야 조정이 성립해요. 법률 자문이 아니에요.</div>'
   +'<h2>사례집 속 조정 금액</h2><div class="cmpg">'+cases+'</div><div class="muted" style="margin:6px 0 16px">출처: '+CMP_SRC25+' · '+CMP_SRC24+', 개인정보 분쟁조정위원회 (<a href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">kopico.go.kr ↗</a>). 금액은 1인당 조정안 기준이며 문장은 요약했어요.</div>'
   +'<h2>금액을 가른 요소</h2><div class="card">'+facts+'</div>'
-  +'<h2 style="margin-top:22px">분쟁조정, 이렇게 진행돼요</h2><div class="card">'+flow+'<div class="muted" style="margin-top:10px;line-height:1.7">요구사항은 침해행위 중지·손해배상·원상회복·재발방지 조치 등을 고를 수 있어요. 처벌이나 과태료를 요구하는 것은 조정 범위에 들어가지 않아요. 같은 피해를 입은 사람이 50명 이상이면 집단분쟁조정도 가능하고, 개시 공고 기간(14일 이상) 안에 문서로 참가를 신청하면 돼요. <a href="#gm">집단분쟁조정 안내 ›</a></div>'
-  +'<div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap"><a class="btn" href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">분쟁조정 신청하러 가기 ↗</a><a class="btn sec" href="tel:18336972">1833-6972</a></div></div>'
+  +'<h2 style="margin-top:22px">분쟁조정, 이렇게 진행돼요</h2>'+flow+'<div class="muted" style="margin-top:10px;line-height:1.7">요구사항은 침해행위 중지·손해배상·원상회복·재발방지 조치 등을 고를 수 있어요. 처벌이나 과태료를 요구하는 것은 조정 범위에 들어가지 않아요.</div>'
   +'<h2 style="margin-top:22px">증빙, 지금 모아 두세요</h2><div class="card"><div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap"><span class="muted">객관적인 자료를 내지 못해 기각된 사례가 있어요.</span><span class="muted">'+done+' / '+CMP_EVID.length+' 완료 (이 기기에만 저장)</span></div><div style="margin-top:6px">'+evid+'</div></div>'
   +'<h2 style="margin-top:22px">내 문제는 어디로?</h2><div class="card">'+where+'<div class="muted" style="margin-top:8px">단체소송은 침해 행위의 중지·금지만 청구할 수 있어서, 손해배상은 따로 민사소송 등으로 진행해야 해요.</div></div>'
   +'<div class="cmpjoin"><div><strong>같은 피해를 입은 사람들과 함께하세요</strong><span>모임방에 참여하면 진행 소식과 정보를 나눌 수 있고, 참여한 모임은 나의정보에 저장돼요.</span></div><div class="cj-b"><a class="btn" href="#rooms">피해자 모임방 보기</a><a class="btn sec" href="#login">로그인·가입</a></div></div>'
