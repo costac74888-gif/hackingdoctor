@@ -469,6 +469,7 @@ nav{flex-wrap:nowrap;gap:0}.bar{flex-wrap:nowrap;gap:8px 14px}.hdr-r{flex:none;d
  .xl.gx table.dt td:nth-child(4):before{content:'모임 '!important;color:#8a9aa1}
  .xl.gx table.dt td:nth-child(5):before{content:'참여 '!important;color:#8a9aa1}
 }
+.gmnext{margin-top:10px;padding:10px 12px;border-radius:12px;background:#F4F8F8;font-size:14px;line-height:1.7}.gmnext ol{margin:4px 0 0;padding-left:20px}.gmnext u{text-decoration:none;font-weight:800;background:#FFE9A6;border-radius:4px;padding:0 3px}.gmfaqg{margin:16px 0 4px;font-size:14px;color:var(--teal2,#0F766E)}html.dark .gmnext{background:#17202A!important}
 .gmsame{background:#FFF7E0;border:2px solid #F2B600;border-radius:14px;padding:12px 14px;margin:8px 0 10px}.gmsame>b{display:block;font-size:14.5px;color:#7A4B00}.gmsame ul{list-style:none;margin:8px 0;padding:0;line-height:1.8;font-size:14px}.gmsame u{text-decoration:none;font-weight:800;background:#FFE9A6;border-radius:4px;padding:0 3px}.gmsame span{display:block;font-size:12.5px;color:#7A4B00}
 html.dark .gmsame{background:#2A2100!important;border-color:#8a6a00!important}html.dark .gmsame>b,html.dark .gmsame span{color:#F5D77A!important}html.dark .gmsame u{background:#4a3a00!important}
 @media(min-width:960px){.hero2{padding:20px 0 6px!important}.hero2 h1{font-size:36px!important;line-height:1.25}.hero2 .heroart{width:330px!important;top:6px!important;right:max(24px,calc((100vw - 1100px)/2 + 20px))!important}.hero2 .heroart img{width:330px!important}.statcard{margin-top:30px}.statrow{padding:26px 8px 12px}.statrow .num{font-size:32px}.statrow .u{font-size:14px}.cylstrip{padding:7px 16px}}
@@ -1486,7 +1487,7 @@ function gmPane(id,i){
   else if(mine)form='<div class="note" style="text-align:center"><img class="mimg" src="img/m-yay.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()"><br>참여 의사를 남기셨어요. 50명이 모이고 연결할 기관이 정해지면 입력하신 이메일로 먼저 안내드려요.</div><button class="btn sm sec" type="button" data-act="gmdel" data-id="'+esc(id)+'">참여 의사 철회(삭제)</button>';
   else form='<form id="gmf" data-inc="'+esc(id)+'" style="display:grid;gap:10px;max-width:560px"><label class="f" style="margin:0">연락받을 이메일<input name="contact" type="email" maxlength="120" required data-keep="gmcontact" placeholder="name@example.com" value="'+esc(keep.gmcontact||S.sbEmail||'')+'"></label><label class="chk"><input type="checkbox" name="ok" required checked><span><b>전체 동의</b> · '+nm+' 사고 피해자이고 합의·다른 조정·소송은 하지 않았어요. 이메일 수집·이용에 동의해요(집단분쟁조정 참여 의사 집계·안내 연락용, 철회 때까지 보관, 제3자에게 전달 안 함).</span></label><button class="btn" type="submit">원터치로 참여 의사 남기기</button></form>';
   var link=i.gmUrl&&safeUrl(i.gmUrl)?'<div style="margin-top:8px"><a href="'+esc(i.gmUrl)+'" target="_blank" rel="noopener noreferrer">진행 중인 집단분쟁조정 공고 ↗</a></div>':'';
-  return medCard(i)+'<div class="card" style="border:2px solid var(--teal)"><h3 style="margin-top:0">집단분쟁 참여 신청</h3>'+cnt+form+'</div><details class="gmmore" style="margin-top:12px"><summary>더 알아보기 (제도 설명·자가진단·준비물·절차)</summary>'+medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'+gmWho()
+  return medCard(i)+gmTop(i,cnt,form,link)+'<details class="gmmore" style="margin-top:12px"><summary>더 알아보기 (제도 설명·자가진단·준비물·절차)</summary>'+medCard(i)+'<div class="card"><h3>집단분쟁조정이란</h3><div class="muted" style="line-height:1.7">같은 사고로 피해를 입은 정보주체가 <b>50명 이상</b>이고 쟁점이 공통일 때, 개인정보분쟁조정위원회에 한꺼번에 조정을 신청하는 제도예요. 조정이 성립하면 재판상 화해와 같은 효력이 있어요. <b>해킹닥터는 직접 신청하거나 대리하지 않아요.</b> 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.</div>'+link+'</div>'+gmWho()
    +'<div style="margin-top:12px">'+gmSame()+'</div>'
    +'<div class="card" style="margin-top:12px"><h3>1. 나도 해당될까? (자가진단)</h3>'+qs+'<div style="padding:12px 0 0;border-top:1px solid #E6EDEF;line-height:1.7">'+res+'</div></div>'
    +'<div class="card" style="margin-top:12px"><h3>2. 준비물 체크리스트</h3><div class="muted" style="margin-bottom:6px">체크 표시는 이 기기에만 저장돼요. 파일은 사이트에 올리지 않고 직접 보관하세요.</div>'+cks+'</div>'
@@ -2276,6 +2277,15 @@ var GM_SEED={
  skt:{date:'2026-01-30',kind:'end',org:'한국소비자원 조정안(보도)',state:'조정안 제시 · 회사 미수락 보도',result:'조정안: 1인당 요금 할인 5만 원·포인트 5만 원. 회사가 받아들이지 않았다고 보도됨',note:'개인정보위 절차가 아니라 소비자원 절차예요.',url:'https://www.newsis.com/view/NISX20260130_0003497306',src:'뉴시스 2026-01-30 보도'}
 };
 function gmOfficial(i){return i.gm||GM_SEED[i.id]||null}
+function gmPhase(i){var o=gmOfficial(i);if(!o)return 'recruit';if(o.kind==='end')return 'end';return procsFor(i).some(function(p){return p.k==='med'&&p.s==='open'})?'open':'run'}
+function gmTop(i,cnt,form,link){
+  var ph=gmPhase(i),o=gmOfficial(i),u=(o&&o.url&&safeUrl(o.url))?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer">공식 근거 ↗</a> · ':'';
+  var ref='<div class="muted" style="margin-top:8px;font-size:12.5px">근거: '+u+'개인정보 보호법 제49조·시행령 제54조, 분쟁조정위원회 운영세칙 제40~41조(별지 제11호 추가참가신청서)</div>';
+  var other='<div class="gmnext"><b>다른 방법</b><ol><li><b>개별 분쟁조정</b>: 피해자 한 사람도 분쟁조정위원회에 신청할 수 있어요(<a href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">kopico.go.kr ↗</a>).</li><li><b>민사소송</b>: 손해배상은 법원에서 청구해요. 다만 <u>소송을 내면 집단분쟁조정 당사자에서는 빠져요</u>(법 제49조 제6항).</li><li>집단분쟁조정이 성립하면 위원회가 기관에 <b>당사자가 아닌 피해자에 대한 보상계획서</b> 제출을 권고할 수 있어요(법 제49조 제5항, 권고이며 의무는 아니에요).</li></ol></div>';
+  if(ph==='run')return '<div class="card" style="border:2px solid #6B3FA0"><h3 style="margin-top:0">이미 위원회에서 진행 중이에요 <span class="gms run">공식 진행</span></h3><div class="muted" style="line-height:1.7">'+esc(o.state||'')+'<br>'+esc(o.note||'')+'<br>이 사고는 <b>새로 참여 의사를 모으지 않아요.</b> 해킹닥터는 공식 진행 상황만 정리해요.</div><div class="gmnext"><b>상황별로 해야 할 것</b><ol><li><b>이미 참가 신청을 했다면</b>: 위원회의 참가 인정·조정안 통지를 기다려요. 결과는 위원회 문서로 와요.</li><li><b>아직 신청 전인데 접수가 끝났다면</b>: 접수를 다시 여는지는 위원회가 정해요. 보장되지 않으니 <a href="'+esc(KOPICO_BBS)+'" target="_blank" rel="noopener noreferrer">위원회 공지사항 ↗</a>과 이 모임방 ‘기관 공지’를 확인하세요.</li></ol></div>'+other+ref+'</div>';
+  if(ph==='end')return '<div class="card" style="border:2px solid #9CA3AF"><h3 style="margin-top:0">조정 절차가 끝났어요 <span class="gms end">종결·불성립</span></h3><div class="muted" style="line-height:1.7">'+esc(o.state||'')+'<br>'+esc(o.result||'')+'<br>'+esc(o.note||'')+'<br>이 절차에는 새로 참가할 수 없어요.</div><div class="gmnext"><b>다른 방법</b><ol><li><b>개별 분쟁조정</b>: 피해자 한 사람도 신청할 수 있어요(<a href="https://www.kopico.go.kr" target="_blank" rel="noopener noreferrer">개인정보 분쟁조정위원회 ↗</a>).</li><li><b>민사소송</b>: 손해배상은 법원에서 청구해요.</li></ol></div><div class="muted" style="margin-top:8px;font-size:12.5px">근거: '+(u||'')+esc(o.src||'')+'</div></div>';
+  if(ph==='open')return '<div class="card" style="border:2px solid #F2B600"><h3 style="margin-top:0">지금 참가 신청을 받고 있어요 <span class="gms recruit">접수 중</span></h3><div class="muted" style="line-height:1.7">참가는 <b>공고 기간 안에 본인이 직접 문서로</b> 신청해야 해요. 해킹닥터는 신청을 대신하지 않고, 참여 의사도 따로 받지 않아요.</div><div class="gmnext"><b>신청 순서</b><ol><li>위원회 공고에서 <b>사건번호와 접수 기간</b>을 확인해요 (<a href="'+esc(KOPICO_BBS)+'" target="_blank" rel="noopener noreferrer">공지사항 ↗</a>).</li><li><b>추가참가신청서</b>(성명·생년월일·주소·전화번호·사건 내용·증빙)를 문서로 제출해요. 대리인이 낼 때는 위임장을 붙여요.</li><li>접수 기간이 끝나고 <b>10일 안에</b> 위원회가 참가 인정 여부를 문서로 알려요.</li><li>이후 조정안이 나오면 당사자별로 수락 여부를 통지해요.</li></ol></div>'+ref+'</div>';
+  return '<div class="card" style="border:2px solid var(--teal)"><h3 style="margin-top:0">참여 의사 남기기 <span class="gms recruit">모집 중</span></h3><div class="muted" style="line-height:1.7;margin-bottom:6px">위원회에 집단분쟁조정이 접수·개시된 사실이 아직 확인되지 않은 사고예요. 참여 의사는 <b>몇 명이 함께할 수 있는지 세는 접수</b>이고 신청이 아니에요.</div>'+cnt+form+'<div class="gmnext"><b>남긴 다음엔?</b><ol><li>입력한 이메일이 참여 의사 집계에 들어가요.</li><li>위원회나 신청 자격이 있는 기관의 공식 공고가 확인되면 이 모임방의 ‘기관 공지’와 타임라인에 올려요. 50명이 모이고 연결할 기관이 정해지면 이메일로 먼저 안내해요.</li><li>공고가 열리면 <b>공고 기간(14일 이상) 안에 본인이 직접 문서로 신청</b>해야 참가돼요. 해킹닥터가 대신 신청하지 않아요.</li><li>신청 접수가 끝나면 위원회가 10일 안에 참가 인정 여부를 문서로 알려요.</li></ol></div>'+ref+'</div>'}
 function roomPeople(id){var m={};S.posts.forEach(function(p){if(p.incident===id&&p.uid)m[p.uid]=1});S.comments.forEach(function(c){if(c.incident===id&&c.uid)m[c.uid]=1});return Object.keys(m).length}
 function gmRows(){
   return sortInc(S.inc).filter(function(i){return gmOfficial(i)||(S.gmCnt&&S.gmCnt[i.id]>0)}).map(function(i){
@@ -2295,18 +2305,18 @@ function gmBoard(){
   var body=L.length?L.map(function(r){
     var i=r.i,o=r.o,pct=Math.min(100,Math.round(r.n*100/GM_NEED));
     var st=o?o.state:(r.n>=GM_NEED?'요건 50명 이상':'참여 의사 모집 중');
-    var nTxt=(S.gmCnt?r.n:'…')+'명 · '+pct+'% / '+GM_NEED+(o&&o.filed?' · 공식 '+o.filed:'');
+    var intent=(S.gmCnt?r.n:'…')+'명 · '+pct+'% / '+GM_NEED,nTxt=o?'공식 '+(o.filed||'신청 인원 공고 없음')+' / 해킹닥터 참여 의사 '+(S.gmCnt?r.n:'…')+'명':'참여 의사 '+intent,nCell=o?'<b>공식</b> '+esc(o.filed||'신청 인원 공고 없음')+'<br><span class="muted">해킹닥터 참여 의사 '+(S.gmCnt?r.n:'…')+'명</span>':esc(intent)+'<br><span class="muted">참여 의사(해킹닥터 집계)</span>';
     var src=o&&o.url&&safeUrl(o.url)?'<a href="'+esc(o.url)+'" target="_blank" rel="noopener noreferrer" title="'+esc(o.src||'출처')+'">출처 ↗</a>':'<span class="muted" title="해킹닥터 참여 의사 집계">집계</span>';
     return '<tr><td class="mono tcell">'+(o&&o.date?esc(o.date.replace(/-/g,'. '))+'<br><span class="muted">공식 근거일</span>':'<span class="muted">접수 중</span>')+'</td>'
      +'<td class="stk"><div class="cell"><span class="nm"><a href="#room-'+esc(i.id)+'"><strong>'+esc(nameOf(i))+'</strong></a></span></div></td>'
      +'<td><span class="badge">'+esc(catOf(i))+'</span></td>'
      +'<td class="szc">'+r.people+'명</td>'
-     +'<td class="szc" title="'+esc('참여 의사 '+nTxt+' (해킹닥터 집계, 공식 신청 인원 아님)')+'">'+esc(nTxt)+'</td>'
+     +'<td class="szc" title="'+esc(nTxt+' (참여 의사는 해킹닥터 집계이며 공식 신청 인원이 아님)')+'">'+nCell+'</td>'
      +'<td title="'+esc((o&&o.note)||st)+'"><span class="gms '+r.k+'">'+esc(lab[r.k])+'</span> '+esc(st)+'</td>'
      +'<td title="'+esc(o?o.result:'')+'">'+(o?esc(o.result):'<span class="muted">–</span>')+'</td>'
      +'<td>'+src+'</td><td class="rcol">'+enterSm(i)+'</td></tr>'}).join(''):'<tr><td colspan="9" class="muted" style="padding:20px">이 구분에 해당하는 모임방이 아직 없어요.</td></tr>';
   var cg='<colgroup><col style="width:112px"><col style="width:150px"><col style="width:112px"><col style="width:86px"><col style="width:230px"><col style="width:300px"><col><col style="width:70px"><col style="width:76px"></colgroup>';
-  var table='<div class="xl gx"><table class="dt">'+cg+'<thead><tr>'+th('신청일자','date')+th('사고(모임방)','name','stk')+th('분류')+th('모임인원','people')+th('신청인원(참여 의사)','n')+th('진행현황','state')+th('결과')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+body+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
+  var table='<div class="xl gx"><table class="dt">'+cg+'<thead><tr>'+th('신청일자','date')+th('사고(모임방)','name','stk')+th('분류')+th('모임인원','people')+th('신청인원(공식 / 참여 의사)','n')+th('진행현황','state')+th('결과')+th('출처')+th('모임방',null,'rcol')+'</tr></thead><tbody>'+body+'</tbody></table></div><div class="muted swipehint">← 좌우로 밀어서 전체 내용을 볼 수 있어요</div>';
   return '<div class="layout">'+side+'<div style="min-width:0">'+chips+table
    +'<div class="muted" style="margin-top:8px;line-height:1.7;font-size:13px">· <b>신청일자</b>는 위원회·소비자원 공고나 보도로 확인된 날짜만 적어요(공식 자료에 없으면 비워 둬요). · <b>모임인원</b>은 해당 모임방에 글·댓글을 쓴 계정 수예요. · <b>신청인원</b>의 “참여 의사”는 해킹닥터에서 남긴 의사 접수 수이며 공식 신청 인원이 아니에요. “공식” 숫자는 공고에 나온 것만 적어요. · 칸에 마우스를 올리면 전체 내용이 보여요.</div></div></div>'
 }
@@ -2316,9 +2326,9 @@ function gmMine(){
   var head='<div class="muted" style="margin-bottom:10px;line-height:1.7">내 서비스 목록(나의정보·내 사이트 확인)과 사고 기록을 이름으로 맞춰 봤어요. 목록은 이 기기에만 저장돼요.</div>';
   var list=rows.length?'<div class="gmmine">'+rows.map(function(i){
     var n=S.gmCnt&&S.gmCnt[i.id]||0,pct=Math.min(100,Math.round(n*100/GM_NEED)),o=gmOfficial(i),mine=S.gmMine&&S.gmMine[i.id];
-    return '<div class="gmm"><div><b>'+esc(nameOf(i))+'</b> <span class="muted">'+esc(i.date||'')+'</span>'+(o?' <span class="gms '+(o.kind==='end'?'end':'run')+'">공식 진행</span>':'')+(mine?' <span class="gms recruit">내 참여 의사 접수됨</span>':'')
-      +'<div class="muted" style="font-size:13px;margin-top:2px">참여 의사 '+(S.gmCnt?n:'…')+'명 / '+GM_NEED+'명</div><div class="bar"><i style="width:'+pct+'%"></i></div></div>'
-      +'<button class="btn sm" type="button" data-act="gmjoin" data-id="'+esc(i.id)+'">'+(mine?'내 신청 보기':'집단분쟁 신청하기')+'</button></div>'}).join('')+'</div>'
+    return '<div class="gmm"><div><b>'+esc(nameOf(i))+'</b> <span class="muted">'+esc(i.date||'')+'</span>'+(o?' <span class="gms '+(o.kind==='end'?'end':'run')+'">'+(o.kind==='end'?'종결·불성립':'공식 진행')+'</span>':'')+(mine?' <span class="gms recruit">내 참여 의사 접수됨</span>':'')
+      +(o?'<div class="muted" style="font-size:13px;margin-top:2px">공식 진행 사건이라 참여 의사를 새로 받지 않아요</div>':'<div class="muted" style="font-size:13px;margin-top:2px">참여 의사 '+(S.gmCnt?n:'…')+'명 / '+GM_NEED+'명</div><div class="bar"><i style="width:'+pct+'%"></i></div>')+'</div>'
+      +'<button class="btn sm" type="button" data-act="gmjoin" data-id="'+esc(i.id)+'">'+({run:'진행 현황 보기',end:'결과 보기',open:'참가 방법 보기'}[gmPhase(i)]||(mine?'내 참여 의사 보기':'참여 의사 남기기'))+'</button></div>'}).join('')+'</div>'
    :'<div class="note"><img class="mimg" src="img/m-think.webp" alt="" width="92" height="92" loading="lazy" onerror="this.remove()">내 서비스 목록과 맞는 사고가 아직 없어요. 사고가 없다는 뜻은 아니에요. <a href="#check">내 사이트 확인</a>에서 쓰는 사이트를 등록하거나, 아래에서 사고를 직접 골라 주세요.</div>';
   var pick='<div style="margin-top:14px;padding-top:12px;border-top:1px solid #E6EDEF"><label class="f" style="margin:0">사고를 직접 골라서 신청하기<select id="gmsel" data-keep="gmsel"><option value="">사고를 선택하세요</option>'+sortInc(S.inc).map(function(i){return '<option value="'+esc(i.id)+'">'+esc(nameOf(i))+(i.date?' ('+esc(i.date)+')':'')+'</option>'}).join('')+'</select></label><button class="btn sm sec" type="button" data-act="gmpick" style="margin-top:8px">선택한 사고로 바로 신청</button></div>';
   return head+list+pick;
@@ -2328,10 +2338,21 @@ function vGm(){
   var rows=gmRows(),tot=0;if(S.gmCnt)Object.keys(S.gmCnt).forEach(function(k){tot+=S.gmCnt[k]});
   var winI=(S.inc||[]).filter(inWindow),allN=winI.length,allRm=winI.filter(isRoom).length,myRm=(myRooms()||[]).map(incById).filter(function(x){return x&&inWindow(x)}).length,myGm=S.gmMine?Object.keys(S.gmMine).length:0;
   var off=rows.filter(function(r){return r.o}).length,rec=rows.filter(function(r){return r.k==='recruit'}).length;
-  var faq=[['참여 의사를 남기면 신청이 되나요?','아니에요. 참여 의사는 몇 명이 함께할 수 있는지 세고 안내를 드리기 위한 접수예요. 실제 집단분쟁조정 참가는 위원회가 공고한 기간 안에 본인이 문서로 신청해야 해요.'],
+  var faq=[
+   ['A. 해킹닥터에서 하는 것: 참여 의사'],
+   ['참여 의사를 남기면 신청이 되나요?','아니에요. 참여 의사는 몇 명이 함께할 수 있는지 세는 접수예요. 위원회에 내는 신청이 아니고, 참가가 확정되는 것도 아니에요.'],
+   ['참여 의사를 남기면 그다음에 어떻게 되나요?','① 이메일이 참여 의사 집계에 들어가요. ② 위원회나 신청 자격이 있는 기관의 공식 공고가 확인되면 모임방의 기관 공지와 타임라인에 올리고, 50명이 모이고 연결할 기관이 정해지면 이메일로 먼저 안내해요. ③ 공고가 열리면 공고 기간 안에 본인이 직접 문서로 신청해야 해요. ④ 접수가 끝나면 위원회가 10일 안에 참가 인정 여부를 문서로 알려요. 철회하면 이메일도 바로 삭제돼요.'],
    ['해킹닥터가 대신 신청해 주나요?','아니에요. 해킹닥터는 직접 신청하거나 대리하지 않아요. 신청 자격이 있는 소비자단체·공익 변호사 등이 신청하고, 해킹닥터는 피해자가 준비하고 모이는 것을 도와요.'],
    ['50명이 안 모이면 어떻게 되나요?','집단분쟁조정 요건은 같은 사고의 피해자 50명 이상이에요. 인원이 부족하면 개인 자격의 분쟁조정이나 다른 구제 절차를 이용할 수 있어요. 자세한 방법은 피해 구제 안내에서 볼 수 있어요.'],
-   ['이미 합의하거나 소송을 냈는데요?','합의했거나, 같은 사안으로 다른 조정을 진행 중이거나, 소송을 낸 사람은 인원에서 빠질 수 있어요. 자가진단에서 먼저 확인해 보세요.'],
+   ['B. 위원회에 직접 하는 것: 공식 참가'],
+   ['공식 참가는 어떻게 하나요?','위원회가 집단분쟁조정 절차를 열면 14일 이상 공고해요. 참가하려는 사람은 공고 기간 안에 본인이 추가참가신청서(성명·생년월일·주소·전화번호·사건 내용·증빙)를 문서로 제출해요. 대리인이 낼 때는 위임장을 붙여요. 접수가 끝나고 10일 안에 위원회가 참가 인정 여부를 문서로 알려요. (개인정보 보호법 시행령 제54조, 위원회 운영세칙 제41조)'],
+   ['이미 합의하거나 소송을 냈는데요?','합의했거나, 같은 사안으로 다른 조정을 진행 중이거나, 소송을 낸 사람은 인원에서 빠질 수 있어요. 집단분쟁조정 도중에 소송을 내도 그 사람은 절차에서 제외돼요. 자가진단에서 먼저 확인해 보세요.'],
+   ['C. 이미 진행 중이거나 끝난 사고'],
+   ['이미 진행 중인 사고는 어떻게 하나요?','위원회가 진행 중인 사고는 새로 참여 의사를 받지 않고, 공식 진행 상황만 보여 드려요. 이미 참가 신청을 했다면 위원회 통지를 기다리면 돼요.'],
+   ['접수 기간이 끝났는데 추가로 참여할 수 있나요?','집단분쟁조정 참가는 공고 기간 안에만 신청할 수 있어요. 접수를 다시 여는지는 위원회가 정해서 보장되지 않아요(쿠팡은 처분 뒤 절차를 재개하며 15일간 다시 받은 사례가 있어요). 그동안은 개별 분쟁조정이나 민사소송을 선택할 수 있어요. 집단분쟁조정이 성립하면 위원회가 기관에 당사자가 아닌 피해자에 대한 보상계획서 제출을 권고할 수도 있어요.'],
+   ['같은 사고로 50명을 새로 모아 2차 신청하면 되나요?','위원회는 같은 쟁점의 집단분쟁조정 결정이 이미 있어 개시를 반복할 필요가 없다고 보면 절차를 열지 않을 수 있어요(운영세칙 제40조). 그래서 2차 모집이 받아들여진다고 보장할 수 없어요. 해킹닥터는 이미 진행 중인 사고에서 2차 참여 의사를 따로 받지 않고, 위원회의 재공고 소식만 전해요.'],
+   ['조정이 끝나거나 성립하지 않으면요?','조정이 성립하면 재판상 화해와 같은 효력이 있어요. 기관이 조정안을 받아들이지 않으면 조정은 끝나고, 이후에는 개별 분쟁조정이나 민사소송으로 보상을 구해야 해요. 단체소송은 침해 중지·금지만 청구할 수 있어요.'],
+   ['D. 기타'],
    ['비용은 얼마인가요?','해킹닥터는 비용을 받지 않아요. 다만 변호사 등 다른 기관의 비용과 대리 여부는 해당 기관에 문의하세요.'],
    ['어느 기관에서 진행되나요?','개인정보 유출 사건은 개인정보분쟁조정위원회가 맡는 경우가 많아요. 서비스 이용 피해로는 한국소비자원 소비자분쟁조정위원회에서 진행된 사례도 있어요(SK텔레콤).']];
   return '<main><div class="wrap wide">'
@@ -2346,7 +2367,7 @@ function vGm(){
   +gmWho()
   +'</div>'
   +'<div class="card" style="margin-top:12px"><h3>모임방별 집단분쟁 신청 현황</h3>'+gmBoard()+'</div>'
-  +'<div class="card gmfaq" style="margin-top:12px"><h3>자주 묻는 질문</h3>'+faq.map(function(q){return '<details><summary>'+esc(q[0])+'</summary><p class="muted">'+esc(q[1])+'</p></details>'}).join('')+'</div>'
+  +'<div class="card gmfaq" style="margin-top:12px"><h3>자주 묻는 질문</h3>'+faq.map(function(q){return q.length===1?'<h4 class="gmfaqg">'+esc(q[0])+'</h4>':'<details><summary>'+esc(q[0])+'</summary><p class="muted">'+esc(q[1])+'</p></details>'}).join('')+'</div>'
   +'</div></main>';
 }
 
