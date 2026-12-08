@@ -72,6 +72,7 @@ function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '';
  +'<div class="muted" style="font-size:12px;margin-top:6px">출처: '+(r.sources||[]).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.n)+' ↗</a>'}).join(' · ')+'</div></div>'}
 function reliefChip(i){return extOf(i).companyRelief?'<span class="tag" style="background:#FFF4D6;color:#7A4B00">회사 보상안 있음</span>':''}
 function ddayOf(i){var x=extOf(i);if(!x.deadline)return null;var d=Math.ceil((Date.parse(x.deadline+'T23:59:59+09:00')-Date.now())/86400000);return isNaN(d)?null:d}
+function vicChip(i){var v=Number(i.victims),u=i.unit||'명';if(!(v>0))return '<span class="tvic unk">규모 확인 중</span>';var c=v>=1000000?'xl':(v>=10000?'lg':'sm');return '<span class="tvic '+c+'">'+esc(HD.vic(i))+'</span>'}
 function ddayChip(i){var d=ddayOf(i);if(d==null)return '';return '<span class="tdday'+(d<0?' over':(d<=7?' soon':''))+'" title="'+esc(extOf(i).deadline)+'">'+(d<0?'D+'+(-d):(d===0?'D-DAY':'D-'+d))+'</span>'}
 function sortList(list,key){var k=key||T.sort,l=list.slice();
  if(k==='comp')l.sort(function(a,b){return (estOf(b).max||0)-(estOf(a).max||0)||HD.ts(b)-HD.ts(a)});
@@ -91,7 +92,7 @@ function bigBar(){var n=notificationRepo.unread();
  return '<div class="bar"><a href="'+ROUTES.main+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터<span class="tbadge">TEST</span></b></a><span style="display:flex;align-items:center"><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="#/menu" aria-label="메뉴">☰</a></span></div>'}
 function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['notice','알림'+(n?'<em>'+n+'</em>':''),ROUTES.notice]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
- return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org">'+esc(short(i.name))+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">피해 규모 '+esc(HD.vic(i))+'</div>'+lkLine(i)
+ return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org"><span>'+esc(short(i.name))+ddayChip(i)+'</span>'+vicChip(i)+'</div>'+firstLine(i)+lkLine(i)
  +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?'<span class="tag ok">신청 완료 · '+esc(ap.status)+'</span>':'<span class="tag'+(joinable?' ok':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>')+reliefChip(i)+'</span></div></a>'}
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
 function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.byId(a.incidentId);var m=estOf(i).max;if(m)s+=m});return s}
