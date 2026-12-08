@@ -114,7 +114,7 @@ function $(id){return document.getElementById(id)}
 var SVC='hd07-svc',WL='hd12-wl',BAL='hd3-balert',DONE='hd07-done';
 function arr(a){return Array.isArray(a)?a.slice(0,300):[]}
 var S={inc:[],loaded:false,err:false,user:null,admin:false,gm:{},mine:{},mineOk:false,tab:'all',q:'',more:60,login:false,msg:'',toast:'',busy:false,mode:'p',
- svc:arr(LS(SVC,[])),wl:arr(LS(WL,[])),bal:LS(BAL,null),rq:{pii:true},stamp:LS('hd3-stamp',0),btab:'mine',tpl:false,
+ gsig:LS('hd3-gsig',{}),svc:arr(LS(SVC,[])),wl:arr(LS(WL,[])),bal:LS(BAL,null),rq:{pii:true},stamp:LS('hd3-stamp',0),btab:'mine',tpl:false,
  sent:'',fail:'',failKind:'',gmMsg:'',pmsg:''};
 function toast(m){S.toast=m;render();setTimeout(function(){if(S.toast===m){S.toast='';render()}},2600)}
 var DAY=86400000;
@@ -135,8 +135,11 @@ function sorted(){return S.inc.slice().sort(function(a,b){return ts(b)-ts(a)})}
 function byId(id){for(var k=0;k<S.inc.length;k++)if(S.inc[k].id===id)return S.inc[k];return null}
 function matches(names){var o=[];sorted().forEach(function(i){if(names.some(function(n){return hit(i,n)}))o.push(i)});return o}
 function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
+function psig(i){return procs(i).map(function(p){return [p.d,p.t,p.s,p.sub].join('|')}).join(';')}
+function gSync(){if(!S.loaded||!S.mineOk)return;var g=S.gsig,ch=false;Object.keys(S.mine).forEach(function(id){var i=byId(id);if(i&&!(id in g)){g[id]=psig(i);ch=true}});if(ch)LSset('hd3-gsig',g);pMirror()}
+function gnews(){var g=S.gsig;return Object.keys(S.mine).map(byId).filter(function(i){return i&&(i.id in g)&&g[i.id]!==psig(i)})}
 function load(){
- fetch('/data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.inc=(j.incidents||[]).filter(function(i){return i&&i.id&&i.name});S.gen=j.generatedAt;S.loaded=true;render()}).catch(function(){S.err=true;S.loaded=true;render()});
+ fetch('/data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.inc=(j.incidents||[]).filter(function(i){return i&&i.id&&i.name});S.gen=j.generatedAt;S.loaded=true;gSync();render()}).catch(function(){S.err=true;S.loaded=true;render()});
 }
 /* ===== Supabase ===== */
 function sbInit(){
@@ -149,7 +152,7 @@ function sbInit(){
 }
 function setUser(u){var id=u?u.id:null;if(id===S.user)return;S.user=id;S.mine={};S.mineOk=false;S.admin=false;if(id){S.login=false;consentSync();loadMine();try{sb.rpc('is_admin').then(function(r){S.admin=!!r&&r.data===true;render()},function(){});if(SEEN_ON)sb.rpc('touch_seen').then(function(){},function(){})}catch(e){}}render()}
 function gmCounts(){if(!sb)return;sb.rpc('gm_counts').then(function(r){if(r&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=Number(x.n)});S.gm=m;render()}},function(){})}
-function loadMine(){if(!sb||!S.user)return;sb.from('group_interest').select('incident').then(function(r){if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=1});S.mine=m;S.mineOk=true;render()}})}
+function loadMine(){if(!sb||!S.user)return;sb.from('group_interest').select('incident').then(function(r){if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=1});S.mine=m;S.mineOk=true;gSync();render()}})}
 function consentSync(){
  if(!sb||!S.user||S.cbusy||S.cfail)return;var raw=LS('hd-agree',null);if(!raw||!raw.at)return;var sent=null;try{sent=localStorage.getItem('hd-agree-sent')}catch(e){}if(String(sent)===String(raw.at))return;S.cbusy=true;
  sb.from('legal_docs').select('slug,updated_at').in('slug',['terms','privacy']).then(function(r){var t=null,p=null;((r&&r.data)||[]).forEach(function(d){if(d.slug==='terms')t=d.updated_at;if(d.slug==='privacy')p=d.updated_at});
@@ -170,7 +173,7 @@ function pIdb(){return new Promise(function(res,rej){var q=indexedDB.open('hd-pu
 function pSet(k,v){return pIdb().then(function(d){return new Promise(function(res){var t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
 function pGet(k){return pIdb().then(function(d){return new Promise(function(res){var r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=function(){res(r.result)};r.onerror=function(){res(undefined)}})}).catch(function(){return undefined})}
 function alertNames(){var a=S.bal||S.wl.slice(0,5);return a.filter(function(x){return S.wl.indexOf(x)>=0}).slice(0,5)}
-function pMirror(){if(!PUSH.on)return;pSet('names',S.svc.concat(alertNames()));pSet('mode',PUSH.mode)}
+function pMirror(){if(!PUSH.on)return;pSet('names',S.svc.concat(alertNames()));pSet('mode',PUSH.mode);pSet('gnames',Object.keys(S.mine).map(byId).filter(Boolean).map(function(i){return i.name}))}
 function pKey(b){var p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
 function pushInit(){
  if(PUSH.inited||!pushOK())return;PUSH.inited=true;
@@ -202,7 +205,7 @@ function topSm(title,back){return '<div class="top sm"><a class="ib" href="'+(ba
 function stepBar(n,labels){return '<div class="steps">'+labels.map(function(l,k){return '<div'+(k+1===n?' class="on"':'')+'><b>'+(k+1)+'</b><span>'+l[0]+'</span><i>'+l[1]+'</i></div>'}).join('')+'</div>'}
 var PST=[['고르기','쓰는 서비스'],['결과','피해 가능 사고'],['참여 의사','함께 요구']];
 var BST=[['거래처 넣기','목록'],['결과','사고 기록'],['구독 상담','알림·데이터']];
-function nav(on){return '<nav class="nav" aria-label="하단 메뉴"><div>'+[['home','홈','#/home'],['list','사고','#/list'],['pick','피해 확인','#/pick'],['join','내 참여','#/join']].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
+function nav(on){var nw=gnews().length;return '<nav class="nav" aria-label="하단 메뉴"><div>'+[['home','홈','#/home'],['list','사고','#/list'],['pick','피해 확인','#/pick'],['join','내 참여','#/join']].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='join'&&nw?' <span style="color:#B42318">●</span>':'')+'</a>'}).join('')+'</div></nav>'}
 function incRow(i){return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+tagHtml(i)+'</b><span class="muted">'+dmd(i.date)+' · '+esc(vic(i))+'</span></div><span class="go">›</span></a>'}
 function loadingBox(){return S.err?'<div class="card"><b>사고 목록을 불러오지 못했어요.</b><div class="muted">잠시 뒤 새로고침해 주세요. <a href="/classic/">이전 화면</a>에서는 볼 수 있어요.</div></div>':'<div class="card muted">사고 목록을 불러오는 중이에요…</div>'}
 function loginSheet(){
@@ -242,9 +245,9 @@ function vResult(){
  return topSm('결과','#/pick')+'<div class="pg">'+stepBar(2,PST)
  +'<div class="card" style="border-color:var(--ac);border-width:2px"><div class="muted">고른 서비스 '+S.svc.length+'곳 기준</div><div style="font-size:15px;margin-top:2px">피해 가능 사고 <b style="font-size:30px;color:var(--red)">'+ms.length+'</b>건</div><div class="muted">유출 확정이 아니라, 공개된 사고가 있다는 뜻이에요</div></div>'
  +(S.svc.length?'':'<div class="warn">아직 고른 서비스가 없어요. <a href="#/pick">서비스 고르기 ›</a></div>')
- +'<div class="card"><div class="muted">함께 요구하면, 과거 사례로는</div><div style="font-size:22px;font-weight:900;color:var(--teal2)">1인당 5만~50만원</div><div class="muted">개인정보 분쟁조정 사례집(2024·2025) 속 제시 금액 범위. 사고마다 다르고 보장되지 않아요. <a href="/classic/#comp">보상 절차 자세히 ›</a></div></div>'
+ +'<div class="card"><div class="muted">함께 요구하면, 과거 사례로는</div><div style="font-size:22px;font-weight:900;color:var(--teal2)">1인당 5만~50만원</div><div class="muted">개인정보 분쟁조정 사례집(2024·2025) 속 제시 금액 범위. 사고마다 다르고 보장되지 않아요. <a href="#/page/relief">보상 절차 자세히 ›</a></div></div>'
  +ms.slice(0,30).map(function(i){return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+tagHtml(i)+'</b><span class="muted">'+dmd(i.date)+' · '+esc(short(i.summary||i.cause||'',60))+'</span></div><span class="go">›</span></a>'}).join('')
- +'<div class="card"><div style="display:flex;justify-content:space-between"><h3>지금 바로 할 일 3가지</h3><a href="/classic/#today" style="font-size:12.5px">전체 점검 8가지 ›</a></div><div style="display:grid;gap:8px">'
+ +'<div class="card"><div style="display:flex;justify-content:space-between"><h3>지금 바로 할 일 3가지</h3><a href="#/page/today" style="font-size:12.5px">전체 점검 8가지 ›</a></div><div style="display:grid;gap:8px">'
  +[['same','같은 비밀번호 쓰는 곳 변경'],['2fa','2단계 인증 켜기']].map(function(t){return '<label class="ck"><input type="checkbox" data-a="todo" data-k="'+t[0]+'"'+(done['v3'+t[0]]?' checked':'')+'><span>'+t[1]+'</span></label>'}).join('')
  +'<label class="ck"><input type="checkbox" data-a="todo" data-k="msafer"'+(done.v3msafer?' checked':'')+'><span>명의도용 조회 <a href="https://www.msafer.or.kr" target="_blank" rel="noopener noreferrer">엠세이퍼 ↗</a></span></label></div></div>'
  +'<a class="btn" href="#/join">참여 의사 남기기 ('+jn+'건)</a><a class="btn sec" href="#/list">다른 사고도 둘러보기</a></div>';
@@ -270,10 +273,10 @@ function vHome(){
  if(!S.user)return vStart();
  if(!S.loaded)return topBig('내 현황','','')+'<div class="pg">'+loadingBox()+'</div>'+nav('home');
  var ms=matches(S.svc),mine=Object.keys(S.mine).map(byId).filter(Boolean),fresh=sorted().filter(function(i){return joinable(i)&&!S.mine[i.id]}).slice(0,3);
- var dn=LS(DONE,{}),dc=Object.keys(dn).filter(function(k){return dn[k]}).length;
+ var dn=LS(DONE,{}),dc=CHK.filter(function(c){return dn['v3'+c[0]]}).length;
  return '<div class="top"><div class="bar"><b>해킹닥터</b><a class="ib" href="#/menu" aria-label="메뉴">☰</a></div><h1 style="font-size:24px">내 현황</h1></div><div class="pg">'
  +'<div class="tiles"><div><b>'+ms.length+'</b><span>피해 가능</span></div><div><b>'+mine.length+'</b><span>내 참여</span></div><div><b>'+fresh.length+'</b><span>새로 참여 가능</span></div></div>'
- +'<div class="sec">내 집단분쟁 진행</div>'
+ +(gnews().length?'<div class="card" style="border:2px solid var(--red)"><h3>참여한 집단분쟁에 새 소식이 있어요</h3>'+gnews().map(function(i){var p=procs(i).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))})[0];return '<a class="row" style="margin-top:6px" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+'</b><span class="muted">'+(p?dfull(p.d)+' · '+esc(p.t||''):'변동 있음')+'</span></div><span class="go">›</span></a>'}).join('')+'<button class="btn sm sec" style="margin-top:8px" data-a="gseen">확인했어요</button></div>':'')+'<div class="sec">내 집단분쟁 진행</div>'
  +(mine.length?mine.map(function(i){var p=procs(i).filter(function(x){return x.k==='med'})[0],cur=p?(p.s==='ing'?2:4):0;return '<a class="row" href="#/inc/'+esc(i.id)+'" style="display:block"><b>'+esc(i.name)+'</b><div class="prog">'+STEPS.map(function(s,k){return '<i class="'+(k<=cur?'d':'')+'"></i>'}).join('')+'</div><span class="muted">현재: '+STEPS[cur]+(p?' · '+esc(p.t||'')+(p.sub?' ('+esc(p.sub)+')':''):' · 공식 절차 확인 전')+'</span></a>'}).join(''):'<div class="card muted">아직 참여 의사를 남긴 사고가 없어요. <a href="#/join">참여 의사 남기기 ›</a></div>')
  +'<div class="sec" style="display:flex;justify-content:space-between"><span>새로 참여할 수 있는 사고</span><a href="#/list" style="font-weight:400">전체 사고 ›</a></div>'
  +(fresh.length?fresh.map(function(i){return '<a class="row" href="#/join"><div class="g"><b>'+esc(i.name)+'</b><span class="muted">'+dmd(i.date)+' · '+esc(vic(i))+'</span></div><span class="tag ok">참여 의사</span></a>'}).join(''):'<div class="card muted">지금은 없어요.</div>')
@@ -305,12 +308,12 @@ function vInc(id){
 }
 function menuRow(h,t,d){var ext=/^https?:/.test(h);return '<a class="row" href="'+h+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><div class="g"><b>'+t+'</b>'+(d?'<span class="muted">'+d+'</span>':'')+'</div><span class="go">›</span></a>'}
 function swTabs(on){return '<div class="sw"><a href="#/menu"'+(on==='p'?' class="on"':'')+'>개인</a><a href="#/bmenu"'+(on==='b'?' class="on"':'')+'>기업·기관</a></div>'}
-function foot(){return '<div class="muted" style="text-align:center;line-height:2"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="/classic/#about">소개·운영 원칙</a> · <a href="/classic/#support">내용 정정 요청</a><br>J&amp;J Property Co., Ltd.</div>'}
+function foot(){return '<div class="muted" style="text-align:center;line-height:2"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="#/page/about">소개·운영 원칙</a> · <a href="#/page/support">내용 정정 요청</a><br>J&amp;J Property Co., Ltd.</div>'}
 function vMenu(){
  return topSm('메뉴','#/')+'<div class="pg">'+swTabs('p')
  +'<div class="sec">바로 하기</div>'+menuRow('#/pick','내 사이트 피해 확인','쓰는 서비스 골라 한 번에')+menuRow('#/join','내 참여','참여 의사 남기기·취소')+menuRow('#/list','해킹사고 리스트','공개된 사고 전체')
- +'<div class="sec">도움 받기</div>'+menuRow('/classic/#today','오늘의 할 일')+menuRow('/classic/#comp','피해 구제 안내','보상 사례 길잡이')+menuRow('/classic/#relief','어디에 신고하나요?')+menuRow('/classic/#check','비밀번호 유출 확인')+menuRow('/classic/#safe','피싱 문자 예방')+menuRow('/classic/#hub','공공 정보 허브')
- +'<div class="sec">설정</div>'+menuRow('#/alerts','알림','폰 알림·RSS')+menuRow('/classic/#me','보관함')+menuRow('#/partner','광고·제휴 안내','법무법인·기업 정액 배너 · 개별 계약')+menuRow('/classic/#support','후원·문의')+menuRow('/classic/#delete','계정·데이터 삭제')
+ +'<div class="sec">도움 받기</div>'+menuRow('#/page/today','오늘의 할 일')+menuRow('#/page/relief','피해 구제 안내','보상 사례 길잡이')+menuRow('#/page/report','어디에 신고하나요?')+menuRow('#/page/pw','비밀번호 유출 확인')+menuRow('#/page/phish','피싱 문자 예방')+menuRow('#/page/hub','공공 정보 허브')
+ +'<div class="sec">설정</div>'+menuRow('#/alerts','알림','폰 알림·RSS')+menuRow('/classic/#me','보관함')+menuRow('#/partner','광고·제휴 안내','법무법인·기업 정액 배너 · 개별 계약')+menuRow('#/page/support','후원·문의')+menuRow('#/page/delete','계정·데이터 삭제')
  +(S.admin?menuRow('/admin/','관리자','운영자 전용'):'')
  +(S.user?'<button class="btn sec" data-a="logout">로그아웃</button>':'<button class="btn" data-a="openlogin">가입·로그인</button>')+foot()+'</div>';
 }
@@ -422,19 +425,39 @@ function vBRoute(){
 function vBMenu(){
  return topSm('기업·기관 메뉴','#/b')+'<div class="pg">'+swTabs('b')+'<div class="card"><b>'+esc(LS('hd3-org','')||'[회사명]')+'</b><div class="muted">해킹사고확인 구독서비스 · 거래처 '+S.wl.length+'곳</div></div>'
  +'<div class="sec">해킹사고</div>'+menuRow('#/bhome','해킹사고 현황','거래처 사고·공식 처분 한눈에')+menuRow('#/b','거래처 조회','회사명으로 사고 이력 확인')+menuRow('#/b','내 거래처 목록','추가·삭제 · CSV 올리기')+menuRow('#/alerts','알림 설정','앱·RSS')
- +'<div class="sec">사고 대응</div>'+menuRow('#/brespond','거래처가 사고를 냈다면','24시간·72시간·그 뒤 할 일')+menuRow('#/broute','우리 기관 사고 신고 경로','업종별 신고처 한눈에')+menuRow('#/brespond','고객 안내문 틀','빈칸 채워 복사')+menuRow('#/broute','KISA 무료 지원 연결')+menuRow('#/broute','손해배상책임 보장제도','대상·할 일 소개')+menuRow('#/broute','우리 회사 사고 정정·소명','무료 · 근거와 함께')+menuRow('/classic/#hub','공공 정보 허브','개인정보위·KISA·분쟁조정위')
+ +'<div class="sec">사고 대응</div>'+menuRow('#/brespond','거래처가 사고를 냈다면','24시간·72시간·그 뒤 할 일')+menuRow('#/broute','우리 기관 사고 신고 경로','업종별 신고처 한눈에')+menuRow('#/brespond','고객 안내문 틀','빈칸 채워 복사')+menuRow('#/broute','KISA 무료 지원 연결')+menuRow('#/broute','손해배상책임 보장제도','대상·할 일 소개')+menuRow('#/broute','우리 회사 사고 정정·소명','무료 · 근거와 함께')+menuRow('#/page/hub','공공 정보 허브','개인정보위·KISA·분쟁조정위')
  +'<div class="sec">구독·제휴</div>'+menuRow('#/bconsult','거래처 해킹사고확인 구독서비스','기본료 + 거래처 수 · 개별 계약')+menuRow('#/bdata','데이터 이용 문의','언론·연구·보안업체')
  +'<div class="sec">설정</div>'+menuRow('#/partner','광고·제휴 안내','법무법인·기업 정액 배너 · 개별 계약')
  +foot()+'</div>';
 }
 function vBData(){return topSm('데이터 이용 문의','#/bmenu')+'<div class="pg"><div class="card"><h3>공개 데이터</h3><div class="muted">새 사고 목록은 <a href="/feed.xml">RSS</a>, 사고 전체는 <a href="/data.json">data.json</a>으로 무료로 받을 수 있어요. 언론·연구·보안업체의 이용 문의는 아래로 보내 주세요.</div></div>'+partnerForm('data')+'</div>'}
+
+var CHK=[['same','같은 비밀번호 쓰는 곳 바꾸기','한 곳이 털리면 같은 비밀번호를 쓰는 다른 곳도 위험해요.'],['2fa','2단계 인증 켜기','메일·SNS·금융 계정부터 켜요.'],['msafer','명의도용 조회','<a href="https://www.msafer.or.kr" target="_blank" rel="noopener noreferrer">엠세이퍼 ↗</a>에서 내 명의로 개통된 휴대폰을 확인해요.'],['eprv','안 쓰는 가입 정리','<a href="https://www.eprivacy.go.kr" target="_blank" rel="noopener noreferrer">e프라이버시 클린서비스 ↗</a>에서 가입한 사이트를 조회·탈퇴해요.'],['pw','비밀번호 유출 확인','<a href="#/page/pw">확인하러 가기 ›</a>'],['phish','피싱 문자 대비','<a href="#/page/phish">예방 요령 보기 ›</a>'],['dev','로그인 기록 확인','메일·SNS 보안 설정에서 모르는 기기·접속이 없는지 봐요.'],['upd','앱·기기 업데이트','운영체제와 앱을 최신으로 유지해요.']];
+function ext(u,t){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+' ↗</a>'}
+function pgBack(t){return topSm(t,'#/menu')}
+function vPage(k){
+ var dn=LS(DONE,{}),c=function(h){return '<div class="card" style="font-size:14px;line-height:1.8">'+h+'</div>'};
+ if(k==='today'){var n=CHK.filter(function(x){return dn['v3'+x[0]]}).length;return pgBack('오늘의 할 일')+'<div class="pg"><div class="card"><b>점검 '+n+' / '+CHK.length+'</b><div class="muted">해킹닥터는 대신 로그인하거나 비밀번호를 받지 않아요. 직접 확인한 뒤 체크해 주세요. 체크 기록은 이 기기에만 저장돼요.</div></div>'+CHK.map(function(x){return '<label class="ck card"><input type="checkbox" data-a="todo" data-k="'+x[0]+'"'+(dn['v3'+x[0]]?' checked':'')+'><span><b>'+x[1]+'</b><br><span class="muted">'+x[2]+'</span></span></label>'}).join('')+'</div>'}
+ if(k==='report')return pgBack('어디에 신고하나요?')+'<div class="pg">'+c('<b>개인정보 침해 신고·상담</b><br>'+ext('https://privacy.kisa.or.kr','개인정보침해 신고센터')+' · 국번 없이 118<br><br><b>해킹·악성코드 등 침해사고</b><br>'+ext('https://www.boho.or.kr','KISA 보호나라')+' · 118<br><br><b>사기·사이버범죄</b><br>'+ext('https://ecrm.police.go.kr','경찰 사이버범죄 신고시스템')+' · 112<br><br><b>금융 피해(보이스피싱 등)</b><br>금융감독원 1332 · 즉시 계좌 지급정지는 거래 금융회사에 요청')+'<div class="muted">기관 안내는 바뀔 수 있어요. 신고 전 각 기관 누리집에서 확인해 주세요. 법률 판단이 아니에요.</div></div>';
+ if(k==='relief')return pgBack('피해 구제 안내')+'<div class="pg">'+c('<b>① 증거 보관</b> — 사고 안내 문자·메일, 화면 캡처를 지우지 마세요.<br><b>② 회사에 요구</b> — 내 정보의 열람·정정·삭제·처리정지를 요구할 수 있어요.<br><b>③ 분쟁조정</b> — '+ext('https://www.kopico.go.kr','개인정보 분쟁조정위원회')+'에 신청할 수 있어요. 같은 피해를 본 사람이 많으면 집단분쟁조정이 열리기도 해요.<br><b>④ 손해배상</b> — 소송은 변호사와 상담해 결정하세요.')+'<div class="card"><b>과거 사례로는</b><div class="muted">개인정보 분쟁조정 사례집(2024·2025)에 제시된 금액은 1인당 5만~50만원 범위였어요. 사고마다 다르고 보장되지 않아요.</div></div><a class="btn" href="#/join">참여 의사 남기기</a><div class="muted">해킹닥터는 법률 자문을 하지 않아요. 자세한 절차는 분쟁조정위원회 안내를 확인하세요.</div></div>';
+ if(k==='phish')return pgBack('피싱 문자 예방')+'<div class="pg">'+c('· 문자·메일 속 <b>링크는 누르지 않고</b>, 공식 앱·누리집으로 직접 들어가요.<br>· 택배·결제·공공기관을 사칭한 문자가 유출 사고 뒤에 늘어요.<br>· 인증번호·비밀번호·카드번호는 누구에게도 알려주지 마세요.<br>· 모르는 앱 설치를 요구하면 거절하세요.<br>· 이미 눌렀다면 비밀번호를 바꾸고 '+ext('https://www.boho.or.kr','보호나라')+' 118에 문의하세요.')+'</div>';
+ if(k==='hub')return pgBack('공공 정보 허브')+'<div class="pg">'+[['https://www.pipc.go.kr','개인정보보호위원회','유출 신고·처분·안내서'],['https://www.kisa.or.kr','한국인터넷진흥원(KISA)','침해사고·가이드'],['https://www.boho.or.kr','KISA 보호나라','사고 신고·보안 공지'],['https://www.kopico.go.kr','개인정보 분쟁조정위원회','분쟁조정·집단분쟁 공고'],['https://www.msafer.or.kr','엠세이퍼','명의도용 조회'],['https://www.eprivacy.go.kr','e프라이버시 클린서비스','가입 사이트 조회·탈퇴']].map(function(x){return '<a class="row" href="'+x[0]+'" target="_blank" rel="noopener noreferrer"><div class="g"><b>'+x[1]+'</b><span class="muted">'+x[2]+'</span></div><span class="go">↗</span></a>'}).join('')+'</div>';
+ if(k==='about')return pgBack('소개·운영 원칙')+'<div class="pg">'+c('<b>해킹닥터</b>는 공개된 해킹·개인정보 유출 사고를 공식 자료와 보도로 정리하는 <b>민간 서비스</b>예요(J&amp;J Property Co., Ltd.).<br><br>· 모든 사실에 출처를 붙여요.<br>· 점수·등급을 매기지 않고, 공개된 사고·공식 처분만 다뤄요.<br>· 법률 판단이나 침해사고 분석은 하지 않아요.<br>· 사고 정보와 광고는 분리하고, 광고에는 ‘광고’ 표시를 붙여요.<br>· 사실과 다르면 정정 요청을 받고 확인해 고쳐요.')+'</div>';
+ if(k==='support')return pgBack('후원·문의')+'<div class="pg">'+c('· 기업·기관 도입 상담: <a href="#/bconsult">구독 상담 신청</a><br>· 광고·제휴·데이터 이용 문의: <a href="#/partner">문의 보내기</a><br>· 내용 정정 요청, 오류 신고, 후원 문의: <a href="/classic/#support">후원·문의 안내(이전 화면)</a>의 메일로 보내 주세요.')+'</div>';
+ if(k==='pw')return pgBack('비밀번호 유출 확인')+'<div class="pg"><div class="card"><div class="muted" style="margin-bottom:8px">비밀번호는 <b>이 기기 안에서</b> 암호화(SHA-1 지문)한 뒤 <b>앞 5글자만</b> Have I Been Pwned에 보내 대조해요. 전체 비밀번호는 해킹닥터 서버에도 전달되지 않아요. 불안하면 비슷한 형태로 확인해 보세요.</div><form id="pwf" autocomplete="off"><label class="f">비밀번호<input id="pwi" type="password" autocomplete="off"></label><button class="btn sm" style="margin-top:8px" type="submit">확인</button></form>'+(S.pwr?'<div class="warn" style="margin-top:8px" role="status">'+esc(S.pwr)+'</div>':'')+'</div></div>';
+ if(k==='delete')return pgBack('계정·데이터 삭제')+'<div class="pg">'+c('계정을 삭제하면 <b>로그인 계정, 집단분쟁 참여 의사, 제보 기록이 서버에서 즉시 삭제</b>돼요. 이 기기에 저장된 목록은 브라우저 데이터를 지우면 사라져요. 되돌릴 수 없어요.')+(S.user?'<div class="card"><label class="f">확인을 위해 “삭제”를 입력하세요<input id="delc" autocomplete="off"></label><button class="btn" style="margin-top:8px;background:#B42318" data-a="acctdel">계정 삭제하기</button>'+(S.msg?'<div class="err" role="alert" style="margin-top:6px">'+esc(S.msg)+'</div>':'')+'</div>':'<div class="card">로그인한 뒤 삭제할 수 있어요. 로그인이 어려우면 <a href="/classic/#delete">이전 화면의 안내</a>대로 요청해 주세요.<br><br><button class="btn sm" data-a="openlogin">로그인</button></div>')+'</div>';
+ if(k==='deleted')return topSm('삭제 완료','#/')+'<div class="pg">'+c('계정과 서버 데이터를 삭제했어요. 이용해 주셔서 감사합니다.')+'</div>';
+ return vStart();
+}
+function pwCheck(pw){if(!pw)return;S.pwr='확인 중…';render();crypto.subtle.digest('SHA-1',new TextEncoder().encode(pw)).then(function(b){var h=[].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('').toUpperCase(),p=h.slice(0,5),sf=h.slice(5);return fetch('https://api.pwnedpasswords.com/range/'+p,{headers:{'Add-Padding':'true'}}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var n=0;t.split('\n').forEach(function(l){var a=l.trim().split(':');if(a[0]===sf)n=Math.max(n,+a[1]||0)});S.pwr=n>0?'이 비밀번호는 유출 목록에서 '+n.toLocaleString('ko-KR')+'번 발견됐어요. 쓰고 있다면 바로 바꾸세요.':'유출 목록에서 발견되지 않았어요. (안전 보증은 아니에요)';render()})}).catch(function(){S.pwr='지금은 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.';render()})}
 /* ===== 라우터 ===== */
-var LEG={today:1,comp:1,relief:1,check:1,safe:1,hub:1,me:1,support:1,'delete':1,deleted:1,about:1,rooms:1,report:1,datainfo:1,resp:1,corp:1,login:1,kakao:1,google:1};
+var LEG={comp:1,me:1,rooms:1,report:1,datainfo:1,login:1,kakao:1,google:1},PM={today:'today',relief:'relief',safe:'phish',hub:'hub',about:'about',support:'support','delete':'delete',deleted:'deleted',check:'pw'};
 function rt(){
  var h=(location.hash||'').replace(/^#\/?/,''),p=h.split('/'),r=p[0];
  if(r==='ops'){location.replace('/admin/#ops');return null}
  if(LEG[r]||/^room-/.test(r)){location.replace('/classic/#'+h);return null}
- var map={data:'list',gm:'join',biz:'b'};if(map[r])r=map[r];
+ if(PM[r]){location.replace('#/page/'+PM[r]);return null}
+ var map={data:'list',gm:'join',biz:'b',resp:'brespond',corp:'b'};if(map[r])r=map[r];
  return {r:r,id:p[1]};
 }
 var BR={b:1,bresult:1,bconsult:1,bhome:1,brespond:1,broute:1,bmenu:1,bdata:1};
@@ -446,7 +469,7 @@ function render(){
  $('app').className=(r==='bhome'||r==='b'||r==='bresult')?'bw':'';
  var meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',S.mode==='b'?'#1E3A5F':'#0F766E');
  var h;
- if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);
+ if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);else if(r==='page')h=vPage(x.id);
  else if(r==='b')h=vBStart();else if(r==='bresult')h=vBResult();else if(r==='bconsult')h=vBConsult();else if(r==='bhome')h=vBHome();else if(r==='brespond')h=vBRespond();else if(r==='broute')h=vBRoute();else if(r==='bmenu')h=vBMenu();else if(r==='bdata')h=vBData();
  else h=vStart();
  var ae=document.activeElement,keep=ae&&(ae.id==='pq'||ae.id==='lq'||ae.id==='own')?{id:ae.id,s:ae.selectionStart}:null;
@@ -479,6 +502,8 @@ document.addEventListener('click',function(e){
  if(a==='todo'){var d=LS(DONE,{});d['v3'+t.getAttribute('data-k')]=t.checked?1:0;LSset(DONE,d);return}
  if(a==='tab'){S.tab=t.getAttribute('data-t');S.more=60;render();return}
  if(a==='more'){S.more+=60;render();return}
+ if(a==='acctdel'){var dc2=$('delc');if(!dc2||dc2.value.trim()!=='삭제'){S.msg='확인 칸에 “삭제”라고 입력해 주세요.';render();return}if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도하거나 이전 화면의 안내대로 요청해 주세요.';render();return}['hd3-gsig',SVC,'hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){S.msg='';S.user=null;S.mine={};location.hash='#/page/deleted'})});return}
+ if(a==='gseen'){gnews().forEach(function(i){S.gsig[i.id]=psig(i)});LSset('hd3-gsig',S.gsig);render();return}
  if(a==='gm'){gmToggle(t.getAttribute('data-id'));return}
  if(a==='btab'){S.btab=t.getAttribute('data-t');render();return}
  if(a==='bdel'){e.preventDefault();var nm=S.wl.splice(+t.getAttribute('data-k'),1)[0];LSset(WL,S.wl);if(S.bal){S.bal=S.bal.filter(function(x){return x!==nm});LSset(BAL,S.bal)}pMirror();render();return}
@@ -493,7 +518,7 @@ function bGo(){var l=textNames(($('bnames')||{}).value);S.wl=l.slice(0,200);LSse
 function gmToggle(id){
  if(!need('#/join'))return;if(!sb||S.busy)return;S.busy=true;S.gmMsg='';var mine=S.mine[id];render();
  var p=mine?sb.from('group_interest').delete().eq('incident',id):sb.from('group_interest').insert({incident:id,contact:'(미수집)'});
- p.then(function(r){S.busy=false;if(r&&r.error){var dup=String(r.error.code)==='23505';S.gmMsg=dup?'이미 참여 의사를 남기셨어요.':'처리하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.';if(dup)S.mine[id]=1}else{if(mine){delete S.mine[id];S.gm[id]=Math.max(0,(S.gm[id]||1)-1);S.gmMsg='참여 의사를 취소했어요.'}else{S.mine[id]=1;S.gm[id]=(S.gm[id]||0)+1;S.gmMsg='참여 의사를 남겼어요. 공식 절차(분쟁조정 공고 등)가 나오면 알려 드립니다.'}}gmCounts();render()},function(){S.busy=false;S.gmMsg='처리하지 못했어요. 잠시 뒤 다시 눌러 주세요.';render()});
+ p.then(function(r){S.busy=false;if(r&&r.error){var dup=String(r.error.code)==='23505';S.gmMsg=dup?'이미 참여 의사를 남기셨어요.':'처리하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.';if(dup)S.mine[id]=1}else{if(mine){delete S.mine[id];delete S.gsig[id];LSset('hd3-gsig',S.gsig);pMirror();S.gm[id]=Math.max(0,(S.gm[id]||1)-1);S.gmMsg='참여 의사를 취소했어요.'}else{S.mine[id]=1;S.gm[id]=(S.gm[id]||0)+1;var gi=byId(id);if(gi){S.gsig[id]=psig(gi);LSset('hd3-gsig',S.gsig)}pMirror();S.gmMsg='참여 의사를 남겼어요. 공식 절차(분쟁조정 공고 등)가 나오면 알려 드립니다.'}}gmCounts();render()},function(){S.busy=false;S.gmMsg='처리하지 못했어요. 잠시 뒤 다시 눌러 주세요.';render()});
 }
 document.addEventListener('input',function(e){var t=e.target;if(t.id==='pq'||t.id==='lq'){S.q=t.value;S.more=60;render()}});
 document.addEventListener('change',function(e){var t=e.target;
@@ -501,7 +526,7 @@ document.addEventListener('change',function(e){var t=e.target;
  if(t.id==='bfile'&&t.files&&t.files[0]){readFile(t.files[0],function(x){var l=textNames(x);S.wl=S.wl.concat(l.filter(function(n){return S.wl.indexOf(n)<0})).slice(0,200);LSset(WL,S.wl);S.pmsg=l.length+'곳을 읽어 목록에 넣었어요. 아래 버튼으로 확인해 보세요. (이 기기 안에서만 처리)';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()});t.value=''}
 });
 document.addEventListener('submit',function(e){
- var f=e.target;if(f.id!=='cf'&&f.id!=='pf')return;e.preventDefault();if(S.busy)return;
+ var f=e.target;if(f.id==='pwf'){e.preventDefault();pwCheck(($('pwi')||{}).value);return}if(f.id!=='cf'&&f.id!=='pf')return;e.preventDefault();if(S.busy)return;
  var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''},kind=f.id==='cf'?'consult':f.getAttribute('data-kind');
  var biz=(f.querySelector('input[name=biz]:checked')||{}).value||'';
  var body='[업종] '+biz+'\n[담당자] '+g('who')+'\n[이메일] '+g('mail')+'\n[연락처] '+g('tel');

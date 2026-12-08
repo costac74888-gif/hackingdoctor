@@ -30,8 +30,8 @@ if (DRY) { console.log('공개키', PUB); }
 else if (!(await rpc('push_set_pub', { p_secret: SECRET, p_pub: PUB }))) { console.error('push_set_pub 실패: 비밀 문자열이 Supabase에 넣은 값과 달라요.'); process.exit(1); }
 else console.log('공개키 저장 확인');
 
-let payload = null;
-if (MODE === 'test') payload = { k: 'test', items: [] };
+let payloads = [];
+if (MODE === 'test') payloads.push({ k: 'test', items: [] });
 else if (MODE === 'send') {
   const prev = readInc(process.env.PREV || ''), cur = readInc('data.json');
   if (!prev || !prev.length || !cur) { console.log('이전 데이터가 없어 보내지 않아요.'); process.exit(0); }
@@ -39,17 +39,24 @@ else if (MODE === 'send') {
   // 과거 사고를 뒤늦게 채워 넣는 경우(백필)는 알리지 않고, 최초 공개가 최근 3일 안인 새 사고만 알린다.
   const recent = i => { const t = Date.parse(i.firstAt || ''); return Number.isFinite(t) && Date.now() - t < 72 * 3600e3; };
   const fresh = cur.filter(i => !seen.has(i.id) && recent(i)).slice(0, 10);
-  if (!fresh.length) { console.log('새 사고 없음'); process.exit(0); }
-  payload = { k: 'new', items: fresh.map(i => ({ id: i.id, n: nameOf(i) })) };
+  if (fresh.length) payloads.push({ k: 'new', items: fresh.map(i => ({ id: i.id, n: nameOf(i) })) });
+  // 공식 절차(분쟁조정·소송 등)가 바뀐 기존 사고: 참여한 사람의 기기에서만 걸러 보여 준다(기기 안 비교).
+  const procs = i => (i.ev && i.ev.procs) || [];
+  const sig = i => procs(i).map(p => [p.d, p.t, p.s, p.sub].join('|')).join(';');
+  const prevMap = new Map(prev.map(i => [i.id, sig(i)]));
+  const newest = i => procs(i).map(p => String(p.d || '')).sort().pop() || '';
+  const upd = cur.filter(i => prevMap.has(i.id) && procs(i).length && prevMap.get(i.id) !== sig(i) && Date.now() - Date.parse(newest(i) + 'T00:00:00+09:00') < 45 * 86400e3).slice(0, 10);
+  if (upd.length) payloads.push({ k: 'upd', items: upd.map(i => { const p = procs(i).slice().sort((a, b) => String(b.d).localeCompare(String(a.d)))[0]; return { id: i.id, n: nameOf(i), t: String(p.t || '').slice(0, 60) }; }) });
+  if (!payloads.length) { console.log('새 사고·절차 변동 없음'); process.exit(0); }
 } else { console.log('설정만 확인했어요.'); process.exit(0); }
 
-if (DRY) { console.log('보낼 내용', JSON.stringify(payload)); process.exit(0); }
+if (DRY) { console.log('보낼 내용', JSON.stringify(payloads)); process.exit(0); }
 const subs = await rpc('push_list', { p_secret: SECRET });
 console.log('구독', subs.length, '건');
 const dead = []; let ok = 0;
 for (let i = 0; i < subs.length; i += 50) {
   await Promise.all(subs.slice(i, i + 50).map(async s => {
-    try { await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 6 * 3600, urgency: 'high' }); ok++; }
+    try { for (const payload of payloads) await webpush.sendNotification({ endpoint: s.endpoint, keys: { p256dh: s.p256dh, auth: s.auth } }, JSON.stringify(payload), { TTL: 6 * 3600, urgency: 'high' }); ok++; }
     catch (e) { if (e.statusCode === 404 || e.statusCode === 410) dead.push(s.endpoint); else console.log('실패', e.statusCode || e.message); }
   }));
 }

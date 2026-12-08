@@ -1,5 +1,5 @@
 /* 해킹닥터 서비스워커: 화면 틀만 캐시하고 데이터는 항상 최신으로 받습니다. */
-var V='hd-shell-v2',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
+var V='hd-shell-v3',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
@@ -22,6 +22,7 @@ self.addEventListener('push',function(e){
   var p={};try{p=e.data?e.data.json():{}}catch(x){}
   e.waitUntil(Promise.all([kvGet('names'),kvGet('mode')]).then(function(r){
     if(p.k==='test')return pshow('해킹닥터 알림 테스트','알림이 잘 도착했어요.','#home','hd-test');
+    if(p.k==='upd')return kvGet('gnames').then(function(g){var gn=(g||[]).map(pnorm).filter(function(x){return x.length>=2}),it=(p.items||[]).filter(function(i){var n=pnorm(i.n);return n.length>=2&&gn.some(function(m){return n.indexOf(m)>=0||m.indexOf(n)>=0})});if(!it.length)return pquiet();return pshow('참여한 집단분쟁 새 소식: '+it[0].n+(it.length>1?' 외 '+(it.length-1)+'건':''),it[0].t||'공식 절차에 변동이 있어요.','#home','hd-upd')});
     var names=(r[0]||[]).map(pnorm).filter(function(x){return x.length>=2}),all=(r[1]||'mine')==='all',items=p.items||[];
     var use=all?items:items.filter(function(i){var n=pnorm(i.n);return n.length>=2&&names.some(function(m){return n.indexOf(m)>=0||m.indexOf(n)>=0})});
     if(!use.length)return pquiet();
