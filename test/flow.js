@@ -33,7 +33,7 @@ var notificationRepo={
   if(ev.type==='INCIDENT_CONFIRMED'&&st.applyReady){var es2=estOf(i);this.add({type:'apply_ready',incidentId:ev.incidentId,title:nm+' 사고 내용이 확정됐어요 · '+(es2.max?'최대 '+E.manwon(es2.max)+' 보상 가능':'보상액 산정 중'),body:'지금 참여 신청하면 집단분쟁조정 모임에 함께해요',expectedCompensationMax:es2.max||null})}
   if(ev.type==='APPLICATION_STATUS_CHANGED'&&st.status)this.add({type:'status_update',incidentId:ev.incidentId,title:nm+' 사건이 \''+ev.status+'\' 단계로 넘어갔어요',body:'진행 상황을 확인해 보세요'});
   sendAlimtalk(ev)}};
-var NTYPES=[['new_incident','사고 발생','newInc','사고가 처음 보도되면 바로 알려요'],['apply_ready','신청 유도','applyReady','사고 내용이 확정되고 예상 보상액이 나오면 신청을 안내해요'],['status_update','진행 상황','status','내가 신청한 사건의 단계가 바뀌면 알려요']];
+var NTYPES=[['new_incident','사고 발생','newInc','사고가 처음 보도되면 바로 알려요'],['apply_ready','신청 가능','applyReady','사고 내용이 확정되고 예상 보상액이 나오면 신청을 안내해요'],['status_update','진행 상황','status','내가 신청한 사건의 단계가 바뀌면 알려요']];
 function settings(){var d={newInc:true,applyReady:true,status:true},v=LS(KEY.set,d);NTYPES.forEach(function(t){if(typeof v[t[2]]!=='boolean')v[t[2]]=d[t[2]]});return v}
 function ntOn(type){var st=settings(),t=NTYPES.filter(function(x){return x[0]===type})[0];return t?!!st[t[2]]:true}
 function ntLabel(type){var t=NTYPES.filter(function(x){return x[0]===type})[0];return t?t[1]:type}

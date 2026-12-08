@@ -71,8 +71,8 @@
 - 내 정보 `#/test/me`: Supabase user 객체에서 로그인 수단·이름·이메일·가입일·최근 로그인·회원번호 앞 8자리만 표시(서버에 있는 것만). 아래 작은 글씨 '계정·데이터 삭제(탈퇴)' → '삭제' 입력 → `delete_my_account` RPC(기존 함수) → 테스트 localStorage 키 전부 삭제 → 로그아웃 → #/page/deleted. index.html 브리지에 `HD.sb()`·`HD.render()` 추가.
 
 ## 푸시 알림 3종 (12-09)
-- 종류: `new_incident` 사고 발생(최초 보도 즉시) · `apply_ready` 신청 유도(사고 상태가 '확인 중'이 아니고 예상 보상액이 나오면, 보상액과 함께) · `status_update` 진행 상황(내 신청 단계 변경). 설정 키 `newInc`/`applyReady`/`status`(`hd_test_settings`), 알림 화면에서 종류별 필터·설정.
-- 이벤트: `NEW_INCIDENT_PUBLISHED` → 사고 발생, `INCIDENT_CONFIRMED` → 신청 유도, `APPLICATION_STATUS_CHANGED` → 진행 상황 (`notificationRepo.push`). 서버 푸시(FCM/웹푸시) 연동 전까지는 인앱 목록이며, 화면의 내역은 저장된 알림 + 최근 사고 20건·확정 사고 10건·내 참여 상태에서 만든 자동 항목.
+- 종류: `new_incident` 사고 발생(최초 보도 즉시) · `apply_ready` 신청 가능(사고 상태가 '확인 중'이 아니고 예상 보상액이 나오면, 보상액과 함께) · `status_update` 진행 상황(내 신청 단계 변경). 설정 키 `newInc`/`applyReady`/`status`(`hd_test_settings`), 알림 화면에서 종류별 필터·설정.
+- 이벤트: `NEW_INCIDENT_PUBLISHED` → 사고 발생, `INCIDENT_CONFIRMED` → 신청 가능, `APPLICATION_STATUS_CHANGED` → 진행 상황 (`notificationRepo.push`). 서버 푸시(FCM/웹푸시) 연동 전까지는 인앱 목록이며, 화면의 내역은 저장된 알림 + 최근 사고 20건·확정 사고 10건·내 참여 상태에서 만든 자동 항목.
 - 서버 연동 시: 수집기가 사고 상태를 '공식 확인'으로 바꾸는 시점에 `INCIDENT_CONFIRMED` 발행, 보상액은 estimate.js 결과를 함께 실어 보냄.
 
 ## 채워야 할 데이터
