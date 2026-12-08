@@ -1,0 +1,158 @@
+/* 해킹닥터 테스트 플로우 (#/test/…) — 보상 기대 중심 플로우
+   기존 화면과 분리: index.html은 이 모듈을 불러와 #/test 라우트만 넘긴다(window.HD 브리지 사용).
+   저장: localStorage 'hd_test_*' (applicationRepo / notificationRepo로 감싸서 나중에 API로 교체) */
+(function(){"use strict";
+var HD=window.HD,E=window.HDEstimate;if(!HD||!E)return;
+var esc=HD.esc,LS=HD.LS,LSset=HD.LSset;
+var KEY={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',phone:'hd_test_phone'};
+var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch'};
+var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
+var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
+var T={mb:[],pc:[],ext:{},loaded:false,sheet:null,agree:true,msg:''};
+
+/* ===== 저장소 (서버 연동 지점) ===== */
+var applicationRepo={
+ list:function(){return LS(KEY.apps,[])},
+ get:function(id){return this.list().filter(function(a){return a.incidentId===id})[0]||null},
+ add:function(id){var l=this.list();if(l.some(function(a){return a.incidentId===id}))return;l.push({incidentId:id,appliedAt:new Date().toISOString(),status:STAGES[0]});LSset(KEY.apps,l);emit('APPLICATION_CREATED',{incidentId:id})},
+ setStatus:function(id,st){var l=this.list(),ch=false;l.forEach(function(a){if(a.incidentId===id&&a.status!==st){a.status=st;ch=true}});if(ch){LSset(KEY.apps,l);emit('APPLICATION_STATUS_CHANGED',{incidentId:id,status:st})}},
+ clear:function(){LSset(KEY.apps,[])}};
+var notificationRepo={
+ list:function(){return LS(KEY.notis,[])},
+ unread:function(){return this.list().filter(function(n){return !n.read}).length},
+ add:function(n){var l=this.list();n.id='n'+Date.now()+Math.floor(Math.random()*1000);n.createdAt=new Date().toISOString();n.read=false;l.unshift(n);LSset(KEY.notis,l.slice(0,100))},
+ markRead:function(id){var l=this.list();l.forEach(function(n){if(!id||n.id===id)n.read=true});LSset(KEY.notis,l)},
+ clear:function(){LSset(KEY.notis,[])},
+ push:function(ev){ /* 이벤트 → 인앱 알림 + 알림톡 스텁 */
+  var i=HD.byId(ev.incidentId),nm=i?short(i.name):ev.incidentId,st=settings();
+  if(ev.type==='NEW_INCIDENT_PUBLISHED'&&st.newInc){var es=estOf(i);this.add({type:'new_incident',incidentId:ev.incidentId,title:nm+'에서 '+(i&&Number(i.victims)>0?HD.vic(i)+' 정보 유출':'정보 유출(규모 확인 중)'),body:es.max?'최대 '+E.manwon(es.max)+' 보상 가능':'보상액 산정 중',expectedCompensationMax:es.max||null})}
+  if(ev.type==='APPLICATION_STATUS_CHANGED'&&st.status)this.add({type:'status_update',incidentId:ev.incidentId,title:nm+' 사건이 \''+ev.status+'\' 단계로 넘어갔어요',body:'진행 상황을 확인해 보세요'});
+  sendAlimtalk(ev)}};
+function settings(){return LS(KEY.set,{newInc:true,status:true})}
+function emit(type,p){var ev={type:type,incidentId:p.incidentId,status:p.status,at:new Date().toISOString()};if(type!=='APPLICATION_CREATED')notificationRepo.push(ev);else sendAlimtalk(ev)}
+function sendAlimtalk(ev){ /* TODO: 카카오 알림톡 발송 — 비즈니스 채널·발송 대행(서버) 필요. docs/test/alimtalk_templates.md 참고 */
+ try{console.log('[alimtalk-stub]',ev.type,ev.incidentId,ev.status||'')}catch(e){}}
+/* 신청자 수 — 서버 집계 전까지 incident_ext.json의 mock 값. 실제 연결 시 이 함수만 바꾼다. */
+function applicantCounts(id){var x=T.ext[id]||{};return {count:x.applicantCount||0,c24:x.applicantCount24h||0}}
+
+/* ===== 공통 ===== */
+function bigNum(n){var eok=Math.floor(n/100000000),rest=n%100000000,cm=Math.round(rest/10000000);if(cm===10){eok++;cm=0}return (eok?eok+'억 ':'')+(cm?cm+'천만 ':'')+'명'}
+function short(n){return String(n||'').split(' (')[0]}
+function logged(){return !!(HD.S.user||LS(KEY.mock,false))}
+function extOf(i){return T.ext[i.id]||{}}
+function leakedShort(i){var x=extOf(i);return x.leakedShort||String(i.leaked||'').replace('(보도 기준)','').split(/[.,/]/)[0].slice(0,40)||'유출 항목 확인 중'}
+function estOf(i){if(!i)return {max:null,basis:[],confidence:'low'};var x=extOf(i);
+ if(Number(x.expectedCompensationMax)>0)return {max:Number(x.expectedCompensationMax),basis:(x.expectedCompensationBasis||[]).map(function(id){return T.pc.filter(function(c){return c.id===id})[0]}).filter(Boolean),confidence:'manual'};
+ return E.estimate({victims:i.victims,leaked:x.leakedShort?x.leakedShort+' '+(i.leaked||''):i.leaked},T.pc)}
+function compChip(es,big){return es.max?'<span class="tcomp">최대 <b>'+E.manwon(es.max)+'</b> 보상 가능</span>':'<span class="tcomp na">보상액 산정 중</span>'}
+function stageIdx(a){return Math.max(0,STAGES.indexOf(a.status))}
+function bar(title,back){var n=notificationRepo.unread();
+ return '<div class="top sm"><a class="ib" href="'+(back||ROUTES.feed)+'" data-a="back" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'<span class="tbadge">TEST</span></b><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="#/menu" aria-label="메뉴">☰</a></div>'}
+var BELL='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>';
+function bigBar(){var n=notificationRepo.unread();
+ return '<div class="bar"><a href="'+ROUTES.main+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터<span class="tbadge">TEST</span></b></a><span style="display:flex;align-items:center"><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="#/menu" aria-label="메뉴">☰</a></span></div>'}
+function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['notice','알림'+(n?'<em>'+n+'</em>':''),ROUTES.notice]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
+function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
+ return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div><div class="aff">피해 규모 '+esc(HD.vic(i))+'</div><div class="lk">'+esc(leakedShort(i))+'</div>'
+ +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?'<span class="tag ok">신청 완료 · '+esc(ap.status)+'</span>':'<span class="tag'+(joinable?' ok':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>')+'</span></div></a>'}
+function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
+function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.byId(a.incidentId);var m=estOf(i).max;if(m)s+=m});return s}
+
+/* ===== 화면 ===== */
+function vMain(){ /* T1 */
+ var items=T.mb,orgs=items.length,tot=items.reduce(function(s,x){return s+(x.affected||0)},0);
+ var h='<div class="top">'+bigBar()+'<h1>올해만 '+orgs+'개 기업에서<br>'+bigNum(tot)+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 명 이상 유출 사고 기준</p></div><div class="pg">';
+ if(!T.loaded||!HD.S.loaded)h+=loading();
+ h+=items.slice(0,6).map(function(m){var i=HD.byId(m.incidentId||m.id)||{id:m.id,name:m.org,victims:m.affected,leaked:m.leakedSummary,date:m.date};var es=Number(m.expectedCompensationMax)>0?{max:m.expectedCompensationMax}:estOf(i);
+  return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+'</div><div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk">'+esc(m.leakedSummary||leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
+ h+='<div style="margin-top:auto;display:grid;gap:8px"><button class="btn tcta" data-t="gate" data-id="">로그인 후 피해사실 확인하기</button><div class="tdis">예상 보상액은 과거 분쟁조정·소송 보상 사례를 바탕으로 AI가 추정한 값이며 실제 금액과 다를 수 있어요</div></div></div>';
+ return h}
+function vFeed(){ /* T2 */
+ var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
+ var hot=all.filter(function(i){return applicantCounts(i.id).c24>0}).sort(function(a,b){return applicantCounts(b.id).c24-applicantCounts(a.id).c24}).slice(0,5);
+ var rec=all.slice(0,10);
+ var h='<div class="top">'+bigBar()+'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'테스트 로그인 중')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p></div><div class="pg tpad">';
+ if(!HD.S.loaded||!T.loaded)h+=loading();
+ h+='<div class="sec">지금 신청 많은 사고</div>'+(hot.length?hot.map(function(i){return card(i)}).join(''):'<div class="card muted">아직 집계된 사고가 없어요.</div>');
+ h+='<div class="sechd"><div class="sec">최근 발생한 사고</div><a href="'+ROUTES.list+'">전체 ›</a></div>'+rec.map(function(i){return card(i)}).join('');
+ h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
+function vListT(){var all=HD.sorted().slice(0,60);
+ return bar('최근 발생한 사고',ROUTES.feed)+'<div class="pg tpad">'+(HD.S.loaded?all.map(function(i){return card(i)}).join(''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
+function vIncT(id){ /* T3 */
+ var i=HD.byId(id);if(!HD.S.loaded)return bar('사고 상세',ROUTES.feed)+'<div class="pg">'+loading()+'</div>';
+ if(!i)return bar('사고 상세',ROUTES.feed)+'<div class="pg"><div class="card">사고를 찾지 못했어요.</div></div>';
+ var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id);
+ var row=function(k,v){return v?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">'+k+'</span><span style="font-size:14px">'+esc(v)+'</span></div>':''};
+ var tl=(i.timeline||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
+ var h=bar(esc(short(i.name)),ROUTES.feed)+'<div class="pg tpad">';
+ h+='<div class="tbig"><div class="muted">예상 보상액</div><div class="n'+(es.max?'':' na')+'">'+(es.max?'최대 '+E.manwon(es.max):'산정 중')+'</div>'
+  +(es.basis.length?'<details class="tbasis"><summary><span>비슷한 사례 '+es.basis.length+'건 기준</span><span class="chev">⌄</span></summary><ul style="margin:4px 0 0;padding-left:18px">'+es.basis.map(function(c){return '<li>'+esc(c.org)+' '+esc(c.year)+'년 · 1인당 '+esc(E.manwon(c.compensationPerPerson))+' · '+esc(c.channel)+(c.outcome?' · '+esc(c.outcome):'')+'<br><span class="muted">'+esc(c.source||'')+'</span></li>'}).join('')+'</ul></details>':'<div class="tdis" style="margin-top:6px">비교할 과거 사례가 아직 없어 숫자를 내지 않았어요.</div>')
+  +'<div class="tdis" style="margin-top:8px">'+DIS+'</div></div>';
+ h+='<div class="card"><div>'+HD.tagHtml(i)+(i.status&&i.status!=='확인 중'?'<span class="tag">'+esc(i.status)+'</span>':'')+(ac.count?'<span class="tag blue">'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+'</div><p style="margin:8px 0">'+esc(i.summary||'')+'</p>'
+  +row('사고일',HD.dfull(i.date)+(i.dateKind?' ('+i.dateKind+')':''))+row('피해 규모',HD.vic(i))+row('유출 항목',i.leaked)+row('원인',i.cause)+row('처분·결과',i.outcome)+'</div>';
+ if(HD.procs(i).length)h+='<div class="card"><h3>공식 절차</h3>'+HD.procs(i).map(function(p){return '<div style="padding:6px 0;border-top:1px solid var(--line)"><b style="font-size:14px">'+esc(p.t||'')+'</b><div class="muted">'+HD.dfull(p.d)+' · '+esc(p.m||'')+(p.sub?' · '+esc(p.sub):'')+'</div></div>'}).join('')+'</div>';
+ if(tl.length)h+='<div class="card"><h3>경과</h3>'+tl.map(function(t){return '<div style="padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span class="muted">'+HD.dfull(t.d)+'</span> '+esc(t.t||'')+' '+HD.srcLink(t.s)+'</div>'}).join('')+'</div>';
+ h+='<div class="card"><h3>출처</h3><div style="font-size:14px;display:grid;gap:4px">'+(i.sources||[]).slice(0,12).map(function(s){return '<div>'+HD.srcLink(s)+' <span class="muted">'+esc(s.k||'')+'</span></div>'}).join('')+'</div></div>';
+ h+=ap?'<a class="btn sec tcta" href="'+ROUTES.appliedOne+esc(i.id)+'">신청 완료 · 진행 상황 보기</a>':'<button class="btn tcta" data-t="apply" data-id="'+esc(i.id)+'">참여 신청하기</button>';
+ h+='</div>'+(T.sheet===i.id?sheet(i,es):'');return h}
+function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="참여 신청 확인"><h2 style="margin:0;font-size:20px">참여 신청을 확인해 주세요</h2><div class="card" style="margin:0"><b>'+esc(short(i.name))+'</b><div style="margin-top:4px">예상 보상액 '+(es.max?'<b style="color:var(--ac)">최대 '+E.manwon(es.max)+'</b>':'<b>산정 중</b>')+'</div><div class="tdis">'+DIS+'</div></div>'
+ +'<div style="font-size:14px">진행 상황은 카카오 알림톡으로 안내해 드려요.</div><label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>알림(카카오 알림톡·앱) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
+ +'<button class="btn" data-t="applyok" data-id="'+esc(i.id)+'">신청하기</button><button class="btn sec" data-t="sheetclose">닫기</button></div></div>'}
+function timeline(a){var cur=stageIdx(a);return '<div class="ttl">'+STAGES.map(function(s,k){return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+(k===cur?'<em>현재 단계'+(k===0?' · '+HD.dfull(a.appliedAt):'')+'</em>':'')+'</span></div>'}).join('')+'</div>'}
+function vApplied(id){ /* T4 */
+ var apps=applicationRepo.list();
+ if(!id){return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<a class="tcard" href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div><div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div><div class="foot">'+compChip(es)+'</div></a>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')+'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
+ var a=apps.filter(function(x){return x.incidentId===id})[0],i=HD.byId(id);
+ if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
+ var es=estOf(i),ph=LS(KEY.phone,'')||(HD.S.user&&HD.S.user.phone)||'';
+ return bar('참여 완료',ROUTES.feed)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div class="muted" style="margin-top:4px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
+  +'<div class="card"><h3>절차</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오 알림톡으로 알려 드려요</b></div></div>'
+  +'<div class="card"><label class="f">알림톡 받을 번호<input id="tphone" inputmode="tel" maxlength="20" value="'+esc(ph)+'" placeholder="010-0000-0000"></label><button class="btn sm sec" style="margin-top:8px" data-t="savephone">번호 저장</button><div class="tdis" style="margin-top:6px">번호는 이 기기(테스트)에만 저장돼요. 실제 발송 연동 시 저장 위치·동의 문구를 개인정보처리방침에 반영해야 해요.</div></div>'
+  +'<a class="btn" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
+function vNoticeT(){ /* T5 */
+ var st=settings(),l=notificationRepo.list().filter(function(n){return n.type==='new_incident'?st.newInc:st.status});
+ var h=bar('알림',ROUTES.feed)+'<div class="pg tpad">';
+ h+=l.length?l.map(function(n){var i=HD.byId(n.incidentId),ap=i&&applicationRepo.get(i.id);
+  return '<div class="tnoti'+(n.read?'':' new')+'"><div class="t">'+esc(n.title)+(n.read?'':'<span class="tag hot">NEW</span>')+'</div><div class="b">'+esc(n.body)+'</div><div class="r"><time>'+esc(HD.dfull(n.createdAt))+'</time>'
+   +(n.type==='new_incident'?(ap?'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'">신청 완료 ›</a>':'<button class="btn sm" data-t="applyfrom" data-id="'+esc(n.incidentId)+'" data-n="'+esc(n.id)+'">바로 참여 신청</button>'):'<a class="btn sm sec" href="'+ROUTES.appliedOne+esc(n.incidentId)+'" data-t="read" data-n="'+esc(n.id)+'">진행 상황 보기 ›</a>')+'</div></div>'}).join(''):'<div class="card muted">새 사고나 진행 상황이 생기면 여기에 떠요.</div>';
+ h+='<div class="card"><h3>알림 설정</h3><label class="tsw"><span>새 사고 알림</span><input type="checkbox" data-t="set" data-k="newInc"'+(st.newInc?' checked':'')+'></label><label class="tsw"><span>진행 상황 알림</span><input type="checkbox" data-t="set" data-k="status"'+(st.status?' checked':'')+'></label></div>';
+ if(T.sheet){var si=HD.byId(T.sheet);if(si)h+=sheet(si,estOf(si))}
+ return h+'</div>'+tnav('notice')}
+function vSwitch(){ /* T0 운영자 패널 */
+ var v=LS(KEY.ui,'legacy'),mock=LS(KEY.mock,false),apps=applicationRepo.list();
+ return bar('테스트 전환 패널',ROUTES.main)+'<div class="pg"><div class="card"><h3>화면 선택 (이 기기)</h3><div class="muted" style="margin-bottom:8px">현재: <b>'+(v==='test'?'테스트 화면':'기존 화면')+'</b> · 홈(#/) 진입 시 적용. 기본값은 기존 화면이라 일반 이용자에게는 영향이 없어요.</div><div class="tgrid"><button class="btn sm'+(v==='test'?' sec':'')+'" data-t="ui" data-v="legacy">기존 화면으로 보기</button><button class="btn sm'+(v==='test'?'':' sec')+'" data-t="ui" data-v="test">테스트 화면으로 보기</button></div></div>'
+ +'<div class="card"><h3>데모·검수</h3><div class="tops"><button class="btn sm '+(mock?'':'sec')+'" data-t="mock">로그인 상태 강제 토글 (mock) · 지금 '+(logged()?'로그인됨':'비로그인')+'</button><button class="btn sm sec" data-t="mknew">새 사고 알림 1건 만들기</button><button class="btn sm sec" data-t="mkstatus"'+(apps.length?'':' disabled')+'>첫 신청 건 다음 단계로 (진행 알림 생성)</button><button class="btn sm sec" data-t="reset">applications · notifications 초기화</button></div></div>'
+ +'<div class="card"><h3>바로 가기</h3><div class="tgrid"><a class="btn sm sec" href="'+ROUTES.main+'">T1 메인</a><a class="btn sm sec" href="'+ROUTES.feed+'">T2 홈</a><a class="btn sm sec" href="'+ROUTES.applied+'">T4 내 참여</a><a class="btn sm sec" href="'+ROUTES.notice+'">T5 알림</a></div></div>'
+ +'<div class="tdis">신청 '+apps.length+'건 · 알림 '+notificationRepo.list().length+'건 · 사례집 '+T.pc.filter(function(c){return c.compensationPerPerson>0}).length+'건(금액 있음) · 메인 카드 '+T.mb.length+'건</div></div>'}
+
+/* ===== 라우팅 (index.html이 #/test/… 를 넘긴다) ===== */
+function view(p){var r=p[0]||'',id=p[1]||'';
+ if(r===''){if(logged()){location.replace(ROUTES.feed);return ''}return vMain()}
+ if(r==='_switch')return vSwitch();
+ if(!logged()){location.replace(ROUTES.main);return ''}
+ if(r==='feed')return vFeed();if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
+ return vFeed()}
+
+/* ===== 이벤트 ===== */
+document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-t]');if(!t)return;var a=t.getAttribute('data-t'),id=t.getAttribute('data-id');
+ if(a==='gate'){e.preventDefault();if(!logged()){HD.need(id?ROUTES.inc+id:ROUTES.feed);return}location.hash=id?ROUTES.inc+id:ROUTES.feed;return}
+ if(a==='apply'){T.sheet=id;T.msg='';HD.render();return}
+ if(a==='applyfrom'){notificationRepo.markRead(t.getAttribute('data-n'));T.sheet=id;T.msg='';HD.render();return}
+ if(a==='read'){notificationRepo.markRead(t.getAttribute('data-n'));return}
+ if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
+ if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}applicationRepo.add(id);T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;return}
+ if(a==='savephone'){var ph=(document.getElementById('tphone')||{}).value||'';LSset(KEY.phone,String(ph).trim().slice(0,20));HD.toast('번호를 저장했어요.');return}
+ if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}
+ if(a==='mock'){LSset(KEY.mock,!LS(KEY.mock,false));HD.render();return}
+ if(a==='mknew'){var i=HD.sorted()[0];if(!i){HD.toast('사고 목록을 아직 불러오지 못했어요.');return}notificationRepo.push({type:'NEW_INCIDENT_PUBLISHED',incidentId:i.id});HD.toast('새 사고 알림을 만들었어요.');return}
+ if(a==='mkstatus'){var ap=applicationRepo.list()[0];if(!ap)return;var k=Math.min(STAGES.length-1,stageIdx(ap)+1);applicationRepo.setStatus(ap.incidentId,STAGES[k]);HD.toast('단계를 바꾸고 알림을 만들었어요.');return}
+ if(a==='reset'){applicationRepo.clear();notificationRepo.clear();HD.toast('초기화했어요.');return}
+});
+document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-t')==='set'){var s=settings();s[t.getAttribute('data-k')]=!!t.checked;LSset(KEY.set,s);HD.render()}});
+
+/* ===== 데이터 ===== */
+function j(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
+Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:[]}}),j('/data/test/past_cases.json').catch(function(){return {cases:[]}}),j('/data/test/incident_ext.json').catch(function(){return {items:{}}})]).then(function(r){T.mb=r[0].items||[];T.pc=r[1].cases||[];T.ext=r[2].items||{};T.loaded=true;if(/^#\/test/.test(location.hash))HD.render()});
+window.HDT={view:view,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,state:T};
+if(/^#\/test/.test(location.hash))HD.render();
+})();

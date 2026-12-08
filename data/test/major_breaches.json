@@ -1,0 +1,136 @@
+{
+ "_comment": "메인(T1) 경각심 카드. 최근 1년·100만 명 이상 사고. 관리자가 이 파일만 바꾸면 화면에 반영. expectedCompensationMax는 임시(placeholder)이며 null이면 estimate.js가 past_cases로 계산한다. 숫자를 임의로 넣지 말 것.",
+ "updatedAt": "2026-12-08",
+ "items": [
+  {
+   "id": "nhnpayco",
+   "org": "NHN페이코",
+   "date": "2026-12-08",
+   "affected": 6060000,
+   "affectedLabel": "606만 명",
+   "leakedSummary": "이름·주소·휴대전화번호·계좌번호·일부 주민등록번호 등",
+   "expectedCompensationMax": null,
+   "incidentId": "nhnpayco"
+  },
+  {
+   "id": "lezhin",
+   "org": "레진코믹스",
+   "date": "2026-12-03",
+   "affected": 3240000,
+   "affectedLabel": "324만 명",
+   "leakedSummary": "회원 ID·생년월일·이름·전화번호·주소 등",
+   "expectedCompensationMax": null,
+   "incidentId": "lezhin"
+  },
+  {
+   "id": "kepco",
+   "org": "한국전력공사",
+   "date": "2026-11-22",
+   "affected": 1520000,
+   "affectedLabel": "152만 명",
+   "leakedSummary": "고객번호·이름·주민등록번호·전화번호·주소·은행 계좌 등",
+   "expectedCompensationMax": null,
+   "incidentId": "kepco"
+  },
+  {
+   "id": "hollys",
+   "org": "할리스",
+   "date": "2026-10-16",
+   "affected": 2760000,
+   "affectedLabel": "276만 명",
+   "leakedSummary": "아이디·비밀번호·이름·생년월일·전화번호·주소·이메일 등",
+   "expectedCompensationMax": null,
+   "incidentId": "hollys"
+  },
+  {
+   "id": "maldeunsoft",
+   "org": "맑은소프트",
+   "date": "2026-10-13",
+   "affected": 2370000,
+   "affectedLabel": "237만 명",
+   "leakedSummary": "아이디·암호화된 비밀번호·휴대전화번호·이메일·주소·성별 등",
+   "expectedCompensationMax": null,
+   "incidentId": "maldeunsoft"
+  },
+  {
+   "id": "tving",
+   "org": "티빙",
+   "date": "2026-09-03",
+   "affected": 39540000,
+   "affectedLabel": "3954만 명",
+   "leakedSummary": "ID·일방향 암호화 비밀번호·성명·휴대전화번호·이메일 등",
+   "expectedCompensationMax": null,
+   "incidentId": "tving"
+  },
+  {
+   "id": "gsretail",
+   "org": "GS리테일",
+   "date": "2026-08-31",
+   "affected": 1660153,
+   "affectedLabel": "166만 명",
+   "leakedSummary": "이름·연락처·주소·이메일 등",
+   "expectedCompensationMax": null,
+   "incidentId": "gsretail"
+  },
+  {
+   "id": "lottecard",
+   "org": "롯데카드",
+   "date": "2026-07-31",
+   "affected": 2970000,
+   "affectedLabel": "297만 명",
+   "leakedSummary": "연계정보·주민등록번호·가상결제코드·내부식별번호 등",
+   "expectedCompensationMax": null,
+   "incidentId": "lottecard"
+  },
+  {
+   "id": "ttareungi",
+   "org": "따릉이",
+   "date": "2026-07-21",
+   "affected": 4620000,
+   "affectedLabel": "462만 명",
+   "leakedSummary": "아이디·휴대전화 번호·생년월일·성별·체중·이메일·우편번호 등",
+   "expectedCompensationMax": null,
+   "incidentId": "ttareungi"
+  },
+  {
+   "id": "locknlock",
+   "org": "락앤락",
+   "date": "2026-07-09",
+   "affected": 1300000,
+   "affectedLabel": "130만 명",
+   "leakedSummary": "세부 항목 확인 중",
+   "expectedCompensationMax": null,
+   "incidentId": "locknlock"
+  },
+  {
+   "id": "coupang",
+   "org": "쿠팡",
+   "date": "2026-06-11",
+   "affected": 37550000,
+   "affectedLabel": "3755만 명",
+   "leakedSummary": "성명·주소·연락처·구매 내역 등",
+   "expectedCompensationMax": null,
+   "incidentId": "coupang"
+  },
+  {
+   "id": "dior",
+   "org": "디올",
+   "date": "2026-02-12",
+   "affected": 1950000,
+   "affectedLabel": "195만 명",
+   "leakedSummary": "고객 연락처·구매·선호 정보",
+   "expectedCompensationMax": null,
+   "incidentId": "dior"
+  },
+  {
+   "id": "louisvuitton",
+   "org": "루이비통",
+   "date": "2026-02-12",
+   "affected": 3600000,
+   "affectedLabel": "360만 명",
+   "leakedSummary": "이름·연락처 등 (카드·계좌 정보 제외)",
+   "expectedCompensationMax": null,
+   "incidentId": "louisvuitton"
+  }
+ ]
+}

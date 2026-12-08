@@ -1,0 +1,109 @@
+{
+ "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다. applicantCount*는 서버 집계 전까지 로컬 mock 값(flow.js의 applicantCounts()가 유일한 연결 지점).",
+ "items": {
+  "nhnpayco": {
+   "leakedShort": "이름·주소·휴대전화번호·계좌번호·일부 주민등록번호 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 905,
+   "applicantCount24h": 75,
+   "_mock": true
+  },
+  "lezhin": {
+   "leakedShort": "회원 ID·생년월일·이름·전화번호·주소 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 954,
+   "applicantCount24h": 44,
+   "_mock": true
+  },
+  "kepco": {
+   "leakedShort": "고객번호·이름·주민등록번호·전화번호·주소·은행 계좌 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 489,
+   "applicantCount24h": 239,
+   "_mock": true
+  },
+  "hollys": {
+   "leakedShort": "아이디·비밀번호·이름·생년월일·전화번호·주소·이메일 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 1793,
+   "applicantCount24h": 43,
+   "_mock": true
+  },
+  "maldeunsoft": {
+   "leakedShort": "아이디·암호화된 비밀번호·휴대전화번호·이메일·주소·성별 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 562,
+   "applicantCount24h": 252,
+   "_mock": true
+  },
+  "tving": {
+   "leakedShort": "ID·일방향 암호화 비밀번호·성명·휴대전화번호·이메일 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 409,
+   "applicantCount24h": 59,
+   "_mock": true
+  },
+  "gsretail": {
+   "leakedShort": "이름·연락처·주소·이메일 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 776,
+   "applicantCount24h": 26,
+   "_mock": true
+  },
+  "lottecard": {
+   "leakedShort": "연계정보·주민등록번호·가상결제코드·내부식별번호 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 486,
+   "applicantCount24h": 256,
+   "_mock": true
+  },
+  "ttareungi": {
+   "leakedShort": "아이디·휴대전화 번호·생년월일·성별·체중·이메일·우편번호 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 409,
+   "applicantCount24h": 219,
+   "_mock": true
+  },
+  "locknlock": {
+   "leakedShort": "세부 항목 확인 중",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 1528,
+   "applicantCount24h": 78,
+   "_mock": true
+  },
+  "coupang": {
+   "leakedShort": "성명·주소·연락처·구매 내역 등",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 733,
+   "applicantCount24h": 63,
+   "_mock": true
+  },
+  "dior": {
+   "leakedShort": "고객 연락처·구매·선호 정보",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 449,
+   "applicantCount24h": 219,
+   "_mock": true
+  },
+  "louisvuitton": {
+   "leakedShort": "이름·연락처 등 (카드·계좌 정보 제외)",
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 1622,
+   "applicantCount24h": 212,
+   "_mock": true
+  }
+ }
+}
