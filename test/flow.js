@@ -8,7 +8,7 @@ var KEY={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'
 /* 카카오톡 채널 — 개설 뒤 채널 URL(https://pf.kakao.com/_xxxx)을 넣는다. 비어 있으면 안내만 표시. 친구 여부 실제 확인은 카카오 비즈 앱 + '카카오톡 채널 추가 상태 및 내역' 동의항목 승인 뒤 kakaoFriendCheck()에 연결 */
 var KAKAO_CHANNEL='';
 function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1/api/talk/channels 로 교체 */
-var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu'};
+var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
 var T={mb:[],pc:[],ext:{},st:null,loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
@@ -99,7 +99,7 @@ function bar(title,back){var n=notificationRepo.unread();
 var BELL='<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>';
 function bigBar(){var n=notificationRepo.unread();
  return '<div class="bar"><a href="'+ROUTES.main+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터<span class="tbadge">TEST</span></b></a><span style="display:flex;align-items:center"><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="'+ROUTES.menu+'" aria-label="마이페이지">☰</a></span></div>'}
-function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['notice','알림'+(n?'<em>'+n+'</em>':''),ROUTES.notice]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
+function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['menu','마이페이지',ROUTES.menu]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
  return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org"><span>'+esc(short(i.name))+ddayChip(i)+'</span>'+vicChip(i)+'</div>'+firstLine(i)+lkLine(i)
  +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?'<span class="tag ok">신청 완료 · '+esc(ap.status)+'</span>':'<span class="tag'+(joinable?' ok':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>')+reliefChip(i)+'</span></div></a>'}
@@ -202,15 +202,27 @@ function vNoticeT(){ /* T5 */
 function mrowT(h,t,d,right){var ext=/^\//.test(h)&&!/^\/#/.test(h);return '<a class="tmrow" href="'+esc(h)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<i>›</i></a>'}
 function vMenuT(){ /* T6 마이페이지 */
  var u=HD.S.user,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),st=settings();
- var who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&u.user_metadata.name)||'회원'):(on?'테스트 로그인':'');
+ var who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'회원'):(on?'테스트 로그인':'');
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
  h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(on?'카카오·구글 계정으로 로그인됨':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div></div>'+(on?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="gate" data-id="">로그인</button>')+'</div>';
- h+='<div class="card tmenu">'+mrowT(ROUTES.applied,'내 참여','신청한 사고의 진행 상황',apps.length?'<span class="tag ok">'+apps.length+'건</span>':'')
+ h+='<div class="card tmenu">'+mrowT(ROUTES.me,'내 정보','서버에 저장된 가입 정보 · 계정 삭제')
+  +mrowT(ROUTES.applied,'내 참여','신청한 사고의 진행 상황',apps.length?'<span class="tag ok">'+apps.length+'건</span>':'')
   +mrowT(ROUTES.notice,'알림','새 사고 '+(st.newInc?'켬':'끔')+' · 진행 상황 '+(st.status?'켬':'끔'),n?'<span class="tag hot">'+n+'</span>':'')
-  +mrowT(KAKAO_CHANNEL||ROUTES.applied,'카카오톡 채널 알림',kf?'채널 추가됨 · 단계가 바뀌면 카톡으로 알려요':'채널을 추가하면 진행 상황을 카톡으로 받아요',kf?'<span class="tag ok">추가됨</span>':'')+'</div>';
- h+='<div class="card tmenu">'+mrowT('#/b','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내')+mrowT('#/page/about','해킹닥터 소개')+mrowT('#/page/support','후원·문의')+'</div>';
- h+='<div class="card tmenu">'+mrowT('/terms.html','이용약관')+mrowT('/privacy.html','개인정보처리방침')+mrowT('#/page/delete','계정·데이터 삭제')+(HD.S.admin?mrowT('/admin/','관리자','운영자 전용'):'')+mrowT(ROUTES.sw,'테스트 화면 설정','버전 전환 · 샘플 데이터','<span class="tbadge">TEST</span>')+'</div>';
- return h+'<div class="tdis" style="text-align:center">운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div></div>'+tnav('')}
+  +'<div class="tmrow" style="cursor:default"><span><b>카카오톡 채널 알림</b><small>'+(kf?'채널 추가됨 · 단계가 바뀌면 카톡으로 알려요':(KAKAO_CHANNEL?'채널을 추가하면 진행 상황을 카톡으로 받아요':'채널 준비 중 · 준비되면 여기서 추가할 수 있어요'))+'</small></span>'+(kf?'<span class="tag ok">추가됨</span>':(KAKAO_CHANNEL?'<a class="btn sm kk" href="'+esc(KAKAO_CHANNEL)+'" target="_blank" rel="noopener noreferrer" data-t="kch">채널 추가</a>':'<span class="tag">준비 중</span>'))+'</div></div>';
+ h+='<div class="card tmenu">'+mrowT('#/b','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내')+(HD.S.admin?mrowT('/admin/','관리자','운영자 전용'):'')+mrowT(ROUTES.sw,'테스트 화면 설정','버전 전환 · 샘플 데이터','<span class="tbadge">TEST</span>')+'</div>';
+ return h+'<div class="tfoot"><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a> · <a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div></div></div>'+tnav('menu')}
+function vMeT(){ /* T7 내 정보 */
+ var u=HD.S.user,on=logged();
+ var h=bar('내 정보',ROUTES.menu)+'<div class="pg tpad">';
+ if(!on)return h+'<div class="card">로그인하면 서버에 저장된 가입 정보를 볼 수 있어요.<button class="btn" style="margin-top:10px" data-t="gate" data-id="">로그인</button></div></div>'+tnav('menu');
+ var am=(u&&u.app_metadata)||{},um=(u&&u.user_metadata)||{},prov={kakao:'카카오',google:'구글',email:'이메일'};
+ var rows=[['로그인 수단',prov[am.provider]||am.provider||'–'],['이름',um.name||um.full_name||um.preferred_username||'(제공 안 함)'],['이메일',(u&&u.email)||'(수집 안 함)'],['가입일',u&&u.created_at?HD.dfull(u.created_at):'–'],['최근 로그인',u&&u.last_sign_in_at?HD.dfull(u.last_sign_in_at):'–'],['회원 번호',u&&u.id?String(u.id).slice(0,8)+'…':'–']];
+ if(!u)rows=[['상태','테스트 로그인(서버 계정 없음)']];
+ h+='<div class="card"><h3>서버에 저장된 가입 정보</h3>'+rows.map(function(r){return '<div class="tmrow" style="min-height:44px;padding:6px 0"><span style="flex-direction:row;justify-content:space-between;gap:10px"><small style="font-size:13px">'+esc(r[0])+'</small><b style="font-size:14px;text-align:right">'+esc(r[1])+'</b></span></div>'}).join('')
+  +'<div class="tdis" style="margin-top:8px">해킹닥터 서버에는 로그인 계정 정보만 있어요. 전화번호는 받지 않고, 참여 신청·알림 목록은 이 기기에만 저장돼요.</div></div>';
+ h+='<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="deltoggle">계정·데이터 삭제(탈퇴)</button></div>';
+ if(T.delOpen)h+='<div class="card" style="border:2px solid #B42318"><h3 style="color:#B42318">계정·데이터 삭제</h3><div style="font-size:14px">삭제하면 <b>로그인 계정과 서버의 참여 의사·제보 기록이 즉시 삭제</b>되고 되돌릴 수 없어요. 이 기기에 저장된 참여·알림 목록도 함께 지워요.</div>'+(u?'<label class="f" style="display:block;margin-top:10px">확인을 위해 “삭제”를 입력하세요<input id="delc" autocomplete="off" style="display:block;width:100%;margin-top:4px;min-height:42px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit"></label><button class="btn" style="margin-top:10px;background:#B42318" data-t="acctdel2">계정 삭제하기</button>'+(HD.S.msg?'<div class="twarn" role="alert">'+esc(HD.S.msg)+'</div>':''):'<div class="twarn">테스트 로그인은 서버 계정이 없어요. 이 기기의 테스트 데이터만 지웁니다.<br><button class="btn sm sec" style="margin-top:8px" data-t="reset">이 기기 데이터 지우기</button></div>')+'</div>';
+ return h+'</div>'+tnav('menu')}
 function vSwitch(){ /* T0 운영자 패널 */
  var v=LS(KEY.ui,HD.UI_DEFAULT||'legacy'),mock=LS(KEY.mock,false),apps=applicationRepo.list(),VER=HD.UI_VERSION||{};
  return bar('화면 전환 패널',ROUTES.main)+'<div class="pg"><div class="card"><h3>화면 선택 (이 기기)</h3><div class="muted" style="margin-bottom:8px">현재: <b>'+(v==='test'?'새 화면 '+esc(VER.test||''):'기존 화면 '+esc(VER.legacy||''))+'</b> · 홈(#/) 진입 시 적용. 전체 기본값: <b>'+(HD.UI_DEFAULT==='test'?'새 화면':'기존 화면')+'</b> (index.html의 UI_DEFAULT). 기존 화면 코드는 git 태그 legacy-v3.16에 보관.</div><div class="tgrid"><button class="btn sm'+(v==='test'?' sec':'')+'" data-t="ui" data-v="legacy">기존 화면(v3.16)으로 보기</button><button class="btn sm'+(v==='test'?'':' sec')+'" data-t="ui" data-v="test">새 화면으로 보기</button></div></div>'
@@ -223,6 +235,7 @@ function view(p){var r=p[0]||'',id=p[1]||'';
  if(r===''){if(logged()){location.replace(ROUTES.feed);return ''}return vMain()}
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT();
+ if(r==='me')return vMeT();
  if(!logged()){location.replace(ROUTES.main);return ''}
  if(r==='feed')return vFeed();if(r==='list')return vListT();if(r==='inc')return vIncT(id);if(r==='applied')return vApplied(id);if(r==='notice')return vNoticeT();
  return vFeed()}
@@ -232,6 +245,8 @@ document.addEventListener('input',function(e){if(e.target&&e.target.id==='tq'){v
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-t]');if(!t)return;var a=t.getAttribute('data-t'),id=t.getAttribute('data-id');
  if(a==='gate'){e.preventDefault();if(!logged()){HD.need(id?ROUTES.inc+id:ROUTES.feed);return}location.hash=id?ROUTES.inc+id:ROUTES.feed;return}
  if(a==='share'){e.preventDefault();e.stopPropagation();var si=HD.byId(id);if(si)doShare(si);return}
+ if(a==='deltoggle'){T.delOpen=!T.delOpen;HD.S.msg='';HD.render();return}
+ if(a==='acctdel2'){var dc=document.getElementById('delc');if(!dc||dc.value.trim()!=='삭제'){HD.S.msg='확인 칸에 “삭제”라고 입력해 주세요.';HD.render();return}var sb=HD.sb&&HD.sb();if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){HD.S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';HD.render();return}Object.keys(KEY).forEach(function(k){try{localStorage.removeItem(KEY[k])}catch(x){}});['hd3-gsig','hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){HD.S.msg='';HD.S.user=null;HD.S.mine={};T.delOpen=false;location.hash='#/page/deleted'})});return}
  if(a==='cat'){T.cat=t.getAttribute('data-k');LSset('hd_test_cat',T.cat);T.more=30;HD.render();return}
  if(a==='qclear'){T.q='';T.more=30;HD.render();return}
  if(a==='sort'){T.sort=t.getAttribute('data-k');LSset('hd_test_sort',T.sort);T.more=30;HD.render();return}
