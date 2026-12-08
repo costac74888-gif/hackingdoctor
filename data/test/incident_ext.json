@@ -1,5 +1,5 @@
 {
- "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다. applicantCount*는 서버 집계 전까지 로컬 mock 값(flow.js의 applicantCounts()가 유일한 연결 지점). deadline: 디데이 기준일(ISO 날짜). 기준은 추후 확정 — 지금은 null이면 표시하지 않음. _mockDeadline=true 인 값은 화면 확인용 임시값.",
+ "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다. applicantCount*는 서버 집계 전까지 로컬 mock 값(flow.js의 applicantCounts()가 유일한 연결 지점). deadline: 디데이 기준일(ISO 날짜). 기준은 추후 확정 — 지금은 null이면 표시하지 않음. _mockDeadline=true 인 값은 화면 확인용 임시값. companyRelief: 회사가 공개한 자체 지원·보상안(출처 필수). agreementClause: 수령 조건에 합의서·이의 포기 조항이 있는지 — 공개된 자료에 없으면 '공개된 자료 없음'. 시행령 제52조 제1호 가목(개인정보처리자와 분쟁해결이나 피해보상에 관한 합의가 이루어진 정보주체는 집단분쟁조정 대상에서 제외)과의 관계는 법률 판단이므로 화면에는 조문과 확인 사항만 표시.",
  "items": {
   "nhnpayco": {
    "leakedShort": "이름·주소·휴대전화번호·계좌번호·일부 주민등록번호 등",
@@ -54,7 +54,23 @@
    "applicantCount": 409,
    "applicantCount24h": 59,
    "_mock": true,
-   "deadline": null
+   "deadline": null,
+   "companyRelief": {
+    "announced": "2026-09-03",
+    "items": [
+     "해킹·피싱 안심보험 1년",
+     "티빙 포인트 5,000원",
+     "프리미엄 시청환경 업그레이드",
+     "엔터테인먼트 쿠폰(웨이브 1개월 또는 CGV 할인 중 택1) · 9/7~9/30 신청"
+    ],
+    "agreementClause": "공개된 자료 없음",
+    "sources": [
+     {
+      "n": "SBS Biz",
+      "u": "https://biz.sbs.co.kr/amp/article/20000332631"
+     }
+    ]
+   }
   },
   "gsretail": {
    "leakedShort": "이름·연락처·주소·이메일 등",
@@ -119,6 +135,57 @@
    "applicantCount24h": 212,
    "_mock": true,
    "deadline": null
+  },
+  "samsungsec": {
+   "leakedShort": null,
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 0,
+   "applicantCount24h": 0,
+   "deadline": null,
+   "companyRelief": {
+    "announced": "2026-12-04",
+    "items": [
+     "사이버 금융범죄 피해 보상보험 무료 가입(1년, 한도 1,000만원, 회사 일괄 가입)",
+     "고객 지원금 1인당 3만원(2026년 12월 말 지급 예정)",
+     "국내주식 온라인 거래수수료 면제(2027년 1월 한 달, 유관비용 제외)",
+     "2차 금융피해 확인 시 실질 피해액 전액 보상 방침"
+    ],
+    "agreementClause": "공개된 자료 없음",
+    "sources": [
+     {
+      "n": "비즈워치",
+      "u": "https://news.bizwatch.co.kr/article/market/2026/12/04/0031"
+     },
+     {
+      "n": "스마트투데이",
+      "u": "https://www.smarttoday.co.kr/ko-kr/articles/114345"
+     }
+    ]
+   }
+  },
+  "daishin": {
+   "leakedShort": null,
+   "expectedCompensationMax": null,
+   "expectedCompensationBasis": [],
+   "applicantCount": 0,
+   "applicantCount24h": 0,
+   "deadline": null,
+   "companyRelief": {
+    "announced": "2026-11-09",
+    "items": [
+     "현금 1인당 1만원 지급",
+     "수수료 면제",
+     "피해보상보험 가입"
+    ],
+    "agreementClause": "공개된 자료 없음",
+    "sources": [
+     {
+      "n": "톱스타뉴스",
+      "u": "https://www.topstarnews.net/news/articleView.html?idxno=16290590"
+     }
+    ]
+   }
   }
  }
 }
