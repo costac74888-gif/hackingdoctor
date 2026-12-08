@@ -2626,7 +2626,7 @@ function toArr(snap){return snap.docs.map(function(d){var o=Object.assign({},d.d
 function bohoLoad(){fetch('boho.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.boho=j;cylUpdate();render()}).catch(function(){})}
 function staticLoad(){fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var wrap=function(a){return {docs:(a||[]).map(function(o){return {id:o.id||o._id,data:function(){return o}}})}};
-  S.static=true;S.canWrite=false;S.snapAt=j.generatedAt||null;S.inc=toArr(wrap(j.incidents));S._ser=null;S.notices=toArr(wrap(j.notices));S.res=toArr(wrap(j.resources));S.stats=j.stats||null;S.checks=j.checks||[];S.meta=j.meta||null;S.runs=j.runs||[];S.loaded=true;render();initSb()}).catch(function(){S.slow=true;render()})}
+  S.static=true;S.canWrite=false;S.snapAt=j.generatedAt||null;S.inc=toArr(wrap(j.incidents));S._ser=null;S.notices=toArr(wrap(j.notices));S.res=toArr(wrap(j.resources));S.stats=j.stats||null;S.checks=j.checks||[];S.meta=j.meta||null;S.runs=(j.meta&&j.meta.log)||j.runs||[];S.loaded=true;render();initSb()}).catch(function(){S.slow=true;render()})}
 function exportData(){var j={generatedAt:Date.now(),incidents:S.inc,notices:S.notices,resources:S.res,stats:S.stats,checks:S.checks,meta:S.meta},txt=JSON.stringify(j);
   if(!window.claude||!window.claude.use){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
   window.claude.use('downloads').then(function(d){if(!d){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
