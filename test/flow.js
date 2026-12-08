@@ -65,7 +65,7 @@ function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '';
 function reliefChip(i){return extOf(i).companyRelief?'<span class="tag" style="background:#FFF4D6;color:#7A4B00">회사 보상안 있음</span>':''}
 function ddayOf(i){var x=extOf(i);if(!x.deadline)return null;var d=Math.ceil((Date.parse(x.deadline+'T23:59:59+09:00')-Date.now())/86400000);return isNaN(d)?null:d}
 function ddayChip(i){var d=ddayOf(i);if(d==null)return '';return '<span class="tdday'+(d<0?' over':(d<=7?' soon':''))+'" title="'+esc(extOf(i).deadline)+'">'+(d<0?'D+'+(-d):(d===0?'D-DAY':'D-'+d))+'</span>'}
-function sortList(list){var k=T.sort,l=list.slice();
+function sortList(list,key){var k=key||T.sort,l=list.slice();
  if(k==='comp')l.sort(function(a,b){return (estOf(b).max||0)-(estOf(a).max||0)||HD.ts(b)-HD.ts(a)});
  else if(k==='app')l.sort(function(a,b){return applicantCounts(b.id).count-applicantCounts(a.id).count||HD.ts(b)-HD.ts(a)});
  else if(k==='dday')l.sort(function(a,b){var x=ddayOf(a),y=ddayOf(b);if(x==null&&y==null)return HD.ts(b)-HD.ts(a);if(x==null)return 1;if(y==null)return -1;return x-y});
@@ -154,7 +154,11 @@ function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var 
  +'<div class="tdis" style="margin-top:8px">중앙값은 공개 일정이 확인되는 사례 기준이라 사례가 쌓이면 바뀝니다. 법정 기한은 연장될 수 있어요. 법률 판단이 아니에요.</div></div>'}
 function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
- if(!id){return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<a class="tcard" href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div><div class="foot">'+compChip(es)+'</div></a><div class="tsharerow">'+shareBtn(i,'sm')+'</div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')+'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
+ if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});
+  var rec=sortList(HD.sorted().filter(function(i){return !mine[i.id]&&!HD.inMed(i)&&applicantCounts(i.id).count>0}),'app').slice(0,3);
+  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px">'+compChip(es)+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
+  +(rec.length?'<h3 style="margin:18px 0 6px">지금 참여자가 많은 사고</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">참여자 많은순 상위 '+rec.length+'건 · 내가 신청하지 않은 사고</div>'+rec.map(function(i){return card(i)}).join(''):'')
+  +'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
  var a=apps.filter(function(x){return x.incidentId===id})[0],i=HD.byId(id);
  if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
  var es=estOf(i),kf=kakaoFriendCheck();
