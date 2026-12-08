@@ -432,7 +432,6 @@ function vBStart(){
  +(S.wl.length?'<div class="row" style="cursor:default"><div class="g"><b>해킹사고확인 구독서비스 · '+S.wl.length+'곳</b></div><a class="btn sm sec" style="flex:none;min-height:40px" href="#/bconsult">거래처 추가 상담</a></div>':'')
  +'</div>';
 }
-function subCard(){return '<div class="card" style="border:2px solid var(--navy)"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">해킹사고확인 구독서비스</h3><span class="tag blue">상담 신청</span></div><div style="font-size:13.5px;line-height:1.8;margin-top:6px">· 거래처가 몇 곳이든 새 사고·공식 처분을 즉시 알림(메일·앱)<br>· 거래처 추가·삭제 자유 · 기본료 + 거래처 수<br>· 금액은 상담에서 안내 · 개별 계약 · 세금계산서</div><a class="btn" style="margin-top:10px" href="#/bconsult">구독 상담 받기</a></div>'}
 function vBResult(){
  if(!S.loaded)return topSm('결과','#/b')+'<div class="pg">'+loadingBox()+'</div>';
  var h=hits3(),hasn=h.filter(function(x){return x.l.length}),none=h.length-hasn.length,al=alertNames();
@@ -450,7 +449,7 @@ function vBResult(){
 var SIZES=['~50곳','51~200','201~500','500곳+'],FEATS=['새 사고 즉시 알림','데이터·API 이용'];
 function vBConsult(){
  var done=S.sent==='consult';
- return topSm('구독 상담','#/bresult')+'<div class="pg">'+stepBar(3,BST)+'<h2 style="margin:6px 0 0;font-size:21px">거래처 해킹사고확인 구독서비스,<br>담당자가 맞춰 안내해 드려요</h2><div class="card" style="font-size:13.5px;line-height:1.8"><b>요금은 단순하게 · 기본료 + 거래처 수</b><br>· 새 사고·공식 처분 즉시 알림(메일·앱)<br>· 거래처 추가·삭제 자유<br>금액은 상담에서 안내 · 개별 계약 · 세금계산서</div>'
+ return topSm('구독 상담','#/bresult')+'<div class="pg">'+stepBar(3,BST)+'<h2 style="margin:6px 0 0;font-size:21px">거래처 해킹사고 알림<br>구독 상담</h2>'
  +(done?'<div class="card" style="text-align:center;border:2px solid var(--navy)"><img class="mimg" src="/img/m-yay.webp" alt="" onerror="this.remove()"><h3>접수됐어요</h3><div>담당자가 입력하신 이메일로 연락드려요.</div><a class="btn" style="margin-top:10px" href="#/b">메인으로</a></div>'
  :failBox('consult')
  +'<form id="cf" class="card" style="display:grid;gap:10px"><div><div class="muted" style="margin-bottom:4px">업종 선택</div>'+chipsRadio('biz',BIZ,'일반기업')+'</div>'
@@ -460,7 +459,7 @@ function vBConsult(){
  +'<label class="f">문의 내용 <span class="muted">(선택)</span><textarea name="body" maxlength="800"></textarea></label>'
  
  +'<button class="btn" type="submit"'+(S.busy?' disabled':'')+'>상담 신청하기</button></form>'
- +'<div class="muted">요금·계약은 사고 정보의 내용과 노출 순서에 영향을 주지 않아요. 법무법인 광고·제휴 문의는 메뉴 › 광고·제휴 안내에서 받아요.</div>')+'</div>';
+ )+'</div>';
 }
 function vBHome(){
  if(!S.loaded)return topBig('거래처 해킹사고','','')+'<div class="pg">'+loadingBox()+'</div>';
@@ -503,15 +502,13 @@ function vBRoute(){
  +'<div class="card"><h3>③ 이용자 통지도 따로</h3><div style="font-size:14px">1명이라도 유출되면 알게 된 때부터 72시간 이내에 서면·메일·문자 등으로 알려요.</div></div>'
  +'<a class="row" href="https://www.boho.or.kr" target="_blank" rel="noopener noreferrer"><div class="g"><b>KISA 무료 지원 연결</b><span class="muted">중소기업 침해사고 대응 지원 · 118</span></div><span class="go">↗</span></a>'
  +'<div class="card"><h3>손해배상책임 보장제도 (소개)</h3><div style="font-size:14px">매출 10억 원 이상이고 일평균 정보주체 1만 명 이상이면 보험 가입·준비금 적립 대상이에요. 해킹닥터는 보험 상담을 하지 않아요. <a href="https://www.pipc.go.kr" target="_blank" rel="noopener noreferrer">개인정보위 안내서 ↗</a></div></div>'
- +'<div class="card"><h3>우리 사고 내용 정정·소명</h3><div style="font-size:14px">해킹닥터에 올라온 내용이 사실과 다르면 근거와 함께 알려 주세요. 구독과 무관하게 무료예요. <a href="/classic/#support">정정 요청 방법</a></div></div>'
+ +'<div class="card"><h3>우리 사고 내용 정정·소명</h3><div style="font-size:14px">해킹닥터에 올라온 내용이 사실과 다르면 근거와 함께 알려 주세요. 무료예요. <a href="/classic/#support">정정 요청 방법</a></div></div>'
  +'<div class="muted">출처: 개인정보 보호법 제34조·시행령 제39·40조, 정보통신망법 제48조의3, 개인정보 유출 등 사고 대응 매뉴얼(2024.3.). 현행 시행일 확인 후 게시 · 법률 판단 아님</div><a class="btn" href="#/b">메인으로</a></div>';
 }
 function vBMenu(){
- return topSm('기업·기관 메뉴','#/b')+'<div class="pg">'+swTabs('b')+'<div class="card"><b>'+esc(LS('hd3-org','')||'[회사명]')+'</b><div class="muted">거래처 '+S.wl.length+'곳</div></div>'+subCard()
- +'<div class="sec">해킹사고</div>'+menuRow('#/bhome','해킹사고 현황','거래처 사고·공식 처분 한눈에')+menuRow('#/b','거래처 조회','회사명으로 사고 이력 확인')+menuRow('#/b','내 거래처 목록','추가·삭제 · CSV 올리기')+menuRow('#/alerts','알림 설정','앱·RSS')
- +'<div class="sec">사고 대응</div>'+menuRow('#/brespond','거래처가 사고를 냈다면','24시간·72시간·그 뒤 할 일')+menuRow('#/broute','우리 기관 사고 신고 경로','업종별 신고처 한눈에')+menuRow('#/brespond','고객 안내문 틀','빈칸 채워 복사')+menuRow('#/broute','KISA 무료 지원 연결')+menuRow('#/broute','손해배상책임 보장제도','대상·할 일 소개')+menuRow('#/broute','우리 회사 사고 정정·소명','무료 · 근거와 함께')+menuRow('#/page/hub','공공 정보 허브','개인정보위·KISA·분쟁조정위')
- +'<div class="sec">구독·제휴</div>'+menuRow('#/bdata','데이터 이용 문의','언론·연구·보안업체')
- +'<div class="sec">설정</div>'+menuRow('#/partner','광고·제휴 안내','법무법인·기업 정액 배너 · 개별 계약')
+ return topSm('기업·기관 메뉴','#/b')+'<div class="pg">'+swTabs('b')+'<div class="card"><b>'+esc(LS('hd3-org','')||'[회사명]')+'</b><div class="muted">거래처 '+S.wl.length+'곳</div></div>'
+ +'<div class="sec">해킹사고</div>'+menuRow('#/bhome','해킹사고 현황','거래처 사고·공식 처분 한눈에')+menuRow('#/b','거래처 조회·목록','추가·삭제 · CSV 올리기')+menuRow('#/alerts','알림 설정','앱·RSS')
+ +'<div class="sec">사고 대응</div>'+menuRow('#/brespond','거래처가 사고를 냈다면','24시간·72시간·그 뒤 할 일')+menuRow('#/broute','우리 기관 사고 신고 경로','업종별 신고처')+menuRow('#/page/hub','공공 정보 허브','개인정보위·KISA·분쟁조정위')
  +foot()+'</div>';
 }
 function vBData(){return topSm('데이터 이용 문의','#/bmenu')+'<div class="pg"><div class="card"><h3>공개 데이터</h3><div class="muted">새 사고 목록은 <a href="/feed.xml">RSS</a>, 사고 전체는 <a href="/data.json">data.json</a>으로 무료로 받을 수 있어요. 언론·연구·보안업체의 이용 문의는 아래로 보내 주세요.</div></div>'+partnerForm('data')+'</div>'}
@@ -556,7 +553,7 @@ function render(){
  if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);else if(r==='page')h=vPage(x.id);
  else if(r==='notice')h=vNotice();else if(r==='b')h=vBStart();else if(r==='bresult')h=vBResult();else if(r==='bconsult')h=vBConsult();else if(r==='bhome')h=vBHome();else if(r==='brespond')h=vBRespond();else if(r==='broute')h=vBRoute();else if(r==='bmenu')h=vBMenu();else if(r==='bdata')h=vBData();
  else h=vStart();
- var PI={pick:'lg-check',join:'gm-hero',home:'m-cheer',inc:'m-think',alerts:'m-wow',partner:'ic-must',bresult:'ic-find',bconsult:'card-biz',brespond:'ic-list',broute:'ic-118',bdata:'ic-bank'},PP={today:'ic-today',report:'ic-118',relief:'lg-comp',phish:'lg-phish',hub:'card-personal',about:'ic-rooms',support:'m-yay',pw:'lg-key',delete:'ic-id'},pim=r==='page'?PP[x.id]:PI[r];if(r==='result')pim=(S.loaded&&matches(S.svc).length)?'m-worry':'m-ok';
+ var PI={pick:'lg-check',join:'gm-hero',home:'m-cheer',inc:'m-think',alerts:'m-wow',partner:'ic-must'},PP={today:'ic-today',report:'ic-118',relief:'lg-comp',phish:'lg-phish',hub:'card-personal',about:'ic-rooms',support:'m-yay',pw:'lg-key',delete:'ic-id'},pim=r==='page'?PP[x.id]:PI[r];if(r==='result')pim=(S.loaded&&matches(S.svc).length)?'m-worry':'m-ok';
  if(pim)h=h.replace('<div class="pg">','<div class="pg"><img class="pimg" src="/img/'+pim+'.webp" alt="" width="120" height="120" onerror="this.remove()">');
  var ae=document.activeElement,keep=ae&&(ae.id==='pq'||ae.id==='lq'||ae.id==='own')?{id:ae.id,s:ae.selectionStart}:null;
  var editing=!!document.querySelector('#cf:focus-within,#pf:focus-within,#bnames:focus,#paste:focus,#own:focus,#delc:focus,#tplx:focus');
