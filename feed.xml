@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 09:26:06 +0900</lastBuildDate><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐습니다. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 14:26:01 +0900</lastBuildDate><item><title>[새 사고] NHN페이코</title><link>https://hackingdoctor365.co.kr/#room-nhnpayco</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhnpayco</guid><pubDate>Tue, 08 Dec 2026 13:47:00 +0900</pubDate><category>금융</category><category>확인 중</category><description>NHN페이코가 12월 5일 발생한 침해사고로 개인회원 약 570만 명과 가맹점회원 약 36만 명의 정보가 유출됐다고 12월 8일 밝혔다고 보도됐습니다.
+
+해야 할 일: 유출 여부는 페이코 앱·공식 홈페이지에서 직접 확인하세요. 회사는 안내 문자에 인터넷 주소를 넣지 않는다고 밝혔습니다 / 페이코·금융기관을 사칭한 문자·전화의 링크를 누르지 말고 앱 설치 요구에 응하지 마세요 / 계좌 거래 알림을 확인하고, 주민등록번호가 포함됐다고 통지받으면 명의도용 방지서비스(엠세이퍼)를 검토하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhnpayco</description></item><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐습니다. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌습니다.
 
 해야 할 일: 학교 계정 비밀번호를 바꾸고, 성적·학사 정보를 언급하는 낯선 연락에 주의하세요
 
@@ -135,7 +139,11 @@
 
 해야 할 일: 교정기관·법무부를 사칭해 금품이나 개인정보를 요구하는 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_parole</description></item><item><title>[새 사고] 중앙청과</title><link>https://hackingdoctor365.co.kr/#room-joongang_cg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-joongang_cg</guid><pubDate>Thu, 03 Dec 2026 23:01:29 +0900</pubDate><category>유통</category><category>공식 확인</category><description>가락시장 도매시장법인 중앙청과의 업무시스템에 외부 비인가 접근이 발생해 홈페이지 회원 약 4천여 건의 정보가 유출됐습니다. 비밀번호는 유출 항목에 없다고 회사는 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_parole</description></item><item><title>[새 사고] 세계일보</title><link>https://hackingdoctor365.co.kr/#room-segye</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-segye</guid><pubDate>Fri, 04 Dec 2026 00:00:00 +0900</pubDate><category>언론</category><category>확인 중</category><description>세계일보 채용 홈페이지가 외부 공격을 받아 2016년 9월 이후 입사 지원자 정보가 유출됐고, 회사가 12월 4일 지원자에게 이메일로 알리고 사과했다고 보도됐습니다.
+
+해야 할 일: 채용 합격·서류 안내를 사칭한 메일·문자에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-segye</description></item><item><title>[새 사고] 중앙청과</title><link>https://hackingdoctor365.co.kr/#room-joongang_cg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-joongang_cg</guid><pubDate>Thu, 03 Dec 2026 23:01:29 +0900</pubDate><category>유통</category><category>공식 확인</category><description>가락시장 도매시장법인 중앙청과의 업무시스템에 외부 비인가 접근이 발생해 홈페이지 회원 약 4천여 건의 정보가 유출됐습니다. 비밀번호는 유출 항목에 없다고 회사는 밝혔습니다.
 
 해야 할 일: 중앙청과 홈페이지 비밀번호를 바꾸고 사칭 문자·전화에 주의하세요
 
@@ -189,12 +197,4 @@
 
 해야 할 일: 같은 비밀번호를 쓰는 다른 서비스 계정도 함께 변경하세요 / 티오더·카드사·금융기관을 사칭한 문자·전화의 링크는 누르지 마세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-torder</description></item><item><title>[새 사고] 삼성화재</title><link>https://hackingdoctor365.co.kr/#room-samsungfire_meta</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-samsungfire_meta</guid><pubDate>Wed, 02 Dec 2026 15:30:57 +0900</pubDate><category>보험</category><category>확인 중</category><description>삼성화재 상담콜 시스템을 운영하는 위탁업체 메타엠이 해킹 공격을 받은 사고에서 삼성화재 고객 휴대전화번호 18건이 유출된 사실이 12월 2일 확인됐습니다. 회사는 KISA에 신고했고 해당 고객에게 개별 안내할 예정입니다.
-
-해야 할 일: 삼성화재를 사칭한 문자·전화의 링크는 누르지 마세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-samsungfire_meta</description></item><item><title>[새 사고] 민병철유폰</title><link>https://hackingdoctor365.co.kr/#room-uphone</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-uphone</guid><pubDate>Wed, 02 Dec 2026 14:09:59 +0900</pubDate><category>교육</category><category>확인 중</category><description>전화·화상 영어교육 서비스 민병철유폰이 외부 해킹으로 수강 회원과 과거 무료수업 신청자 정보가 유출됐다고 2026-11-30 홈페이지에 안내했습니다. 피해 인원은 공개되지 않았습니다.
-
-해야 할 일: 유폰을 사칭해 결제·계좌 정보를 묻는 문자·전화에 주의하세요 / 같은 비밀번호를 쓰는 다른 서비스 계정도 바꾸세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-uphone</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-torder</description></item></channel></rss>
