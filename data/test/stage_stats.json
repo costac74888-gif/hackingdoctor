@@ -1,12 +1,280 @@
 {
- "_comment": "집단분쟁조정 절차 단계별 소요기간. median_days = 실제 사례 중앙값(지금은 공개된 전체 일정이 확인되는 사례가 SKT 2025 한 건이라 n=1, 해킹닥터 자체 신청 데이터가 쌓이면 교체). legal_days = 법령·운영세칙상 기한. 사례집(2022~2025)은 날짜가 마스킹돼 있어 단계별 기간을 뽑을 수 없음. 추정치는 '추정'으로 표시하고 숫자를 만들어 넣지 않음.",
+ "_comment": "집단분쟁조정 단계별 소요기간. 공개된 일정이 확인되는 집단분쟁조정 5건(개인정보 분쟁조정위 3건·소비자분쟁조정위 2건)의 날짜에서 구간별 일수를 계산해 중앙값을 냈다. 개인정보위 조사로 인한 일시정지 기간은 구간에서 뺐고 별도(pause)로 둔다. 사례집(2018~2025)은 날짜가 마스킹돼 있어 쓰지 못했다. 해킹닥터 자체 데이터가 쌓이면 교체. 숫자를 만들어 넣지 않는다.",
  "updatedAt": "2026-12-08",
- "benchmark": {"name": "SKT 유심 정보 유출 집단분쟁조정 (2025)", "timeline": [["2025-04-18","유출 사실 확인(회사)"],["2025-05-14","100인 집단분쟁조정 접수(개인정보 분쟁조정위)"],["2025-05-26","보정 요구"],["2025-06","개시 의결 예정(개인정보위 조사 중 일시정지)"],["2025-11-03","조정안 결정(1인당 30만원)"],["2025-11-05","조정안 통지"],["2025-11-20","피신청인 불수락 → 조정 불성립"]], "total_days": 216, "sources": ["https://www.korea.kr/news/policyNewsView.do?newsId=148953919","https://www.etoday.co.kr/news/view/2474118","https://www.etnews.com/20251120000367"]},
+ "n": 5,
+ "cases": [
+  {
+   "id": "fb2021",
+   "name": "페이스북 (개인정보위 분쟁조정위, 2021)",
+   "body": "개인정보 분쟁조정위원회",
+   "disclosed": "2020-11-25",
+   "disclosedNote": "개인정보위 과징금 처분일(사고 공개일 대신)",
+   "filed": "2021-04-16",
+   "opened": "2021-07-08",
+   "noticeEnd": "2021-07-26",
+   "decided": "2021-10-29",
+   "result": null,
+   "resultNote": "피신청인 불수락(날짜 공개된 자료 없음)",
+   "award": "1인당 30만원(181명)",
+   "pauseDays": 0,
+   "sources": [
+    "https://m.etnews.com/20210708000291",
+    "https://www.ajunews.com/view/20211029181553820"
+   ],
+   "segments": {
+    "disclose_to_file": 142,
+    "file_to_open": 83,
+    "open_to_noticeEnd": 18,
+    "noticeEnd_to_decide": 95,
+    "decide_to_result": null,
+    "file_to_decide": 196,
+    "file_to_result": null
+   }
+  },
+  {
+   "id": "skt2025_pipc",
+   "name": "SKT 유심 (개인정보위 분쟁조정위, 2025)",
+   "body": "개인정보 분쟁조정위원회",
+   "disclosed": "2025-04-18",
+   "filed": "2025-05-14",
+   "opened": "2025-06-19",
+   "paused": [
+    "2025-06-19",
+    "2025-08-28"
+   ],
+   "noticeEnd": "2025-09-18",
+   "decided": "2025-11-03",
+   "notified": "2025-11-05",
+   "result": "2025-11-20",
+   "resultNote": "피신청인 불수락",
+   "award": "1인당 30만원(3,998명)",
+   "pauseDays": 70,
+   "sources": [
+    "https://www.bloter.net/news/articleView.html?idxno=638764",
+    "https://biz.heraldcorp.com/article/10568320",
+    "https://www.korea.kr/news/policyNewsView.do?newsId=148953919",
+    "https://news.nate.com/view/20251120n16316"
+   ],
+   "segments": {
+    "disclose_to_file": 26,
+    "file_to_open": 36,
+    "open_to_noticeEnd": 21,
+    "noticeEnd_to_decide": 46,
+    "decide_to_result": 17,
+    "file_to_decide": 173,
+    "file_to_result": 190
+   }
+  },
+  {
+   "id": "coupang2026_pipc",
+   "name": "쿠팡 (개인정보위 분쟁조정위, 2026)",
+   "body": "개인정보 분쟁조정위원회",
+   "disclosed": "2025-11-29",
+   "filed": "2025-12-11",
+   "opened": "2026-02-09",
+   "paused": [
+    "2026-02-09",
+    "2026-06-12"
+   ],
+   "noticeEnd": "2026-06-26",
+   "extended": "2026-08-10",
+   "decided": null,
+   "result": null,
+   "resultNote": "진행 중 — 8/10 처리기간 60일 연장 의결, 12/8 기준 조정안 공개된 자료 없음",
+   "award": null,
+   "pauseDays": 123,
+   "sources": [
+    "https://www.newsis.com/view/NISX20260209_0003508756",
+    "https://pipc.go.kr/np/cop/bbs/selectBoardArticle.do?bbsId=BS074&mCode=&nttId=12173",
+    "https://biz.heraldcorp.com/article/10921506"
+   ],
+   "segments": {
+    "disclose_to_file": 12,
+    "file_to_open": 60,
+    "open_to_noticeEnd": 14,
+    "noticeEnd_to_decide": null,
+    "decide_to_result": null,
+    "file_to_decide": null,
+    "file_to_result": null
+   }
+  },
+  {
+   "id": "skt2025_kca",
+   "name": "SKT 유심 (소비자분쟁조정위, 2025)",
+   "body": "소비자분쟁조정위원회(한국소비자원)",
+   "disclosed": "2025-04-18",
+   "filed": "2025-05-09",
+   "opened": "2025-09-01",
+   "openedNote": "6/30 개시 보류 → 7/4 심의 재개(조사단 결과 발표) → 9/1 개시",
+   "noticeEnd": "2025-09-26",
+   "decided": "2025-12-18",
+   "decidedNote": "심의 종료일(결정서는 2026년 1월 중 송달)",
+   "result": "2026-01-30",
+   "resultNote": "피신청인 불수락",
+   "award": "1인당 10만원 상당",
+   "pauseDays": 0,
+   "sources": [
+    "https://www.viva100.com/article/20250902500214",
+    "https://news.nate.com/view/20260112n35985",
+    "https://www.newscj.com/news/articleView.html?idxno=3369656"
+   ],
+   "segments": {
+    "disclose_to_file": 21,
+    "file_to_open": 115,
+    "open_to_noticeEnd": 25,
+    "noticeEnd_to_decide": 83,
+    "decide_to_result": 43,
+    "file_to_decide": 223,
+    "file_to_result": 266
+   }
+  },
+  {
+   "id": "coupang2026_kca",
+   "name": "쿠팡 (소비자분쟁조정위, 2026)",
+   "body": "소비자분쟁조정위원회(한국소비자원)",
+   "disclosed": "2025-11-29",
+   "filed": "2025-12-08",
+   "opened": "2026-04-06",
+   "openedNote": "관계기관 조사 중 개시 보류 → 조사단 결과 후 개시",
+   "noticeEnd": "2026-05-04",
+   "decided": "2026-07-31",
+   "result": "2026-09-11",
+   "resultNote": "피신청인 불수락",
+   "award": "1인당 10만원(현금 또는 쿠팡캐시)",
+   "pauseDays": 0,
+   "sources": [
+    "https://www.sedaily.com/article/20029157",
+    "https://www.sedaily.com/article/20074275",
+    "https://biz.heraldcorp.com/article/10876306"
+   ],
+   "segments": {
+    "disclose_to_file": 9,
+    "file_to_open": 119,
+    "open_to_noticeEnd": 28,
+    "noticeEnd_to_decide": 88,
+    "decide_to_result": 42,
+    "file_to_decide": 235,
+    "file_to_result": 277
+   }
+  }
+ ],
+ "general_mediation": {
+  "avg_days": {
+   "2021": 12.2,
+   "2022": 15.4,
+   "2023": 17.7,
+   "2024": 19.4,
+   "2025": 22.7,
+   "2026(9월까지)": 26
+  },
+  "note": "개인(일반) 분쟁조정 평균 처리기간. 개인정보위가 국회에 제출한 자료(2026-11-01 보도)",
+  "source": "https://biz.heraldcorp.com/article/10921506"
+ },
+ "pause": {
+  "median_days": 96,
+  "n": 2,
+  "values": [
+   70,
+   123
+  ],
+  "basis": "개인정보위 조사 중이면 처분 완료까지 조정 일시정지(운영세칙 제28조). SKT 2025: 6/19→8/28(70일), 쿠팡 2026: 2/9→6/12(123일)"
+ },
+ "totals": {
+  "file_to_decide": {
+   "median_days": 210,
+   "n": 4,
+   "values": [
+    196,
+    173,
+    223,
+    235
+   ]
+  },
+  "file_to_result": {
+   "median_days": 266,
+   "n": 3,
+   "values": [
+    190,
+    266,
+    277
+   ]
+  }
+ },
  "stages": [
-  {"key":"접수","label":"접수","next":"모임 성립","median_days":26,"n":1,"basis":"SKT 2025: 유출 확인 4/18 → 100인 신청 접수 5/14","legal":"집단분쟁조정은 피해 정보주체 50명 이상 필요(시행령 제52조)","legal_days":null},
-  {"key":"모임 성립","label":"모임 성립","next":"조정 신청","median_days":45,"n":1,"estimated":true,"basis":"SKT 2025: 접수 5/14 → 보정 5/26 → 개시 의결(6월 중순 예정) + 개시 공고 14일. 개시 의결 실제 날짜 미확인이라 추정","legal":"보정 2주 이상(운영세칙 제39조) · 개시 공고 14일 이상(시행령 제53조)","legal_days":28},
-  {"key":"조정 신청","label":"조정 신청","next":"조정 진행","median_days":0,"n":1,"basis":"개시 공고 종료 다음 날부터 조정 기간 시작","legal":"공고 종료 다음 날부터 60일 이내 조정(법 제49조 제7항, 연장 가능)","legal_days":0},
-  {"key":"조정 진행","label":"조정 진행","next":"조정 결과","median_days":128,"n":1,"basis":"SKT 2025: 접수 5/14 → 조정안 결정 11/3 = 173일 중 앞 단계(45일)를 뺀 값. 개인정보위 조사 기간 동안 조정이 일시정지돼 법정 60일을 넘김","legal":"60일 이내(연장 가능)","legal_days":60},
-  {"key":"조정 결과","label":"조정 결과","next":null,"median_days":15,"n":1,"basis":"SKT 2025: 통지 11/5 → 불수락 11/20 = 15일","legal":"조정안 제시받은 날부터 15일 이내 수락 여부 통지, 미통지 시 수락 간주(법 제47조 제3항, 시행령 제51조의4)","legal_days":15}
+  {
+   "key": "접수",
+   "label": "접수",
+   "next": "모임 성립",
+   "median_days": 21,
+   "n": 5,
+   "values": [
+    142,
+    26,
+    12,
+    21,
+    9
+   ],
+   "basis": "사고 공개(회사 통지·보도)일 → 50인 이상 집단분쟁조정 신청서 제출일. SKT 26·21일, 쿠팡 12·9일, 페이스북 142일(과징금 처분일 기준)",
+   "legal": "집단분쟁조정은 피해 정보주체 50명 이상 필요(시행령 제52조)",
+   "legal_days": null
+  },
+  {
+   "key": "모임 성립",
+   "label": "모임 성립",
+   "next": "조정 신청",
+   "median_days": 0,
+   "n": null,
+   "basis": "해킹닥터는 50명이 모이면 바로 신청서를 제출(운영 규칙)",
+   "legal": null,
+   "legal_days": null
+  },
+  {
+   "key": "조정 신청",
+   "label": "조정 신청",
+   "next": "조정 진행",
+   "median_days": 101,
+   "n": 5,
+   "values": [
+    101,
+    57,
+    74,
+    140,
+    147
+   ],
+   "basis": "신청서 제출 → 개시 의결 → 개시 공고·추가 참가 모집 종료. 신청→개시 중앙값 83일(개인정보위 36~83일, 소비자원 115~119일) + 공고 21일. 일시정지 제외",
+   "legal": "개인정보위: 개시 공고 14일 이상(시행령 제53조) · 소비자원: 신청 60일 이내 개시(조정규칙 제13조), 공고 14일",
+   "legal_days": 14
+  },
+  {
+   "key": "조정 진행",
+   "label": "조정 진행",
+   "next": "조정 결과",
+   "median_days": 86,
+   "n": 4,
+   "values": [
+    95,
+    46,
+    83,
+    88
+   ],
+   "basis": "공고 종료 → 조정안 결정. 페이스북 95, SKT 46·83, 쿠팡(소비자원) 88일. 쿠팡(개인정보위)은 60일 연장 뒤 진행 중이라 제외",
+   "legal": "개인정보위: 공고 종료 다음 날부터 60일(법 제49조 제7항, 연장 가능) · 소비자원: 30일(+30일×2회 연장)",
+   "legal_days": 60
+  },
+  {
+   "key": "조정 결과",
+   "label": "조정 결과",
+   "next": null,
+   "median_days": 42,
+   "n": 3,
+   "values": [
+    17,
+    43,
+    42
+   ],
+   "basis": "조정안 결정 → 수락·불수락 확정. 결정서 작성·송달 기간 포함(SKT 개인정보위 17일, SKT 소비자원 43일, 쿠팡 소비자원 42일). 지금까지 개인정보 집단분쟁조정은 모두 불성립(개인정보위 보도설명 2026-08-03)",
+   "legal": "조정안 제시받은 날부터 15일 이내 수락 여부 통지, 미통지 시 수락 간주(법 제47조 제3항)",
+   "legal_days": 15
+  }
  ]
 }
