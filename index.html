@@ -545,7 +545,7 @@ function rt(){
 var BR={b:1,bresult:1,bconsult:1,bhome:1,brespond:1,broute:1,bmenu:1,bdata:1};
 function render(){
  var x=rt();if(!x)return;var r=x.r;
- if(r===''&&LS('hd_ui_variant','legacy')==='test'){location.replace('#/test');return}
+ if(r===''&&LS('hd_ui_variant',UI_DEFAULT)==='test'){location.replace('#/test');return}
  if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join'||r==='test')LSset('hd3-mode','p');
  S.mode=(BR[r]||((r==='alerts'||r==='partner'||r==='inc'||r==='notice')&&LS('hd3-mode','p')==='b'))?'b':'p';
  document.body.className=S.mode==='b'?'b':'';
@@ -641,13 +641,15 @@ document.addEventListener('submit',function(e){
  if(!sb){bad();return}S.busy=true;
  sb.from('reports').insert({incident:g('org').slice(0,80),category:cat,body:body.slice(0,1500)}).then(function(r){if(r&&r.error){bad();return}S.busy=false;S.sent=kind;S.fail='';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()},bad);
 });
+/* ===== 화면 버전 ===== 기본 화면: 'test'(보상 기대 중심 플로우) / 'legacy'(기존 v3.16). 되돌리려면 이 값만 'legacy'로. 기기별로는 ?ui=legacy 또는 #/test/_switch */
+var UI_DEFAULT='test',UI_VERSION={test:'flow-v0.1',legacy:'v3.16'};
 /* ===== 시작 ===== */
 (function(){var m=/[?&]ui=(test|legacy)\b/.exec(location.search);if(m)LSset('hd_ui_variant',m[1])})();
 if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});setTimeout(pushInit,1500)})}
 render();load();sbInit();
 window.__hd3=S;
 /* 테스트 플로우(#/test/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
-window.HD={S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
+window.HD={UI_DEFAULT:UI_DEFAULT,UI_VERSION:UI_VERSION,S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
 })();
 </script>
 <script src="/test/estimate.js" defer></script><script src="/test/flow.js" defer></script>

@@ -1,0 +1,16 @@
+{
+ "ui_default": "test",
+ "versions": {
+  "test": "flow-v0.1",
+  "legacy": "v3.16"
+ },
+ "legacy_backup": {
+  "git_tag": "legacy-v3.16",
+  "git_branch": "legacy-v3.16",
+  "commit": "5b86c78",
+  "file": "backup/index_v3.16.html",
+  "note": "태그·브랜치 원격 푸시 실패(권한) → 파일 백업이 기준"
+ },
+ "rollback": "index.html의 UI_DEFAULT를 'legacy'로 바꾸면 전체가 기존 화면으로 돌아감. 코드까지 되돌리려면 git checkout legacy-v3.16 -- index.html",
+ "updated": "2026-12-08"
+}

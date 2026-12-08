@@ -1,0 +1,655 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0F766E">
+<title>해킹닥터 — 내 정보 털렸는지 30초면 알 수 있어요</title>
+<meta name="description" content="쓰는 서비스만 고르면 공개된 해킹·개인정보 유출 사고와 할 일을 바로 알려 드려요. 모든 사실에 공식 출처를 붙입니다.">
+<meta property="og:title" content="해킹닥터"><meta property="og:description" content="내 정보 털렸는지 30초면 알 수 있어요"><meta property="og:type" content="website"><meta property="og:site_name" content="해킹닥터"><meta property="og:url" content="https://hackingdoctor365.co.kr/"><meta property="og:image" content="https://hackingdoctor365.co.kr/og.png">
+<link rel="alternate" type="application/rss+xml" title="해킹닥터 새 사고" href="https://hackingdoctor365.co.kr/feed.xml">
+<link rel="canonical" href="https://hackingdoctor365.co.kr/">
+<link rel="manifest" href="/manifest.webmanifest"><link rel="icon" href="/icon.svg?v=2" type="image/svg+xml"><link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192"><link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#0B1F2A;--mid:#3A4F5A;--soft:#4B606B;--teal:#0F766E;--teal2:#0B5F58;--navy:#1E3A5F;--bg:#F3F7F8;--line:#DCE5E8;--red:#B42318;--warn:#FFF7E0;--warnt:#7A4B00;--ac:var(--teal)}
+body.b{--ac:var(--navy);--bg:#F2F5F9}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font-family:'Noto Sans KR',system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6}
+a{color:var(--teal2)}body.b a{color:var(--navy)}
+button{font-family:inherit}
+#app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column;background:var(--bg)}
+.top{background:var(--ac);color:#fff;padding:18px 20px 22px;border-radius:0 0 28px 28px;position:relative;overflow:hidden}
+.top.sm{padding:12px 12px 12px 8px;border-radius:0 0 18px 18px;display:flex;align-items:center;gap:6px;flex-wrap:wrap}
+.bar{display:flex;justify-content:space-between;align-items:center}
+.bar b{font-size:18px;font-weight:900}
+.bar a,.top a{color:#E3F5F2;text-decoration:none}
+.ib{width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;background:none;border:0;color:#fff;cursor:pointer;font-size:22px;text-decoration:none}
+h1{margin:12px 0 0;max-width:260px;font-size:27px;line-height:1.3;font-weight:900;letter-spacing:-.5px;position:relative;z-index:1}
+h2{font-size:17px;margin:0 0 8px}h3{margin:0 0 6px;font-size:15px}
+.lead{margin:8px 0 0;font-size:14.5px;line-height:1.6;color:#E3F5F2;max-width:230px;position:relative;z-index:1}
+body.b .lead{max-width:260px}
+.hero{position:absolute;right:-6px;bottom:-4px;width:118px;height:auto;opacity:.95}
+.pg{padding:16px 20px 90px;display:flex;flex-direction:column;gap:12px;flex:1}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+.muted{font-size:12.5px;color:var(--soft)}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.steps div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.steps b{display:block;font-size:20px;color:var(--ac)}.steps span{font-size:13px;font-weight:700}.steps i{display:block;font-style:normal;font-size:11.5px;color:var(--soft)}
+.steps div.on{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac)}
+.btn{display:flex;align-items:center;justify-content:center;min-height:54px;border-radius:14px;background:var(--ac);color:#fff!important;font-weight:700;font-size:17px;text-decoration:none;border:0;cursor:pointer;width:100%;padding:0 14px}
+.btn.sec{background:#fff;color:var(--ac)!important;border:1px solid var(--ac);min-height:48px;font-size:15px}
+.btn.sm{min-height:40px;font-size:14px;width:auto;padding:0 14px}
+.btn[disabled]{opacity:.5}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:0 14px;border-radius:22px;border:1px solid #9FB3BB;background:#fff;color:var(--mid);font-size:14px;font-weight:700;cursor:pointer}
+.chip.on{background:#E6F4F1;border:2px solid var(--ac);color:var(--ac)}
+body.b .chip.on{background:#EEF3F8}
+.row{display:flex;align-items:center;gap:10px;padding:12px 14px;background:#fff;border:1px solid var(--line);border-radius:12px;text-decoration:none;color:var(--ink);width:100%;text-align:left;font-size:14px;cursor:pointer;min-height:52px}
+.row .g{flex:1;min-width:0}.row b{display:block;font-size:14.5px}.row .muted{display:block}
+.row .go{color:var(--soft);font-size:20px}
+.rc2{display:flex;align-items:stretch;background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.rc2m{flex:1;min-width:0;padding:10px 6px 10px 14px;text-decoration:none;color:var(--ink)}.rc2m b{display:block;font-size:14.5px}.rc2m span{display:block;font-size:12px;color:var(--soft);margin-top:2px}.rc2m b .tag{display:inline-block;margin:0 0 0 6px;vertical-align:1px;font-size:10.5px;padding:1px 7px}.rc2m i{font-style:normal;font-size:10.5px;color:#7A8E98}.rc2s{display:flex;align-items:center;padding:0 12px 0 4px;min-height:44px;font-size:12px;font-weight:700;white-space:nowrap;color:var(--ac)}.sechd{display:flex;justify-content:space-between;align-items:center}.sechd a{font-size:12px;min-height:32px;display:flex;align-items:center}
+.tag{display:inline-block;font-size:11.5px;font-weight:700;padding:2px 8px;border-radius:10px;background:#EEF3F5;color:var(--mid);margin-left:6px}
+.tag.hot{background:#FDECEA;color:var(--red)}.tag.ok{background:#E6F4F1;color:var(--teal2)}.tag.blue{background:#E8EFF8;color:var(--navy)}.tag.mine{background:#FFF1C9;color:#7A4B00}
+.nav{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--line);display:flex;justify-content:center;z-index:5;padding-bottom:env(safe-area-inset-bottom)}
+.nav div{max-width:520px;width:100%;display:grid;grid-template-columns:repeat(4,1fr)}
+.nav a{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:56px;font-size:12.5px;color:var(--soft);text-decoration:none;font-weight:700}
+.nav a.on{color:var(--ac)}
+.tabs{display:flex;gap:6px;overflow:auto;align-items:center}
+.tabs button{flex:none;min-height:40px;padding:0 14px;border-radius:20px;border:1px solid #9FB3BB;background:#fff;font-size:13.5px;font-weight:700;color:var(--mid);cursor:pointer}
+.tabs button.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.tiles div{background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center}
+.tiles b{display:block;font-size:24px;color:var(--ac)}.tiles span{font-size:12.5px;color:var(--soft)}
+label.f{display:block;font-size:13.5px;font-weight:700;margin:0}
+label.f input,label.f textarea,label.f select,.inp{display:block;width:100%;margin-top:4px;min-height:46px;border:1px solid #9FB3BB;border-radius:10px;padding:8px 12px;font-family:inherit;font-size:15px;background:#fff;color:var(--ink)}
+textarea{min-height:90px!important}
+.ck{display:flex;gap:8px;align-items:flex-start;font-size:13.5px;line-height:1.6}
+.ck input{margin-top:5px;width:18px;height:18px;flex:none}
+.sheet{position:fixed;inset:0;background:rgba(11,31,42,.55);z-index:20;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:#fff;width:100%;max-width:520px;border-radius:24px 24px 0 0;padding:22px 20px 28px;display:flex;flex-direction:column;gap:12px;max-height:92vh;overflow:auto}
+.kk{background:#FEE500;color:#191919!important}.gg{background:#fff;color:#1F1F1F!important;border:1px solid #9FB3BB}
+.warn{background:var(--warn);color:var(--warnt);border-radius:12px;padding:10px 12px;font-size:13px}
+.err{color:var(--red);font-size:13px}
+.toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#0B1F2A;color:#fff;padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:30;max-width:90%}
+.prog{display:flex;gap:4px;margin:8px 0 4px}.prog i{flex:1;height:6px;border-radius:3px;background:#DCE5E8}.prog i.d{background:var(--ac)}
+.sec{font-size:13px;font-weight:900;color:var(--soft);margin:6px 0 -4px}
+.bd{border:1px solid #C9D6DA;border-radius:12px;background:#fff;overflow:auto;max-height:64vh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bd table{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:1010px;width:100%;font-size:13px}
+.bd th{position:sticky;top:0;z-index:3;background:#EEF3F5;border-bottom:1px solid #C9D6DA;border-right:1px solid #DCE5E8;padding:0 10px;height:40px;text-align:left;font-size:12.5px;color:var(--soft);white-space:nowrap}
+.bd td{height:44px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #E6EDEF;border-right:1px solid #EEF3F5;background:#fff;font-variant-numeric:tabular-nums}
+.bd td.t{line-height:1.35;white-space:normal;padding:4px 10px}
+.bd .stk{position:sticky;left:0;z-index:2;box-shadow:2px 0 4px rgba(11,31,42,.08)}.bd th.stk{z-index:4}
+.bd .rc{position:sticky;right:0;z-index:2;box-shadow:-1px 0 0 #E6EDEF;text-align:center;padding:0 6px}.bd th.rc{z-index:4}
+.bd tr:active td{background:#F3F8F7}
+.bd a.nm{font-weight:800;color:var(--ink);text-decoration:none}
+.bd .go{display:inline-block;padding:6px 10px;border-radius:14px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;text-decoration:none}.bd .go.o{background:#EEF3F5;color:var(--soft)}
+.sb{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(11,31,42,.08);overflow:hidden}
+.sbrow{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:16px 0 14px}
+.sbrow a{display:flex;flex-direction:column;gap:5px;align-items:center;color:inherit;text-decoration:none;min-height:70px;padding:0 2px}
+.sbrow>*+*{border-left:1px solid var(--line)}
+.sbrow .u{font-size:13.5px;font-weight:700;color:var(--ink)}.sbrow .n{font-size:30px;font-weight:900;color:var(--ink);line-height:1.15;border-bottom:3px solid var(--ac);padding:0 6px}.sbrow .s{font-size:10.5px;letter-spacing:-.4px;white-space:nowrap;color:var(--soft)}
+.sbrow a.hot .n{color:#B45309;border-bottom-color:#F59E0B}
+.sbtk{display:flex;align-items:center;gap:10px;background:var(--ac);color:#fff;padding:12px 16px;min-height:48px;font-weight:700;font-size:14.5px}
+.sbtk svg{flex:none}.tkw{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tkt{display:flex;width:max-content;animation:tkm linear infinite}.sbtk:hover .tkt{animation-play-state:paused}
+.tki{color:#fff!important;white-space:nowrap;padding-right:34px;text-decoration:none}.tki b{margin-right:4px}.tki i{font-style:normal;opacity:.75;font-size:12.5px;margin-left:4px}.tki.my b{background:#FDE68A;color:#78350F;border-radius:999px;padding:1px 8px;font-size:12.5px}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tkt{animation:none}}
+.top .ib,.top .hbell{color:#fff!important}body.b .top a:not(.btn):not(.hbell):not(.ib){color:#E3F5F2}.hbell{position:relative;width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.hbell em{position:absolute;top:3px;right:1px;min-width:18px;height:18px;border-radius:9px;background:#DC2626;color:#fff;font-style:normal;font-size:11px;font-weight:800;line-height:18px;text-align:center;padding:0 4px}
+.cstrip{display:flex;align-items:center;gap:10px;padding:10px 14px;white-space:nowrap;border-top:1px solid var(--line);color:var(--ink)!important;text-decoration:none;font-size:13.5px}.cstrip b{font-weight:800}.cstrip em{font-style:normal;color:var(--soft);font-size:12px}.cstrip span{min-width:0;overflow:hidden;text-overflow:ellipsis}.cstrip i{margin-left:auto;font-style:normal;color:var(--ac);font-weight:700;font-size:12.5px;white-space:nowrap}
+.fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}.fl::-webkit-scrollbar{display:none}
+.fchip{flex:none;border:1px solid #C5D5D8;background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}.fchip.on{background:#0B1F2A;color:#fff;border-color:#0B1F2A}
+.frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.frow select{min-height:44px;border:1px solid #C5D5D8;border-radius:999px;padding:0 12px;background:#fff;font-size:14px;color:var(--ink)}
+.sw{display:flex;background:#fff;border-radius:12px;padding:3px;border:1px solid var(--line)}
+.sw a{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:700;text-decoration:none;color:var(--soft)}
+.sw a.on{background:var(--ac);color:#fff}
+.bar .lg{display:flex;align-items:center;gap:10px;min-width:0}.msw{display:flex;background:rgba(255,255,255,.2);border-radius:999px;padding:2px;flex:none}.msw a{text-align:center;padding:6px 11px;border-radius:999px;font-weight:800;font-size:13px;color:#E3F5F2;white-space:nowrap}.msw a.on{background:#fff;color:var(--ac)}
+.live{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#B42318;color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px;vertical-align:middle}.live:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;animation:lv 1.4s infinite}@keyframes lv{50%{opacity:.25}}
+.pimg{width:120px;height:auto;display:block;margin:0 auto -4px}
+.mgrp{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.mgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px;font-size:15px;font-weight:700}.mgrp>summary::-webkit-details-marker{display:none}.mgrp[open]>summary .chev{transform:rotate(180deg)}.chev{transition:transform .15s;color:#9FB3BB}
+.skip{position:absolute;left:-999px}
+.mimg{width:92px;height:auto;display:block;margin:0 auto}
+.pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
+</style>
+<link rel="stylesheet" href="/test/flow.css"><!-- 테스트 플로우(#/test) 전용 -->
+</head>
+<body>
+<a class="skip" href="#app">본문 바로가기</a>
+<div id="app" aria-live="polite"></div>
+<noscript><p style="padding:20px">해킹닥터는 자바스크립트가 필요해요. 사고 목록은 <a href="/data.json">data.json</a>·<a href="/feed.xml">RSS</a>로도 볼 수 있어요.</p></noscript>
+<script>
+(function(){"use strict";
+/* ===== 기본 도구 ===== */
+/* 마지막 접속일: 개인정보처리방침에 반영·시행한 뒤에만 true (그 전에는 아무것도 저장하지 않음) */
+var SEEN_ON=false;
+var SB_URL='https://uvtsdamfxdrjwkuildqm.supabase.co',SB_KEY='sb_publishable_OSGe-HcxHinPfc7b46EDTQ_CfCd2P34',sb=null;
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function LS(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
+function LSset(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+function norm(s){return String(s||'').toLowerCase().replace(/[\s\(\)\[\]·\-_.,\/]/g,'')}
+function $(id){return document.getElementById(id)}
+var SVC='hd07-svc',WL='hd12-wl',BAL='hd3-balert',DONE='hd07-done';
+function arr(a){return Array.isArray(a)?a.slice(0,300):[]}
+var S={inc:[],loaded:false,err:false,user:null,admin:false,gm:{},mine:{},mineOk:false,tab:'all',q:'',more:60,login:false,msg:'',toast:'',busy:false,mode:'p',
+ gsig:LS('hd3-gsig',{}),svc:arr(LS(SVC,[])),wl:arr(LS(WL,[])),bal:LS(BAL,null),rq:{pii:true},stamp:LS('hd3-stamp',0),btab:'mine',tpl:false,cat:'전체',range:'3y',fst:'all',boho:null,gen:0,
+ sent:'',fail:'',failKind:'',gmMsg:'',pmsg:''};
+function toast(m){S.toast=m;render();setTimeout(function(){if(S.toast===m){S.toast='';render()}},2600)}
+var DAY=86400000;
+/* ===== 사고 데이터 ===== */
+function ts(i){var f=Date.parse(i.firstAt||'');if(f)return f;return Date.parse((i.date||'')+'T00:00:00+09:00')||0}
+function dmd(s){var m=String(s||'').match(/^(\d{4})-(\d{2})(?:-(\d{2}))?/);return m?(m[3]?m[2]+'-'+m[3]:m[1]+'-'+m[2]):'–'}
+function dfull(s){return String(s||'–').slice(0,10)}
+function keysOf(i){return [i.name,i.brand,i.site].filter(Boolean).map(norm).filter(function(x){return x.length>=2})}
+function hit(i,n){n=norm(n);if(n.length<2)return false;return keysOf(i).some(function(k){return k.indexOf(n)>=0||n.indexOf(k)>=0})}
+function vic(i){var v=Number(i.victims),u=i.unit||'명';if(v>0){return v>=10000?(Math.round(v/1000)/10).toString().replace(/\.0$/,'')+'만'+(u==='명'?' 명':u):v.toLocaleString('ko-KR')+u}return i.victimsText||'확인 중'}
+function vicN(i){var v=Number(i.victims);return v>0?v:0}
+function procs(i){return (i.ev&&i.ev.procs)||[]}
+function inMed(i){return procs(i).some(function(p){return p.k==='med'&&p.s==='ing'})}
+function joinable(i){return !inMed(i)}
+function tagsOf(i){var t=[];if(inMed(i))t.push(['위원회 진행','blue']);else t.push(['참여 가능','ok']);if(S.gm[i.id]>0)t.push(['모임 중','mine']);return t}
+function tagHtml(i){return tagsOf(i).map(function(x){return '<span class="tag '+x[1]+'">'+x[0]+'</span>'}).join('')}
+function sorted(){return S.inc.slice().sort(function(a,b){return ts(b)-ts(a)})}
+function byId(id){for(var k=0;k<S.inc.length;k++)if(S.inc[k].id===id)return S.inc[k];return null}
+function matches(names){var o=[];sorted().forEach(function(i){if(names.some(function(n){return hit(i,n)}))o.push(i)});return o}
+function short(t,n){t=String(t||'');return t.length>n?t.slice(0,n-1)+'…':t}
+function psig(i){return procs(i).map(function(p){return [p.d,p.t,p.s,p.sub].join('|')}).join(';')}
+function gSync(){if(!S.loaded||!S.mineOk)return;var g=S.gsig,ch=false;Object.keys(S.mine).forEach(function(id){var i=byId(id);if(i&&!(id in g)){g[id]=psig(i);ch=true}});if(ch)LSset('hd3-gsig',g);pMirror()}
+function gnews(){var g=S.gsig;return Object.keys(S.mine).map(byId).filter(function(i){return i&&(i.id in g)&&g[i.id]!==psig(i)})}
+var CYL=['정상','관심','주의','경계','심각'],CYC=['#16A34A','#2563EB','#EAB308','#F97316','#DC2626'],CYD=['평상시','낮은 위험','주의가 필요해요','높은 위험','매우 높은 위험'];
+function bohoLoad(){fetch('/boho.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.boho=j;render()}).catch(function(){})}
+function load(){bohoLoad();
+ fetch('/data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.inc=(j.incidents||[]).filter(function(i){return i&&i.id&&i.name});S.gen=j.generatedAt;S.loaded=true;gSync();render()}).catch(function(){S.err=true;S.loaded=true;render()});
+}
+/* ===== Supabase ===== */
+function sbInit(){
+ var s=document.createElement('script');s.src='https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js';
+ s.onload=function(){try{sb=window.supabase.createClient(SB_URL,SB_KEY,{auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}});
+  sb.auth.getSession().then(function(r){setUser(r&&r.data&&r.data.session&&r.data.session.user)});
+  sb.auth.onAuthStateChange(function(ev,ses){setUser(ses&&ses.user);if(ev==='SIGNED_IN'){try{var r=sessionStorage.getItem('hd3-ret');if(r){sessionStorage.removeItem('hd3-ret');if(r!==location.hash)location.hash=r}}catch(e){}}});
+  gmCounts()}catch(e){}};
+ s.onerror=function(){};document.head.appendChild(s);
+}
+function setUser(u){var id=u?u.id:null;if(id===S.user)return;S.user=id;S.mine={};S.mineOk=false;S.admin=false;if(id){S.login=false;consentSync();loadMine();try{sb.rpc('is_admin').then(function(r){S.admin=!!r&&r.data===true;render()},function(){});if(SEEN_ON)sb.rpc('touch_seen').then(function(){},function(){})}catch(e){}}render()}
+function gmCounts(){if(!sb)return;sb.rpc('gm_counts').then(function(r){if(r&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=Number(x.n)});S.gm=m;render()}},function(){})}
+function loadMine(){if(!sb||!S.user)return;sb.from('group_interest').select('incident').then(function(r){if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=1});S.mine=m;S.mineOk=true;gSync();render()}})}
+function consentSync(){
+ if(!sb||!S.user||S.cbusy||S.cfail)return;var raw=LS('hd-agree',null);if(!raw||!raw.at)return;var sent=null;try{sent=localStorage.getItem('hd-agree-sent')}catch(e){}if(String(sent)===String(raw.at))return;S.cbusy=true;
+ sb.from('legal_docs').select('slug,updated_at').in('slug',['terms','privacy']).then(function(r){var t=null,p=null;((r&&r.data)||[]).forEach(function(d){if(d.slug==='terms')t=d.updated_at;if(d.slug==='privacy')p=d.updated_at});
+  return sb.from('consents').insert({kind:'login',terms_at:t,privacy_at:p,agreed_at:new Date(raw.at).toISOString(),ua:String(navigator.userAgent||'').slice(0,200)})}).then(function(r){S.cbusy=false;if(r&&!r.error){try{localStorage.setItem('hd-agree-sent',String(raw.at))}catch(e){}}else S.cfail=true},function(){S.cbusy=false;S.cfail=true});
+}
+function doLogin(prov){
+ var c=$('agr');if(!c||!c.checked){S.msg='이용약관·개인정보처리방침에 동의해 주세요.';render();return}
+ if(!sb){S.msg='로그인 준비 중이에요. 잠시 뒤 다시 눌러 주세요.';render();return}
+ LSset('hd-agree',{at:Date.now(),v:'2026-12-08'});try{sessionStorage.setItem('hd3-ret',S.after||location.hash||'#/')}catch(e){}
+ sb.auth.signInWithOAuth(prov==='google'?{provider:'google',options:{redirectTo:location.origin+location.pathname}}:{provider:'kakao',options:{redirectTo:location.origin+location.pathname,scopes:'profile_nickname'}});
+}
+function need(after){if(S.user)return true;S.login=true;S.after=after;S.msg='';render();return false}
+/* ===== 푸시 ===== */
+var PUSH={key:null,on:false,mode:'mine',msg:'',inited:false,iosNeed:false};
+function pushOK(){return 'serviceWorker' in navigator&&'PushManager' in window&&'Notification' in window&&window.isSecureContext}
+function pRpc(fn,a){return fetch(SB_URL+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:SB_KEY,Authorization:'Bearer '+SB_KEY,'Content-Type':'application/json'},body:JSON.stringify(a||{})}).then(function(r){if(!r.ok)throw new Error(fn+' '+r.status);return r.json()})}
+function pIdb(){return new Promise(function(res,rej){var q=indexedDB.open('hd-push',1);q.onupgradeneeded=function(){q.result.createObjectStore('kv')};q.onsuccess=function(){res(q.result)};q.onerror=function(){rej(q.error)}})}
+function pSet(k,v){return pIdb().then(function(d){return new Promise(function(res){var t=d.transaction('kv','readwrite');t.objectStore('kv').put(v,k);t.oncomplete=function(){res()};t.onerror=function(){res()}})}).catch(function(){})}
+function pGet(k){return pIdb().then(function(d){return new Promise(function(res){var r=d.transaction('kv').objectStore('kv').get(k);r.onsuccess=function(){res(r.result)};r.onerror=function(){res(undefined)}})}).catch(function(){return undefined})}
+function alertNames(){var a=S.bal||S.wl.slice(0,5);return a.filter(function(x){return S.wl.indexOf(x)>=0}).slice(0,5)}
+function pMirror(){if(!PUSH.on)return;pSet('names',S.svc.concat(alertNames()));pSet('mode',PUSH.mode);pSet('gnames',Object.keys(S.mine).map(byId).filter(Boolean).map(function(i){return i.name}))}
+function pKey(b){var p='='.repeat((4-b.length%4)%4),r=atob((b+p).replace(/-/g,'+').replace(/_/g,'/')),o=new Uint8Array(r.length);for(var i=0;i<r.length;i++)o[i]=r.charCodeAt(i);return o}
+function pushInit(){
+ if(PUSH.inited||!pushOK())return;PUSH.inited=true;
+ var ios=/iPad|iPhone|iPod/.test(navigator.userAgent)&&!(window.navigator.standalone||(window.matchMedia&&matchMedia('(display-mode: standalone)').matches));
+ pRpc('push_pubkey').then(function(k){if(typeof k!=='string'||k.length<40)return;PUSH.key=k;PUSH.iosNeed=ios;
+  return pGet('mode').then(function(m){if(m==='all'||m==='mine')PUSH.mode=m;return navigator.serviceWorker.ready}).then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){PUSH.on=!!sub&&Notification.permission==='granted';if(PUSH.on)pMirror();render()})}).catch(function(){});
+}
+function pushAct(a,val){
+ var done=function(m){PUSH.msg=m||'';render()};
+ if(a==='pushmode'){PUSH.mode=val==='all'?'all':'mine';pSet('mode',PUSH.mode);return}
+ if(a==='pushon'){Notification.requestPermission().then(function(p){if(p!=='granted'){done('알림이 허용되지 않았어요.');return}
+  return navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription().then(function(old){return old?old.unsubscribe().then(function(){return reg}):reg})}).then(function(reg){return reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:pKey(PUSH.key)})}).then(function(sub){var j=sub.toJSON();return pRpc('push_subscribe',{p_endpoint:j.endpoint,p_p256dh:j.keys.p256dh,p_auth:j.keys.auth}).then(function(ok){if(!ok){sub.unsubscribe();throw new Error('full')}})}).then(function(){PUSH.on=true;pMirror();done('켜졌어요. 아래 테스트 알림으로 확인해 보세요.')})}).catch(function(){done('알림을 켜지 못했어요. 잠시 뒤 다시 눌러 주세요.')})}
+ else if(a==='pushoff'){navigator.serviceWorker.ready.then(function(reg){return reg.pushManager.getSubscription()}).then(function(sub){if(!sub)return;var u=sub.endpoint;return sub.unsubscribe().then(function(){return pRpc('push_unsubscribe',{p_endpoint:u}).catch(function(){})})}).then(function(){PUSH.on=false;done('꺼졌어요.')}).catch(function(){done('끄지 못했어요. 브라우저 설정에서 알림을 막아 주세요.')})}
+ else if(a==='pushtest'){navigator.serviceWorker.ready.then(function(reg){return reg.showNotification('해킹닥터 알림 테스트',{body:'이 기기에서 알림이 잘 보여요.',icon:'/icon-192.png',tag:'hd-test',data:{u:'#home'}})}).then(function(){done('테스트 알림을 보냈어요. 안 보이면 폰의 알림 설정을 확인해 주세요.')}).catch(function(){done('테스트 알림을 보이지 못했어요. 폰 설정에서 이 브라우저의 알림을 허용해 주세요.')})}
+}
+function pushBox(){
+ if(!PUSH.key)return '<div class="card"><h3>폰 알림</h3><div class="muted">이 브라우저에서는 알림을 쓸 수 없거나 준비 중이에요. 대신 <a href="/feed.xml">RSS</a>로 새 사고를 받을 수 있어요.</div></div>';
+ var msg=PUSH.msg?'<div class="muted" role="status" style="margin-top:6px">'+esc(PUSH.msg)+'</div>':'';
+ var h='<div class="card"><h3>폰 알림 '+(PUSH.on?'<span class="tag ok">켜짐</span>':'')+'</h3>';
+ if(PUSH.iosNeed)return h+'<div class="muted">아이폰은 공유 버튼에서 “홈 화면에 추가”를 한 뒤, 홈 화면의 해킹닥터를 열어서 켤 수 있어요.</div></div>';
+ if(window.Notification&&Notification.permission==='denied')return h+'<div class="muted">이 브라우저에서 알림이 막혀 있어요. 주소창 왼쪽 설정에서 알림을 허용으로 바꾼 뒤 다시 열어 주세요.</div></div>';
+ if(!PUSH.on)return h+'<div class="muted">사이트를 닫아도 새 사고가 올라오면 알려 드려요. 내 서비스·거래처에 해당하는지는 이 기기 안에서만 비교하고, 목록은 서버로 보내지 않아요.</div><div style="margin-top:10px"><button class="btn sm" data-a="pushon">알림 켜기</button></div>'+msg+'</div>';
+ return h+'<div class="muted">새 사고가 올라오면 알려 드려요.</div><div style="display:grid;gap:6px;margin-top:8px"><label class="ck"><input type="radio" name="pmode" data-a="pushmode" value="mine"'+(PUSH.mode==='mine'?' checked':'')+'><span>내 서비스·거래처에 해당할 때만</span></label><label class="ck"><input type="radio" name="pmode" data-a="pushmode" value="all"'+(PUSH.mode==='all'?' checked':'')+'><span>모든 새 사고</span></label></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm sec" data-a="pushtest">테스트 알림</button><button class="btn sm sec" data-a="pushoff">끄기</button></div>'+msg+'</div>';
+}
+/* ===== 화면 조각 ===== */
+function newCount(){var st=LS('hd3-bell',0),lim=st||Date.now()-7*DAY,n=0;S.inc.forEach(function(i){if(ts(i)>lim)n++});return n+gnews().length}
+function bellBtn(){var n=S.loaded?newCount():0;return '<a class="hbell" href="#/notice" aria-label="알림'+(n?' '+n+'건':'')+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>'+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a>'}
+function hdBar(biz,right){return '<div class="bar"><a href="'+(biz?'#/b':'#/')+'" data-a="logo" data-h="'+(biz?'#/b':'#/')+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터'+(biz?' <span style="font-weight:700;font-size:13px;opacity:.85">기업</span>':'')+'</b></a><span style="display:flex;align-items:center">'+(right||'')+bellBtn()+'<a class="ib" href="#/'+(biz?'bmenu':'menu')+'" aria-label="메뉴">☰</a></span></div>'}
+function topBig(h1,lead,right){var biz=S.mode==='b';return '<div class="top">'+hdBar(biz,right)+'<h1>'+h1+'</h1><p class="lead">'+lead+'</p><img class="hero" src="'+(biz?'/img/card-biz.webp':'/img/hero.webp')+'" alt="" width="170" height="150" onerror="this.remove()"></div>'}
+function topSm(title,back){return '<div class="top sm"><a class="ib" href="'+(back||'#/')+'" data-a="back" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'</b><a class="ib" href="#/'+(S.mode==='b'?'bmenu':'menu')+'" aria-label="메뉴">☰</a>'+'</div>'}
+function stepBar(n,labels){return '<div class="steps">'+labels.map(function(l,k){return '<div'+(k+1===n?' class="on"':'')+'><b>'+(k+1)+'</b><span>'+l[0]+'</span><i>'+l[1]+'</i></div>'}).join('')+'</div>'}
+var PST=[['고르기','쓰는 서비스'],['결과','피해 가능 사고'],['참여 의사','함께 요구']];
+var BST=[['거래처 넣기','목록'],['결과','사고 기록'],['구독 상담','알림·데이터']];
+function nav(on){var nw=gnews().length;return '<nav class="nav" aria-label="하단 메뉴"><div>'+[['home','홈','#/home'],['list','사고','#/list'],['pick','피해 확인','#/pick'],['join','내 참여','#/join']].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='join'&&nw?' <span style="color:#B42318">●</span>':'')+'</a>'}).join('')+'</div></nav>'}
+function kstFull(ms,sec){var d=new Date(ms+9*3600000),p=function(n){return ('0'+n).slice(-2)};return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+(sec?':'+p(d.getUTCSeconds()):'')}
+function firstStr(i){var t=Date.parse(i.firstAt||'');if(!t)return esc(dfull(i.date))+' <span class="muted">시각 미확인</span>';var m=i.firstPrec==='m';return esc(kstFull(t,!m))+(m?' <span class="muted">(분 단위)</span>':'')}
+function incTr(i){
+ var s0=(i.sources||[])[0],lk=i.leaked||'',oc=i.outcome||'확인 중',h='#/inc/'+esc(i.id),j=joinable(i);
+ return '<tr><td class="t">'+firstStr(i)+'</td><td class="stk"><a class="nm" href="'+h+'">'+esc(i.name)+'</a></td><td>'+esc(i.sector||'')+'</td><td title="'+esc(vic(i))+'">'+esc(vic(i))+'</td><td>'+esc(i.status||'')+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+esc(s0?(s0.n||s0.k||''):'')+'</td><td class="rc"><a class="go'+(j?'':' o')+'" href="'+h+'">'+(j?'참여 가능':'자세히')+'</a></td></tr>'}
+function incTable(rows){return '<div class="bd"><table><colgroup><col style="width:150px"><col style="width:132px"><col style="width:84px"><col style="width:96px"><col style="width:76px"><col style="width:170px"><col style="width:170px"><col style="width:90px"><col style="width:84px"></colgroup><thead><tr><th>최초 공개</th><th class="stk">기관</th><th>분류</th><th>피해 규모</th><th>상태</th><th>유출 항목</th><th>처분·보상</th><th>출처</th><th class="rc">참여</th></tr></thead><tbody>'+rows+'</tbody></table></div>'}
+function loadingBox(){return S.err?'<div class="card"><b>사고 목록을 불러오지 못했어요.</b><div class="muted">잠시 뒤 새로고침해 주세요. <a href="/classic/">이전 화면</a>에서는 볼 수 있어요.</div></div>':'<div class="card muted">사고 목록을 불러오는 중이에요…</div>'}
+function loginSheet(){
+ return '<div class="sheet" data-a="closelogin"><div role="dialog" aria-modal="true" aria-label="가입"><div style="text-align:center"><img class="mimg" src="/img/pg-login.webp" alt="" onerror="this.remove()"><h2 style="margin:10px 0 2px;font-size:21px">3초 가입하고<br>내 사이트 피해를 확인하세요</h2></div>'
+ +'<button class="btn kk" data-a="login" data-p="kakao">카카오로 시작하기</button><button class="btn gg" data-a="login" data-p="google">구글로 시작하기</button>'
+ +'<label class="ck"><input type="checkbox" id="agr"><span><a href="/terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다 (필수)</span></label>'
+ +(S.msg?'<div class="err" role="alert">'+esc(S.msg)+'</div>':'')+'<button class="btn sec" data-a="closelogin">닫기</button></div></div>';
+}
+function inWin(i){return ts(i)>=Date.now()-3*365*DAY}
+var BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>';
+function sbCell(u,n,sub,href,opt){opt=opt||{};return '<a href="'+href+'"'+(opt.go?' data-a="gotab" data-k="'+opt.go[0]+'" data-t="'+opt.go[1]+'"':'')+(opt.hot?' class="hot"':'')+'><span class="u">'+u+'</span><span class="n">'+n+'</span><span class="s">'+sub+'</span></a>'}
+function sbTicker(mine,label,mlabel){
+ var tk=sorted().slice(0,10),items=mine.slice(0,4).map(function(x){return '<a class="tki my" href="#/inc/'+esc(x.i.id)+'"><b>'+esc(x.k||mlabel)+'</b> '+esc((x.i.name||'').split(' (')[0])+'</a>'}).join('')+tk.map(function(i){return '<a class="tki" href="#/inc/'+esc(i.id)+'"><b>'+label+'</b> · '+esc((i.name||'').split(' (')[0])+' <i>'+esc(dmd(i.date))+'</i></a>'}).join('');
+ return '<div class="sbtk" aria-label="최근 새 사고">'+BELL+(S.loaded&&tk.length?'<div class="tkw"><div class="tkt" style="animation-duration:'+Math.max(16,(tk.length+mine.length)*5)+'s">'+items+items+'</div></div>':'<span>'+(S.loaded?'등록된 사고가 없습니다':'불러오는 중…')+'</span>')+'</div>'}
+function asOf(){var d=new Date((S.gen||Date.now())+9*3600000),p=function(n){return ('0'+n).slice(-2)};return d.getUTCFullYear()+'.'+p(d.getUTCMonth()+1)+'.'+p(d.getUTCDate())}
+function cylStrip(){var b=S.boho&&S.boho.level;if(!b||!b.v)return '';var k=Math.max(0,CYL.indexOf(b.v)),g='';for(var i=0;i<5;i++){var on=i===k;g+='<rect x="'+(i*30)+'" y="'+(on?0:6)+'" width="26" height="'+(on?18:12)+'" rx="5" fill="'+CYC[i]+'" opacity="'+(on?1:.28)+'"/>'}
+ return '<a class="cstrip" href="'+esc(b.u||'https://www.boho.or.kr/kr/bbs/list.do?menuNo=205024&bbsId=B0000342')+'" target="_blank" rel="noopener noreferrer" aria-label="KISA 사이버위기 경보 '+esc(b.v)+' 단계"><svg width="96" height="12" viewBox="0 0 146 18" aria-hidden="true" style="flex:none">'+g+'</svg><span><b>사이버위기 경보 '+esc(b.v)+'</b><br><em>'+esc(CYD[k])+' · '+esc((b.d||'').slice(5).replace('-','/'))+'</em></span><i>보호나라 ↗</i></a>'}
+function boardP(){
+ var L=S.loaded,win=L?S.inc.filter(inWin).length:'–',jn=L?S.inc.filter(function(i){return inWin(i)&&joinable(i)}).length:'–',tot=0;Object.keys(S.gm).forEach(function(k){tot+=S.gm[k]||0});
+ var ms=L&&S.svc.length?matches(S.svc):null,d=asOf()+' 기준';
+ var mine=gnews().map(function(i){return {i:i,k:'참여 소식'}}).concat(ms?ms.slice(0,3).map(function(i){return {i:i,k:'내 서비스'}}):[]);
+ return '<div class="sb"><div class="sbrow">'+sbCell('사고',win,'최근 3년','#/list')+sbCell('모임',jn,'참여 가능','#/list',{go:['tab','join']})+sbCell('내 사고',ms?ms.length:'–',d,'#/pick',{hot:ms&&ms.length>0})+sbCell('분쟁 참여',L?tot:'–',d,'#/join')+'</div>'+cylStrip()+sbTicker(mine,'새 사고','내 서비스')+'</div>'}
+function boardB(){
+ var L=S.loaded,win=L?S.inc.filter(inWin).length:'–',h=L?hits3():[],hasn=h.filter(function(x){return x.l.length}),al=(S.bal||[]).length,d=asOf()+' 현재';
+ var mine=hasn.slice(0,4).map(function(x){return {i:x.l[0],k:'내 거래처'}});
+ return '<div class="sb"><div class="sbrow">'+sbCell('사고',win,'최근 3년','#/bhome',{go:['btab','all']})+sbCell('내 거래처',S.wl.length||'–','거래처','#/b')+sbCell('사고',S.wl.length?hasn.length:'–',d,'#/bhome',{go:['btab','mine'],hot:hasn.length>0})+sbCell('알림',S.wl.length?al:'–',d,'#/alerts')+'</div>'+cylStrip()+sbTicker(mine,'새 사고','내 거래처')+'</div>'}
+/* ===== 개인 화면 ===== */
+function fsrc(i){var f=i.firstSrc;if(f&&f.u&&/^https?:\/\//.test(f.u))return f;var s=(i.sources||[]).filter(function(x){return x&&x.u&&/^https?:\/\//.test(x.u)})[0];return s||null}
+function ftime(i){var t=Date.parse(i.firstAt||'');if(!t)return esc(dmd(i.date))+' <i>시각 미확인</i>';var m=i.firstPrec==='m';return esc(kstFull(t,!m).slice(5))+(m?' <i>분 단위</i>':'')}
+function recRow(i,mine){var s=fsrc(i);return '<div class="rc2"><a class="rc2m" href="#/inc/'+esc(i.id)+'"><b>'+esc((i.name||'').split(' (')[0])+(mine?' <span class="tag blue">내 서비스</span>':'')+'</b><span>'+ftime(i)+' · '+esc(Number(i.victims)>0?vic(i):'규모 확인 중')+'</span></a>'+(s?'<a class="rc2s" href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer" aria-label="'+esc(s.n||s.k||'출처')+' 기사 보기">'+esc(s.n||s.k||'출처')+' ↗</a>':'')+'</div>'}
+function vStart(){
+ var ms=S.loaded&&S.svc.length?matches(S.svc).slice().sort(function(a,b){return ts(b)-ts(a)}):[],rec=S.loaded?sorted().slice(0,3):[];
+ return topBig('내 정보 털렸는지<br>30초면 알 수 있어요','쓰는 서비스만 고르면<br>피해 가능성과 할 일을 바로 알려 드려요.','')
+ +'<div class="pg">'+boardP()
+ +(ms.length?'<div class="sec">내 서비스 사고</div>'+ms.slice(0,3).map(function(i){return recRow(i,1)}).join(''):'')
+ +(rec.length?'<div class="sechd"><div class="sec">최근 사고</div><a href="#/list">전체 ›</a></div>'+rec.map(function(i){return recRow(i)}).join(''):'')
+ +'<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px"><a class="btn" href="#/pick" data-a="startcta">내 사이트 피해 확인하기</a></div></div>';
+}
+function vPick(){
+ if(!S.user)return vStart();
+ var pop=S.inc.slice().sort(function(a,b){return vicN(b)-vicN(a)}).slice(0,10);
+ var q=norm(S.q),all=sorted().filter(function(i){return !q||norm(i.name).indexOf(q)>=0});
+ var on=function(i){return S.svc.some(function(n){return hit(i,n)})};
+ return topSm('내 사이트 피해 확인','#/')+'<div class="pg">'+stepBar(1,PST)
+ +'<h2 style="margin:6px 0 0;font-size:22px">쓰고 있는 서비스를<br>골라 주세요</h2>'
+ +'<div class="sec">많이 찾는 사이트</div><div class="chips">'+pop.map(function(i){return '<button class="chip'+(on(i)?' on':'')+'" data-a="tgl" data-id="'+esc(i.id)+'">'+(on(i)?'✓ ':'')+esc(i.name)+'</button>'}).join('')+'</div>'
+ +'<div class="sec">사고가 난 사이트 검색</div>'
+ +'<div class="pqw"><input class="inp" id="pq" placeholder="사이트 이름 검색" value="'+esc(S.q)+'" aria-label="사이트 검색" autocomplete="off">'
+ +'<div class="pql">'+all.slice(0,150).map(function(i){var o=on(i);return '<button class="pqrow" data-a="tgl" data-id="'+esc(i.id)+'" aria-pressed="'+o+'"><b>'+esc(i.name)+'</b><i class="rd'+(o?' on':'')+'">'+(o?'✓':'')+'</i></button>'}).join('')+'</div></div>'
+ +'<div class="card"><h3>내가 가입한 곳, 이렇게 찾아요</h3><div style="display:grid;gap:8px;font-size:13.5px"><div><b>1.</b> 본인확인 내역 직접 확인<div class="muted">정부 포털의 한 번에 조회·탈퇴(e프라이버시 클린서비스)는 시스템 개편으로 잠시 중단됐어요. 휴대폰은 PASS 앱·통신사, 아이핀은 KCB·NICE·SCI, 카드는 카드사에서 확인해요. <a href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=192" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a></div></div><div><b>2.</b> 네이버·카카오·구글 연결 서비스<div class="muted">간편로그인으로 가입한 곳이 목록으로 나와요</div></div><div><b>3.</b> 메일함 검색<div class="muted">“가입을 환영”, “인증번호”, “welcome”으로 검색</div></div></div></div>'
+ +'<div class="card"><h3>내가 가입한 곳, 한 번에 넣기</h3><div class="muted" style="margin-bottom:6px">위 방법으로 찾은 사이트 이름이나 주소를 붙여넣어 주세요</div><textarea class="inp" id="paste" placeholder="예) 쿠팡, 11번가&#10;yes24.com"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-a="paste">붙여넣은 목록 비교</button><label class="btn sm sec" style="cursor:pointer">텍스트·CSV 파일 올리기<input type="file" id="pfile" accept=".txt,.csv,.tsv,text/plain,text/csv" style="display:none"></label></div><div class="muted" style="margin-top:6px">이 기기 안에서만 비교하고, 목록은 우리 서버로 보내지 않아요. 비밀번호가 들어 있는 파일은 올리지 마세요.</div>'+(S.pmsg?'<div class="muted" role="status" style="color:var(--teal2);margin-top:6px">'+esc(S.pmsg)+'</div>':'')+'</div>'
+ +'<a class="btn" href="#/result">'+(S.svc.length?'결과 보기 ('+S.svc.length+'곳)':'결과 보기')+'</a></div>';
+}
+function vResult(){
+ if(!S.user)return vStart();
+ if(!S.loaded)return topSm('결과','#/pick')+'<div class="pg">'+loadingBox()+'</div>';
+ var ms=matches(S.svc),jn=ms.filter(joinable).length,done=LS(DONE,{});
+ return topSm('결과','#/pick')+'<div class="pg">'+stepBar(2,PST)
+ +'<div class="card" style="border-color:var(--ac);border-width:2px"><div class="muted">고른 서비스 '+S.svc.length+'곳 기준</div><div style="font-size:15px;margin-top:2px">피해 가능 사고 <b style="font-size:30px;color:var(--red)">'+ms.length+'</b>건</div><div class="muted">유출 확정이 아니라, 공개된 사고가 있다는 뜻이에요</div></div>'
+ +(S.svc.length?'':'<div class="warn">아직 고른 서비스가 없어요. <a href="#/pick">서비스 고르기 ›</a></div>')
+ +'<div class="card"><div class="muted">함께 요구하면, 과거 사례로는</div><div style="font-size:22px;font-weight:900;color:var(--teal2)">1인당 5만~50만원</div><div class="muted">개인정보 분쟁조정 사례집(2024·2025) 속 제시 금액 범위. 사고마다 다르고 보장되지 않아요. <a href="#/page/relief">보상 절차 자세히 ›</a></div></div>'
+ +ms.slice(0,30).map(function(i){return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+tagHtml(i)+'</b><span class="muted">'+dmd(i.date)+' · '+esc(short(i.summary||i.cause||'',60))+'</span></div><span class="go">›</span></a>'}).join('')
+ +'<div class="card"><div style="display:flex;justify-content:space-between"><h3>지금 바로 할 일 3가지</h3><a href="#/page/today" style="font-size:12.5px">전체 점검 8가지 ›</a></div><div style="display:grid;gap:8px">'
+ +[['same','같은 비밀번호 쓰는 곳 변경'],['2fa','2단계 인증 켜기']].map(function(t){return '<label class="ck"><input type="checkbox" data-a="todo" data-k="'+t[0]+'"'+(done['v3'+t[0]]?' checked':'')+'><span>'+t[1]+'</span></label>'}).join('')
+ +'<label class="ck"><input type="checkbox" data-a="todo" data-k="msafer"'+(done.v3msafer?' checked':'')+'><span>명의도용 조회 <a href="https://www.msafer.or.kr" target="_blank" rel="noopener noreferrer">엠세이퍼 ↗</a></span></label></div></div>'
+ +'<a class="btn" href="#/join">참여 의사 남기기 ('+jn+'건)</a><a class="btn sec" href="#/list">다른 사고도 둘러보기</a></div>';
+}
+function firmCard(i){var f=i.firm;if(!f||!f.url||!/^https:\/\//.test(f.url))return '';return '<div class="card" style="background:#F6FAFF"><div class="muted">집단분쟁</div><b>'+esc(f.dispute||i.name)+'</b><div class="muted">'+esc(f.name||'')+' · 현재 참여 '+esc(f.count||'')+'</div><a class="btn sm" style="margin-top:8px" href="'+esc(f.url)+'" target="_blank" rel="noopener noreferrer">해당 페이지에서 신청하기</a></div>'}
+function vJoin(){
+ if(!S.user)return vStart();
+ if(!S.loaded)return topSm('함께하기','#/result')+'<div class="pg">'+loadingBox()+'</div>';
+ var ms=matches(S.svc).filter(joinable),ids={};ms.forEach(function(i){ids[i.id]=1});
+ var card=function(i){var mine=S.mine[i.id],n=S.gm[i.id]||0;return '<div class="card"><div style="display:flex;justify-content:space-between;gap:8px"><b>'+esc(i.name)+'</b><span class="tag">참여 의향 '+n+'명</span></div><div class="muted" style="margin:4px 0 8px">'+esc(short(i.summary||i.cause||'',90))+' <a href="#/inc/'+esc(i.id)+'">자세히</a></div>'+firmCard(i)
+  +'<button class="btn '+(mine?'sec':'')+'" data-a="gm" data-id="'+esc(i.id)+'"'+(S.busy?' disabled':'')+'>'+(mine?'✓ 참여 의사 남김 · 취소하기':'참여 의사 남기기')+'</button><div class="muted" style="margin-top:6px">공식 절차(분쟁조정 공고 등)가 나오면 알려 드립니다.</div></div>'};
+ return topSm('함께하기','#/result')+'<div class="pg">'+stepBar(3,PST)
+ +'<h2 style="margin:6px 0 0;font-size:22px">함께 요구할 사고에<br>참여 의사를 남겨요</h2>'
+ +'<div class="card" style="display:grid;gap:8px;font-size:13.5px"><div><b>저장되는 것</b> 어느 사고에 참여 의사를 냈는지, 내 계정 한 가지뿐이에요.</div><div><b>전달되는 곳</b> 없어요. 법무법인·기관 누구에게도 보내지 않아요.</div><div><b>숫자</b> 「참여 의향」은 해킹닥터에서 의사를 남긴 사람 수예요. 법무법인 모집 인원이나 위원회 신청 인원이 아니에요.</div></div>'
+ +(S.gmMsg?'<div class="warn" role="status">'+esc(S.gmMsg)+'</div>':'')
+ +(ms.length?'<div class="sec">내 서비스에서 참여 가능한 사고</div>'+ms.map(card).join(''):'<div class="card muted">내가 고른 서비스 중에 참여 가능한 사고는 아직 없어요.</div>')
+ +'<a class="btn" href="#/home">내 현황 보기</a></div>'+nav('join');
+}
+var STEPS=['의향 저장','공식 공고','위원회 개시','조정안','종료'];
+function vHome(){
+ if(!S.user)return vStart();
+ if(!S.loaded)return topBig('내 현황','','')+'<div class="pg">'+loadingBox()+'</div>'+nav('home');
+ var ms=matches(S.svc),mine=Object.keys(S.mine).map(byId).filter(Boolean),fresh=ms.filter(function(i){return joinable(i)&&!S.mine[i.id]}).slice(0,3);
+ var dn=LS(DONE,{}),dc=CHK.filter(function(c){return dn['v3'+c[0]]}).length;
+ return '<div class="top">'+hdBar(false)+'<h1 style="font-size:24px">내 현황</h1></div><div class="pg">'
+ +'<div class="tiles"><div><b>'+ms.length+'</b><span>피해 가능</span></div><div><b>'+mine.length+'</b><span>내 참여</span></div><div><b>'+fresh.length+'</b><span>새로 참여 가능</span></div></div>'
+ +(gnews().length?'<div class="card" style="border:2px solid var(--red)"><h3>참여한 집단분쟁에 새 소식이 있어요</h3>'+gnews().map(function(i){var p=procs(i).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))})[0];return '<a class="row" style="margin-top:6px" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+'</b><span class="muted">'+(p?dfull(p.d)+' · '+esc(p.t||''):'변동 있음')+'</span></div><span class="go">›</span></a>'}).join('')+'<button class="btn sm sec" style="margin-top:8px" data-a="gseen">확인했어요</button></div>':'')+'<div class="sec">내 집단분쟁 진행</div>'
+ +(mine.length?mine.map(function(i){var p=procs(i).filter(function(x){return x.k==='med'})[0],cur=p?(p.s==='ing'?2:4):0;return '<a class="row" href="#/inc/'+esc(i.id)+'" style="display:block"><b>'+esc(i.name)+'</b><div class="prog">'+STEPS.map(function(s,k){return '<i class="'+(k<=cur?'d':'')+'"></i>'}).join('')+'</div><span class="muted">현재: '+STEPS[cur]+(p?' · '+esc(p.t||'')+(p.sub?' ('+esc(p.sub)+')':''):' · 공식 절차 확인 전')+'</span></a>'}).join(''):'<div class="card muted">아직 참여 의사를 남긴 사고가 없어요. <a href="#/join">참여 의사 남기기 ›</a></div>')
+ +'<div class="sec">내 서비스에서 새로 참여할 수 있는 사고</div>'
+ +(fresh.length?fresh.map(function(i){return '<a class="row" href="#/join"><div class="g"><b>'+esc(i.name)+'</b><span class="muted">'+dmd(i.date)+' · '+esc(vic(i))+'</span></div><span class="tag ok">참여 의사</span></a>'}).join(''):'<div class="card muted">지금은 없어요.</div>')
+ +'<a class="row" href="#/pick"><div class="g"><b>이번 달 점검 '+Math.min(dc,8)+'/8</b><span class="muted">남은 점검 이어서 하기</span></div><span class="go">›</span></a><a class="btn" href="#/">메인으로</a></div>'+nav('home');
+}
+var CATS=['공공기관','금융','유통·커머스','교육','의료','IT·통신','콘텐츠·게임','생활·기타'];
+function catOf(i){var t=(i.sector||'');
+ if(/금융|은행|증권|보험|카드|캐피탈|저축|핀테크|코인|거래소|투자/.test(t))return '금융';
+ if(/의료|병원|의원|약국|헬스|건강/.test(t))return '의료';
+ if(/OTT|콘텐츠|게임|미디어|엔터|웹툰|음악/.test(t))return '콘텐츠·게임';
+ if(/IT|통신|솔루션|클라우드|호스팅|위탁|소프트/.test(t))return 'IT·통신';
+ if(/공공|공단|공사|정부|부처|시청|도청|군청|위원회|우체국|진흥원|교육청/.test(t))return '공공기관';
+ if(/교육|대학|학교|학원|에듀/.test(t))return '교육';
+ if(/유통|커머스|쇼핑|플랫폼|마트|배달|리테일|제조/.test(t))return '유통·커머스';
+ return '생활·기타'}
+function vList(){
+ var q=norm(S.q),t=S.tab,all=sorted();
+ var base=all.filter(function(i){if(q&&norm(i.name).indexOf(q)<0)return false;if(S.range==='3y'&&!inWin(i))return false;if(S.fst==='ok'&&i.status!=='공식 확인')return false;if(S.fst==='pend'&&i.status!=='확인 중')return false;if(t==='mine')return S.svc.some(function(n){return hit(i,n)});if(t==='join')return joinable(i);if(t==='ing')return inMed(i);return true});
+ var cn={'전체':base.length};CATS.forEach(function(c){cn[c]=0});base.forEach(function(i){var c=catOf(i);cn[c]++});
+ var f=base.filter(function(i){return S.cat==='전체'||catOf(i)===S.cat});
+ var sel=function(act,opts,cur){return '<select data-a="'+act+'" aria-label="필터">'+opts.map(function(o){return '<option value="'+o[0]+'"'+(cur===o[0]?' selected':'')+'>'+o[1]+'</option>'}).join('')+'</select>'};
+ return '<div class="top">'+hdBar(false)+'<h1 style="max-width:none;font-size:25px">해킹사고 리스트 <i class="live" style="font-style:normal">live</i></h1></div><div class="pg"><div class="tabs">'+[['all','전체'],['mine','내 서비스'],['join','참여 가능'],['ing','진행 중']].map(function(x){return '<button class="'+(t===x[0]?'on':'')+'" data-a="tab" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
+ +'<div class="fl" role="tablist" aria-label="분류">'+['전체'].concat(CATS).map(function(c){return '<button class="fchip'+(S.cat===c?' on':'')+'" data-a="fcat" data-v="'+esc(c)+'">'+esc(c)+' '+(cn[c]||0)+'</button>'}).join('')+'</div>'
+ +'<input class="inp" id="lq" placeholder="기관·서비스 이름 검색" value="'+esc(S.q)+'" aria-label="사고 검색">'
+ +'<div class="frow">'+sel('frange',[['3y','최근 3년'],['all','전체 기간']],S.range)+sel('fstat',[['all','상태 전체'],['ok','공식 확인'],['pend','확인 중']],S.fst)+'<button class="btn sm sec" data-a="freset" style="flex:none">초기화</button><span class="muted">'+f.length+'건</span></div>'
+ +(S.loaded?(f.length?incTable(f.slice(0,S.more).map(incTr).join('')):'<div class="card muted">해당하는 사고가 없어요.</div>')+(f.length>S.more?'<button class="btn sec" data-a="more">더 보기 ('+(f.length-S.more)+')</button>':''):loadingBox())
+ +'</div>'+nav('list');
+}
+function vNotice(){
+ var st=LS('hd3-bell',0),lim=st||Date.now()-7*DAY,mine=[],seen={};
+ gnews().forEach(function(i){seen[i.id]=1;mine.push([i,'참여 소식'])});
+ matches(S.svc).slice(0,5).forEach(function(i){if(!seen[i.id]){seen[i.id]=1;mine.push([i,'내 서비스'])}});
+ matches(S.wl).slice(0,5).forEach(function(i){if(!seen[i.id]){seen[i.id]=1;mine.push([i,'내 거래처'])}});
+ var fresh=sorted().filter(function(i){return !seen[i.id]}).slice(0,15);
+ var row=function(i,k){var nw=ts(i)>lim;return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc((i.name||'').split(' (')[0])+(k?'<span class="tag blue">'+k+'</span>':'')+(nw?'<span class="tag hot">NEW</span>':'')+'</b><span class="muted">'+esc(firstStr(i).replace(/<[^>]+>/g,''))+' · '+esc(vic(i))+'</span></div><span class="go">›</span></a>'};
+ var h=topSm('알림','#/')+'<div class="pg">'+(S.loaded?'':loadingBox())
+ +(mine.length?'<div class="sec">내 알림</div>'+mine.map(function(x){return row(x[0],x[1])}).join(''):'<div class="card muted">내 서비스·거래처·참여 중인 집단분쟁에 새 소식이 생기면 여기에 떠요. <a href="#/pick">내 서비스 고르기 ›</a></div>')
+ +'<div class="sec">새로 올라온 사고</div>'+fresh.map(function(i){return row(i,'')}).join('')
+ +'<a class="row" href="#/alerts"><div class="g"><b>푸시·RSS 알림 설정</b></div><span class="go">›</span></a></div>'+nav('home');
+ if(S.loaded)LSset('hd3-bell',Date.now());
+ return h}
+function srcLink(s){return s&&s.u&&/^https?:\/\//.test(s.u)?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.n||s.k||'출처')+' ↗</a>':esc((s&&(s.n||s.k))||'')}
+function vInc(id){
+ var i=byId(id),back=S.mode==='b'?'#/bhome':'#/list';
+ if(!S.loaded)return topSm('사고 상세',back)+'<div class="pg">'+loadingBox()+'</div>';
+ if(!i)return topSm('사고 상세',back)+'<div class="pg"><div class="card">사고를 찾지 못했어요. <a href="#/list">목록으로</a></div></div>';
+ var tl=(i.timeline||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
+ var row=function(k,v){return v?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">'+k+'</span><span style="font-size:14px">'+esc(v)+'</span></div>':''};
+ return topSm(esc(i.name),back)+'<div class="pg"><div class="card"><div>'+tagHtml(i)+''+(i.status&&i.status!=='확인 중'?'<span class="tag">'+esc(i.status)+'</span>':'')+'</div><p style="margin:8px 0">'+esc(i.summary||'')+'</p>'
+ +row('사고일',dfull(i.date)+(i.dateKind?' ('+i.dateKind+')':''))+row('피해 규모',vic(i))+row('유출 항목',i.leaked)+row('원인',i.cause)+row('처분·결과',i.outcome)+'</div>'
+ +firmCard(i)
+ +(procs(i).length?'<div class="card"><h3>공식 절차</h3>'+procs(i).map(function(p){return '<div style="padding:6px 0;border-top:1px solid var(--line)"><b style="font-size:14px">'+esc(p.t||'')+'</b><div class="muted">'+dfull(p.d)+' · '+esc(p.m||'')+(p.sub?' · '+esc(p.sub):'')+'</div></div>'}).join('')+'</div>':'')
+ +((i.extras||[]).length?'<div class="card"><h3>이럴 때 이렇게</h3><ul style="margin:0;padding-left:18px;font-size:14px">'+i.extras.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>':'')
+ +(tl.length?'<div class="card"><h3>경과</h3>'+tl.map(function(t){return '<div style="padding:6px 0;border-top:1px solid var(--line);font-size:14px"><span class="muted">'+dfull(t.d)+'</span> '+esc(t.t||'')+' '+srcLink(t.s)+'</div>'}).join('')+'</div>':'')
+ +'<div class="card"><h3>출처</h3><div style="font-size:14px;display:grid;gap:4px">'+(i.sources||[]).slice(0,12).map(function(s){return '<div>'+srcLink(s)+' <span class="muted">'+esc(s.k||'')+'</span></div>'}).join('')+'</div><div class="muted" style="margin-top:6px">공개된 자료를 요약했어요. 사실과 다르면 <a href="/classic/#support">내용 정정 요청</a>을 보내 주세요. 법률 판단이 아니에요.</div></div>'
+ +(S.mode==='b'?'<a class="btn" href="#/brespond">우리가 할 일 ›</a>':'<a class="btn" href="#/join">참여 의사 남기기</a>')+'</div>';
+}
+function menuRow(h,t,d){var ext=/^https?:/.test(h);return '<a class="row" href="'+h+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><div class="g"><b>'+t+'</b>'+(d?'<span class="muted">'+d+'</span>':'')+'</div><span class="go">›</span></a>'}
+function swTabs(on){return '<div class="sw"><a href="#/"'+(on==='p'?' class="on"':'')+'>개인</a><a href="#/b"'+(on==='b'?' class="on"':'')+'>기업·기관</a></div>'}
+function foot(){return '<div class="muted" style="text-align:center;line-height:2"><a href="/terms.html">이용약관</a> · <a href="/privacy.html">개인정보처리방침</a> · <a href="#/page/about">소개·운영 원칙</a> · <a href="#/page/support">내용 정정 요청</a><br>빌드리머스</div>'}
+function mrow(h,t,d,tag,first){var ext=/^https?:/.test(h);return '<a href="'+h+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+' style="'+(first?'':'border-top:1px solid #EEF2F5;')+'display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px;text-decoration:none;color:var(--ink)"><span style="flex:1;min-width:0"><span style="display:block;font-size:15px;font-weight:700">'+t+'</span>'+(d?'<span class="muted" style="display:block;font-size:12px">'+d+'</span>':'')+'</span>'+(tag?'<span class="tag hot">'+tag+'</span>':'')+'<span style="color:#9FB3BB;font-size:18px">›</span></a>'}
+function mgroup(title,rows){return '<details class="mgrp"><summary><span style="flex:1">'+title+'</span><span class="muted" style="font-weight:700">'+rows.length+'</span><span class="chev">⌄</span></summary>'+rows.join('')+'</details>'}
+function vMenu(){
+ var nm=Object.keys(S.mine).length;
+ var prof=S.user?'<a href="#/home" style="display:flex;align-items:center;gap:12px;background:#EEF6F5;border-radius:14px;padding:12px 14px;text-decoration:none;color:var(--ink)"><img src="/img/m-ok.webp" alt="" width="44" height="44" onerror="this.remove()"><span style="flex:1"><b style="display:block;font-size:15px">로그인됨</b><span class="muted">참여 '+nm+'건</span></span><span style="font-size:13px;color:var(--teal2);font-weight:700">내 현황 ›</span></a>':'<button class="btn" data-a="openlogin" style="min-height:52px;font-size:15px">가입·로그인하고 내 현황 보기</button>';
+ return '<div class="top sm" style="background:#fff;color:var(--ink);border-radius:0;border-bottom:1px solid var(--line)"><a class="ib" href="#/" data-a="back" aria-label="메뉴 닫기" style="color:var(--ink)">‹</a><b style="font-size:18px;font-weight:900;color:var(--teal);flex:1"><a href="#/" data-a="logo" data-h="#/" style="color:inherit;text-decoration:none"><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터</a></b></div><div class="pg" style="padding-top:12px">'+prof+swTabs('p')
+ +'<div class="sec">바로 하기</div><div style="background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden">'+mrow('#/pick','내 사이트 피해 확인','쓰는 서비스 고르고 30초 결과','',1)+mrow('#/list','실시간 사고','1시간마다 갱신','NEW')+'</div>'
+ +mgroup('도움 받기',[mrow('#/page/today','오늘의 할 일','비밀번호 바꾸기 · 증거 모으기','',1),mrow('#/page/relief','피해 구제 안내','소송·분쟁조정 흐름 · 공식 주소'),mrow('#/page/report','어디에 신고하나요?','신고·민원·청원 공식 창구'),mrow('#/page/pw','비밀번호 유출 확인','내 기기 안에서만 확인'),mrow('#/page/phish','피싱 문자 예방','사고 뒤 사칭 문자 구별법'),mrow('#/page/hub','공공 정보 허브','개인정보위·KISA·분쟁조정위 공지')])
+ +mgroup('설정',[mrow('#/alerts','알림','','',1),mrow('/classic/#me','보관함'),mrow('#/partner','광고·제휴 안내','법무법인·기업 정액 배너 · 개별 계약'),mrow('#/page/support','후원·문의'),mrow('#/page/delete','계정·데이터 삭제')].concat(S.admin?[mrow('/admin/','관리자','운영자 전용')]:[]))
+ +(S.user?'<button class="btn sec" data-a="logout">로그아웃</button>':'')+foot()+'</div>';
+}
+function vAlerts(){
+ var biz=S.mode==='b';
+ return topSm('알림 설정',biz?'#/bmenu':'#/menu')+'<div class="pg">'+pushBox()+'<div class="card"><h3>RSS</h3><div class="muted">뉴스 리더에 아래 주소를 넣으면 새 사고를 받아요.</div><input class="inp" readonly value="https://hackingdoctor365.co.kr/feed.xml" onclick="this.select()" aria-label="RSS 주소"></div>'+(biz?'<div class="muted">새 사고 알림은 이 기기에 저장한 거래처 중 선택한 5곳까지 무료예요.</div>':'')+'</div>';
+}
+function failBox(kind){
+ if(!S.fail||S.failKind!==kind)return '';
+ return '<div class="card" style="border:2px solid var(--red)"><h3>바로 접수하지 못했어요</h3><div class="muted" style="margin-bottom:8px">아래 내용을 복사해 <a href="/classic/#support">후원·문의</a> 페이지의 메일 주소로 보내 주시면 같은 내용으로 접수돼요.</div><textarea class="inp" readonly style="min-height:150px" onclick="this.select()">'+esc(S.fail)+'</textarea></div>';
+}
+function chipsRadio(name,list,def){return '<div class="chips">'+list.map(function(x){return '<label class="chip" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="radio" name="'+name+'" value="'+x+'"'+(x===def?' checked':'')+'>'+x+'</label>'}).join('')+'</div>'}
+var BIZ=['공공기관','일반기업','언론','법무법인','보안','기타'];
+function partnerForm(kind){
+ var data=kind==='data';
+ if(S.sent===kind)return '<div class="card" style="text-align:center;border:2px solid var(--ac)"><img class="mimg" src="/img/m-yay.webp" alt="" onerror="this.remove()"><h3>접수됐어요</h3><div>담당자가 입력하신 이메일로 연락드려요.</div></div>';
+ return failBox(kind)
+ +'<form id="pf" data-kind="'+kind+'" class="card" style="display:grid;gap:10px"><div><div class="muted" style="margin-bottom:4px">업종 선택</div>'+chipsRadio('biz',BIZ,'기타')+'</div>'
+ +'<label class="f">법인·기관명 *<input name="org" required maxlength="80"></label><label class="f">담당자 이름 *<input name="who" required maxlength="40"></label><label class="f">이메일 *<input name="mail" type="email" required maxlength="120"></label><label class="f">연락처 *<input name="tel" required maxlength="30" inputmode="tel"></label>'
+ +'<label class="f">문의 내용 <span class="muted">(선택)</span><textarea name="body" maxlength="800" placeholder="'+(data?'예: 언론·연구용 데이터 이용 문의':'예: 법무법인 집단분쟁 유치 배너 문의')+'"></textarea></label>'
+ 
+ +'<button class="btn" type="submit"'+(S.busy?' disabled':'')+'>문의 보내기</button></form>';
+}
+function vPartner(){
+ return topSm('광고·제휴 안내',S.mode==='b'?'#/bmenu':'#/menu')+'<div class="pg">'+partnerForm('partner')+'</div>';
+}
+/* ===== 기업 화면 ===== */
+function hits3(){var lim=Date.now()-3*365*DAY,all=sorted();return S.wl.map(function(n){return {n:n,l:all.filter(function(i){return hit(i,n)&&ts(i)>=lim})}})}
+function vBStart(){
+ var h=S.loaded?hits3():[],hasn=h.filter(function(x){return x.l.length}),wk=Date.now()-7*DAY,neww=hasn.filter(function(x){return ts(x.l[0])>=wk}).slice(0,3);
+ return topBig('거래처 해킹,<br>가장 먼저 알려 드려요','거래처 목록만 넣으면 사고 기록과 공식 처분을 출처와 함께.','')
+ +'<div class="pg">'+boardB()
+ +(neww.length?'<div class="sec">새 알림</div>'+neww.map(function(x){return recRow(x.l[0],0).replace(/<b>[^<]*/,'<b>'+esc(x.n)+' <span class="tag hot">NEW</span>')}).join(''):'')
+ +'<div class="card"><label class="f">거래처 이름 (한 곳 또는 여러 곳)<textarea id="bnames" placeholder="NHN클라우드, LG CNS, 11번가, 한국산업은행, [거래처 A] …">'+esc(S.wl.join(', '))+'</textarea></label><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label class="btn sm sec" style="cursor:pointer">CSV·텍스트 올리기<input type="file" id="bfile" accept=".csv,.txt,.tsv,text/csv,text/plain" style="display:none"></label></div><div class="muted" style="margin-top:6px">목록은 이 기기에만 저장돼요. 엑셀 파일은 CSV로 저장해 올려 주세요.</div>'+(S.pmsg?'<div class="muted" style="color:var(--navy)">'+esc(S.pmsg)+'</div>':'')+'</div>'
+ +'<button class="btn" data-a="bgo">거래처 사고 확인하기</button>'
+ +'<div class="sec">지금 사고가 났나요?</div><a class="row" href="#/brespond"><div class="g"><b>거래처가 사고를 냈어요</b><span class="muted">24시간·72시간 할 일 ›</span></div></a><a class="row" href="#/broute"><div class="g"><b>우리 기관에서 사고가 났어요</b><span class="muted">신고 경로 한눈에 ›</span></div></a>'
+ +(S.wl.length?'<div class="row" style="cursor:default"><div class="g"><b>해킹사고확인 구독서비스 · '+S.wl.length+'곳</b></div><a class="btn sm sec" style="flex:none;min-height:40px" href="#/bconsult">거래처 추가 상담</a></div>':'')
+ +'</div>';
+}
+function vBResult(){
+ if(!S.loaded)return topSm('결과','#/b')+'<div class="pg">'+loadingBox()+'</div>';
+ var h=hits3(),hasn=h.filter(function(x){return x.l.length}),none=h.length-hasn.length,al=alertNames();
+ return topSm('결과','#/b')+'<div class="pg">'+stepBar(2,BST)
+ +'<div class="card" style="border:2px solid var(--navy)"><div class="muted">거래처 '+h.length+'곳 · 최근 3년</div><div style="font-size:15px">사고 기록 <b style="font-size:28px;color:var(--red)">'+hasn.length+'</b>곳 · 기록 없음 <b>'+none+'</b>곳</div><div class="muted">기록 없음은 안전 보증이 아니에요</div></div>'
+ +(h.length?'':'<div class="warn">아직 넣은 거래처가 없어요. <a href="#/b">거래처 넣기 ›</a></div>')
+ +hasn.map(function(x){var i=x.l[0],s=(i.sources||[])[0];return '<div class="card"><div style="display:flex;justify-content:space-between"><b>'+esc(x.n)+'</b><span class="muted">'+dfull(i.date)+'</span></div><div style="font-size:13.5px;margin:4px 0">'+esc(short(i.summary||i.cause||'',110))+'</div><div style="display:flex;gap:12px;font-size:13.5px"><a href="#/brespond">우리가 할 일 ›</a><a href="#/inc/'+esc(i.id)+'">사고 상세</a>'+(s&&s.u&&/^https?:/.test(s.u)?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">출처 ↗</a>':'')+'</div></div>'}).join('')
+
+ +'<div class="card"><div style="display:flex;justify-content:space-between"><h3>거래처 해킹사고 확인하기</h3><b style="color:var(--navy)">'+al.length+' / '+h.length+'곳 무료</b></div><div class="muted">새 사고·공식 처분 알림(앱·폰·RSS)은 이 기기에 저장한 5곳까지 무료예요. 조회는 몇 곳이든 돼요. 확인할 5곳은 직접 고를 수 있어요.</div>'
+ +'<div class="chips" style="margin-top:8px">'+S.wl.map(function(n){var on=al.indexOf(n)>=0;return '<button class="chip'+(on?' on':'')+'" data-a="bal" data-n="'+esc(n)+'">'+(on?'✓ ':'')+esc(n)+'</button>'}).join('')+'</div>'
+ +(h.length>5?'<div class="muted" style="margin-top:8px"><b>나머지 '+(h.length-5)+'곳도 알림을 받으려면</b><br>'+h.length+'곳 모두 새 사고·공식 처분 알림을 받아요. 거래처 수에 맞춰 상담해 드려요.</div>':'')
+ +'</div>'
+ +'<a class="btn" href="#/bconsult">구독 상담 받기</a></div>';
+}
+var SIZES=['~50곳','51~200','201~500','500곳+'],FEATS=['새 사고 즉시 알림','데이터·API 이용'];
+function vBConsult(){
+ var done=S.sent==='consult';
+ return topSm('구독 상담','#/bresult')+'<div class="pg">'+stepBar(3,BST)+'<h2 style="margin:6px 0 0;font-size:21px">거래처 해킹사고 알림<br>구독 상담</h2>'
+ +(done?'<div class="card" style="text-align:center;border:2px solid var(--navy)"><img class="mimg" src="/img/m-yay.webp" alt="" onerror="this.remove()"><h3>접수됐어요</h3><div>담당자가 입력하신 이메일로 연락드려요.</div><a class="btn" style="margin-top:10px" href="#/b">메인으로</a></div>'
+ :failBox('consult')
+ +'<form id="cf" class="card" style="display:grid;gap:10px"><div><div class="muted" style="margin-bottom:4px">업종 선택</div>'+chipsRadio('biz',BIZ,'일반기업')+'</div>'
+ +'<label class="f">회사·기관명 *<input name="org" required maxlength="80" value="'+esc(LS('hd3-org',''))+'"></label><label class="f">담당자 이름 *<input name="who" required maxlength="40"></label><label class="f">부서·직책 <span class="muted">(선택)</span><input name="dept" maxlength="40"></label><label class="f">업무 이메일 *<input name="mail" type="email" required maxlength="120"></label><label class="f">연락처 *<input name="tel" required maxlength="30" inputmode="tel"></label>'
+ +'<div><div class="muted" style="margin-bottom:4px">거래처 수</div>'+chipsRadio('sz',SIZES,SIZES[1])+'</div>'
+ +'<div><div class="muted" style="margin-bottom:4px">관심 있는 기능 (여러 개 선택)</div><div class="chips">'+FEATS.map(function(x,k){return '<label class="chip" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" name="ft" value="'+x+'"'+(k===0?' checked':'')+'>'+x+'</label>'}).join('')+'</div></div>'
+ +'<label class="f">문의 내용 <span class="muted">(선택)</span><textarea name="body" maxlength="800"></textarea></label>'
+ 
+ +'<button class="btn" type="submit"'+(S.busy?' disabled':'')+'>상담 신청하기</button></form>'
+ )+'</div>';
+}
+function vBHome(){
+ if(!S.loaded)return topBig('거래처 해킹사고','','')+'<div class="pg">'+loadingBox()+'</div>';
+ var h=hits3(),hasn=h.filter(function(x){return x.l.length}),wk=Date.now()-7*DAY,neww=hasn.filter(function(x){return ts(x.l[0])>=wk});
+ var isMine=function(i){return S.wl.some(function(n){return hit(i,n)})};
+ var tab=S.btab,rows=(tab==='mine'?hasn.map(function(x){return x.l[0]}):sorted().slice(0,60)),org=LS('hd3-org','')||'우리 회사';
+ var cards=rows.slice(0,30).map(function(i){return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+(isMine(i)?'<span class="tag blue">내 거래처</span>':'')+'</b><span class="muted">'+dmd(i.date)+' · '+esc(short(i.summary||'',46))+' · '+esc(vic(i))+'</span></div><span class="go">›</span></a>'}).join('')||'<div class="card muted">'+(tab==='mine'?(S.wl.length?'내 거래처 중 최근 3년 사고 기록이 있는 곳이 없어요.':'아직 넣은 거래처가 없어요. <a href="#/b">거래처 넣기 ›</a>'):'사고가 없어요.')+'</div>';
+ return topSm('거래처 해킹사고 현황','#/b')
+ +'<div class="pg"><div class="tiles"><div><b>'+h.length+'</b><span>확인 중</span></div><div><b>'+hasn.length+'</b><span>사고 기록</span></div><div><b>'+neww.length+'</b><span>이번 주 새 사고</span></div></div>'
+ +(neww.length?'<div class="sec">새 알림</div>'+neww.map(function(x){var i=x.l[0];return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(x.n)+'<span class="tag hot">NEW</span></b><span class="muted">'+esc(short(i.summary||'',50))+'</span></div><span class="go">›</span></a>'}).join(''):'')
+ +'<div class="tabs"><button class="'+(tab==='mine'?'on':'')+'" data-a="btab" data-t="mine">내 거래처 사고</button><button class="'+(tab==='all'?'on':'')+'" data-a="btab" data-t="all">전체 사고 목록</button><a class="btn sm sec" style="margin-left:auto;flex:none" href="#/b">+ 거래처 추가</a></div>'
+ +'<div class="cards" style="display:grid;gap:8px">'+cards+'</div>'
+ +(S.wl.length?'<div class="muted">내 거래처 '+S.wl.length+'곳: '+S.wl.map(function(n,k){return esc(n)+' <a href="#" data-a="bdel" data-k="'+k+'" aria-label="'+esc(n)+' 빼기">×</a>'}).join(', ')+'</div>':'')
+ +'<a class="row" href="#/brespond"><div class="g"><b>거래처 사고 대응</b><span class="muted">24시간·72시간 할 일</span></div><span class="go">›</span></a><a class="row" href="#/broute"><div class="g"><b>우리 사고 신고 경로</b></div><span class="go">›</span></a>'
+ +'<a class="btn" href="#/b">메인으로</a></div>';
+}
+var RQ=[['pii','고객·직원 개인정보를 맡겼어요'],['acc','우리 시스템 계정·API 키·VPN을 줬어요'],['pay','결제·계좌 정보를 주고받아요'],['svc','그 서비스가 멈추면 우리도 멈춰요']];
+var RI=[['now','all','알게 된 시각을 적고 개인정보 담당자·보안·법무·대표에게 알려요.'],['now','all','거래처에 물어요: 우리 정보 포함 여부, 항목·인원, 알게 된 때, 차단 여부.'],['now','acc','준 계정·API 키·토큰·VPN 정보를 바로 바꾸고 접속 기록을 확인해요.'],['now','pay','거래처 이름의 청구서·계좌 변경 요청은 전화로 다시 확인해요.'],['now','svc','서비스 중단에 대비해 대체 수단과 고객 안내 문구를 준비해요.'],['h72','pii','알게 된 때부터 72시간 안에 정보주체 통지가 필요한지 확인해요.'],['h72','pii','1천 명 이상·민감/고유식별정보·외부 불법 접근 중 하나면 유출 신고 대상일 수 있어요.'],['h72','pii','고객 안내문을 보내요(틀 사용).'],['later','all','원인 분석·재발 방지 자료를 받아 보관해요.'],['later','pii','수탁사 목록(재수탁 포함)과 교육·감독 증빙을 정리해요.'],['later','all','계약 조건과 함께 거래 지속 여부를 판단해요.']];
+var RT={now:'지금 ~ 24시간',h72:'72시간 안에',later:'그 뒤에'};
+function kst(ms){var d=new Date(ms+9*3600000),p=function(n){return ('0'+n).slice(-2)};return p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())}
+var TPL='[회사명] 고객 여러분께 안내드립니다.\n\n[거래처명]에서 발생한 개인정보 유출(또는 유출 의심) 사고와 관련해 아래와 같이 알려 드립니다.\n\n1. 유출(의심)된 항목: [항목]\n2. 알게 된 시점과 경위: [날짜·시각 / 경위]\n3. 피해를 줄이기 위해 하실 수 있는 일: 비밀번호 변경, 2단계 인증 설정, 출처가 불분명한 문자·전화·링크 주의(공식 번호로만 확인)\n4. 저희가 한 조치와 피해 구제 절차: [조치 내용 / 접수 방법]\n5. 문의: [담당 부서·연락처]\n\n※ 실제 통지 항목·방법은 개인정보 보호법 제34조 등 관련 법령과 담당자·법무 확인을 거쳐 정해 주세요.';
+function vBRespond(){
+ var secs=['now','h72','later'].map(function(k){return {t:RT[k],l:RI.filter(function(x){return x[0]===k&&(x[1]==='all'||S.rq[x[1]])}).map(function(x){return x[2]})}}).filter(function(s){return s.l.length});
+ return topSm('거래처 사고 대응','#/b')+'<div class="pg"><h2 style="margin:4px 0 0;font-size:21px">거래처가 사고를 냈다면,<br>우리가 할 일</h2>'
+ +'<button class="btn" data-a="stamp" style="'+(S.stamp?'background:#FFF7E0;color:#7A4B00!important;border:1px solid #F2B600':'')+'">'+(S.stamp?'알게 된 시각 '+kst(S.stamp)+' · 72시간 뒤 '+kst(S.stamp+72*3600000)+' (참고용)':'지금 알게 됐어요 (시각 기록)')+'</button>'
+ +'<div class="sec">그 거래처에 무엇을 맡겼나요?</div><div style="display:grid;gap:8px">'+RQ.map(function(q){var on=S.rq[q[0]];return '<button class="chip'+(on?' on':'')+'" style="text-align:left;border-radius:12px" data-a="rq" data-k="'+q[0]+'">'+(on?'✓ ':'')+q[1]+'</button>'}).join('')+'</div>'
+ +secs.map(function(s){return '<div class="card"><h3>'+s.t+'</h3><ul style="margin:0;padding-left:18px;font-size:14px;display:grid;gap:4px">'+s.l.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div>'}).join('')
+ +'<button class="row" data-a="tpl"><div class="g"><b>고객 안내문 틀</b><span class="muted">빈칸만 채워 복사 · 비밀번호 변경·사칭 주의 포함</span></div><span class="go">›</span></button>'
+ +(S.tpl?'<div class="card"><textarea class="inp" id="tplx" style="min-height:260px" readonly>'+esc(TPL)+'</textarea><button class="btn sm" style="margin-top:8px" data-a="tplcopy">복사하기</button></div>':'')
+ +'<div class="muted">기한·대상은 참고용이에요. 실제 판단은 담당자·법무와 확인하세요. 해킹닥터는 법률 자문이나 침해사고 분석을 하지 않아요. 근거: 개인정보 보호법 제34조, 개인정보 유출 등 사고 대응 매뉴얼(2024.3.)</div><a class="btn" href="#/b">메인으로</a></div>';
+}
+function vBRoute(){
+ var r=function(a,b,c){return '<div style="padding:8px 0;border-top:1px solid var(--line);font-size:14px"><b>'+a+'</b><br>'+b+'<br>'+c+'</div>'};
+ return topSm('우리 기관 사고','#/b')+'<div class="pg"><h2 style="margin:4px 0 0;font-size:21px">우리 기관에서 유출·해킹,<br>어디에 신고하나요?</h2>'
+ +'<div class="card"><h3>① 업종별 신고처 <span class="tag hot">유출 신고는 72시간 이내</span></h3>'
+ +r('일반 기업','유출 신고 · 개인정보위 (brss.pipc.go.kr)','침해사고 신고 · KISA (boho.or.kr) · 24시간 이내')
+ +r('공공기관','유출 신고 · 개인정보위 (brss.pipc.go.kr)','침해사고 신고 · 국가정보원 국가사이버안보센터')
+ +r('금융회사','유출 신고 · 금융감독원 (☎1332)','침해사고 신고 · 금융위원회 (전자금융거래법 제21조의5)')+'</div>'
+ +'<div class="card"><h3>② 해킹으로 유출됐다면 두 건 모두</h3><div style="font-size:14px">유출 신고(개인정보위)와 침해사고 신고(KISA 등)는 별개예요.</div></div>'
+ +'<div class="card"><h3>③ 이용자 통지도 따로</h3><div style="font-size:14px">1명이라도 유출되면 알게 된 때부터 72시간 이내에 서면·메일·문자 등으로 알려요.</div></div>'
+ +'<a class="row" href="https://www.boho.or.kr" target="_blank" rel="noopener noreferrer"><div class="g"><b>KISA 무료 지원 연결</b><span class="muted">중소기업 침해사고 대응 지원 · 118</span></div><span class="go">↗</span></a>'
+ +'<div class="card"><h3>손해배상책임 보장제도 (소개)</h3><div style="font-size:14px">매출 10억 원 이상이고 일평균 정보주체 1만 명 이상이면 보험 가입·준비금 적립 대상이에요. 해킹닥터는 보험 상담을 하지 않아요. <a href="https://www.pipc.go.kr" target="_blank" rel="noopener noreferrer">개인정보위 안내서 ↗</a></div></div>'
+ +'<div class="card"><h3>우리 사고 내용 정정·소명</h3><div style="font-size:14px">해킹닥터에 올라온 내용이 사실과 다르면 근거와 함께 알려 주세요. 무료예요. <a href="/classic/#support">정정 요청 방법</a></div></div>'
+ +'<div class="muted">출처: 개인정보 보호법 제34조·시행령 제39·40조, 정보통신망법 제48조의3, 개인정보 유출 등 사고 대응 매뉴얼(2024.3.). 현행 시행일 확인 후 게시 · 법률 판단 아님</div><a class="btn" href="#/b">메인으로</a></div>';
+}
+function vBMenu(){
+ return topSm('기업·기관 메뉴','#/b')+'<div class="pg">'+swTabs('b')+'<div class="card"><b>'+esc(LS('hd3-org','')||'[회사명]')+'</b><div class="muted">거래처 '+S.wl.length+'곳</div></div>'
+ +'<div class="sec">해킹사고</div>'+menuRow('#/bhome','해킹사고 현황','거래처 사고·공식 처분 한눈에')+menuRow('#/b','거래처 조회·목록','추가·삭제 · CSV 올리기')+menuRow('#/alerts','알림 설정','앱·RSS')
+ +'<div class="sec">사고 대응</div>'+menuRow('#/brespond','거래처가 사고를 냈다면','24시간·72시간·그 뒤 할 일')+menuRow('#/broute','우리 기관 사고 신고 경로','업종별 신고처')+menuRow('#/page/hub','공공 정보 허브','개인정보위·KISA·분쟁조정위')
+ +foot()+'</div>';
+}
+function vBData(){return topSm('데이터 이용 문의','#/bmenu')+'<div class="pg"><div class="card"><h3>공개 데이터</h3><div class="muted">새 사고 목록은 <a href="/feed.xml">RSS</a>, 사고 전체는 <a href="/data.json">data.json</a>으로 무료로 받을 수 있어요. 언론·연구·보안업체의 이용 문의는 아래로 보내 주세요.</div></div>'+partnerForm('data')+'</div>'}
+
+var CHK=[['same','같은 비밀번호 쓰는 곳 바꾸기','한 곳이 털리면 같은 비밀번호를 쓰는 다른 곳도 위험해요.'],['2fa','2단계 인증 켜기','메일·SNS·금융 계정부터 켜요.'],['msafer','명의도용 조회','<a href="https://www.msafer.or.kr" target="_blank" rel="noopener noreferrer">엠세이퍼 ↗</a>에서 내 명의로 개통된 휴대폰을 확인해요.'],['eprv','안 쓰는 가입 정리','정부 e프라이버시 클린서비스는 개편으로 잠시 중단됐어요. <a href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=192" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a>를 보고 PASS 앱·카드사 등에서 가입 이력을 확인한 뒤, 해당 사이트에서 직접 탈퇴해요.'],['pw','비밀번호 유출 확인','<a href="#/page/pw">확인하러 가기 ›</a>'],['phish','피싱 문자 대비','<a href="#/page/phish">예방 요령 보기 ›</a>'],['dev','로그인 기록 확인','메일·SNS 보안 설정에서 모르는 기기·접속이 없는지 봐요.'],['upd','앱·기기 업데이트','운영체제와 앱을 최신으로 유지해요.']];
+function ext(u,t){return '<a href="'+u+'" target="_blank" rel="noopener noreferrer">'+t+' ↗</a>'}
+function pgBack(t){return topSm(t,'#/menu')}
+function vPage(k){
+ var dn=LS(DONE,{}),c=function(h){return '<div class="card" style="font-size:14px;line-height:1.8">'+h+'</div>'};
+ if(k==='today'){var n=CHK.filter(function(x){return dn['v3'+x[0]]}).length;return pgBack('오늘의 할 일')+'<div class="pg"><div class="card"><b>점검 '+n+' / '+CHK.length+'</b><div class="muted">해킹닥터는 대신 로그인하거나 비밀번호를 받지 않아요. 직접 확인한 뒤 체크해 주세요. 체크 기록은 이 기기에만 저장돼요.</div></div>'+CHK.map(function(x){return '<label class="ck card"><input type="checkbox" data-a="todo" data-k="'+x[0]+'"'+(dn['v3'+x[0]]?' checked':'')+'><span><b>'+x[1]+'</b><br><span class="muted">'+x[2]+'</span></span></label>'}).join('')+'</div>'}
+ if(k==='report')return pgBack('어디에 신고하나요?')+'<div class="pg">'+c('<b>개인정보 침해 신고·상담</b><br>'+ext('https://privacy.kisa.or.kr','개인정보침해 신고센터')+' · 국번 없이 118<br><br><b>해킹·악성코드 등 침해사고</b><br>'+ext('https://www.boho.or.kr','KISA 보호나라')+' · 118<br><br><b>사기·사이버범죄</b><br>'+ext('https://ecrm.police.go.kr','경찰 사이버범죄 신고시스템')+' · 112<br><br><b>금융 피해(보이스피싱 등)</b><br>금융감독원 1332 · 즉시 계좌 지급정지는 거래 금융회사에 요청')+'<div class="muted">기관 안내는 바뀔 수 있어요. 신고 전 각 기관 누리집에서 확인해 주세요. 법률 판단이 아니에요.</div></div>';
+ if(k==='relief')return pgBack('피해 구제 안내')+'<div class="pg">'+c('<b>① 증거 보관</b> — 사고 안내 문자·메일, 화면 캡처를 지우지 마세요.<br><b>② 회사에 요구</b> — 내 정보의 열람·정정·삭제·처리정지를 요구할 수 있어요.<br><b>③ 집단분쟁조정</b> — 같은 피해를 본 사람이 많으면 집단분쟁조정이 열리기도 해요. 참여 의사를 남기면 공식 절차 소식을 알려 드려요.<br><b>④ 손해배상</b> — 소송은 변호사와 상담해 결정하세요.')+'<div class="card"><b>과거 사례로는</b><div class="muted">개인정보 분쟁조정 사례집(2024·2025)에 제시된 금액은 1인당 5만~50만원 범위였어요. 사고마다 다르고 보장되지 않아요.</div></div><a class="btn" href="#/join">참여 의사 남기기</a><div class="muted">해킹닥터는 법률 자문을 하지 않아요. 자세한 절차는 분쟁조정위원회 안내를 확인하세요.</div></div>';
+ if(k==='phish')return pgBack('피싱 문자 예방')+'<div class="pg">'+c('· 문자·메일 속 <b>링크는 누르지 않고</b>, 공식 앱·누리집으로 직접 들어가요.<br>· 택배·결제·공공기관을 사칭한 문자가 유출 사고 뒤에 늘어요.<br>· 인증번호·비밀번호·카드번호는 누구에게도 알려주지 마세요.<br>· 모르는 앱 설치를 요구하면 거절하세요.<br>· 이미 눌렀다면 비밀번호를 바꾸고 '+ext('https://www.boho.or.kr','보호나라')+' 118에 문의하세요.')+'</div>';
+ if(k==='hub')return pgBack('공공 정보 허브')+'<div class="pg">'+[['https://www.pipc.go.kr','개인정보보호위원회','유출 신고·처분·안내서'],['https://www.kisa.or.kr','한국인터넷진흥원(KISA)','침해사고·가이드'],['https://www.boho.or.kr','KISA 보호나라','사고 신고·보안 공지'],['https://www.kopico.go.kr','개인정보 분쟁조정위원회','분쟁조정·집단분쟁 공고'],['https://www.msafer.or.kr','엠세이퍼','명의도용 조회'],['https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=192','개인정보 포털(구 e프라이버시 클린서비스)','본인확인 내역 조회·탈퇴 일시 중단 안내']].map(function(x){return '<a class="row" href="'+x[0]+'" target="_blank" rel="noopener noreferrer"><div class="g"><b>'+x[1]+'</b><span class="muted">'+x[2]+'</span></div><span class="go">↗</span></a>'}).join('')+'</div>';
+ if(k==='about')return pgBack('소개·운영 원칙')+'<div class="pg">'+c('<b>해킹닥터</b>는 공개된 해킹·개인정보 유출 사고를 공식 자료와 보도로 정리하는 <b>민간 서비스</b>예요(빌드리머스).<br><br>· 모든 사실에 출처를 붙여요.<br>· 점수·등급을 매기지 않고, 공개된 사고·공식 처분만 다뤄요.<br>· 법률 판단이나 침해사고 분석은 하지 않아요.<br>· 사고 정보와 광고는 분리하고, 광고에는 ‘광고’ 표시를 붙여요.<br>· 사실과 다르면 정정 요청을 받고 확인해 고쳐요.')+'</div>';
+ if(k==='support')return pgBack('후원·문의')+'<div class="pg">'+c('· 기업·기관 도입 상담: <a href="#/bconsult">구독 상담 신청</a><br>· 광고·제휴·데이터 이용 문의: <a href="#/partner">문의 보내기</a><br>· 내용 정정 요청, 오류 신고, 후원 문의: <a href="/classic/#support">후원·문의 안내(이전 화면)</a>의 메일로 보내 주세요.')+'</div>';
+ if(k==='pw')return pgBack('비밀번호 유출 확인')+'<div class="pg"><div class="card"><div class="muted" style="margin-bottom:8px">비밀번호는 <b>이 기기 안에서</b> 암호화(SHA-1 지문)한 뒤 <b>앞 5글자만</b> Have I Been Pwned에 보내 대조해요. 전체 비밀번호는 해킹닥터 서버에도 전달되지 않아요. 불안하면 비슷한 형태로 확인해 보세요.</div><form id="pwf" autocomplete="off"><label class="f">비밀번호<input id="pwi" type="password" autocomplete="off"></label><button class="btn sm" style="margin-top:8px" type="submit">확인</button></form>'+(S.pwr?'<div class="warn" style="margin-top:8px" role="status">'+esc(S.pwr)+'</div>':'')+'</div></div>';
+ if(k==='delete')return pgBack('계정·데이터 삭제')+'<div class="pg">'+c('계정을 삭제하면 <b>로그인 계정, 집단분쟁 참여 의사, 제보 기록이 서버에서 즉시 삭제</b>돼요. 이 기기에 저장된 목록은 브라우저 데이터를 지우면 사라져요. 되돌릴 수 없어요.')+(S.user?'<div class="card"><label class="f">확인을 위해 “삭제”를 입력하세요<input id="delc" autocomplete="off"></label><button class="btn" style="margin-top:8px;background:#B42318" data-a="acctdel">계정 삭제하기</button>'+(S.msg?'<div class="err" role="alert" style="margin-top:6px">'+esc(S.msg)+'</div>':'')+'</div>':'<div class="card">로그인한 뒤 삭제할 수 있어요. 로그인이 어려우면 <a href="/classic/#delete">이전 화면의 안내</a>대로 요청해 주세요.<br><br><button class="btn sm" data-a="openlogin">로그인</button></div>')+'</div>';
+ if(k==='deleted')return topSm('삭제 완료','#/')+'<div class="pg">'+c('계정과 서버 데이터를 삭제했어요. 이용해 주셔서 감사합니다.')+'</div>';
+ return vStart();
+}
+function pwCheck(pw){if(!pw)return;S.pwr='확인 중…';render();crypto.subtle.digest('SHA-1',new TextEncoder().encode(pw)).then(function(b){var h=[].map.call(new Uint8Array(b),function(x){return ('0'+x.toString(16)).slice(-2)}).join('').toUpperCase(),p=h.slice(0,5),sf=h.slice(5);return fetch('https://api.pwnedpasswords.com/range/'+p,{headers:{'Add-Padding':'true'}}).then(function(r){if(!r.ok)throw 0;return r.text()}).then(function(t){var n=0;t.split('\n').forEach(function(l){var a=l.trim().split(':');if(a[0]===sf)n=Math.max(n,+a[1]||0)});S.pwr=n>0?'이 비밀번호는 유출 목록에서 '+n.toLocaleString('ko-KR')+'번 발견됐어요. 쓰고 있다면 바로 바꾸세요.':'유출 목록에서 발견되지 않았어요. (안전 보증은 아니에요)';render()})}).catch(function(){S.pwr='지금은 확인하지 못했어요. 잠시 뒤 다시 시도해 주세요.';render()})}
+/* ===== 라우터 ===== */
+var LEG={comp:1,me:1,rooms:1,report:1,datainfo:1,login:1,kakao:1,google:1},PM={today:'today',relief:'relief',safe:'phish',hub:'hub',about:'about',support:'support','delete':'delete',deleted:'deleted',check:'pw'};
+function rt(){
+ var h=(location.hash||'').replace(/^#\/?/,''),p=h.split('/'),r=p[0];
+ if(r==='ops'){location.replace('/admin/#ops');return null}
+ if(LEG[r]||/^room-/.test(r)){location.replace('/classic/#'+h);return null}
+ if(PM[r]){RP=1;location.replace('#/page/'+PM[r]);return null}
+ var map={data:'list',gm:'join',biz:'b',resp:'brespond',corp:'b'};if(map[r])r=map[r];
+ return {r:r,id:p[1],p:p};
+}
+var BR={b:1,bresult:1,bconsult:1,bhome:1,brespond:1,broute:1,bmenu:1,bdata:1};
+function render(){
+ var x=rt();if(!x)return;var r=x.r;
+ if(r===''&&LS('hd_ui_variant','legacy')==='test'){location.replace('#/test');return}
+ if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join'||r==='test')LSset('hd3-mode','p');
+ S.mode=(BR[r]||((r==='alerts'||r==='partner'||r==='inc'||r==='notice')&&LS('hd3-mode','p')==='b'))?'b':'p';
+ document.body.className=S.mode==='b'?'b':'';
+ $('app').className='';
+ var meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',S.mode==='b'?'#1E3A5F':'#0F766E');
+ var h;
+ if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);else if(r==='page')h=vPage(x.id);
+ else if(r==='notice')h=vNotice();else if(r==='b')h=vBStart();else if(r==='bresult')h=vBResult();else if(r==='bconsult')h=vBConsult();else if(r==='bhome')h=vBHome();else if(r==='brespond')h=vBRespond();else if(r==='broute')h=vBRoute();else if(r==='bmenu')h=vBMenu();else if(r==='bdata')h=vBData();
+ else if(r==='test')h=window.HDT?HDT.view(x.p.slice(1)):'<div class="pg"><div class="card muted">불러오는 중이에요…</div></div>';
+ else h=vStart();
+ var PI={pick:'lg-check',join:'gm-hero',home:'m-cheer',inc:'m-think',alerts:'m-wow',partner:'ic-must'},PP={today:'ic-today',report:'ic-118',relief:'lg-comp',phish:'lg-phish',hub:'card-personal',about:'ic-rooms',support:'m-yay',pw:'lg-key',delete:'ic-id'},pim=r==='page'?PP[x.id]:PI[r];if(r==='result')pim=(S.loaded&&matches(S.svc).length)?'m-worry':'m-ok';
+ if(pim)h=h.replace('<div class="pg">','<div class="pg"><img class="pimg" src="/img/'+pim+'.webp" alt="" width="120" height="120" onerror="this.remove()">');
+ var ae=document.activeElement,keep=ae&&(ae.id==='pq'||ae.id==='lq'||ae.id==='own')?{id:ae.id,s:ae.selectionStart}:null;
+ var editing=!!document.querySelector('#cf:focus-within,#pf:focus-within,#bnames:focus,#paste:focus,#own:focus,#delc:focus,#tplx:focus');
+ if(IMEon&&S._r===location.hash){S._pend=1;editing=true}
+ if(!editing){$('app').innerHTML=h+(S.login?loginSheet():'')+(S.toast?'<div class="toast" role="status">'+esc(S.toast)+'</div>':'')}
+ if(keep){var e=$(keep.id);if(e){e.focus();try{e.setSelectionRange(keep.s,keep.s)}catch(z){}}}
+ if(S._r!==location.hash){S._r=location.hash;window.scrollTo(0,0);S.msg='';S.pmsg=''}
+ document.title=(r==='inc'&&byId(x.id)?byId(x.id).name+' · ':'')+'해킹닥터';
+}
+var NI=(history.state&&typeof history.state.i==='number')?history.state.i:0,RP=0;
+try{history.replaceState({i:NI},'')}catch(z){}
+window.addEventListener('popstate',function(e){if(e.state&&typeof e.state.i==='number'){NI=e.state.i;return}if(RP){RP=0;try{history.replaceState({i:NI},'')}catch(z){}return}NI++;try{history.replaceState({i:NI},'')}catch(z){}});
+function goBack(fb){if(NI>0)history.back();else location.hash=fb||'#/'}
+window.addEventListener('hashchange',render);
+/* ===== 이벤트 ===== */
+function textNames(t){return String(t||'').split(/[\n\r,;\t]+/).map(function(x){return x.trim().replace(/^https?:\/\//,'').replace(/^www\./,'').slice(0,60)}).filter(function(x){return x.length>=2}).slice(0,300)}
+function pasteMatch(t){var n=norm(t),out=[];if(!S.loaded)return out;S.inc.forEach(function(i){if(keysOf(i).some(function(k){return n.indexOf(k)>=0})&&!S.svc.some(function(x){return hit(i,x)})&&out.indexOf(i.name)<0)out.push(i.name)});return out}
+function savePicks(){LSset(SVC,S.svc);pMirror()}
+function addPasted(t){var f=pasteMatch(t);f.forEach(function(x){if(S.svc.length<60&&S.svc.indexOf(x)<0)S.svc.push(x)});savePicks();S.pmsg=f.length?'사고가 난 곳 '+f.length+'곳을 찾아 목록에 넣었어요.':'붙여넣은 목록에서 사고가 난 곳을 찾지 못했어요. (이 기기 안에서만 비교했어요)';render()}
+function readFile(f,cb){if(!f)return;if(f.size>1048576){S.pmsg='파일이 너무 커요(1MB 이하).';render();return}var fr=new FileReader();fr.onload=function(){cb(String(fr.result||''))};fr.readAsText(f)}
+document.addEventListener('click',function(e){
+ var t=e.target.closest&&e.target.closest('[data-a]');if(!t)return;var a=t.getAttribute('data-a');
+ if(a==='back'){e.preventDefault();goBack(t.getAttribute('href'));return}
+ if(a==='pushmode'){pushAct(a,t.value);return}
+ if(/^push/.test(a)){e.preventDefault();pushAct(a);return}
+ if(a==='closelogin'){if(t.classList.contains('sheet')&&e.target!==t)return;S.login=false;render();return}
+ if(a==='openlogin'){e.preventDefault();S.login=true;S.after='#/';render();return}
+ if(a==='login'){e.preventDefault();doLogin(t.getAttribute('data-p'));return}
+ if(a==='logout'){e.preventDefault();if(sb)sb.auth.signOut().then(function(){S.user=null;S.mine={};S.admin=false;location.hash='#/';toast('로그아웃했어요.')});return}
+ if(a==='fcat'){S.cat=t.getAttribute('data-v');S.more=60;render();return}
+ if(a==='freset'){S.cat='전체';S.range='3y';S.fst='all';S.q='';S.more=60;render();return}
+ if(a==='gotab'){S[t.getAttribute('data-k')]=t.getAttribute('data-t');S.more=60;return}
+ if(a==='logo'){e.preventDefault();location.hash=t.getAttribute('data-h')||'#/';location.reload();return}
+ if(a==='startcta'){if(!need('#/pick')){e.preventDefault()}return}
+ if(a==='tgl'){var i=byId(t.getAttribute('data-id'));if(!i)return;if(S.svc.some(function(n){return hit(i,n)}))S.svc=S.svc.filter(function(n){return !hit(i,n)});else S.svc.push(i.name);savePicks();render();return}
+ if(a==='del'){e.preventDefault();S.svc.splice(+t.getAttribute('data-k'),1);savePicks();render();return}
+ if(a==='own'){var v=($('own').value||'').trim().slice(0,40);if(v.length>=2&&S.svc.indexOf(v)<0&&S.svc.length<60){S.svc.push(v);savePicks()}render();return}
+ if(a==='paste'){addPasted(($('paste')||{}).value);return}
+ if(a==='todo'){var d=LS(DONE,{});d['v3'+t.getAttribute('data-k')]=t.checked?1:0;LSset(DONE,d);return}
+ if(a==='tab'){S.tab=t.getAttribute('data-t');S.more=60;render();return}
+ if(a==='more'){S.more+=60;render();return}
+ if(a==='acctdel'){var dc2=$('delc');if(!dc2||dc2.value.trim()!=='삭제'){S.msg='확인 칸에 “삭제”라고 입력해 주세요.';render();return}if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도하거나 이전 화면의 안내대로 요청해 주세요.';render();return}['hd3-gsig',SVC,'hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){S.msg='';S.user=null;S.mine={};location.hash='#/page/deleted'})});return}
+ if(a==='gseen'){gnews().forEach(function(i){S.gsig[i.id]=psig(i)});LSset('hd3-gsig',S.gsig);render();return}
+ if(a==='gm'){gmToggle(t.getAttribute('data-id'));return}
+ if(a==='btab'){S.btab=t.getAttribute('data-t');render();return}
+ if(a==='bdel'){e.preventDefault();var nm=S.wl.splice(+t.getAttribute('data-k'),1)[0];LSset(WL,S.wl);if(S.bal){S.bal=S.bal.filter(function(x){return x!==nm});LSset(BAL,S.bal)}pMirror();render();return}
+ if(a==='bgo'){bGo();return}
+ if(a==='bal'){var n=t.getAttribute('data-n'),al=alertNames().slice(),k=al.indexOf(n);if(k>=0)al.splice(k,1);else if(al.length<5)al.push(n);else{toast('알림은 5곳까지 무료예요. 다른 곳을 먼저 빼 주세요.');return}S.bal=al;LSset(BAL,al);pMirror();render();return}
+ if(a==='rq'){var q=t.getAttribute('data-k');S.rq[q]=!S.rq[q];render();return}
+ if(a==='stamp'){S.stamp=S.stamp?0:Date.now();LSset('hd3-stamp',S.stamp);render();return}
+ if(a==='tpl'){S.tpl=!S.tpl;render();return}
+ if(a==='tplcopy'){var ta=$('tplx');if(ta){ta.select();var ok=function(){toast('복사했어요.')};try{if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(TPL).then(ok,function(){document.execCommand('copy');ok()});else{document.execCommand('copy');ok()}}catch(x){}}return}
+});
+function bGo(){var l=textNames(($('bnames')||{}).value);S.wl=l.slice(0,200);LSset(WL,S.wl);S.bal=null;LSset(BAL,null);pMirror();location.hash='#/bresult'}
+function gmToggle(id){
+ if(!need('#/join'))return;if(!sb||S.busy)return;S.busy=true;S.gmMsg='';var mine=S.mine[id];render();
+ var p=mine?sb.from('group_interest').delete().eq('incident',id):sb.from('group_interest').insert({incident:id,contact:'(미수집)'});
+ p.then(function(r){S.busy=false;if(r&&r.error){var dup=String(r.error.code)==='23505';S.gmMsg=dup?'이미 참여 의사를 남기셨어요.':'처리하지 못했어요. 로그인이 풀렸다면 다시 로그인해 주세요.';if(dup)S.mine[id]=1}else{if(mine){delete S.mine[id];delete S.gsig[id];LSset('hd3-gsig',S.gsig);pMirror();S.gm[id]=Math.max(0,(S.gm[id]||1)-1);S.gmMsg='참여 의사를 취소했어요.'}else{S.mine[id]=1;S.gm[id]=(S.gm[id]||0)+1;var gi=byId(id);if(gi){S.gsig[id]=psig(gi);LSset('hd3-gsig',S.gsig)}pMirror();S.gmMsg='참여 의사를 남겼어요. 공식 절차(분쟁조정 공고 등)가 나오면 알려 드립니다.'}}gmCounts();render()},function(){S.busy=false;S.gmMsg='처리하지 못했어요. 잠시 뒤 다시 눌러 주세요.';render()});
+}
+var IMEon=false;
+function qRender(t){S.q=t.value;S.more=60;var id=t.id;render();var n=document.getElementById(id);if(n){n.focus();try{var l=n.value.length;n.setSelectionRange(l,l)}catch(e){}}}
+function isTxt(t){return t&&t.tagName&&/^(INPUT|TEXTAREA)$/.test(t.tagName)}
+document.addEventListener('compositionstart',function(e){if(isTxt(e.target))IMEon=true});
+document.addEventListener('compositionend',function(e){var t=e.target;if(!isTxt(t))return;IMEon=false;if(t.id==='pq'||t.id==='lq'){S._pend=0;qRender(t)}else if(S._pend){S._pend=0;render()}});
+document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('.pqrow'))e.preventDefault()});
+document.addEventListener('input',function(e){var t=e.target;if(t.id==='pq'||t.id==='lq'){if(IMEon||e.isComposing)return;qRender(t)}});
+document.addEventListener('change',function(e){var t=e.target;
+ if(t.tagName==='SELECT'&&(t.getAttribute('data-a')==='frange'||t.getAttribute('data-a')==='fstat')){if(t.getAttribute('data-a')==='frange')S.range=t.value;else S.fst=t.value;S.more=60;render();return}
+ if(t.id==='pfile'&&t.files&&t.files[0]){readFile(t.files[0],function(x){addPasted(x)});t.value=''}
+ if(t.id==='bfile'&&t.files&&t.files[0]){readFile(t.files[0],function(x){var l=textNames(x);S.wl=S.wl.concat(l.filter(function(n){return S.wl.indexOf(n)<0})).slice(0,200);LSset(WL,S.wl);S.pmsg=l.length+'곳을 읽어 목록에 넣었어요. 아래 버튼으로 확인해 보세요. (이 기기 안에서만 처리)';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()});t.value=''}
+});
+document.addEventListener('submit',function(e){
+ var f=e.target;if(f.id==='pwf'){e.preventDefault();pwCheck(($('pwi')||{}).value);return}if(f.id!=='cf'&&f.id!=='pf')return;e.preventDefault();if(S.busy)return;
+ var g=function(n){return f.elements[n]?String(f.elements[n].value||'').trim():''},kind=f.id==='cf'?'consult':f.getAttribute('data-kind');
+ var biz=(f.querySelector('input[name=biz]:checked')||{}).value||'';
+ var body='[업종] '+biz+'\n[담당자] '+g('who')+'\n[이메일] '+g('mail')+'\n[연락처] '+g('tel');
+ if(kind==='consult'){var ft=[].slice.call(f.querySelectorAll('input[name=ft]:checked')).map(function(x){return x.value}).join(', ')||'미선택';body+='\n[부서·직책] '+g('dept')+'\n[관심] '+ft+'\n[거래처 수] '+((f.querySelector('input[name=sz]:checked')||{}).value||'')+'\n[이 기기 목록] '+S.wl.length+'곳'}
+ if(g('body'))body+='\n[내용] '+g('body');
+ var cat=kind==='consult'?'기업·기관 도입 상담':kind==='data'?'데이터 이용 문의':'광고·제휴 문의';
+ if(kind==='consult')LSset('hd3-org',g('org'));
+ var bad=function(){S.busy=false;S.fail='[회사] '+g('org')+'\n[구분] '+cat+'\n'+body;S.failKind=kind;S.sent='';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()};
+ if(!sb){bad();return}S.busy=true;
+ sb.from('reports').insert({incident:g('org').slice(0,80),category:cat,body:body.slice(0,1500)}).then(function(r){if(r&&r.error){bad();return}S.busy=false;S.sent=kind;S.fail='';document.activeElement&&document.activeElement.blur&&document.activeElement.blur();render()},bad);
+});
+/* ===== 시작 ===== */
+(function(){var m=/[?&]ui=(test|legacy)\b/.exec(location.search);if(m)LSset('hd_ui_variant',m[1])})();
+if('serviceWorker' in navigator&&window.isSecureContext){window.addEventListener('load',function(){navigator.serviceWorker.register('/sw.js').catch(function(){});setTimeout(pushInit,1500)})}
+render();load();sbInit();
+window.__hd3=S;
+/* 테스트 플로우(#/test/…) 브리지 — 기존 화면 로직은 그대로, 테스트 모듈이 읽기·그리기만 공유 */
+window.HD={S:S,esc:esc,LS:LS,LSset:LSset,byId:byId,sorted:sorted,vic:vic,dmd:dmd,dfull:dfull,procs:procs,inMed:inMed,tagHtml:tagHtml,srcLink:srcLink,need:need,render:render,toast:toast,ts:ts};
+})();
+</script>
+<script src="/test/estimate.js" defer></script><script src="/test/flow.js" defer></script>
+</body>
+</html>
