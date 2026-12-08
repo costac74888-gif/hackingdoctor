@@ -203,6 +203,14 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;font-size
 @media(max-width:760px){.num{font-size:30px}.hero2{padding:20px 0 6px!important}.hero2 h1{font-size:28px!important}}
 @media(max-width:640px){h1,.hero h1{font-size:30px}}
 .wrap.wide{max-width:1760px}
+.adm{display:flex;gap:18px;align-items:flex-start;margin-top:12px}
+.adm-main{flex:1;min-width:0}
+.adm-side{flex:0 0 212px;position:sticky;top:10px;background:#10242E;color:#CFE0E6;border-radius:14px;padding:10px 0;max-height:calc(100vh - 20px);overflow:auto}
+.adm-h{padding:12px 18px 4px;font-size:11px;letter-spacing:.04em;color:#7FA0AA;font-weight:700}
+.adm-side button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;color:#CFE0E6;padding:9px 18px;font-size:14px;cursor:pointer;min-height:40px}
+.adm-side button.on{background:#0B5F58;color:#fff;font-weight:700}
+.adm-side button i{margin-left:auto;background:#E11D48;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-style:normal;font-weight:700}
+@media(max-width:860px){.adm{flex-direction:column}.adm-side{position:static;flex:none;width:100%;max-height:none;display:flex;overflow-x:auto;padding:4px}.adm-g{display:flex}.adm-h{display:none}.adm-side button{white-space:nowrap;width:auto}}
 .layout{grid-template-columns:176px 1fr}
 .legstrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px}
 .xl{max-height:72vh}
@@ -2215,6 +2223,105 @@ vMe=function(){var h=_vMe();if(!S.static)return h;
 var _nav2=nav;
 nav=function(){_nav2();if(S.static&&S.uid){var n=$('#nav');if(n)n.insertAdjacentHTML('beforeend','<a href="#" onclick="return false" data-act="sblogout" style="color:#4B606B">로그아웃</a>');n.className='dn'}};
 
+/* ---------- 관리자 v0.1: 좌측 메뉴 · 회원현황 · 집단분쟁 참여 · 수집·동기화 상태 ----------
+   서버 함수(admin_members 등)는 tools/sql/admin_members.sql 을 Supabase SQL Editor에서 한 번 실행해야 켜져요.
+   SEEN_ON 은 개인정보처리방침에 「마지막 접속일(날짜)」 항목을 반영·시행한 뒤에 true 로 바꿔요(그 전에는 아무것도 저장하지 않아요). */
+var SEEN_ON=false;
+function seenTouch(){
+  if(!SEEN_ON||!sb||!S.uid)return;
+  var d=new Date(Date.now()+9*3600000).toISOString().slice(0,10),k='hd-seen-'+S.uid;
+  try{if(localStorage.getItem(k)===d)return;localStorage.setItem(k,d)}catch(e){return}
+  sb.rpc('touch_seen').then(function(){},function(){});
+}
+(function(){var r0=render;render=function(){var x=r0.apply(this,arguments);try{seenTouch()}catch(e){}return x}})();
+S.mem=undefined;S.memQ='';S.memPg=0;S.memTab='all';S.memStat=undefined;S.memOpen=null;S.gmAll=undefined;
+function admKst(x){var t=typeof x==='number'?x:Date.parse(x);if(!t)return '-';return new Date(t+9*3600000).toISOString().slice(0,10)}
+function admSetup(){return '<div class="note" style="margin:10px 0;line-height:1.7"><b>서버 함수가 아직 없어요.</b> <code>tools/sql/admin_members.sql</code> 내용을 Supabase의 SQL Editor에 붙여 넣고 한 번 실행하면 이 화면이 켜져요. 운영자(is_admin)만 읽을 수 있고, 이메일·연락처는 가려서 보여 줘요.</div>'}
+function memLoad(){if(!sb)return;S.mem=null;
+  sb.rpc('admin_members',{p_q:S.memQ||'',p_limit:20,p_offset:S.memPg*20}).then(function(r){
+    if(r.error){var t=String(r.error.message||'')+String(r.error.code||'');S.mem={err:t,setup:/function|schema cache|42883|PGRST202/i.test(t)}}
+    else{var a=r.data||[];S.mem={rows:a,total:a.length?Number(a[0].total)||0:0}}render()})}
+function memStatLoad(){if(!sb)return;S.memStat=null;
+  sb.rpc('admin_member_stats').then(function(r){S.memStat=r.error?{err:String(r.error.message||r.error.code||'오류')}:((r.data&&r.data[0])||{});render()})}
+function gmAllLoad(){if(!sb)return;S.gmAll=null;
+  sb.rpc('admin_gm_list',{p_user:null}).then(function(r){S.gmAll=r.error?{err:String(r.error.message||r.error.code||'오류')}:{rows:r.data||[]};render()})}
+function admIncName(id){var i=null;try{i=incById(id)}catch(e){}return i?nameOf(i):String(id||'')}
+function admNum(n){return String(Number(n||0)).replace(/\B(?=(\d{3})+(?!\d))/g,',')}
+function admGauge(label,used,cap,unit,note){var p=Math.min(100,used/cap*100),c=p<50?'var(--teal)':p<80?'#D97706':'#B42318';
+  return '<div style="margin-bottom:12px"><div style="display:flex;justify-content:space-between;gap:8px;font-size:13px"><b>'+esc(label)+'</b><span>'+admNum(used)+' / '+admNum(cap)+' '+esc(unit)+' · '+Math.round(p)+'%</span></div><div style="height:8px;background:#E5EBEF;border-radius:6px;margin-top:5px;overflow:hidden"><div style="width:'+p+'%;height:8px;background:'+c+'"></div></div>'+(note?'<div class="muted" style="font-size:12px;margin-top:3px">'+esc(note)+'</div>':'')+'</div>'}
+function admDashTop(){
+  if(S.memStat===undefined)memStatLoad();
+  var rep=S.sbRep||[],pr=S.sbPR||{},ps=S.sbAllPosts||[];
+  var nNew=rep.filter(function(r){return r.status==='new'}).length,nRp=ps.filter(function(p){return pr[p.id]&&!p.hidden}).length;
+  var st=S.memStat&&!S.memStat.err?S.memStat:null,tile=function(l,v,s){return kpi(l,v,s)};
+  var useSeen=st&&Number(st.mau_seen)>0;
+  var dau=st?(useSeen?st.dau_seen:st.dau_login):null,mau=st?(useSeen?st.mau_seen:st.mau_login):null;
+  var basis=useSeen?'마지막 접속일 기준':'로그인 기준(참고: 로그인 기록은 로그인한 날만 남아요)';
+  var h='<div class="kgrid">'+(st?tile('가입 회원',admNum(st.total)+'명','카카오 '+admNum(st.kakao)+' · 구글 '+admNum(st.google))+tile('신규 가입','오늘 '+admNum(st.new_today)+' · 7일 '+admNum(st.new_7d),'')+tile('로그인 회원 DAU',admNum(dau)+'명',basis)+tile('MAU',admNum(mau)+'명','DAU÷MAU '+(Number(mau)>0?(Number(dau)/Number(mau)*100).toFixed(1)+'%':'-')):tile('가입 회원','-',(S.memStat&&S.memStat.err)?'서버 함수 설정 전이에요(아래 안내)':'불러오는 중…'))
+    +tile('처리 대기',(nNew+nRp)+'건','새 제보 '+nNew+' · 신고된 글 '+nRp)+tile('방문자 DAU','-','방문 통계 도구 도입 전(2단계)')+'</div>';
+  if(S.memStat&&S.memStat.err&&/function|schema cache|42883|PGRST202/i.test(S.memStat.err))h+=admSetup();
+  if(st){h+='<div class="card" style="margin-top:14px"><h3>한도 점검</h3>'+admGauge('푸시 구독',Number(st.push||0),200000,'명','발송 한도 구독 20만 · 50%(10만)·80%(16만)에서 점검')+'<div class="muted" style="font-size:12px">Supabase·GitHub 사용량 한도는 요금제를 확인한 뒤 이 자리에 추가해요.</div></div>'}
+  return h}
+function admRunsPane(){
+  var rs=(S.runs||[]).slice().sort(function(a,b){return (b.at||0)-(a.at||0)}),m=S.meta||{},now=Date.now();
+  var today=admKst(now),tr=rs.filter(function(r){return admKst(r.at)===today});
+  var avg=tr.length?(tr.reduce(function(a,r){return a+(Number(r.min)||0)},0)/tr.length).toFixed(1)+'분':'-';
+  var last=rs.filter(function(r){return r.syncAt})[0],since=last?Math.round((now-last.syncAt)/60000):null;
+  var warns=tr.filter(function(r){return r.warn||(r.syncAt&&r.at&&r.syncAt-r.at>30*60000)}).length;
+  var h='<div class="kgrid">'+kpi('오늘 실행',tr.length+'회','06–18시 + 22시, 하루 13회 예정')+kpi('평균 소요',avg,'오늘 기준')+kpi('마지막 사이트 반영',last?esc(fmtS(last.syncAt)):'-',since==null?'기록 없음':since+'분 전')+kpi('경고',warns+'건','직접 점검 실패·반영 30분 초과 등')+'</div>';
+  if(!rs.length){return h+'<div class="note" style="margin:14px 0;line-height:1.7">시간별 실행 기록은 수집 작업이 <code>runs</code> 항목을 data.json에 담기 시작하면 이 표에 쌓여요. 지금은 마지막 실행 정보만 있어요: 마지막 수집 <b>'+esc(fmtS(m.lastRunAt))+'</b>'+(m.runs?' · 누적 '+esc(String(m.runs))+'회':'')+'</div>'}
+  var rows=rs.slice(0,72).map(function(r){var lag=(r.syncAt&&r.at)?Math.round((r.syncAt-r.at)/60000):null,w=r.warn||(lag!=null&&lag>30?'반영 '+lag+'분 지연':'');
+    return '<tr><td style="white-space:nowrap"><b>'+esc(fmtS(r.at))+'</b></td><td>#'+esc(String(r.n||''))+'</td><td>'+esc(String(r.min==null?'-':r.min))+'</td><td style="white-space:normal;min-width:180px">'+esc(r.media||'-')+'</td><td>'+esc(String(r.hits==null?'-':r.hits))+'</td><td>'+(r.added?'<b>'+esc(String(r.added))+'</b>':'0')+'</td><td>'+esc(String(r.updated||0))+'</td><td>'+esc(r.fill||'-')+'</td><td>'+esc(String(r.firstLeft==null?'-':r.firstLeft))+'</td><td>'+(r.syncAt?esc(fmtS(r.syncAt))+(lag!=null?' ('+lag+'분)':''):'-')+'</td><td>'+(w?'<span class="badge red">경고</span> <span class="muted">'+esc(w)+'</span>':'<span class="badge">정상</span>')+'</td></tr>'}).join('');
+  return h+'<div class="scroll" style="margin-top:14px"><table><thead><tr><th>실행 시각</th><th>차수</th><th>소요(분)</th><th>언론 점검</th><th>속보 검색</th><th>새 사고</th><th>갱신</th><th>채움 작업</th><th>시각 미확인</th><th>사이트 반영</th><th>상태</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted" style="margin-top:8px;font-size:12px">최근 72회까지 보여요. 경고 기준: 직접 점검 실패, 새 사고 수집 후 반영 실패, 반영까지 30분 초과.</div>'}
+function admMemPane(){
+  if(S.mem===undefined)memLoad();if(S.memStat===undefined)memStatLoad();
+  var st=S.memStat&&!S.memStat.err?S.memStat:null,rep=S.sbRep||[],BZC='기업·기관 도입 상담',biz=rep.filter(function(r){return r.category===BZC});
+  var chip=function(k,l,n){return '<button class="btn sm '+(S.memTab===k?'':'sec')+'" data-act="memtab" data-v="'+k+'" style="margin-right:6px">'+l+' <b>'+n+'</b></button>'};
+  var h='<div style="margin:12px 0">'+chip('all','개인 회원',st?admNum(st.total):'-')+chip('biz','기업·기관 상담',biz.length)+'</div>';
+  if(S.memTab==='biz'){
+    var st2={new:'새 제보',checking:'확인 중',done:'처리 완료',reject:'반려'};
+    return h+'<div class="note" style="margin:0 0 10px">기업·기관은 따로 가입하지 않고 상담 신청으로 들어와요. 거래처 수 구간·구독 시작일은 결제 도입 전까지 상담 내용을 보고 직접 기록해요.</div><div class="scroll"><table><thead><tr><th>접수일</th><th>기관·업종</th><th>내용</th><th>상태</th></tr></thead><tbody>'+(biz.length?biz.map(function(r){return '<tr><td style="white-space:nowrap">'+esc(admKst(r.created_at))+'</td><td>'+esc(r.incident||'')+'</td><td style="white-space:normal;max-width:520px">'+esc(String(r.body||'').slice(0,160))+'</td><td>'+esc(st2[r.status]||r.status||'')+'</td></tr>'}).join(''):'<tr><td colspan="4" class="muted">상담 신청이 없어요.</td></tr>')+'</tbody></table></div>'}
+  h+='<div class="filters"><input id="memq" placeholder="닉네임·구글 이메일 앞부분 검색" value="'+esc(S.memQ||'')+'" style="min-height:42px;padding:0 12px;border:1px solid var(--line);border-radius:10px;flex:1;min-width:220px"><button class="btn sm" data-act="memgo">검색</button></div>';
+  var m=S.mem;
+  if(m&&m.err){return h+(m.setup?admSetup():'<div class="note">회원 목록을 불러오지 못했어요: '+esc(m.err)+'</div>')}
+  if(!m)return h+'<div class="muted">불러오는 중…</div>';
+  var rows=m.rows.map(function(u){
+    var prov=u.provider==='google'?'구글':u.provider==='kakao'?'카카오':esc(u.provider||'-');
+    var cell=function(n,k){return Number(n)>0?'<a href="#" class="link" data-act="memopen" data-k="'+k+'" data-u="'+esc(u.id)+'" data-n="'+esc(u.nick||'')+'" style="font-weight:700;text-decoration:underline">'+n+'</a>':'0'};
+    var seen=u.last_seen?esc(String(u.last_seen).slice(0,10)):(SEEN_ON?'-':'<span class="muted">수집 전</span>');
+    return '<tr><td><b>'+esc(u.nick||'(닉네임 없음)')+'</b></td><td>'+prov+'</td><td>'+esc(admKst(u.created_at))+'</td><td>'+(u.email_masked?esc(u.email_masked):'<span class="muted">미수집</span>')+'</td><td style="text-align:center">'+cell(u.rooms,'rooms')+'</td><td style="text-align:center">'+cell(u.gm,'gm')+'</td><td style="text-align:center">'+esc(String(u.posts||0))+'</td><td>'+seen+'</td><td style="white-space:nowrap">'+(u.last_sign_in_at?esc(fmtS(Date.parse(u.last_sign_in_at))):'-')+'</td></tr>'}).join('');
+  var pages=Math.max(1,Math.ceil(m.total/20));
+  h+='<div class="scroll"><table><thead><tr><th>닉네임</th><th>가입 방식</th><th>가입일</th><th>이메일(가림)</th><th>참여방</th><th>집단분쟁</th><th>글</th><th>마지막 접속일</th><th>마지막 로그인</th></tr></thead><tbody>'+(rows||'<tr><td colspan="9" class="muted">회원이 없어요.</td></tr>')+'</tbody></table></div>'
+   +'<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px"><span class="muted">'+admNum(m.total)+'명 · 20명씩 서버에서 나눠 불러와요</span><span><button class="btn sm sec" data-act="mempg" data-v="-1"'+(S.memPg<=0?' disabled':'')+'>이전</button> <b>'+(S.memPg+1)+' / '+pages+'</b> <button class="btn sm sec" data-act="mempg" data-v="1"'+(S.memPg+1>=pages?' disabled':'')+'>다음</button></span></div>'
+   +'<div class="muted" style="margin-top:10px;font-size:12px;line-height:1.7">내 사이트 목록·점검 기록·보관함은 이용자 기기에만 저장돼서 여기에 없어요. 이메일은 구글 가입자만, 가려서 보여 줘요(카카오 이메일은 받지 않아요). 「마지막 접속일」은 개인정보처리방침에 항목을 반영·시행한 뒤에 쌓기 시작해요. 「마지막 로그인」은 로그인 서비스가 이미 남기는 기록이에요.</div>';
+  var o=S.memOpen;
+  if(o){h+='<div class="card" style="margin-top:14px"><h3>'+esc(o.n||'회원')+' · '+(o.k==='rooms'?'참여 모임방':'집단분쟁 참여 의사')+'</h3>'+(o.rows==null?'<div class="muted">불러오는 중…</div>':o.err?'<div class="note">'+esc(o.err)+'</div>':o.rows.length?o.rows.map(function(x){return '<div style="padding:8px 0;border-top:1px solid #E6EDEF"><b>'+esc(admIncName(x.incident))+'</b> <span class="muted">'+(o.k==='rooms'?'글 '+x.c+'개 · 최근 '+esc(admKst(x.last)):'접수 '+esc(admKst(x.created_at))+' · 연락처 '+esc(x.contact_masked||'-'))+'</span></div>'}).join(''):'<div class="muted">없어요.</div>')+'<div style="margin-top:8px"><button class="btn sm sec" data-act="memclose">닫기</button></div></div>'}
+  return h}
+function admGmPane(){
+  if(S.gmAll===undefined)gmAllLoad();var g=S.gmAll;
+  if(g&&g.err)return /function|schema cache|42883|PGRST202/i.test(g.err)?admSetup():'<div class="note">불러오지 못했어요: '+esc(g.err)+'</div>';
+  if(!g)return '<div class="muted">불러오는 중…</div>';
+  var by={};g.rows.forEach(function(x){(by[x.incident]=by[x.incident]||[]).push(x)});
+  var ks=Object.keys(by).sort(function(a,b){return by[b].length-by[a].length});
+  return '<div class="note" style="margin:10px 0;line-height:1.7">사고별 집단분쟁 참여 의사 접수예요. 연락처는 가려서 보여 주고, 법무법인·기관에 전달하기 전에는 별도 동의 절차를 거쳐요. 전체 연락처 열람은 열람 기록(감사 로그)을 도입한 뒤에 열어요.</div>'
+   +(ks.length?ks.map(function(k){var a=by[k];return '<div class="card" style="margin-bottom:10px"><h3>'+esc(admIncName(k))+' <span class="badge">'+a.length+'명</span></h3><div class="scroll" style="margin-top:8px"><table><thead><tr><th>닉네임</th><th>연락처(가림)</th><th>접수일</th></tr></thead><tbody>'+a.slice(0,50).map(function(x){return '<tr><td>'+esc(x.nick||'(닉네임 없음)')+'</td><td>'+esc(x.contact_masked||'-')+'</td><td>'+esc(admKst(x.created_at))+'</td></tr>'}).join('')+'</tbody></table></div>'+(a.length>50?'<div class="muted" style="margin-top:6px">50명까지 보여요.</div>':'')+'</div>'}).join(''):'<div class="card muted">접수된 참여 의사가 없어요.</div>')}
+function admSide(tab){
+  var rep=S.sbRep||[],pr=S.sbPR||{},ps=S.sbAllPosts||[];
+  var nNew=rep.filter(function(r){return r.status==='new'}).length,nRp=ps.filter(function(p){return pr[p.id]&&!p.hidden}).length;
+  var G=[['현황',[['dash','대시보드']]],['회원',[['mem','회원현황'],['gm','집단분쟁 참여'],['post','모임방·게시글',nRp]]],['사고',[['inc','사고·방패 점수'],['crit','평가 기준'],['ntc','기관 공지']]],['접수',[['rep','접수 큐',nNew]]],['시스템',[['runs','수집·동기화 상태'],['col','수집 메모'],['doc','사이트 문서']]]];
+  return '<nav class="adm-side" aria-label="관리자 메뉴">'+G.map(function(g){return '<div class="adm-g"><div class="adm-h">'+g[0]+'</div>'+g[1].map(function(t){return '<button data-act="otab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'">'+t[1]+(t[2]?'<i>'+t[2]+'</i>':'')+'</button>'}).join('')+'</div>'}).join('')+'</nav>'}
+document.addEventListener('click',function(e){
+  if(!S.static)return;var t=e.target.closest&&e.target.closest('[data-act]');if(!t)return;var a=t.getAttribute('data-act');
+  if(a==='memtab'){e.stopImmediatePropagation();S.memTab=t.getAttribute('data-v')==='biz'?'biz':'all';render()}
+  else if(a==='memgo'){e.stopImmediatePropagation();var q=document.getElementById('memq');S.memQ=q?q.value.trim().slice(0,40):'';S.memPg=0;S.memOpen=null;memLoad()}
+  else if(a==='mempg'){e.stopImmediatePropagation();S.memPg=Math.max(0,S.memPg+Number(t.getAttribute('data-v')||0));S.memOpen=null;memLoad()}
+  else if(a==='memclose'){e.stopImmediatePropagation();S.memOpen=null;render()}
+  else if(a==='memopen'){e.stopImmediatePropagation();e.preventDefault();var k=t.getAttribute('data-k')==='gm'?'gm':'rooms',u=t.getAttribute('data-u');S.memOpen={k:k,u:u,n:t.getAttribute('data-n'),rows:null};render();
+    if(k==='gm')sb.rpc('admin_gm_list',{p_user:u}).then(function(r){if(S.memOpen&&S.memOpen.u===u){S.memOpen.rows=r.error?[]:(r.data||[]);if(r.error)S.memOpen.err=String(r.error.message||'오류');render()}});
+    else sb.from('posts').select('incident,created_at').eq('user_id',u).limit(500).then(function(r){if(!(S.memOpen&&S.memOpen.u===u))return;var by={};(r.data||[]).forEach(function(x){var o=by[x.incident]=by[x.incident]||{incident:x.incident,c:0,last:x.created_at};o.c++;if(x.created_at>o.last)o.last=x.created_at});S.memOpen.rows=Object.keys(by).map(function(i){return by[i]});if(r.error)S.memOpen.err=String(r.error.message||'오류');render()})}
+},true);
+document.addEventListener('keydown',function(e){if(e.key==='Enter'&&e.target&&e.target.id==='memq'){e.preventDefault();var b=document.querySelector('[data-act="memgo"]');if(b)b.click()}},true);
+
 /* ---------- /admin 전체 관리자 화면 (구글 운영자) ---------- */
 var _vAdmin3=vAdmin;
 vAdmin=function(){
@@ -2223,10 +2330,8 @@ vAdmin=function(){
   if(S.sbAdmin===null){sbCheckAdmin();return '<main><div class="wrap"><div class="muted">확인 중…</div></div></main>'}
   if(!S.sbAdmin)return '<main><div class="wrap" style="max-width:560px"><div class="card"><h2>운영자 권한이 없어요</h2><div class="muted" style="margin:8px 0 12px;line-height:1.7">운영자 구글 계정으로 로그인해야 해요. 지금 로그인한 계정은 운영자가 아니에요.</div><button class="btn sec" data-act="sblogout">로그아웃</button></div></div></main>';
   if(S.docs==null)docsLoad();
-  var T=[['dash','대시보드'],['inc','사고·방패 점수'],['crit','평가 기준'],['ntc','기관 공지'],['rep','접수 큐'],['post','게시글'],['doc','사이트 문서'],['col','수집 상태']];
-  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col)$/.test(tab||''))tab='dash';
-  var tabs='<div class="tabs" style="overflow-x:auto;flex-wrap:nowrap">'+T.map(function(t){return '<button data-act="otab" data-v="'+t[0]+'" class="'+(tab===t[0]?'on':'')+'" style="white-space:nowrap">'+t[1]+'</button>'}).join('')+'</div>';
-  var head='<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">접수 검토 · 모임방 글 · 사이트 문서 · 수집 상태</div>'+tabs,pane='';
+  var tab=S.opsTab;if(!/^(dash|inc|crit|ntc|rep|post|doc|col|mem|gm|runs)$/.test(tab||''))tab='dash';
+  var head='<main><div class="wrap wide"><h1 style="font-size:26px">관리자 모드</h1><div class="muted">회원 · 접수 · 모임방 · 사이트 문서 · 수집·동기화 상태</div><div class="adm">'+admSide(tab)+'<div class="adm-main">',pane='';
   var ro='<div class="note" style="margin:10px 0">공개 사이트에서는 <b>읽기 전용</b>이에요. 사고·방패 점수, 평가 기준, 기관 공지 수정은 claude.ai 아티팩트의 관리자 화면에서 하고, 매시 25분에 이 사이트로 복사돼요.</div>';
   if(tab==='rep'){
     var rep=S.sbRep||[],st={new:'새 제보',checking:'확인 중',done:'처리 완료',reject:'반려'};
@@ -2239,6 +2344,12 @@ vAdmin=function(){
     ps.sort(function(x,y){return ((pr[y.id]&&pr[y.id].n)||0)-((pr[x.id]&&pr[x.id].n)||0)});
     var nrep=ps.filter(function(x){return pr[x.id]}).length;
     pane='<div class="note" style="margin:10px 0">신고된 글 <b>'+nrep+'</b>건 · 신고가 많은 글이 위에 나와요. 서로 다른 3명이 신고하면 자동으로 숨겨져요. 신고한 사람·시각은 Supabase 표 post_reports에서 볼 수 있어요.'+(S.sbPRerr?'<br><b style="color:#b42318">신고 기록을 불러오지 못했어요: '+esc(S.sbPRerr)+'</b>':'<br><span class="muted">신고 기록 총 '+(S.sbPRn||0)+'건 불러옴</span>')+'</div><div class="card">'+(ps.length?ps.map(function(p){var q=pr[p.id];return '<div class="apost" style="'+(q?';background:#FFF6F4':'')+'"><span style="flex:1;min-width:0;line-height:1.5">'+(p.hidden?'<span class="badge red">숨김</span> ':'')+(q?'<span class="badge red">신고 '+q.n+'건 · '+esc(q.r)+'</span> ':'')+'<b>'+esc(p.nick||'(닉네임 없음)')+'</b> · '+esc(p.incident||'(사고 없음)')+' · <span class="muted">'+esc(fmtS(Date.parse(p.created_at)))+' · 글 번호 '+esc(String(p.id))+'</span><div style="white-space:pre-wrap">'+esc(p.body||'(내용 없음)')+'</div></span><span style="display:flex;gap:6px;flex-wrap:wrap"><button class="btn sm sec" data-act="sbhide" data-id="'+p.id+'" data-v="'+(p.hidden?'0':'1')+'">'+(p.hidden?'다시 보이기':'숨기기')+'</button><button class="btn sm sec" data-act="sbdel" data-id="'+p.id+'" data-v="'+esc(p.incident||'')+'" style="color:#b42318">삭제</button></span></div>'}).join(''):'<div class="muted">글이 없어요.</div>')+'</div>';
+  }else if(tab==='mem'){
+    pane=admMemPane();
+  }else if(tab==='gm'){
+    pane=admGmPane();
+  }else if(tab==='runs'){
+    pane=admRunsPane();
   }else if(tab==='doc'){
     pane=docsHtml().replace('<h2>사이트 문서 편집</h2>','');
   }else{
@@ -2248,9 +2359,9 @@ vAdmin=function(){
     var x0=body.indexOf('<div class="card" style="margin-top:14px"><h3>공개판 데이터 내보내기'),x1=body.indexOf('<div class="card" style="margin-top:14px"><h3>최근 접수');
     if(x0>=0&&x1>x0)body=body.slice(0,x0)+body.slice(x1);
     if(tab==='inc'||tab==='ntc'||tab==='crit'){body=ro+body.replace(/<(input|select|textarea)(?=[\s>])/g,'<$1 disabled').replace(/<button class="btn/g,'<button disabled class="btn')}
-    pane=body;
+    pane=(tab==='dash'?admDashTop():'')+body;
   }
-  return head+pane+'</div></main>'};
+  return head+pane+'</div></div></div></main>'};
 
 /* ---------- 국외 사고 (영문 단순 목록) ---------- */
 S.glob=undefined;
@@ -2515,7 +2626,7 @@ function toArr(snap){return snap.docs.map(function(d){var o=Object.assign({},d.d
 function bohoLoad(){fetch('boho.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){S.boho=j;cylUpdate();render()}).catch(function(){})}
 function staticLoad(){fetch('data.json',{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()}).then(function(j){
   var wrap=function(a){return {docs:(a||[]).map(function(o){return {id:o.id||o._id,data:function(){return o}}})}};
-  S.static=true;S.canWrite=false;S.snapAt=j.generatedAt||null;S.inc=toArr(wrap(j.incidents));S._ser=null;S.notices=toArr(wrap(j.notices));S.res=toArr(wrap(j.resources));S.stats=j.stats||null;S.checks=j.checks||[];S.meta=j.meta||null;S.loaded=true;render();initSb()}).catch(function(){S.slow=true;render()})}
+  S.static=true;S.canWrite=false;S.snapAt=j.generatedAt||null;S.inc=toArr(wrap(j.incidents));S._ser=null;S.notices=toArr(wrap(j.notices));S.res=toArr(wrap(j.resources));S.stats=j.stats||null;S.checks=j.checks||[];S.meta=j.meta||null;S.runs=j.runs||[];S.loaded=true;render();initSb()}).catch(function(){S.slow=true;render()})}
 function exportData(){var j={generatedAt:Date.now(),incidents:S.inc,notices:S.notices,resources:S.res,stats:S.stats,checks:S.checks,meta:S.meta},txt=JSON.stringify(j);
   if(!window.claude||!window.claude.use){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
   window.claude.use('downloads').then(function(d){if(!d){S.msg='이 화면에서는 내려받을 수 없어요.';render();return}
