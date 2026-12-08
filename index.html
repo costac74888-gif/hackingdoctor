@@ -368,7 +368,7 @@ function vNotice(){
  gnews().forEach(function(i){seen[i.id]=1;mine.push([i,'참여 소식'])});
  matches(S.svc).slice(0,5).forEach(function(i){if(!seen[i.id]){seen[i.id]=1;mine.push([i,'내 서비스'])}});
  matches(S.wl).slice(0,5).forEach(function(i){if(!seen[i.id]){seen[i.id]=1;mine.push([i,'내 거래처'])}});
- var fresh=sorted().slice(0,15);
+ var fresh=sorted().filter(function(i){return !seen[i.id]}).slice(0,15);
  var row=function(i,k){var nw=ts(i)>lim;return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc((i.name||'').split(' (')[0])+(k?'<span class="tag blue">'+k+'</span>':'')+(nw?'<span class="tag hot">NEW</span>':'')+'</b><span class="muted">'+esc(firstStr(i).replace(/<[^>]+>/g,''))+' · '+esc(vic(i))+'</span></div><span class="go">›</span></a>'};
  var h=topSm('알림','#/')+'<div class="pg">'+(S.loaded?'':loadingBox())
  +(mine.length?'<div class="sec">내 알림</div>'+mine.map(function(x){return row(x[0],x[1])}).join(''):'<div class="card muted">내 서비스·거래처·참여 중인 집단분쟁에 새 소식이 생기면 여기에 떠요. <a href="#/pick">내 서비스 고르기 ›</a></div>')
@@ -561,7 +561,7 @@ function render(){
  if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);else if(r==='page')h=vPage(x.id);
  else if(r==='notice')h=vNotice();else if(r==='b')h=vBStart();else if(r==='bresult')h=vBResult();else if(r==='bconsult')h=vBConsult();else if(r==='bhome')h=vBHome();else if(r==='brespond')h=vBRespond();else if(r==='broute')h=vBRoute();else if(r==='bmenu')h=vBMenu();else if(r==='bdata')h=vBData();
  else h=vStart();
- var PI={pick:'lg-check',result:'m-worry',join:'gm-hero',home:'m-ok',bresult:'m-think',bconsult:'pg-biz',brespond:'pg-check',broute:'ic-118',partner:'pg-support',alerts:'ic-118',bdata:'pg-data',inc:'m-think'},PP={today:'ic-today',report:'lg-phish',relief:'pg-relief',phish:'pg-phone',hub:'lg-key',about:'pg-about',support:'pg-support',pw:'lg-key',delete:'pg-key'},pim=r==='page'?PP[x.id]:PI[r];
+ var PI={home:'m-ok',brespond:'pg-check',broute:'ic-118',partner:'pg-doc',alerts:'ic-must',bdata:'pg-data',inc:'m-think'},PP={today:'ic-today',report:'lg-phish',relief:'pg-relief',phish:'pg-phone',hub:'lg-comp',about:'pg-about',support:'pg-support',pw:'lg-key',delete:'pg-key'},pim=r==='page'?PP[x.id]:PI[r];
  if(pim)h=h.replace('<div class="pg">','<div class="pg"><img class="pimg" src="/img/'+pim+'.webp" alt="" width="120" height="120" onerror="this.remove()">');
  var ae=document.activeElement,keep=ae&&(ae.id==='pq'||ae.id==='lq'||ae.id==='own')?{id:ae.id,s:ae.selectionStart}:null;
  var editing=!!document.querySelector('#cf:focus-within,#pf:focus-within,#bnames:focus,#paste:focus,#own:focus,#delc:focus,#tplx:focus');
