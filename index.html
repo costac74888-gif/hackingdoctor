@@ -203,14 +203,15 @@ footer{border-top:1px solid var(--line);background:#fff;padding:24px 0;font-size
 @media(max-width:760px){.num{font-size:30px}.hero2{padding:20px 0 6px!important}.hero2 h1{font-size:28px!important}}
 @media(max-width:640px){h1,.hero h1{font-size:30px}}
 .wrap.wide{max-width:1760px}
-.adm{display:flex;gap:18px;align-items:flex-start;margin-top:12px}
-.adm-main{flex:1;min-width:0}
-.adm-side{flex:0 0 212px;position:sticky;top:10px;background:#10242E;color:#CFE0E6;border-radius:14px;padding:10px 0;max-height:calc(100vh - 20px);overflow:auto}
-.adm-h{padding:12px 18px 4px;font-size:11px;letter-spacing:.04em;color:#7FA0AA;font-weight:700}
-.adm-side button{display:flex;align-items:center;gap:8px;width:100%;text-align:left;background:none;border:0;color:#CFE0E6;padding:9px 18px;font-size:14px;cursor:pointer;min-height:40px}
+.adm{display:block;margin-top:12px}
+.adm-main{min-width:0}
+.adm-side{display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center;background:#10242E;color:#CFE0E6;border-radius:14px;padding:6px 10px;margin-bottom:14px}
+.adm-g{display:flex;align-items:center;gap:2px;flex-wrap:wrap}
+.adm-h{padding:0 6px 0 4px;font-size:11px;letter-spacing:.02em;color:#7FA0AA;font-weight:700;white-space:nowrap}
+.adm-g+.adm-g{border-left:1px solid #2A4552;padding-left:12px}
+.adm-side button{display:inline-flex;align-items:center;gap:6px;width:auto;white-space:nowrap;background:none;border:0;border-radius:10px;color:#CFE0E6;padding:8px 12px;font-size:14px;cursor:pointer;min-height:40px}
 .adm-side button.on{background:#0B5F58;color:#fff;font-weight:700}
-.adm-side button i{margin-left:auto;background:#E11D48;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-style:normal;font-weight:700}
-@media(max-width:860px){.adm{flex-direction:column}.adm-side{position:static;flex:none;width:100%;max-height:none;display:flex;overflow-x:auto;padding:4px}.adm-g{display:flex}.adm-h{display:none}.adm-side button{white-space:nowrap;width:auto}}
+.adm-side button i{background:#E11D48;color:#fff;border-radius:999px;padding:1px 7px;font-size:11px;font-style:normal;font-weight:700}
 .layout{grid-template-columns:176px 1fr}
 .legstrip{display:flex;gap:10px;align-items:center;flex-wrap:wrap;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:10px;font-size:13px}
 .xl{max-height:72vh}
