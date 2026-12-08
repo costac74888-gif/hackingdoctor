@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 17:26:22 +0900</lastBuildDate><item><title>[새 사고] 한국예탁결제원</title><link>https://hackingdoctor365.co.kr/#room-ksd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksd</guid><pubDate>Tue, 08 Dec 2026 15:07:22 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국예탁결제원이 12월 8일 오전 외부 해킹 정황을 인지해 대응 중이라고 밝혔고, 증권대행 홈페이지에서 개인주주의 주소 정보가 유출된 정황이 있다고 보도됐습니다. 의심 IP 3건을 차단하고 증권대행 홈페이지 접속을 막았으며, 유출 규모는 확인 중입니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 18:31:09 +0900</lastBuildDate><item><title>[새 사고] 한국예탁결제원</title><link>https://hackingdoctor365.co.kr/#room-ksd</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksd</guid><pubDate>Tue, 08 Dec 2026 15:07:22 +0900</pubDate><category>금융</category><category>확인 중</category><description>한국예탁결제원이 12월 8일 오전 외부 해킹 정황을 인지해 대응 중이라고 밝혔고, 증권대행 홈페이지에서 개인주주의 주소 정보가 유출된 정황이 있다고 보도됐습니다. 의심 IP 3건을 차단하고 증권대행 홈페이지 접속을 막았으며, 유출 규모는 확인 중입니다.
 
 해야 할 일: 예탁결제원·증권사를 사칭한 문자·전화의 링크를 누르지 마세요 / 조사 결과에 따라 유출 범위가 달라질 수 있습니다 / 주소 정보를 이용한 사칭 우편·택배·전화에 주의하세요
 
@@ -7,7 +7,11 @@
 
 해야 할 일: 유출 여부는 페이코 앱·공식 홈페이지에서 직접 확인하세요. 회사는 안내 문자에 인터넷 주소를 넣지 않는다고 밝혔습니다 / 페이코·금융기관을 사칭한 문자·전화의 링크를 누르지 말고 앱 설치 요구에 응하지 마세요 / 계좌 거래 알림을 확인하고, 주민등록번호가 포함됐다고 통지받으면 명의도용 방지서비스(엠세이퍼)를 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhnpayco</description></item><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐습니다. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nhnpayco</description></item><item><title>[새 사고] 중소형 병·의원 136곳 (나이트스파이어 랜섬웨어)</title><link>https://hackingdoctor365.co.kr/#room-nightspire_clinics</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nightspire_clinics</guid><pubDate>Tue, 08 Dec 2026 12:00:00 +0900</pubDate><category>의료</category><category>확인 중</category><description>경찰청이 12월 8일, 신종 랜섬웨어 '나이트스파이어'를 쓰는 조직이 국내 중소형 병·의원 등 136곳의 시스템에 침입한 사실을 확인했다고 밝혔다고 보도됐습니다. 일부 의료기관은 의료정보시스템을 쓰지 못해 휴진했고, 해커는 자료를 빼낸 뒤 매출액의 10%를 요구하며 응하지 않으면 공개하겠다고 협박한 것으로 전해졌습니다.
+
+해야 할 일: 의료정보시스템·백업 서버를 외부와 분리하고 관리자 비밀번호를 바꾸세요 / 병원을 사칭해 진료 내역을 언급하는 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-nightspire_clinics</description></item><item><title>[새 사고] 한국과학영재학교</title><link>https://hackingdoctor365.co.kr/#room-ksa_busan</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ksa_busan</guid><pubDate>Tue, 08 Dec 2026 06:11:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>한국과학영재학교의 재학생 1명이 학교 서버에 권한 없이 접속해 공개 전 성적 등 내부 정보를 열람한 것을 학교가 확인했다고 12월 8일 보도됐습니다. 시험지 유출은 확인되지 않았고 기말고사는 예정대로 진행된다고 전해졌습니다.
 
 해야 할 일: 학교 계정 비밀번호를 바꾸고, 성적·학사 정보를 언급하는 낯선 연락에 주의하세요
 
@@ -193,8 +197,4 @@
 
 해야 할 일: 학교 포털과 같은 비밀번호를 쓰는 다른 계정도 바꾸세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-univ18</description></item><item><title>[새 사고] NC 다이노스</title><link>https://hackingdoctor365.co.kr/#room-ncdinos</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-ncdinos</guid><pubDate>Thu, 03 Dec 2026 07:21:10 +0900</pubDate><category>스포츠·플랫폼</category><category>공식 확인</category><description>프로야구 NC 다이노스가 공식 홈페이지 회원정보 유출 사실을 12월 2일 공지했습니다. 유출된 접속 키가 악용된 것으로 전해졌으며 피해 규모는 공개되지 않았습니다.
-
-해야 할 일: 명의도용·보이스피싱·스미싱·티켓 환불 사칭 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호도 변경하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-ncdinos</description></item></channel></rss>
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-univ18</description></item></channel></rss>
