@@ -44,7 +44,13 @@ function bigNum(n){var eok=Math.floor(n/100000000),rest=n%100000000,cm=Math.roun
 function short(n){return String(n||'').split(' (')[0]}
 function logged(){return !!(HD.S.user||LS(KEY.mock,false))}
 function extOf(i){return T.ext[i.id]||{}}
-function leakedShort(i){var x=extOf(i);return x.leakedShort||String(i.leaked||'').replace('(보도 기준)','').split(/[.,/]/)[0].slice(0,40)||'유출 항목 확인 중'}
+var SENS=[[3,/주민\s*등록\s*번호|주민번호|여권|운전면허|면허|신분증|외국인등록|고유식별/],[2,/비밀번호|카드번호|CVC|계좌|인증|CI\b|DI\b|연계정보|건강|진료|병력|의료|처방|민감|장애|환자|이력서|학력|경력|직업|소득|사진|가족|자격|위치|체중|주문|구매|결제/],[1,/주소|생년월일|출생|전화|휴대|연락처|이메일|e-?mail|아이디|ID\b|회원번호|고객번호|성별|이름|성명|나이/i]];
+function sensOf(t){for(var k=0;k<SENS.length;k++)if(SENS[k][1].test(t))return SENS[k][0];return 0}
+function leakedItems(i){var raw=extOf(i).leakedShort||String(i.leaked||'');raw=(HDEstimate.negStrip?HDEstimate.negStrip(raw):raw).replace(/\((보도|공개|민원|추정|유출 가능성|가능성)[^)]*\)/g,'·').replace(/[()]/g,'·').replace(/\s*등\s*$/,'');
+ var seen={},out=[];raw.split(/[·,、/]|\s+및\s+|\s+등\s+|\s+와\s+|\s+과\s+|\s+그리고\s+/).forEach(function(t){t=t.replace(/^[^:]{1,8}:\s*/,'').replace(/^\s*(등|외)\s*|[()\s]+$/g,'').replace(/^\s+/,'').replace(/\s*(등|외)\s*\d*\s*(건|종|개|가지)?$/,'').trim();if(!t||t.length>18||/^\d+(명|건|개|만|천)/.test(t)||/확인|미공개|불명|조사|보도|정황|규모|추정|여부|않|없|가능성|기준|전해짐|협박|함께|주로|열람/.test(t)||seen[t])return;if(!sensOf(t)&&!/번호|내역|정보|이름|닉네임|소속|직급|직책|부서|사번|IP|기기|단말|국적|예약|적립|주주/.test(t))return;seen[t]=1;out.push({t:t,s:sensOf(t)})});
+ out.sort(function(a,b){return b.s-a.s});return out}
+function lkLine(i,st){var t=leakedShort(i),u=t==='유출 항목 확인 중';return '<div class="lk"'+(st?' style="'+st+'"':'')+'>'+(u?'<b>유출 항목</b> 확인 중':'<b>유출</b> '+esc(t))+'</div>'}
+function leakedShort(i){var it=leakedItems(i);if(!it.length)return '유출 항목 확인 중';var n=it.length>5?5:it.length,s=it.slice(0,n).map(function(x){return x.t}).join('·');return s+(it.length>n?' 외 '+(it.length-n):'')}
 function firstDate(i){var m=/(\d{4})[.\-/](\d{1,2})(?:[.\-/](\d{1,2}))?/.exec(String(i.occurred||''));if(m)return m[1]+'-'+('0'+m[2]).slice(-2)+(m[3]?'-'+('0'+m[3]).slice(-2):'');return (i.date||'').slice(0,10)||''}
 function firstTs(i){var d=firstDate(i);var t=Date.parse(d.length===7?d+'-01':d);return isNaN(t)?HD.ts(i):t}
 function firstLine(i){var d=firstDate(i);if(!d)return '';return '<span class="tfirst">최초 피해 '+esc(d)+(/^\d{4}-\d{2}$/.test(d)?' (일자 미공개)':'')+(i.occurred?'':' (공개일 기준)')+'</span>'}
@@ -85,7 +91,7 @@ function bigBar(){var n=notificationRepo.unread();
  return '<div class="bar"><a href="'+ROUTES.main+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터<span class="tbadge">TEST</span></b></a><span style="display:flex;align-items:center"><a class="hbell" href="'+ROUTES.notice+'" aria-label="알림">'+BELL+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a><a class="ib" href="#/menu" aria-label="메뉴">☰</a></span></div>'}
 function tnav(on){var n=notificationRepo.unread();return '<nav class="tnav" aria-label="하단 메뉴"><div>'+[['feed','홈',ROUTES.feed],['list','사고',ROUTES.list],['applied','내 참여',ROUTES.applied],['notice','알림'+(n?'<em>'+n+'</em>':''),ROUTES.notice]].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+'</a>'}).join('')+'</div></nav>'}
 function card(i,opt){opt=opt||{};var es=estOf(i),ap=applicationRepo.get(i.id),ac=applicantCounts(i.id),joinable=!HD.inMed(i);
- return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org">'+esc(short(i.name))+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">피해 규모 '+esc(HD.vic(i))+(es.tier&&es.tier!=='unknown'?' · '+esc(es.tierLabel):'')+'</div><div class="lk"><b>유출</b> '+esc(leakedShort(i))+'</div>'
+ return '<a class="tcard'+(ap?' done':'')+'" href="'+ROUTES.inc+esc(i.id)+'"><div class="org">'+esc(short(i.name))+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">피해 규모 '+esc(HD.vic(i))+'</div>'+lkLine(i)
  +'<div class="foot">'+compChip(es)+'<span class="tsub">'+(ac.count?'<span>'+ac.count.toLocaleString('ko-KR')+'명 신청 중</span>':'')+(ap?'<span class="tag ok">신청 완료 · '+esc(ap.status)+'</span>':'<span class="tag'+(joinable?' ok':'')+'">'+(joinable?'참여 가능':'모임 중')+'</span>')+reliefChip(i)+'</span></div></a>'}
 function loading(){return '<div class="card muted">불러오는 중이에요…</div>'}
 function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.byId(a.incidentId);var m=estOf(i).max;if(m)s+=m});return s}
@@ -96,7 +102,7 @@ function vMain(){ /* T1 */
  var h='<div class="top">'+bigBar()+'<h1>올해만 '+orgs+'개 기업에서<br>'+bigNum(tot)+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 명 이상 유출 사고 기준</p></div><div class="pg">';
  if(!T.loaded||!HD.S.loaded)h+=loading();
  h+=items.slice(0,6).map(function(m){var i=HD.byId(m.incidentId||m.id)||{id:m.id,name:m.org,victims:m.affected,leaked:m.leakedSummary,date:m.date};var es=Number(m.expectedCompensationMax)>0?{max:m.expectedCompensationMax}:estOf(i);
-  return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk"><b>유출</b> '+esc(m.leakedSummary||leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
+  return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk"><b>유출</b> '+esc(m.leakedSummary?leakedShort({leaked:m.leakedSummary}):leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
  h+='<div style="margin-top:auto;display:grid;gap:8px"><button class="btn tcta" data-t="gate" data-id="">로그인 후 피해사실 확인하기</button><div class="tdis">예상 보상액은 과거 분쟁조정·소송 보상 사례를 바탕으로 AI가 추정한 값이며 실제 금액과 다를 수 있어요</div></div></div>';
  return h}
 function vFeed(){ /* T2 */
@@ -117,7 +123,7 @@ function vIncT(id){ /* T3 */
  var row=function(k,v){return v?'<div style="display:grid;grid-template-columns:78px 1fr;gap:8px;padding:6px 0;border-top:1px solid var(--line)"><span class="muted">'+k+'</span><span style="font-size:14px">'+esc(v)+'</span></div>':''};
  var tl=(i.timeline||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
  var h=bar(esc(short(i.name))+ddayChip(i),ROUTES.feed)+'<div class="pg tpad">';
- h+='<div class="tbig"><div class="muted">예상 보상액'+(es.tier&&es.tier!=='unknown'?' · '+esc(es.tierLabel):'')+'</div><div class="n'+(es.max?'':' na')+'">'+(es.max?'최대 '+E.manwon(es.max):'산정 중')+'</div>'+(es.max&&es.min&&es.min!==es.max?'<div class="muted">비슷한 사례의 1인당 조정안 '+esc(E.manwon(es.min))+'~'+esc(E.manwon(es.max))+'</div>':'')+'<div class="lk" style="margin-top:6px"><b>유출</b> '+esc(leakedShort(i))+'</div>'
+ h+='<div class="tbig"><div class="muted">예상 보상액'+(es.tier&&es.tier!=='unknown'?' · '+esc(es.tierLabel):'')+'</div><div class="n'+(es.max?'':' na')+'">'+(es.max?'최대 '+E.manwon(es.max):'산정 중')+'</div>'+(es.max&&es.min&&es.min!==es.max?'<div class="muted">비슷한 사례의 1인당 조정안 '+esc(E.manwon(es.min))+'~'+esc(E.manwon(es.max))+'</div>':'')+lkLine(i,'margin-top:6px')
   +(es.basis.length?'<details class="tbasis"><summary><span>비슷한 사례 '+es.basis.length+'건 기준</span><span class="chev">⌄</span></summary><ul style="margin:4px 0 0;padding-left:18px">'+es.basis.map(function(c){return '<li>'+esc(c.org)+' '+esc(c.year)+'년 · 1인당 '+esc(E.manwon(c.compensationPerPerson))+' · '+esc(c.channel)+(c.outcome?' · '+esc(c.outcome):'')+'<br><span class="muted">유출 '+esc((c.leakedItems||[]).join('·'))+(c.factors&&c.factors.length?' · '+esc(c.factors.join(', ')):'')+'<br>'+esc(c.source||'')+'</span></li>'}).join('')+'</ul></details>':'<div class="tdis" style="margin-top:6px">비교할 과거 사례가 아직 없어 숫자를 내지 않았어요.</div>')
   +'<div class="tdis" style="margin-top:8px">'+DIS+'</div></div>';
  h+=reliefBox(i);
