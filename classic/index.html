@@ -1405,7 +1405,7 @@ function drawerHtml(){
    +'<h4>문의</h4>'+mi('#biz','기업·기관 서비스','biz')+mi('#support','후원·문의','support')+mi('#support','내용 정정 요청','support2')
    +'<h4>약관·정책</h4><a class="mi" href="../privacy.html">개인정보처리방침</a><a class="mi" href="../terms.html">이용약관</a>'+mi('#delete','계정·데이터 삭제 안내','delete')
    +(isAdm?'<h4>운영</h4>'+mi('#ops','관리자','ops'):'')
-   +'<div class="muted" style="font-size:12px;margin:16px 8px 0">해킹닥터 · J&amp;J Property Co., Ltd.</div></aside></div>'}
+   +'<div class="muted" style="font-size:12px;margin:16px 8px 0">해킹닥터 · 빌드리머스</div></aside></div>'}
 function bellInner(){var o=newInc(),t=seenTs(),list=o.all.slice(0,10);
   return '<h2 style="margin:0 0 4px">새 사고 알림</h2><div class="muted" style="margin-bottom:10px">최근 올라온 사고예요. 알림 설정은 <a href="#me">나의정보</a>에서 하고, RSS는 <a href="../feed.xml">feed.xml</a>로 구독할 수 있어요.</div>'
    +(list.length?list.map(function(i){var nw=t&&firstTs(i)>t;return '<a href="'+(isRoom(i)?'#room-'+esc(i.id):'#data')+'" style="display:block;color:inherit;padding:10px 0;border-top:1px solid #E6EDEF"><div style="display:flex;justify-content:space-between;gap:8px"><strong>'+esc(nameOf(i))+'</strong>'+(nw?'<span class="badge red">NEW</span>':'')+'</div><div class="muted" style="font-size:13px">'+firstStr(i)+' · '+esc(victimsLabel(i))+'</div></a>'}).join(''):'<div class="info">아직 불러온 사고가 없어요.</div>')}
@@ -1856,7 +1856,7 @@ function vDataInfo(){
 function vAbout(){
   function c(t,b){return '<div class="card" style="margin-bottom:14px"><h3>'+t+'</h3>'+b+'</div>'}
   return '<main><div class="wrap" style="max-width:760px">'+pgHead('회사소개','사람을 잇는 신뢰로 만드는 서비스예요.','pg-about')
-  +'<div class="note" style="margin:16px 0">해킹닥터는 <b>J&amp;J Property Co., Ltd.</b>가 운영해요. 조금 더 나은 세상을 위해 작은 힘이나마 보태고, 신뢰와 보답으로 함께 즐거운 회사가 되려고 해요.</div>'
+  +'<div class="note" style="margin:16px 0">해킹닥터는 <b>빌드리머스</b>가 운영해요. 조금 더 나은 세상을 위해 작은 힘이나마 보태고, 신뢰와 보답으로 함께 즐거운 회사가 되려고 해요.</div>'
   +c('우리가 하는 일','<ul style="margin:6px 0 0;padding-left:18px"><li>공개된 정보 유출·해킹 사고를 한곳에 모아 내가 겪은 사고인지 쉽게 확인하도록 도와요.</li><li>같은 사고를 겪은 분들이 모이는 피해자 모임방과 집단분쟁조정 참여 의사 접수를 안내해요.</li><li>신고·상담·구제 창구와 피싱 예방 방법을 쉬운 말로 정리해요.</li></ul>')
   +c('믿음의 약속','<ul style="margin:6px 0 0;padding-left:18px"><li>모든 사고 정보에는 출처 링크를 달고, 확인되지 않은 내용은 적지 않아요.</li><li>공식 발표, AI 요약, 회원 의견, 광고성 정보는 구분해 표시해요.</li><li>후원·제휴는 사고 정보의 내용과 순서에 영향을 주지 않아요.</li><li>가입 사이트 목록과 점검 기록은 서버에 보내지 않고 내 기기에만 저장해요.</li><li>해킹닥터는 피해자에게 비용을 받지 않아요.</li></ul>')
   +c('하지 않는 일','<div class="muted">해킹닥터는 수사·조사·분쟁조정 기관이 아니고, 법률 자문이나 대리를 하지 않아요. 개별 사건의 법적 판단은 변호사 등 전문가와 해당 기관에 문의하세요.</div>')
@@ -2143,7 +2143,7 @@ vMe=function(){var h=_vMe2();if(!S.static)return h;
   var blk='<div class="card"><h3>차단한 사용자 <span class="badge">'+ks.length+'</span></h3>'+(ks.length?ks.map(function(k){return '<div class="chk" style="cursor:default;justify-content:space-between;align-items:center"><span>'+esc(bm[k])+'</span><button class="btn sm sec" data-act="sbunblk" data-u="'+esc(k)+'">차단 해제</button></div>'}).join(''):'<div class="muted">차단한 사용자가 없어요. 모임방 글의 "차단"을 누르면 이 기기에서 그 사용자의 글이 보이지 않아요.</div>')+'</div>';
   var del=S.uid?'<div class="card" style="border-color:#e7b4ad"><h3>계정 삭제</h3><div class="muted" style="margin:6px 0 10px">로그인 계정과 내가 쓴 모임방 글, 집단분쟁조정 참여 의사, 제보 기록이 서버에서 모두 삭제돼요. 되돌릴 수 없어요. 이 기기에만 저장된 점검 기록은 <b>브라우저 데이터 삭제</b>로 지워요. 자세한 안내: <a href="#delete">계정·데이터 삭제 안내</a></div><label class="f" style="max-width:320px">확인을 위해 <b>삭제</b>를 입력하세요<input id="delc" autocomplete="off" placeholder="삭제"></label><button class="btn sec" data-act="acctdel" style="color:#b42318">계정 삭제</button>'+(S.msg?'<div class="note" style="margin-top:10px">'+esc(S.msg)+'</div>':'')+'</div>':'';
   return h+blk+del};
-function vDelete(){return '<main><div class="wrap" style="max-width:760px">'+pgHead('계정·데이터 삭제 안내','','pg-key')+'<div class="muted" style="margin-bottom:14px">해킹닥터(J&amp;J Property Co., Ltd.)는 이용자가 직접 계정과 데이터를 삭제할 수 있게 하고 있어요. 로그인 없이도 요청할 수 있는 방법을 함께 안내해요.</div>'
+function vDelete(){return '<main><div class="wrap" style="max-width:760px">'+pgHead('계정·데이터 삭제 안내','','pg-key')+'<div class="muted" style="margin-bottom:14px">해킹닥터(빌드리머스)는 이용자가 직접 계정과 데이터를 삭제할 수 있게 하고 있어요. 로그인 없이도 요청할 수 있는 방법을 함께 안내해요.</div>'
  +'<div class="card"><h3>1. 직접 삭제 (가장 빠름)</h3><ol style="line-height:1.8;padding-left:20px"><li><a href="#login">로그인</a>하세요 (카카오 또는 구글).</li><li><a href="#me">나의정보</a> 화면 아래 <b>계정 삭제</b>에서 "삭제"를 입력하고 누르세요.</li></ol><div class="muted">삭제되는 것: 로그인 계정, 모임방에 쓴 글, 집단분쟁조정 참여 의사(연락처), 제보 기록.</div></div>'
  +'<div class="card" style="margin-top:12px"><h3>2. 로그인이 안 될 때 (이메일 요청)</h3><div style="line-height:1.7"><a href="mailto:costac74888@gmail.com?subject=%5B%ED%95%B4%ED%82%B9%EB%8B%A5%ED%84%B0%5D%20%EA%B3%84%EC%A0%95%20%EC%82%AD%EC%A0%9C%20%EC%9A%94%EC%B2%AD">costac74888@gmail.com</a> 으로 가입한 방식(카카오/구글)과 닉네임을 보내 주세요. 본인 확인 후 영업일 기준 7일 안에 삭제하고 알려드려요.</div></div>'
  +'<div class="card" style="margin-top:12px"><h3>3. 이 기기에만 저장된 정보</h3><div style="line-height:1.7">가입 사이트 목록, 점검 기록, 차단 목록은 서버로 보내지 않고 이 기기 브라우저에만 있어요. 앱·브라우저의 <b>사이트 데이터 삭제</b>를 하거나 앱을 지우면 함께 사라져요.</div></div>'
