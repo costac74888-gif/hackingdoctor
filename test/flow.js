@@ -129,11 +129,11 @@ function vApplied(id){ /* T4 */
  var es=estOf(i),kf=kakaoFriendCheck();
  return bar('참여 완료',ROUTES.feed)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div class="muted" style="margin-top:4px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
   +'<div class="card"><h3>절차</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오톡으로 알려 드려요</b></div></div>'
-  +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 신청할수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 참여 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
   +'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3>진행 상황을 카카오톡으로 받으려면</h3><div style="font-size:14px;margin-bottom:8px">해킹닥터 카카오톡 채널을 친구 추가해 주세요. 단계가 바뀔 때마다 이 사고의 진행 상황을 카톡으로 알려 드려요.</div>'
   +(kf?'<div class="tag ok" style="margin:0 0 8px;font-size:13px;padding:6px 10px">✓ 채널 추가됨 · 카톡으로 알림을 받아요</div>'
    :'<a class="btn kk" href="'+esc(KAKAO_CHANNEL||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><button class="btn sm sec" style="margin-top:8px" data-t="kchdone">추가했어요</button>')
   +'<div class="tdis" style="margin-top:8px">전화번호는 받지 않아요. 채널을 추가하지 않으면 앱 알림(푸시)으로만 알려 드려요.</div></div>'
+  +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 신청할수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 참여 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
   +'<a class="btn" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
 function vNoticeT(){ /* T5 */
  var st=settings(),l=notificationRepo.list().filter(function(n){return n.type==='new_incident'?st.newInc:st.status});
