@@ -11,7 +11,7 @@ function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1
 var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
-var T={mb:[],pc:[],ext:{},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new')};
+var T={mb:[],pc:[],ext:{},st:null,loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new')};
 var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','디데이순']];
 
 /* ===== 저장소 (서버 연동 지점) ===== */
@@ -96,7 +96,9 @@ function vFeed(){ /* T2 */
  var rec=all.slice(0,10);
  var h='<div class="top">'+bigBar()+'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'테스트 로그인 중')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p></div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
- h+='<div class="sechd"><div class="sec">피해 사건</div><a href="'+ROUTES.list+'">전체 ›</a></div>'+sortBar()+sortList(all).slice(0,10).map(function(i){return card(i)}).join('');
+ var SL={new:'최초 피해일이 늦은 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'디데이가 가까운 순'};
+ h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
+  +'<a class="btn sec" href="'+ROUTES.list+'">피해 사건 전체 보기 ('+all.length+'건) ›</a>';
  h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
 function vListT(){var all=sortList(HD.sorted()).slice(0,60);
  return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+sortBar()+(HD.S.loaded?all.map(function(i){return card(i)}).join(''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
@@ -120,7 +122,22 @@ function vIncT(id){ /* T3 */
 function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="참여 신청 확인"><h2 style="margin:0;font-size:20px">참여 신청을 확인해 주세요</h2><div class="card" style="margin:0"><b>'+esc(short(i.name))+'</b><div style="margin-top:4px">예상 보상액 '+(es.max?'<b style="color:var(--ac)">최대 '+E.manwon(es.max)+'</b>':'<b>산정 중</b>')+'</div><div class="tdis">'+DIS+'</div></div>'
  +'<div style="font-size:14px">신청 뒤 카카오톡 채널을 추가하면 진행 상황을 카톡으로 알려 드려요.</div><label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>진행 상황 알림(카카오톡 채널·앱 알림) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
  +'<button class="btn" data-t="applyok" data-id="'+esc(i.id)+'">신청하기</button><button class="btn sec" data-t="sheetclose">닫기</button></div></div>'}
-function timeline(a){var cur=stageIdx(a);return '<div class="ttl">'+STAGES.map(function(s,k){return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+(k===cur?'<em>현재 단계'+(k===0?' · '+HD.dfull(a.appliedAt):'')+'</em>':'')+'</span></div>'}).join('')+'</div>'}
+function stageInfo(k){var st=(T.st&&T.st.stages)||[];return st.filter(function(x){return x.key===k})[0]||null}
+function ymd(ms){var d=new Date(ms+9*3600000);return d.getUTCFullYear()+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2)}
+function ym(ms){return ymd(ms).slice(0,7)}
+function daysSince(iso){return Math.max(0,Math.floor((Date.now()-Date.parse(iso))/86400000))}
+function timeline(a){var cur=stageIdx(a),ds=daysSince(a.appliedAt);
+ return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days;var sub='';
+  if(k===cur&&si&&md>0)sub='<em>'+ds+'일째 진행 중 <b class="tmed">(중앙값 '+md+'일'+(si.estimated?'·추정':'')+')</b></em>';
+  else if(k===cur)sub='<em>현재 단계 · '+HD.dfull(a.appliedAt)+'</em>';
+  else if(k>cur&&si&&md>0)sub='<em class="muted">중앙값 '+md+'일'+(si.estimated?'·추정':'')+'</em>';
+  return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span></div>'}).join('')+'</div>'}
+function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Date.parse(a.appliedAt),rows='',tot=0;
+ st.forEach(function(x,k){var md=x.median_days||0;if(!md&&!x.legal_days)return;if(k>=cur){tot+=md;t+=md*86400000}
+  rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r">'+(md>0?md+'일':'–')+(x.estimated?'<i>추정</i>':'')+'</td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});
+ var bm=T.st.benchmark||{};
+ return '<div class="card"><h3>예상 완료 일정 <span class="tbadge" style="background:#EEF3F5;color:var(--soft)">중앙값 기준</span></h3><table class="tsched"><thead><tr><th>단계 전이</th><th class="r">예상 완료</th><th class="r">중앙값</th><th class="r">법정 기한</th></tr></thead><tbody>'+rows+'</tbody></table>'
+ +'<div class="tdis" style="margin-top:8px">남은 단계 합계 약 '+Math.round(tot/30)+'개월 · 예상 결과 '+ym(t)+'. 중앙값은 공개된 전체 일정이 확인되는 사례 '+(st[0].n||1)+'건('+esc(bm.name||'')+', 총 '+(bm.total_days||'')+'일) 기준이라 사례가 쌓이면 바뀝니다. 법정 기한은 연장될 수 있어요. 법률 판단이 아니에요.</div></div>'}
 function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<a class="tcard" href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div><div class="foot">'+compChip(es)+'</div></a><div class="tsharerow">'+shareBtn(i,'sm')+'</div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')+'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
@@ -128,7 +145,7 @@ function vApplied(id){ /* T4 */
  if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
  var es=estOf(i),kf=kakaoFriendCheck();
  return bar('참여 완료',ROUTES.feed)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div class="muted" style="margin-top:4px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
-  +'<div class="card"><h3>절차</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오톡으로 알려 드려요</b></div></div>'
+  +'<div class="card"><h3>진행 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오톡으로 알려 드려요</b></div></div>'+schedule(a)
   +'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3>진행 상황을 카카오톡으로 받으려면</h3><div style="font-size:14px;margin-bottom:8px">해킹닥터 카카오톡 채널을 친구 추가해 주세요. 단계가 바뀔 때마다 이 사고의 진행 상황을 카톡으로 알려 드려요.</div>'
   +(kf?'<div class="tag ok" style="margin:0 0 8px;font-size:13px;padding:6px 10px">✓ 채널 추가됨 · 카톡으로 알림을 받아요</div>'
    :'<a class="btn kk" href="'+esc(KAKAO_CHANNEL||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><button class="btn sm sec" style="margin-top:8px" data-t="kchdone">추가했어요</button>')
@@ -181,7 +198,7 @@ document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&
 
 /* ===== 데이터 ===== */
 function j(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:[]}}),j('/data/test/past_cases.json').catch(function(){return {cases:[]}}),j('/data/test/incident_ext.json').catch(function(){return {items:{}}})]).then(function(r){T.mb=r[0].items||[];T.pc=r[1].cases||[];T.ext=r[2].items||{};T.loaded=true;if(/^#\/test/.test(location.hash))HD.render()});
+Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:[]}}),j('/data/test/past_cases.json').catch(function(){return {cases:[]}}),j('/data/test/incident_ext.json').catch(function(){return {items:{}}}),j('/data/test/stage_stats.json').catch(function(){return null})]).then(function(r){T.mb=r[0].items||[];T.pc=r[1].cases||[];T.ext=r[2].items||{};T.st=r[3];T.loaded=true;if(/^#\/test/.test(location.hash))HD.render()});
 window.HDT={view:view,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,state:T};
 if(/^#\/test/.test(location.hash))HD.render();
 })();
