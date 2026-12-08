@@ -11,7 +11,7 @@ function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1
 var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
-var T={mb:[],pc:[],ext:{},st:null,loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
+var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
 var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','마감순']];
 
 /* ===== 저장소 (서버 연동 지점) ===== */
@@ -75,9 +75,11 @@ function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '<div class="car
  +'<div class="twarn"><b>받기 전에 확인</b> 합의서·이의 제기 포기 조항: <b>'+esc(r.agreementClause||'공개된 자료 없음')+'</b><br>'+RELIEF_RULE+'</div>'
  +'<div class="muted" style="font-size:12px;margin-top:6px">출처: '+(r.sources||[]).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.n)+' ↗</a>'}).join(' · ')+'</div></div>'}
 function reliefChip(i){return extOf(i).companyRelief?'<span class="tag" style="background:#FFF4D6;color:#7A4B00">회사 보상안 있음</span>':''}
-function ddayOf(i){var x=extOf(i);if(!x.deadline)return null;var d=Math.ceil((Date.parse(x.deadline+'T23:59:59+09:00')-Date.now())/86400000);return isNaN(d)?null:d}
+function deadlineOf(i){var x=extOf(i),c=T.cfg||{};if(x.deadlineAt)return Date.parse(x.deadlineAt);if(x.reachedAt){var t=Date.parse(x.reachedAt);if(!isNaN(t))return t+(c.deadlineDays||7)*86400000}return null}
+function ddayOf(i){var t=deadlineOf(i);if(t==null)return null;var d=Math.ceil((t-Date.now())/86400000);return isNaN(d)?null:d}
+function deadlineText(i){var t=deadlineOf(i);return t==null?'':ymd(t)}
 function vicChip(i){var v=Number(i.victims),u=i.unit||'명';if(!(v>0))return '<span class="tvic unk">규모 확인 중</span>';var c=v>=1000000?'xl':(v>=10000?'lg':'sm');return '<span class="tvic '+c+'">'+esc(HD.vic(i))+'</span>'}
-function ddayChip(i){var d=ddayOf(i);if(d==null)return '';return '<span class="tdday'+(d<0?' over':(d<=7?' soon':''))+'" title="'+esc(extOf(i).deadline)+'">'+(d<0?'D+'+(-d):(d===0?'D-DAY':'D-'+d))+'</span>'}
+function ddayChip(i){var d=ddayOf(i);if(d==null)return '';return '<span class="tdday'+(d<0?' over':(d<=7?' soon':''))+'" title="마감 '+esc(deadlineText(i))+'">'+(d<0?'D+'+(-d):(d===0?'D-DAY':'D-'+d))+'</span>'}
 function sortList(list,key){var k=key||T.sort,l=list.slice();
  if(k==='comp')l.sort(function(a,b){return (estOf(b).max||0)-(estOf(a).max||0)||HD.ts(b)-HD.ts(a)});
  else if(k==='app')l.sort(function(a,b){return applicantCounts(b.id).count-applicantCounts(a.id).count||HD.ts(b)-HD.ts(a)});
@@ -285,7 +287,7 @@ document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&
 
 /* ===== 데이터 ===== */
 function j(u){return fetch(u,{cache:'no-cache'}).then(function(r){if(!r.ok)throw 0;return r.json()})}
-Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:[]}}),j('/data/test/past_cases.json').catch(function(){return {cases:[]}}),j('/data/test/incident_ext.json').catch(function(){return {items:{}}}),j('/data/test/stage_stats.json').catch(function(){return null})]).then(function(r){T.mb=r[0].items||[];T.pc=r[1].cases||[];T.ext=r[2].items||{};T.st=r[3];T.loaded=true;if(/^#\/test/.test(location.hash))HD.render()});
+Promise.all([j('/data/test/major_breaches.json').catch(function(){return {items:[]}}),j('/data/test/past_cases.json').catch(function(){return {cases:[]}}),j('/data/test/incident_ext.json').catch(function(){return {items:{}}}),j('/data/test/stage_stats.json').catch(function(){return null}),j('/data/test/config.json').catch(function(){return null})]).then(function(r){T.mb=r[0].items||[];T.pc=r[1].cases||[];T.ext=r[2].items||{};T.st=r[3];if(r[4])T.cfg=r[4];T.loaded=true;if(/^#\/test/.test(location.hash))HD.render()});
 window.HDT={view:view,ROUTES:ROUTES,applicationRepo:applicationRepo,notificationRepo:notificationRepo,applicantCounts:applicantCounts,state:T};
 if(/^#\/test/.test(location.hash))HD.render();
 })();

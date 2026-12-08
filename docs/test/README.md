@@ -75,6 +75,13 @@
 - 이벤트: `NEW_INCIDENT_PUBLISHED` → 사고 발생, `INCIDENT_CONFIRMED` → 신청 가능, `APPLICATION_STATUS_CHANGED` → 진행 상황 (`notificationRepo.push`). 서버 푸시(FCM/웹푸시) 연동 전까지는 인앱 목록이며, 화면의 내역은 저장된 알림 + 최근 사고 20건·확정 사고 10건·내 참여 상태에서 만든 자동 항목.
 - 서버 연동 시: 수집기가 사고 상태를 '공식 확인'으로 바꾸는 시점에 `INCIDENT_CONFIRMED` 발행, 보상액은 estimate.js 결과를 함께 실어 보냄.
 
+## 서버 연동 설계 (12-09 결정: 참여 신청·참여자 수·단계는 반드시 우리가 관리)
+- 테이블: 기존 `group_interest`(회원 ID·사고 ID·신청 시각, contact '(미수집)') 를 참여 신청 저장소로 그대로 씀. 새로 `incident_stage`(사고별 단계·50명 도달 시각·마감), `app_cfg`(groupMin 50, deadlineDays 7), `stage_events`(단계 변경 이력 = 푸시 큐). SQL: `tools/sql/incident_stage.sql` (대표님이 Supabase SQL Editor에서 실행).
+- 마감 규칙: 참여자가 50명에 도달한 시각 + 7일(`app_cfg.deadline_days`, 운영자 변경 가능). 도달 시 단계가 접수→모임 성립으로 자동. 클라이언트는 그동안 `incident_ext.json`의 `reachedAt`(모의) + `data/test/config.json`으로 같은 규칙 적용.
+- 공개 RPC `incident_public()`: 사고별 참여자 수·24h 신규·단계·마감 (개인정보 없음) → 카드 "N명 신청 중"·D-day·내 참여 단계. 운영자 RPC `stage_set`, `deadline_set`, `gi_admin_list`.
+- 푸시: 기존 웹푸시(push_subs + GitHub Actions `push.yml` + `tools/push_send.mjs`)를 3종으로 확장. 사고 발생 = 기존 'new'. 신청 가능 = data.json에서 status가 '공식 확인'으로 바뀌고 예상 보상액이 있을 때 'ready'. 진행 상황 = `stage_events_pending` 큐를 30분마다 보내는 'stage' (사고 참여자 기기에서만 표시: sw.js의 gnames 필터). 앱(플레이스토어 TWA)에서도 같은 웹푸시가 울림.
+- 남은 구현: ① 클라이언트 applicationRepo → group_interest insert/delete + incident_public 반영 ② 알림 설정에 푸시 구독 버튼(레거시 pushInit 재사용) ③ push_send.mjs 'ready'·'stage' + sw.js 표시 ④ 관리자 화면 단계 변경 UI.
+
 ## 채워야 할 데이터
 - `past_cases.json`: 사례집 실제 값. 지금은 프로젝트 보관 사례집(2024·2025)에서 금액이 확인된 5건 + 금액 미확인 1건(VMS). 사례 번호가 "확인 필요"로 표시된 항목은 쪽수로만 특정됨
 - `major_breaches.json`: `expectedCompensationMax`는 null(=추정 로직 사용). 수동 값을 넣으면 그 값이 우선
