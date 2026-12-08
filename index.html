@@ -103,6 +103,8 @@ textarea{min-height:90px!important}
 <script>
 (function(){"use strict";
 /* ===== 기본 도구 ===== */
+/* 마지막 접속일: 개인정보처리방침에 반영·시행한 뒤에만 true (그 전에는 아무것도 저장하지 않음) */
+var SEEN_ON=false;
 var SB_URL='https://uvtsdamfxdrjwkuildqm.supabase.co',SB_KEY='sb_publishable_OSGe-HcxHinPfc7b46EDTQ_CfCd2P34',sb=null;
 function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
 function LS(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v==null?d:v}catch(e){return d}}
@@ -145,7 +147,7 @@ function sbInit(){
   gmCounts()}catch(e){}};
  s.onerror=function(){};document.head.appendChild(s);
 }
-function setUser(u){var id=u?u.id:null;if(id===S.user)return;S.user=id;S.mine={};S.mineOk=false;S.admin=false;if(id){S.login=false;consentSync();loadMine();try{sb.rpc('is_admin').then(function(r){S.admin=!!r&&r.data===true;render()},function(){});sb.rpc('touch_seen').then(function(){},function(){})}catch(e){}}render()}
+function setUser(u){var id=u?u.id:null;if(id===S.user)return;S.user=id;S.mine={};S.mineOk=false;S.admin=false;if(id){S.login=false;consentSync();loadMine();try{sb.rpc('is_admin').then(function(r){S.admin=!!r&&r.data===true;render()},function(){});if(SEEN_ON)sb.rpc('touch_seen').then(function(){},function(){})}catch(e){}}render()}
 function gmCounts(){if(!sb)return;sb.rpc('gm_counts').then(function(r){if(r&&r.data){var m={};r.data.forEach(function(x){m[x.incident]=Number(x.n)});S.gm=m;render()}},function(){})}
 function loadMine(){if(!sb||!S.user)return;sb.from('group_interest').select('incident').then(function(r){if(r&&!r.error){var m={};(r.data||[]).forEach(function(x){m[x.incident]=1});S.mine=m;S.mineOk=true;render()}})}
 function consentSync(){
