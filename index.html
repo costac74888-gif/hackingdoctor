@@ -75,6 +75,16 @@ textarea{min-height:90px!important}
 .toast{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);background:#0B1F2A;color:#fff;padding:10px 16px;border-radius:20px;font-size:13.5px;z-index:30;max-width:90%}
 .prog{display:flex;gap:4px;margin:8px 0 4px}.prog i{flex:1;height:6px;border-radius:3px;background:#DCE5E8}.prog i.d{background:var(--ac)}
 .sec{font-size:13px;font-weight:900;color:var(--soft);margin:6px 0 -4px}
+.bd{border:1px solid #C9D6DA;border-radius:12px;background:#fff;overflow:auto;max-height:64vh;-webkit-overflow-scrolling:touch;overscroll-behavior:contain}
+.bd table{border-collapse:separate;border-spacing:0;table-layout:fixed;min-width:1010px;width:100%;font-size:13px}
+.bd th{position:sticky;top:0;z-index:3;background:#EEF3F5;border-bottom:1px solid #C9D6DA;border-right:1px solid #DCE5E8;padding:0 10px;height:40px;text-align:left;font-size:12.5px;color:var(--soft);white-space:nowrap}
+.bd td{height:44px;padding:0 10px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-bottom:1px solid #E6EDEF;border-right:1px solid #EEF3F5;background:#fff;font-variant-numeric:tabular-nums}
+.bd td.t{line-height:1.35;white-space:normal;padding:4px 10px}
+.bd .stk{position:sticky;left:0;z-index:2;box-shadow:2px 0 4px rgba(11,31,42,.08)}.bd th.stk{z-index:4}
+.bd .rc{position:sticky;right:0;z-index:2;box-shadow:-1px 0 0 #E6EDEF;text-align:center;padding:0 6px}.bd th.rc{z-index:4}
+.bd tr:active td{background:#F3F8F7}
+.bd a.nm{font-weight:800;color:var(--ink);text-decoration:none}
+.bd .go{display:inline-block;padding:6px 10px;border-radius:14px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;text-decoration:none}.bd .go.o{background:#EEF3F5;color:var(--soft)}
 .tbl{display:none;width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{background:#EEF3F8;font-size:12.5px;color:var(--soft)}
 .sw{display:flex;background:#fff;border-radius:12px;padding:3px;border:1px solid var(--line)}
@@ -211,13 +221,10 @@ var BST=[['거래처 넣기','목록'],['결과','사고 기록'],['구독 상�
 function nav(on){var nw=gnews().length;return '<nav class="nav" aria-label="하단 메뉴"><div>'+[['home','홈','#/home'],['list','사고','#/list'],['pick','피해 확인','#/pick'],['join','내 참여','#/join']].map(function(x){return '<a href="'+x[2]+'"'+(on===x[0]?' class="on" aria-current="page"':'')+'>'+x[1]+(x[0]==='join'&&nw?' <span style="color:#B42318">●</span>':'')+'</a>'}).join('')+'</div></nav>'}
 function kstFull(ms,sec){var d=new Date(ms+9*3600000),p=function(n){return ('0'+n).slice(-2)};return d.getUTCFullYear()+'-'+p(d.getUTCMonth()+1)+'-'+p(d.getUTCDate())+' '+p(d.getUTCHours())+':'+p(d.getUTCMinutes())+(sec?':'+p(d.getUTCSeconds()):'')}
 function firstStr(i){var t=Date.parse(i.firstAt||'');if(!t)return esc(dfull(i.date))+' <span class="muted">시각 미확인</span>';var m=i.firstPrec==='m';return esc(kstFull(t,!m))+(m?' <span class="muted">(분 단위)</span>':'')}
-function incRow(i){
- var s0=(i.sources||[])[0],lk=i.leaked||'',oc=i.outcome||'확인 중';
- var f=function(k,v){return v?'<div style="display:grid;grid-template-columns:70px 1fr;gap:6px;padding:4px 0;font-size:13px"><span class="muted">'+k+'</span><span>'+esc(short(v,70))+'</span></div>':''};
- return '<a class="card" href="#/inc/'+esc(i.id)+'" style="display:block;text-decoration:none;color:var(--ink)"><div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px"><b style="font-size:16px">'+esc(i.name)+'</b><span style="white-space:nowrap">'+tagHtml(i)+'</span></div>'
- +'<div class="muted" style="margin:2px 0 6px;font-variant-numeric:tabular-nums">최초 공개 '+firstStr(i)+'</div>'
- +'<div style="border-top:1px solid var(--line);padding-top:4px">'+f('분류',i.sector)+f('피해 규모',vic(i))+f('상태',i.status)+f('유출 항목',lk)+f('처분·보상',oc)+'</div>'
- +'<div style="display:flex;justify-content:space-between;margin-top:6px;font-size:13px"><span class="muted">'+(s0&&(s0.n||s0.k)?'출처 '+esc(s0.n||s0.k):'')+'</span><span style="color:var(--ac);font-weight:700">자세히 ›</span></div></a>'}
+function incTr(i){
+ var s0=(i.sources||[])[0],lk=i.leaked||'',oc=i.outcome||'확인 중',h='#/inc/'+esc(i.id),j=joinable(i);
+ return '<tr><td class="t">'+firstStr(i)+'</td><td class="stk"><a class="nm" href="'+h+'">'+esc(i.name)+'</a></td><td>'+esc(i.sector||'')+'</td><td title="'+esc(vic(i))+'">'+esc(vic(i))+'</td><td>'+esc(i.status||'')+'</td><td title="'+esc(lk)+'">'+esc(lk)+'</td><td title="'+esc(oc)+'">'+esc(oc)+'</td><td>'+esc(s0?(s0.n||s0.k||''):'')+'</td><td class="rc"><a class="go'+(j?'':' o')+'" href="'+h+'">'+(j?'참여 가능':'자세히')+'</a></td></tr>'}
+function incTable(rows){return '<div class="bd"><table><colgroup><col style="width:150px"><col style="width:132px"><col style="width:84px"><col style="width:96px"><col style="width:76px"><col style="width:170px"><col style="width:170px"><col style="width:90px"><col style="width:84px"></colgroup><thead><tr><th>최초 공개</th><th class="stk">기관</th><th>분류</th><th>피해 규모</th><th>상태</th><th>유출 항목</th><th>처분·보상</th><th>출처</th><th class="rc">참여</th></tr></thead><tbody>'+rows+'</tbody></table></div><div class="muted" style="text-align:center;font-size:12px">← 좌우·위아래로 밀어서 볼 수 있어요</div>'}
 function loadingBox(){return S.err?'<div class="card"><b>사고 목록을 불러오지 못했어요.</b><div class="muted">잠시 뒤 새로고침해 주세요. <a href="/classic/">이전 화면</a>에서는 볼 수 있어요.</div></div>':'<div class="card muted">사고 목록을 불러오는 중이에요…</div>'}
 function loginSheet(){
  return '<div class="sheet" data-a="closelogin"><div role="dialog" aria-modal="true" aria-label="가입"><div style="text-align:center"><img class="mimg" src="/img/pg-login.webp" alt="" onerror="this.remove()"><h2 style="margin:10px 0 2px;font-size:21px">3초 가입하고<br>내 사이트 피해를 확인하세요</h2></div>'
@@ -298,7 +305,7 @@ function vList(){
  var f=all.filter(function(i){if(q&&norm(i.name).indexOf(q)<0)return false;if(t==='mine')return S.svc.some(function(n){return hit(i,n)});if(t==='join')return joinable(i);if(t==='ing')return inMed(i);return true});
  return topSm('해킹사고 리스트 <i class="live" style="font-style:normal">live</i>','#/')+'<div class="pg"><div class="tabs">'+[['all','전체'],['mine','내 서비스'],['join','참여 가능'],['ing','진행 중']].map(function(x){return '<button class="'+(t===x[0]?'on':'')+'" data-a="tab" data-t="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'
  +'<input class="inp" id="lq" placeholder="사고 검색 (회사·서비스 이름)" value="'+esc(S.q)+'" aria-label="사고 검색">'
- +(S.loaded?('<div style="display:grid;gap:10px">'+f.slice(0,S.more).map(incRow).join('')+'</div>'||'<div class="card muted">해당하는 사고가 없어요.</div>')+(f.length>S.more?'<button class="btn sec" data-a="more">더 보기 ('+(f.length-S.more)+')</button>':''):loadingBox())
+ +(S.loaded?(f.length?incTable(f.slice(0,S.more).map(incTr).join('')):'<div class="card muted">해당하는 사고가 없어요.</div>')+(f.length>S.more?'<button class="btn sec" data-a="more">더 보기 ('+(f.length-S.more)+')</button>':''):loadingBox())
  +'<div class="muted">공개된 사고·공식 처분만 · 점수·등급 없이 · 모든 사실에 출처 · <a href="/feed.xml">RSS</a></div></div>'+nav('list');
 }
 function srcLink(s){return s&&s.u&&/^https?:\/\//.test(s.u)?'<a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">'+esc(s.n||s.k||'출처')+' ↗</a>':esc((s&&(s.n||s.k))||'')}
