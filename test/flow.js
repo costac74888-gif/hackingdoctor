@@ -4,7 +4,10 @@
 (function(){"use strict";
 var HD=window.HD,E=window.HDEstimate;if(!HD||!E)return;
 var esc=HD.esc,LS=HD.LS,LSset=HD.LSset;
-var KEY={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',phone:'hd_test_phone'};
+var KEY={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',kch:'hd_test_kch'};
+/* 카카오톡 채널 — 개설 뒤 채널 URL(https://pf.kakao.com/_xxxx)을 넣는다. 비어 있으면 안내만 표시. 친구 여부 실제 확인은 카카오 비즈 앱 + '카카오톡 채널 추가 상태 및 내역' 동의항목 승인 뒤 kakaoFriendCheck()에 연결 */
+var KAKAO_CHANNEL='';
+function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1/api/talk/channels 로 교체 */
 var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
@@ -115,7 +118,7 @@ function vIncT(id){ /* T3 */
  h+=ap?'<div class="tgrid"><a class="btn sec" href="'+ROUTES.appliedOne+esc(i.id)+'">진행 상황</a>'+shareBtn(i,'')+'</div>':'<button class="btn tcta" data-t="apply" data-id="'+esc(i.id)+'">참여 신청하기</button>';
  h+='</div>'+(T.sheet===i.id?sheet(i,es):'');return h}
 function sheet(i,es){return '<div class="tsheet" data-t="sheetclose"><div role="dialog" aria-modal="true" aria-label="참여 신청 확인"><h2 style="margin:0;font-size:20px">참여 신청을 확인해 주세요</h2><div class="card" style="margin:0"><b>'+esc(short(i.name))+'</b><div style="margin-top:4px">예상 보상액 '+(es.max?'<b style="color:var(--ac)">최대 '+E.manwon(es.max)+'</b>':'<b>산정 중</b>')+'</div><div class="tdis">'+DIS+'</div></div>'
- +'<div style="font-size:14px">진행 상황은 카카오 알림톡으로 안내해 드려요.</div><label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>알림(카카오 알림톡·앱) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
+ +'<div style="font-size:14px">신청 뒤 카카오톡 채널을 추가하면 진행 상황을 카톡으로 알려 드려요.</div><label class="ck"><input type="checkbox" id="tagree"'+(T.agree?' checked':'')+'><span>진행 상황 알림(카카오톡 채널·앱 알림) 수신에 동의해요 (필수)</span></label>'+(T.msg?'<div class="err" role="alert">'+esc(T.msg)+'</div>':'')
  +'<button class="btn" data-t="applyok" data-id="'+esc(i.id)+'">신청하기</button><button class="btn sec" data-t="sheetclose">닫기</button></div></div>'}
 function timeline(a){var cur=stageIdx(a);return '<div class="ttl">'+STAGES.map(function(s,k){return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+(k===cur?'<em>현재 단계'+(k===0?' · '+HD.dfull(a.appliedAt):'')+'</em>':'')+'</span></div>'}).join('')+'</div>'}
 function vApplied(id){ /* T4 */
@@ -123,11 +126,14 @@ function vApplied(id){ /* T4 */
  if(!id){return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<a class="tcard" href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div><div class="foot">'+compChip(es)+'</div></a><div class="tsharerow">'+shareBtn(i,'sm')+'</div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')+'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
  var a=apps.filter(function(x){return x.incidentId===id})[0],i=HD.byId(id);
  if(!a||!i)return bar('참여 신청',ROUTES.feed)+'<div class="pg"><div class="card">신청 기록이 없어요. <a href="'+ROUTES.inc+esc(id)+'">사고 보기 ›</a></div></div>';
- var es=estOf(i),ph=LS(KEY.phone,'')||(HD.S.user&&HD.S.user.phone)||'';
+ var es=estOf(i),kf=kakaoFriendCheck();
  return bar('참여 완료',ROUTES.feed)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div class="muted" style="margin-top:4px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
-  +'<div class="card"><h3>절차</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오 알림톡으로 알려 드려요</b></div></div>'
+  +'<div class="card"><h3>절차</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오톡으로 알려 드려요</b></div></div>'
   +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 신청할수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 참여 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
-  +'<div class="card"><label class="f">알림톡 받을 번호<input id="tphone" inputmode="tel" maxlength="20" value="'+esc(ph)+'" placeholder="010-0000-0000"></label><button class="btn sm sec" style="margin-top:8px" data-t="savephone">번호 저장</button><div class="tdis" style="margin-top:6px">번호는 이 기기(테스트)에만 저장돼요. 실제 발송 연동 시 저장 위치·동의 문구를 개인정보처리방침에 반영해야 해요.</div></div>'
+  +'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3>진행 상황을 카카오톡으로 받으려면</h3><div style="font-size:14px;margin-bottom:8px">해킹닥터 카카오톡 채널을 친구 추가해 주세요. 단계가 바뀔 때마다 이 사고의 진행 상황을 카톡으로 알려 드려요.</div>'
+  +(kf?'<div class="tag ok" style="margin:0 0 8px;font-size:13px;padding:6px 10px">✓ 채널 추가됨 · 카톡으로 알림을 받아요</div>'
+   :'<a class="btn kk" href="'+esc(KAKAO_CHANNEL||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><button class="btn sm sec" style="margin-top:8px" data-t="kchdone">추가했어요</button>')
+  +'<div class="tdis" style="margin-top:8px">전화번호는 받지 않아요. 채널을 추가하지 않으면 앱 알림(푸시)으로만 알려 드려요.</div></div>'
   +'<a class="btn" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
 function vNoticeT(){ /* T5 */
  var st=settings(),l=notificationRepo.list().filter(function(n){return n.type==='new_incident'?st.newInc:st.status});
@@ -163,7 +169,8 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='read'){notificationRepo.markRead(t.getAttribute('data-n'));return}
  if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
  if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}applicationRepo.add(id);T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;return}
- if(a==='savephone'){var ph=(document.getElementById('tphone')||{}).value||'';LSset(KEY.phone,String(ph).trim().slice(0,20));HD.toast('번호를 저장했어요.');return}
+ if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.')}return}
+ if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}
  if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}
  if(a==='mock'){LSset(KEY.mock,!LS(KEY.mock,false));HD.render();return}
  if(a==='mknew'){var i=HD.sorted()[0];if(!i){HD.toast('사고 목록을 아직 불러오지 못했어요.');return}notificationRepo.push({type:'NEW_INCIDENT_PUBLISHED',incidentId:i.id});HD.toast('새 사고 알림을 만들었어요.');return}

@@ -27,7 +27,7 @@
 3. 라우터: `r==='test'`면 `HDT.view()` 결과를 그리고, `#/` 진입 시 `hd_ui_variant`가 test면 `#/test`로 보냄, `?ui=` 파라미터 저장
 
 ## 저장(localStorage, 접두 hd_test_)
-`hd_test_apps`(신청), `hd_test_notis`(알림), `hd_test_settings`(알림 토글), `hd_test_mocklogin`, `hd_test_phone`, `hd_ui_variant`
+`hd_test_apps`(신청), `hd_test_notis`(알림), `hd_test_settings`(알림 토글), `hd_test_mocklogin`, `hd_test_kch`(채널 추가했어요 표시), `hd_test_sort`, `hd_ui_variant`
 
 ## 예상 보상액 추정 v2 (사례집 2022~2025 분석 반영)
 - 근거 사례: `data/test/past_cases.json` — 분쟁조정 사례집 2024·2025의 해킹 사례 11건(유출 항목별 그룹을 나눠 16행) + 2022·2023 조정 전 합의 2건(금액 없음, 제외). 2018·2019 「개인정보 보호 상담 사례집」은 상담 Q&A라 금액 사례 없음. 개별 노출·오발송 사례(5만~300만원)는 대량 해킹과 성격이 달라 제외.
@@ -49,4 +49,5 @@
 ## 법무 확인 필요(코드가 판단하지 않음)
 - "최대 N만원 보상 가능" 문구의 표시 가능 여부(추정치·면책 포함)
 - 유출 여부 "확인 중"인 사고에도 참여 신청을 받는지
-- 알림톡 수신 번호 저장 시 개인정보처리방침 반영
+- 전화번호는 받지 않기로 결정(12-08). 진행 상황 알림은 카카오톡 채널 친구 추가 + 앱 푸시. 채널 메시지의 동의 문구('광고·마케팅 메시지 수신')와 정보성 발송 내용의 정합성은 법무 확인 필요
+- 카카오톡 채널 개설(빌드리머스 명의) 뒤 `test/flow.js`의 `KAKAO_CHANNEL`에 URL 입력. 친구 여부 실제 확인은 비즈 앱 전환 + 동의항목 승인 뒤 `kakaoFriendCheck()` 교체
