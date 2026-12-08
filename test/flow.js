@@ -52,10 +52,12 @@ function shareUrl(i){return location.origin+'/?ui=test#/test/inc/'+encodeURIComp
 function shareText(i){var es=estOf(i);return '['+short(i.name)+'] 개인정보 유출 사고 — '+(es.max?'최대 '+E.manwon(es.max)+' 보상 가능(과거 분쟁조정 사례 기반 추정, 실제와 다를 수 있음)':'보상액 산정 중')+'. 나도 참여 신청했어요. 같이 신청해요 👉 '+shareUrl(i)}
 function shareBtn(i,cls){return '<button class="btn '+(cls||'sec')+' tshare" data-t="share" data-id="'+esc(i.id)+'">'+SHARE_ICO+' 공유하기</button>'}
 var SHARE_ICO='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>';
+function isMobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)||(navigator.userAgentData&&navigator.userAgentData.mobile)}
 function doShare(i){var text=shareText(i),url=shareUrl(i);
- if(navigator.share){navigator.share({title:short(i.name)+' 피해 참여',text:text,url:url}).then(function(){HD.toast('공유했어요.')}).catch(function(){});return}
- var done=function(){HD.toast('공유 문구를 복사했어요. 카톡·SNS에 붙여넣기 하세요.')};
- try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){prompt('아래 문구를 복사해 공유하세요',text)})}else prompt('아래 문구를 복사해 공유하세요',text)}catch(e){prompt('아래 문구를 복사해 공유하세요',text)}}
+ var copy=function(){var done=function(){HD.toast('공유 문구를 복사했어요. 카톡·SNS에 붙여넣기 하세요.')};
+  try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){prompt('아래 문구를 복사해 공유하세요',text)})}else prompt('아래 문구를 복사해 공유하세요',text)}catch(e){prompt('아래 문구를 복사해 공유하세요',text)}};
+ if(navigator.share&&isMobile()){navigator.share({title:short(i.name)+' 피해 참여',text:text,url:url}).then(function(){HD.toast('공유했어요.')}).catch(function(e){if(!e||e.name!=='AbortError')copy()});return}
+ copy()}
 /* TODO: 카카오톡 전용 공유(카카오 JS SDK, 앱 키 등록 필요) — navigator.share 가 없는 PC 브라우저용. docs/test/README.md 참고 */
 var RELIEF_RULE='개인정보 보호법 시행령 제52조 제1호 가목: 개인정보처리자와 분쟁해결이나 피해보상에 관한 <b>합의가 이루어진</b> 정보주체는 집단분쟁조정 대상에서 제외돼요. 회사 지원금을 받는 것이 \'합의\'에 해당하는지는 수령 조건(합의서·이의 제기 포기 조항)에 따라 달라질 수 있어요. 받기 전에 안내문의 조건을 확인하세요. 법률 판단이 아니에요.';
 function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '';
@@ -156,7 +158,7 @@ function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});
   var rec=sortList(HD.sorted().filter(function(i){return !mine[i.id]&&!HD.inMed(i)&&applicantCounts(i.id).count>0}),'app').slice(0,3);
-  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px">'+compChip(es)+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
+  return bar('내 참여',ROUTES.feed)+'<div class="pg tpad">'+(apps.length?apps.map(function(a){var i=HD.byId(a.incidentId);if(!i)return '';var es=estOf(i);return '<div class="tcard tmine"><a href="'+ROUTES.appliedOne+esc(i.id)+'"><div class="org">'+esc(short(i.name))+'</div>'+firstLine(i)+'<div class="aff">현재 단계 · '+esc(a.status)+' · 신청 '+HD.dfull(a.appliedAt)+'</div></a><div class="foot" style="display:flex;justify-content:space-between;align-items:center;gap:8px"><span class="tag ok">신청 완료 · '+esc(a.status)+'</span>'+shareBtn(i,'sm')+'</div></div>'}).join(''):'<div class="card muted">아직 신청한 사고가 없어요.</div>')
   +(rec.length?'<h3 style="margin:18px 0 6px">지금 참여자가 많은 사고</h3><div class="muted" style="font-size:12.5px;margin-bottom:8px">참여자 많은순 상위 '+rec.length+'건 · 내가 신청하지 않은 사고</div>'+rec.map(function(i){return card(i)}).join(''):'')
   +'<a class="btn sec" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
  var a=apps.filter(function(x){return x.incidentId===id})[0],i=HD.byId(id);
@@ -197,7 +199,7 @@ function view(p){var r=p[0]||'',id=p[1]||'';
 /* ===== 이벤트 ===== */
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-t]');if(!t)return;var a=t.getAttribute('data-t'),id=t.getAttribute('data-id');
  if(a==='gate'){e.preventDefault();if(!logged()){HD.need(id?ROUTES.inc+id:ROUTES.feed);return}location.hash=id?ROUTES.inc+id:ROUTES.feed;return}
- if(a==='share'){var si=HD.byId(id);if(si)doShare(si);return}
+ if(a==='share'){e.preventDefault();e.stopPropagation();var si=HD.byId(id);if(si)doShare(si);return}
  if(a==='sort'){T.sort=t.getAttribute('data-k');LSset('hd_test_sort',T.sort);T.more=30;HD.render();return}
  if(a==='more'){T.more=(T.more||30)+30;HD.render();return}
  if(a==='apply'){T.sheet=id;T.msg='';HD.render();return}
