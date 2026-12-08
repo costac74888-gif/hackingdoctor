@@ -19,7 +19,7 @@ var applicationRepo={
  list:function(){return LS(KEY.apps,[])},
  get:function(id){return this.list().filter(function(a){return a.incidentId===id})[0]||null},
  add:function(id){var l=this.list();if(l.some(function(a){return a.incidentId===id}))return;l.push({incidentId:id,appliedAt:new Date().toISOString(),status:STAGES[0]});LSset(KEY.apps,l);emit('APPLICATION_CREATED',{incidentId:id})},
- setStatus:function(id,st){var l=this.list(),ch=false;l.forEach(function(a){if(a.incidentId===id&&a.status!==st){a.status=st;ch=true}});if(ch){LSset(KEY.apps,l);emit('APPLICATION_STATUS_CHANGED',{incidentId:id,status:st})}},
+ setStatus:function(id,st){var l=this.list(),ch=false;l.forEach(function(a){if(a.incidentId===id&&a.status!==st){a.status=st;a.stageAt=new Date().toISOString();ch=true}});if(ch){LSset(KEY.apps,l);emit('APPLICATION_STATUS_CHANGED',{incidentId:id,status:st})}},
  clear:function(){LSset(KEY.apps,[])}};
 var notificationRepo={
  list:function(){return LS(KEY.notis,[])},
@@ -136,13 +136,14 @@ function stageInfo(k){var st=(T.st&&T.st.stages)||[];return st.filter(function(x
 function ymd(ms){var d=new Date(ms+9*3600000);return d.getUTCFullYear()+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2)}
 function ym(ms){return ymd(ms).slice(0,7)}
 function daysSince(iso){return Math.max(0,Math.floor((Date.now()-Date.parse(iso))/86400000))}
-function timeline(a){var cur=stageIdx(a),ds=daysSince(a.appliedAt);
+function stageAt(a){return a.stageAt||a.appliedAt}
+function timeline(a){var cur=stageIdx(a),ds=daysSince(stageAt(a));
  return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days;var sub='',right='';
-  if(k===cur)sub='<em>'+(md>0?ds+'일째 진행 중':'현재 단계 · '+HD.dfull(a.appliedAt))+'</em>';
+  if(k===cur)sub='<em>'+(md>0?ds+'일째 진행 중':'현재 단계')+' · '+HD.dfull(stageAt(a))+'</em>';
   if(k>=cur&&si&&md>0)right='<b class="tmed'+(k===cur?' on':'')+'">중앙값 '+md+'일</b>';
   else if(k<cur)right='<b class="tmed done">완료</b>';
   return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'}
-function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Date.parse(a.appliedAt),rows='',tot=0;
+function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Date.parse(stageAt(a)),rows='',tot=0;
  st.forEach(function(x,k){var md=x.median_days||0;if(!md&&!x.legal_days)return;if(k>=cur){tot+=md;t+=md*86400000}
   rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r">'+(md>0?md+'일':'–')+(x.n?'<i>n='+x.n+'</i>':'')+'</td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});
  var S=T.st,pz=S.pause||{},tt=S.totals||{},cs=S.cases||[];
@@ -184,7 +185,7 @@ function vNoticeT(){ /* T5 */
 function vSwitch(){ /* T0 운영자 패널 */
  var v=LS(KEY.ui,HD.UI_DEFAULT||'legacy'),mock=LS(KEY.mock,false),apps=applicationRepo.list(),VER=HD.UI_VERSION||{};
  return bar('화면 전환 패널',ROUTES.main)+'<div class="pg"><div class="card"><h3>화면 선택 (이 기기)</h3><div class="muted" style="margin-bottom:8px">현재: <b>'+(v==='test'?'새 화면 '+esc(VER.test||''):'기존 화면 '+esc(VER.legacy||''))+'</b> · 홈(#/) 진입 시 적용. 전체 기본값: <b>'+(HD.UI_DEFAULT==='test'?'새 화면':'기존 화면')+'</b> (index.html의 UI_DEFAULT). 기존 화면 코드는 git 태그 legacy-v3.16에 보관.</div><div class="tgrid"><button class="btn sm'+(v==='test'?' sec':'')+'" data-t="ui" data-v="legacy">기존 화면(v3.16)으로 보기</button><button class="btn sm'+(v==='test'?'':' sec')+'" data-t="ui" data-v="test">새 화면으로 보기</button></div></div>'
- +'<div class="card"><h3>데모·검수</h3><div class="tops"><button class="btn sm '+(mock?'':'sec')+'" data-t="mock">로그인 상태 강제 토글 (mock) · 지금 '+(logged()?'로그인됨':'비로그인')+'</button><button class="btn sm sec" data-t="mknew">새 사고 알림 1건 만들기</button><button class="btn sm sec" data-t="mkstatus"'+(apps.length?'':' disabled')+'>첫 신청 건 다음 단계로 (진행 알림 생성)</button><button class="btn sm sec" data-t="reset">applications · notifications 초기화</button></div></div>'
+ +'<div class="card"><h3>데모·검수</h3><div class="tops"><button class="btn sm '+(mock?'':'sec')+'" data-t="mock">로그인 상태 강제 토글 (mock) · 지금 '+(logged()?'로그인됨':'비로그인')+'</button><button class="btn sm sec" data-t="mknew">새 사고 알림 1건 만들기</button><button class="btn sm sec" data-t="mksample">단계별 샘플 5건 만들기(접수~조정 결과)</button><button class="btn sm sec" data-t="mkstatus"'+(apps.length?'':' disabled')+'>첫 신청 건 다음 단계로 (진행 알림 생성)</button><button class="btn sm sec" data-t="reset">applications · notifications 초기화</button></div></div>'
  +'<div class="card"><h3>바로 가기</h3><div class="tgrid"><a class="btn sm sec" href="'+ROUTES.main+'">T1 메인</a><a class="btn sm sec" href="'+ROUTES.feed+'">T2 홈</a><a class="btn sm sec" href="'+ROUTES.applied+'">T4 내 참여</a><a class="btn sm sec" href="'+ROUTES.notice+'">T5 알림</a></div></div>'
  +'<div class="tdis">신청 '+apps.length+'건 · 알림 '+notificationRepo.list().length+'건 · 사례집 '+T.pc.filter(function(c){return c.compensationPerPerson>0}).length+'건(금액 있음) · 메인 카드 '+T.mb.length+'건</div></div>'}
 
@@ -211,6 +212,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}
  if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}
  if(a==='mock'){LSset(KEY.mock,!LS(KEY.mock,false));HD.render();return}
+ if(a==='mksample'){var inc=HD.sorted().filter(function(i){return !HD.inMed(i)}).slice(0,5);if(inc.length<5){HD.toast('사고 목록을 아직 불러오지 못했어요.');return}var off=[3,30,80,160,250];var l=inc.map(function(i,k){var sa=new Date(Date.now()-[3,5,20,40,10][k]*86400000).toISOString();return {incidentId:i.id,appliedAt:new Date(Date.now()-off[k]*86400000).toISOString(),stageAt:sa,status:STAGES[k]}});LSset(KEY.apps,l);HD.toast('단계별 샘플 5건을 만들었어요. 내 참여에서 확인하세요.');location.hash=ROUTES.applied;return}
  if(a==='mknew'){var i=HD.sorted()[0];if(!i){HD.toast('사고 목록을 아직 불러오지 못했어요.');return}notificationRepo.push({type:'NEW_INCIDENT_PUBLISHED',incidentId:i.id});HD.toast('새 사고 알림을 만들었어요.');return}
  if(a==='mkstatus'){var ap=applicationRepo.list()[0];if(!ap)return;var k=Math.min(STAGES.length-1,stageIdx(ap)+1);applicationRepo.setStatus(ap.incidentId,STAGES[k]);HD.toast('단계를 바꾸고 알림을 만들었어요.');return}
  if(a==='reset'){applicationRepo.clear();notificationRepo.clear();HD.toast('초기화했어요.');return}
