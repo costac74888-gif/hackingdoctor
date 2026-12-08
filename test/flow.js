@@ -12,7 +12,7 @@ var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
 var T={mb:[],pc:[],ext:{},st:null,loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new')};
-var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','디데이순']];
+var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','마감순']];
 
 /* ===== 저장소 (서버 연동 지점) ===== */
 var applicationRepo={
