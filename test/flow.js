@@ -90,11 +90,9 @@ function vMain(){ /* T1 */
  return h}
 function vFeed(){ /* T2 */
  var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
- var hot=all.filter(function(i){return applicantCounts(i.id).c24>0}).sort(function(a,b){return applicantCounts(b.id).c24-applicantCounts(a.id).c24}).slice(0,5);
  var rec=all.slice(0,10);
  var h='<div class="top">'+bigBar()+'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'테스트 로그인 중')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p></div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
- h+='<div class="sec">지금 신청 많은 사고</div>'+(hot.length?hot.map(function(i){return card(i)}).join(''):'<div class="card muted">아직 집계된 사고가 없어요.</div>');
  h+='<div class="sechd"><div class="sec">피해 사건</div><a href="'+ROUTES.list+'">전체 ›</a></div>'+sortBar()+sortList(all).slice(0,10).map(function(i){return card(i)}).join('');
  h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
 function vListT(){var all=sortList(HD.sorted()).slice(0,60);
