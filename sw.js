@@ -1,5 +1,5 @@
 /* 해킹닥터 서비스워커: 화면 틀만 캐시하고 데이터는 항상 최신으로 받습니다. */
-var V='hd-shell-v1',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
+var V='hd-shell-v2',SHELL=['./','index.html','manifest.webmanifest','icon-192.png','icon-512.png','offline.html'];
 self.addEventListener('install',function(e){e.waitUntil(caches.open(V).then(function(c){return c.addAll(SHELL)}).then(function(){return self.skipWaiting()}))});
 self.addEventListener('activate',function(e){e.waitUntil(caches.keys().then(function(k){return Promise.all(k.filter(function(x){return x!==V}).map(function(x){return caches.delete(x)}))}).then(function(){return self.clients.claim()}))});
 self.addEventListener('fetch',function(e){
