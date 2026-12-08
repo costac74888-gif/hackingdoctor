@@ -340,11 +340,11 @@ function partnerForm(kind){
  +'<form id="pf" data-kind="'+kind+'" class="card" style="display:grid;gap:10px"><div><div class="muted" style="margin-bottom:4px">업종 선택</div>'+chipsRadio('biz',BIZ,'기타')+'</div>'
  +'<label class="f">법인·기관명 *<input name="org" required maxlength="80"></label><label class="f">담당자 이름 *<input name="who" required maxlength="40"></label><label class="f">이메일 *<input name="mail" type="email" required maxlength="120"></label><label class="f">연락처 *<input name="tel" required maxlength="30" inputmode="tel"></label>'
  +'<label class="f">문의 내용 <span class="muted">(선택)</span><textarea name="body" maxlength="800" placeholder="'+(data?'예: 언론·연구용 데이터 이용 문의':'예: 법무법인 집단분쟁 유치 배너 문의')+'"></textarea></label>'
- +'<label class="ck"><input type="checkbox" name="agree" required><span>입력한 법인·기관명, 담당자 이름, 이메일, 연락처는 문의 회신에만 쓰고 제3자에게 제공하지 않으며, 문의가 끝나면 삭제를 요청할 수 있다는 안내를 읽었어요. (필수)</span></label>'
+ 
  +'<button class="btn" type="submit"'+(S.busy?' disabled':'')+'>문의 보내기</button></form>';
 }
 function vPartner(){
- return topSm('광고·제휴 안내',S.mode==='b'?'#/bmenu':'#/menu')+'<div class="pg"><div class="card"><h3>사고 정보와 광고는 분리돼요</h3><div style="font-size:13.5px;line-height:1.8">· 법무법인·기업 정액 배너 · 개별 계약<br>· 광고에는 ‘광고’ 표시를 붙여요<br>· 계약은 사고 정보의 내용·순서에 영향을 주지 않아요</div></div>'+partnerForm('partner')+'</div>';
+ return topSm('광고·제휴 안내',S.mode==='b'?'#/bmenu':'#/menu')+'<div class="pg">'+partnerForm('partner')+'</div>';
 }
 /* ===== 기업 화면 ===== */
 function hits3(){var lim=Date.now()-3*365*DAY,all=sorted();return S.wl.map(function(n){return {n:n,l:all.filter(function(i){return hit(i,n)&&ts(i)>=lim})}})}
@@ -379,7 +379,7 @@ function vBConsult(){
  +'<div><div class="muted" style="margin-bottom:4px">거래처 수</div>'+chipsRadio('sz',SIZES,SIZES[1])+'</div>'
  +'<div><div class="muted" style="margin-bottom:4px">관심 있는 기능 (여러 개 선택)</div><div class="chips">'+FEATS.map(function(x,k){return '<label class="chip" style="display:inline-flex;align-items:center;gap:6px;cursor:pointer"><input type="checkbox" name="ft" value="'+x+'"'+(k===0?' checked':'')+'>'+x+'</label>'}).join('')+'</div></div>'
  +'<label class="f">문의 내용 <span class="muted">(선택)</span><textarea name="body" maxlength="800"></textarea></label>'
- +'<label class="ck"><input type="checkbox" name="agree" required><span>입력한 회사·기관명, 담당자 이름, 이메일, 연락처, 거래처 수는 구독 상담 연락에만 쓰고 제3자에게 제공하지 않으며, 상담이 끝나면 삭제를 요청할 수 있다는 안내를 읽었어요. (필수)</span></label>'
+ 
  +'<button class="btn" type="submit"'+(S.busy?' disabled':'')+'>상담 신청하기</button></form>'
  +'<div class="muted">요금·계약은 사고 정보의 내용과 노출 순서에 영향을 주지 않아요. 법무법인 광고·제휴 문의는 메뉴 › 광고·제휴 안내에서 받아요.</div>')+'</div>';
 }
