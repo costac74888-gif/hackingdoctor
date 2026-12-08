@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 14:26:01 +0900</lastBuildDate><item><title>[새 사고] NHN페이코</title><link>https://hackingdoctor365.co.kr/#room-nhnpayco</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhnpayco</guid><pubDate>Tue, 08 Dec 2026 13:47:00 +0900</pubDate><category>금융</category><category>확인 중</category><description>NHN페이코가 12월 5일 발생한 침해사고로 개인회원 약 570만 명과 가맹점회원 약 36만 명의 정보가 유출됐다고 12월 8일 밝혔다고 보도됐습니다.
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>해킹닥터 새 사고</title><link>https://hackingdoctor365.co.kr/</link><atom:link href="https://hackingdoctor365.co.kr/feed.xml" rel="self" type="application/rss+xml"/><description>국내 해킹·개인정보 유출 사고 최신 소식과 해야 할 일</description><language>ko</language><lastBuildDate>Tue, 08 Dec 2026 15:26:06 +0900</lastBuildDate><item><title>[새 사고] NHN페이코</title><link>https://hackingdoctor365.co.kr/#room-nhnpayco</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-nhnpayco</guid><pubDate>Tue, 08 Dec 2026 13:47:00 +0900</pubDate><category>금융</category><category>확인 중</category><description>NHN페이코가 12월 5일 발생한 침해사고로 개인회원 약 570만 명과 가맹점회원 약 36만 명의 정보가 유출됐다고 12월 8일 밝혔다고 보도됐습니다.
 
 해야 할 일: 유출 여부는 페이코 앱·공식 홈페이지에서 직접 확인하세요. 회사는 안내 문자에 인터넷 주소를 넣지 않는다고 밝혔습니다 / 페이코·금융기관을 사칭한 문자·전화의 링크를 누르지 말고 앱 설치 요구에 응하지 마세요 / 계좌 거래 알림을 확인하고, 주민등록번호가 포함됐다고 통지받으면 명의도용 방지서비스(엠세이퍼)를 검토하세요
 
@@ -67,11 +67,11 @@
 
 해야 할 일: 교회·교구 관계자를 사칭한 문자·전화에 주의하세요 / 종교·가족 관계 정보가 포함돼 지인 사칭 연락에 특히 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item><item><title>[새 사고] 해비치호텔앤드리조트</title><link>https://hackingdoctor365.co.kr/#room-haevichi</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haevichi</guid><pubDate>Sun, 06 Dec 2026 13:41:33 +0900</pubDate><category>호텔·레저</category><category>확인 중</category><description>해비치호텔앤드리조트의 업무 시스템에 외부인이 보안 취약점을 이용해 불법 접근해 호텔·골프장 4개 사업장 회원의 성명·생년월일 등이 열람 가능한 상태였다고 12월 6일 보도됐습니다. 회사는 외부 반출은 확인되지 않았다고 밝혔고 정밀 조사 중입니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-pyeonggang_church</description></item><item><title>[새 사고] 세계일보</title><link>https://hackingdoctor365.co.kr/#room-segye</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-segye</guid><pubDate>Sun, 06 Dec 2026 10:38:48 +0900</pubDate><category>언론</category><category>확인 중</category><description>세계일보 채용 홈페이지가 외부 공격을 받아 2016년 9월 이후 입사 지원자 정보가 유출됐고, 회사가 12월 4일 지원자에게 이메일로 알리고 사과했다고 보도됐습니다.
 
-해야 할 일: 해비치를 사칭한 문자·이메일의 링크를 누르지 마세요 / 회원번호·생년월일이 포함됐으므로 사칭 연락에 주의하세요
+해야 할 일: 채용 합격·서류 안내를 사칭한 메일·문자에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-segye</description></item><item><title>[새 사고] 옴니커넥트</title><link>https://hackingdoctor365.co.kr/#room-omniconnect</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-omniconnect</guid><pubDate>Sun, 06 Dec 2026 10:06:24 +0900</pubDate><category>심리검사 플랫폼</category><category>확인 중</category><description>심리검사 서비스 마인드게이즈 운영사 옴니커넥트가 12월 1~2일 외부 공격자의 불법 접근으로 회원 계정 정보와 결제 내역, 성격검사 결과·시선추적 기록 등이 유출됐다고 12월 4일 안내·사과문을 게시했습니다. 피해 규모는 공개되지 않았습니다.
 
 해야 할 일: 옴니커넥트·마인드게이즈를 사칭해 비밀번호·인증번호·송금을 요구하는 이메일·문자·전화에 응하지 마세요 / 같거나 비슷한 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
@@ -87,7 +87,11 @@
 
 해야 할 일: 오로라·다날을 사칭한 문자·이메일의 링크를 누르지 마세요 / 주민등록번호 유출 안내를 받았다면 명의도용 방지서비스(엠세이퍼) 가입을 검토하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danal_aurora</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 10:18:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 내부 업무 시스템과 진단 서비스에 비정상 접근이 있어 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔다고 12월 5일 보도됐습니다. 고객 정보에는 자녀 이름·생년월일·진단 이력이 포함됐습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-danal_aurora</description></item><item><title>[새 사고] 해비치호텔앤드리조트</title><link>https://hackingdoctor365.co.kr/#room-haevichi</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-haevichi</guid><pubDate>Sat, 05 Dec 2026 10:32:00 +0900</pubDate><category>호텔·레저</category><category>확인 중</category><description>해비치호텔앤드리조트의 업무 시스템에 외부인이 보안 취약점을 이용해 불법 접근해 호텔·골프장 4개 사업장 회원의 성명·생년월일 등이 열람 가능한 상태였다고 12월 5일부터 보도됐습니다. 회사는 외부 반출은 확인되지 않았다고 밝혔고 정밀 조사 중입니다.
+
+해야 할 일: 해비치를 사칭한 문자·이메일의 링크를 누르지 마세요 / 회원번호·생년월일이 포함됐으므로 사칭 연락에 주의하세요
+
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-haevichi</description></item><item><title>[새 사고] 웅진씽크빅</title><link>https://hackingdoctor365.co.kr/#room-woongjinthinkbig</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-woongjinthinkbig</guid><pubDate>Sat, 05 Dec 2026 10:18:00 +0900</pubDate><category>교육</category><category>확인 중</category><description>웅진씽크빅이 12월 3일 외부 공격으로 내부 업무 시스템과 진단 서비스에 비정상 접근이 있어 임직원·고객·교사 개인정보 212건이 유출됐다고 밝혔다고 12월 5일 보도됐습니다. 고객 정보에는 자녀 이름·생년월일·진단 이력이 포함됐습니다.
 
 해야 할 일: 웅진씽크빅·학습지 교사를 사칭해 자녀 학습 정보를 언급하는 연락에 주의하세요 / 같은 비밀번호를 쓰는 다른 사이트 비밀번호를 바꾸세요
 
@@ -139,11 +143,7 @@
 
 해야 할 일: 교정기관·법무부를 사칭해 금품이나 개인정보를 요구하는 연락에 주의하세요
 
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_parole</description></item><item><title>[새 사고] 세계일보</title><link>https://hackingdoctor365.co.kr/#room-segye</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-segye</guid><pubDate>Fri, 04 Dec 2026 00:00:00 +0900</pubDate><category>언론</category><category>확인 중</category><description>세계일보 채용 홈페이지가 외부 공격을 받아 2016년 9월 이후 입사 지원자 정보가 유출됐고, 회사가 12월 4일 지원자에게 이메일로 알리고 사과했다고 보도됐습니다.
-
-해야 할 일: 채용 합격·서류 안내를 사칭한 메일·문자에 주의하세요
-
-모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-segye</description></item><item><title>[새 사고] 중앙청과</title><link>https://hackingdoctor365.co.kr/#room-joongang_cg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-joongang_cg</guid><pubDate>Thu, 03 Dec 2026 23:01:29 +0900</pubDate><category>유통</category><category>공식 확인</category><description>가락시장 도매시장법인 중앙청과의 업무시스템에 외부 비인가 접근이 발생해 홈페이지 회원 약 4천여 건의 정보가 유출됐습니다. 비밀번호는 유출 항목에 없다고 회사는 밝혔습니다.
+모임방·해야 할 일 보기: https://hackingdoctor365.co.kr/#room-moj_parole</description></item><item><title>[새 사고] 중앙청과</title><link>https://hackingdoctor365.co.kr/#room-joongang_cg</link><guid isPermaLink="true">https://hackingdoctor365.co.kr/#room-joongang_cg</guid><pubDate>Thu, 03 Dec 2026 23:01:29 +0900</pubDate><category>유통</category><category>공식 확인</category><description>가락시장 도매시장법인 중앙청과의 업무시스템에 외부 비인가 접근이 발생해 홈페이지 회원 약 4천여 건의 정보가 유출됐습니다. 비밀번호는 유출 항목에 없다고 회사는 밝혔습니다.
 
 해야 할 일: 중앙청과 홈페이지 비밀번호를 바꾸고 사칭 문자·전화에 주의하세요
 
