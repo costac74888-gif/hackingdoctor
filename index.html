@@ -85,13 +85,25 @@ textarea{min-height:90px!important}
 .bd tr:active td{background:#F3F8F7}
 .bd a.nm{font-weight:800;color:var(--ink);text-decoration:none}
 .bd .go{display:inline-block;padding:6px 10px;border-radius:14px;background:var(--ac);color:#fff;font-size:12px;font-weight:800;text-decoration:none}.bd .go.o{background:#EEF3F5;color:var(--soft)}
+.sb{position:relative;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 6px 20px rgba(11,31,42,.08);overflow:hidden}
+.sbrow{display:grid;grid-template-columns:repeat(4,1fr);text-align:center;padding:16px 0 14px}
+.sbrow a{display:flex;flex-direction:column;gap:5px;align-items:center;color:inherit;text-decoration:none;min-height:70px;padding:0 2px}
+.sbrow>*+*{border-left:1px solid var(--line)}
+.sbrow .u{font-size:13.5px;font-weight:700;color:var(--ink)}.sbrow .n{font-size:30px;font-weight:900;color:var(--ink);line-height:1.15;border-bottom:3px solid var(--ac);padding:0 6px}.sbrow .s{font-size:11.5px;color:var(--soft)}
+.sbrow a.hot .n{color:#B45309;border-bottom-color:#F59E0B}
+.sbtk{display:flex;align-items:center;gap:10px;background:var(--ac);color:#fff;padding:12px 16px;min-height:48px;font-weight:700;font-size:14.5px}
+.sbtk svg{flex:none}.tkw{flex:1;min-width:0;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent);mask-image:linear-gradient(90deg,transparent,#000 4%,#000 96%,transparent)}
+.tkt{display:flex;width:max-content;animation:tkm linear infinite}.sbtk:hover .tkt{animation-play-state:paused}
+.tki{color:#fff!important;white-space:nowrap;padding-right:34px;text-decoration:none}.tki b{margin-right:4px}.tki i{font-style:normal;opacity:.75;font-size:12.5px;margin-left:4px}.tki.my b{background:#FDE68A;color:#78350F;border-radius:999px;padding:1px 8px;font-size:12.5px}
+@keyframes tkm{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+@media(prefers-reduced-motion:reduce){.tkt{animation:none}}
 .tbl{display:none;width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{background:#EEF3F8;font-size:12.5px;color:var(--soft)}
 .sw{display:flex;background:#fff;border-radius:12px;padding:3px;border:1px solid var(--line)}
 .sw a{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:700;text-decoration:none;color:var(--soft)}
 .sw a.on{background:var(--ac);color:#fff}
 .pcnav{display:none}
-.msw{display:flex;background:rgba(255,255,255,.18);border-radius:999px;padding:3px;margin:12px 0 4px;max-width:300px}.msw a{flex:1;text-align:center;padding:9px 6px;border-radius:999px;font-weight:800;font-size:14px;color:#E3F5F2}.msw a.on{background:#fff;color:var(--ac)}
+.bar .lg{display:flex;align-items:center;gap:10px;min-width:0}.msw{display:flex;background:rgba(255,255,255,.2);border-radius:999px;padding:2px;flex:none}.msw a{text-align:center;padding:6px 11px;border-radius:999px;font-weight:800;font-size:13px;color:#E3F5F2;white-space:nowrap}.msw a.on{background:#fff;color:var(--ac)}
 @media(min-width:900px){
  #app.bw{max-width:1100px}
  #app.bw .pg{padding:20px 28px 60px}
@@ -214,7 +226,8 @@ function pushBox(){
 }
 /* ===== 화면 조각 ===== */
 function pcNav(){return '<div class="pcnav"><a href="#/bhome">해킹사고 현황</a><a href="#/b">거래처 조회</a><a href="#/brespond">사고 대응</a><a href="#/broute">신고 경로</a><a href="#/bconsult">구독 상담</a><a href="#/">개인 화면</a></div>'}
-function topBig(h1,lead,right){var biz=S.mode==='b';return '<div class="top"><div class="bar"><a href="'+(biz?'#/b':'#/')+'" data-a="logo" data-h="'+(biz?'#/b':'#/')+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">'+(biz?'해킹닥터 기업':'해킹닥터')+'</b></a><span>'+(right||'')+'<a class="ib" href="#/'+(biz?'bmenu':'menu')+'" aria-label="메뉴">☰</a></span></div>'+(biz?pcNav():'')+'<div class="msw"><a href="#/"'+(biz?'':' class="on"')+'>개인</a><a href="#/b"'+(biz?' class="on"':'')+'>기업·기관</a></div><h1>'+h1+'</h1><p class="lead">'+lead+'</p><img class="hero" src="'+(biz?'/img/card-biz.webp':'/img/hero.webp')+'" alt="" width="170" height="150" onerror="this.remove()"></div>'}
+function hdBar(biz,right){return '<div class="bar"><div class="lg"><a href="'+(biz?'#/b':'#/')+'" data-a="logo" data-h="'+(biz?'#/b':'#/')+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터</b></a><div class="msw" role="tablist" aria-label="이용 유형"><a href="#/" role="tab"'+(biz?'':' class="on" aria-selected="true"')+'>개인</a><a href="#/b" role="tab"'+(biz?' class="on" aria-selected="true"':'')+'>기업·기관</a></div></div><span>'+(right||'')+'<a class="ib" href="#/'+(biz?'bmenu':'menu')+'" aria-label="메뉴">☰</a></span></div>'}
+function topBig(h1,lead,right){var biz=S.mode==='b';return '<div class="top">'+hdBar(biz,right)+(biz?pcNav():'')+'<h1>'+h1+'</h1><p class="lead">'+lead+'</p><img class="hero" src="'+(biz?'/img/card-biz.webp':'/img/hero.webp')+'" alt="" width="170" height="150" onerror="this.remove()"></div>'}
 function topSm(title,back){return '<div class="top sm"><a class="ib" href="'+(back||'#/')+'" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'</b><a class="ib" href="#/'+(S.mode==='b'?'bmenu':'menu')+'" aria-label="메뉴">☰</a>'+(S.mode==='b'?pcNav():'')+'</div>'}
 function stepBar(n,labels){return '<div class="steps">'+labels.map(function(l,k){return '<div'+(k+1===n?' class="on"':'')+'><b>'+(k+1)+'</b><span>'+l[0]+'</span><i>'+l[1]+'</i></div>'}).join('')+'</div>'}
 var PST=[['고르기','쓰는 서비스'],['결과','피해 가능 사고'],['참여 의사','함께 요구']];
@@ -233,12 +246,27 @@ function loginSheet(){
  +'<label class="ck"><input type="checkbox" id="agr"><span><a href="/terms.html" target="_blank" rel="noopener">이용약관</a>·<a href="/privacy.html" target="_blank" rel="noopener">개인정보처리방침</a>에 동의합니다 (필수)</span></label>'
  +(S.msg?'<div class="err" role="alert">'+esc(S.msg)+'</div>':'')+'<div class="muted" style="text-align:center">동의하지 않으면 가입할 수 없어요 · 무료 · 민간 서비스</div><button class="btn sec" data-a="closelogin">닫기</button></div></div>';
 }
+function inWin(i){return ts(i)>=Date.now()-3*365*DAY}
+var BELL='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>';
+function sbCell(u,n,sub,href,opt){opt=opt||{};return '<a href="'+href+'"'+(opt.go?' data-a="gotab" data-k="'+opt.go[0]+'" data-t="'+opt.go[1]+'"':'')+(opt.hot?' class="hot"':'')+'><span class="u">'+u+'</span><span class="n">'+n+'</span><span class="s">'+sub+'</span></a>'}
+function sbTicker(mine,label,mlabel){
+ var tk=sorted().slice(0,10),items=mine.slice(0,4).map(function(x){return '<a class="tki my" href="#/inc/'+esc(x.i.id)+'"><b>'+esc(x.k||mlabel)+'</b> '+esc((x.i.name||'').split(' (')[0])+'</a>'}).join('')+tk.map(function(i){return '<a class="tki" href="#/inc/'+esc(i.id)+'"><b>'+label+'</b> · '+esc((i.name||'').split(' (')[0])+' <i>'+esc(dmd(i.date))+'</i></a>'}).join('');
+ return '<div class="sbtk" aria-label="최근 새 사고">'+BELL+(S.loaded&&tk.length?'<div class="tkw"><div class="tkt" style="animation-duration:'+Math.max(16,(tk.length+mine.length)*5)+'s">'+items+items+'</div></div>':'<span>'+(S.loaded?'등록된 사고가 없습니다':'불러오는 중…')+'</span>')+'</div>'}
+function boardP(){
+ var L=S.loaded,win=L?S.inc.filter(inWin).length:'–',jn=L?S.inc.filter(function(i){return inWin(i)&&joinable(i)}).length:'–',tot=0;Object.keys(S.gm).forEach(function(k){tot+=S.gm[k]||0});
+ var ms=L&&S.svc.length?matches(S.svc):null;
+ var mine=gnews().map(function(i){return {i:i,k:'참여 소식'}}).concat(ms?ms.slice(0,3).map(function(i){return {i:i,k:'내 서비스'}}):[]);
+ return '<div class="sb"><div class="sbrow">'+sbCell('사고',win,'최근 3년 건','#/list')+sbCell('모임',jn,'참여 가능 건','#/list',{go:['tab','join']})+sbCell('분쟁 참여',L?tot:'–','참여 의향 명','#/join')+sbCell('내 사고',ms?ms.length:'–',S.svc.length?'등록 '+S.svc.length+'곳 중':'등록하기','#/pick',{hot:ms&&ms.length>0})+'</div>'+sbTicker(mine,'새 사고','내 서비스')+'</div>'}
+function boardB(){
+ var L=S.loaded,win=L?S.inc.filter(inWin).length:'–',mo=L?S.inc.filter(function(i){return ts(i)>=Date.now()-30*DAY}).length:'–';
+ var h=L?hits3():[],hasn=h.filter(function(x){return x.l.length}),al=(S.bal||[]).length;
+ var mine=hasn.slice(0,4).map(function(x){return {i:x.l[0],k:'내 거래처'}});
+ return '<div class="sb"><div class="sbrow">'+sbCell('사고',win,'최근 3년 건','#/bhome',{go:['btab','all']})+sbCell('이번 달',mo,'최근 30일 신규','#/bhome',{go:['btab','all']})+sbCell('내 거래처',S.wl.length?hasn.length:'–',S.wl.length?'등록 '+S.wl.length+'곳 중 사고':'등록하기',S.wl.length?'#/bhome':'#/b',{go:['btab','mine'],hot:hasn.length>0})+sbCell('알림',S.wl.length?al:'–',S.wl.length?'/ 5곳 무료':'거래처 등록 후','#/alerts')+'</div>'+sbTicker(mine,'새 사고','내 거래처')+'</div>'}
 /* ===== 개인 화면 ===== */
 function vStart(){
  var todays=sorted().slice(0,3);
- return topBig('내 정보 털렸는지<br>30초면 알 수 있어요','쓰는 서비스만 고르면<br>피해 가능성과 할 일을 바로 알려 드려요.','<a href="#/list" style="font-size:13px">실시간 사고 ›</a>')
- +'<div class="pg">'+stepBar(0,PST)
- +'<div class="card"><div style="display:flex;justify-content:space-between"><b style="font-size:13.5px">오늘 새로 확인된 사고</b><a href="#/list" style="font-size:12.5px">전체 ›</a></div><div style="font-size:13.5px;color:var(--mid);line-height:1.8;margin-top:4px">'+(S.loaded?todays.map(function(i){return '<a href="#/inc/'+esc(i.id)+'" style="color:inherit;text-decoration:none;display:block">'+esc(i.name)+' · '+esc(short(i.summary||i.cause||'',22))+'</a>'}).join('')||'아직 없어요':'불러오는 중…')+'</div></div>'
+ return topBig('내 정보 털렸는지<br>30초면 알 수 있어요','쓰는 서비스만 고르면<br>피해 가능성과 할 일을 바로 알려 드려요.','')
+ +'<div class="pg">'+boardP()
  +'<div style="margin-top:auto;display:flex;flex-direction:column;gap:8px"><a class="btn" href="#/pick" data-a="startcta">내 사이트 피해 확인하기</a><div class="muted" style="text-align:center">카카오·구글로 3초 가입 · 무료 · 민간 서비스</div><div class="muted" style="text-align:center">기업·기관이신가요? <a href="#/b">거래처 해킹사고 확인하기 ›</a></div></div></div>';
 }
 function vPick(){
@@ -293,7 +321,7 @@ function vHome(){
  if(!S.loaded)return topBig('내 현황','','')+'<div class="pg">'+loadingBox()+'</div>'+nav('home');
  var ms=matches(S.svc),mine=Object.keys(S.mine).map(byId).filter(Boolean),fresh=sorted().filter(function(i){return joinable(i)&&!S.mine[i.id]}).slice(0,3);
  var dn=LS(DONE,{}),dc=CHK.filter(function(c){return dn['v3'+c[0]]}).length;
- return '<div class="top"><div class="bar"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터</b><a class="ib" href="#/menu" aria-label="메뉴">☰</a></div><h1 style="font-size:24px">내 현황</h1></div><div class="pg">'
+ return '<div class="top">'+hdBar(false)+'<h1 style="font-size:24px">내 현황</h1></div><div class="pg">'
  +'<div class="tiles"><div><b>'+ms.length+'</b><span>피해 가능</span></div><div><b>'+mine.length+'</b><span>내 참여</span></div><div><b>'+fresh.length+'</b><span>새로 참여 가능</span></div></div>'
  +(gnews().length?'<div class="card" style="border:2px solid var(--red)"><h3>참여한 집단분쟁에 새 소식이 있어요</h3>'+gnews().map(function(i){var p=procs(i).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))})[0];return '<a class="row" style="margin-top:6px" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+'</b><span class="muted">'+(p?dfull(p.d)+' · '+esc(p.t||''):'변동 있음')+'</span></div><span class="go">›</span></a>'}).join('')+'<button class="btn sm sec" style="margin-top:8px" data-a="gseen">확인했어요</button></div>':'')+'<div class="sec">내 집단분쟁 진행</div>'
  +(mine.length?mine.map(function(i){var p=procs(i).filter(function(x){return x.k==='med'})[0],cur=p?(p.s==='ing'?2:4):0;return '<a class="row" href="#/inc/'+esc(i.id)+'" style="display:block"><b>'+esc(i.name)+'</b><div class="prog">'+STEPS.map(function(s,k){return '<i class="'+(k<=cur?'d':'')+'"></i>'}).join('')+'</div><span class="muted">현재: '+STEPS[cur]+(p?' · '+esc(p.t||'')+(p.sub?' ('+esc(p.sub)+')':''):' · 공식 절차 확인 전')+'</span></a>'}).join(''):'<div class="card muted">아직 참여 의사를 남긴 사고가 없어요. <a href="#/join">참여 의사 남기기 ›</a></div>')
@@ -366,7 +394,7 @@ function vPartner(){
 function hits3(){var lim=Date.now()-3*365*DAY,all=sorted();return S.wl.map(function(n){return {n:n,l:all.filter(function(i){return hit(i,n)&&ts(i)>=lim})}})}
 function vBStart(){
  return topBig('거래처 해킹,<br>가장 먼저 알려 드려요','거래처 목록만 넣으면 사고 기록과 공식 처분을 출처와 함께.','')
- +'<div class="pg">'+stepBar(1,BST)+'<h2 style="margin:6px 0 0">지금 사고가 났나요?</h2>'
+ +'<div class="pg">'+boardB()+stepBar(1,BST)+'<h2 style="margin:6px 0 0">지금 사고가 났나요?</h2>'
  +'<div class="card"><label class="f">거래처 이름 (한 곳 또는 여러 곳)<textarea id="bnames" placeholder="NHN클라우드, LG CNS, 11번가, 한국산업은행, [거래처 A] …">'+esc(S.wl.join(', '))+'</textarea></label><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><label class="btn sm sec" style="cursor:pointer">CSV·텍스트 올리기<input type="file" id="bfile" accept=".csv,.txt,.tsv,text/csv,text/plain" style="display:none"></label></div><div class="muted" style="margin-top:6px">몇 곳이든 한 번에 조회돼요 · 거래처 해킹사고 확인하기(저장·알림)는 5곳까지 무료 · 목록은 이 기기에만 저장돼요. 엑셀 파일은 CSV로 저장해 올려 주세요.</div>'+(S.pmsg?'<div class="muted" style="color:var(--navy)">'+esc(S.pmsg)+'</div>':'')+'</div>'
  +'<button class="btn" data-a="bgo">거래처 사고 확인하기</button>'
  +'<div class="sec">지금 사고가 났나요?</div><a class="row" href="#/brespond"><div class="g"><b>거래처가 사고를 냈어요</b><span class="muted">24시간·72시간 할 일 ›</span></div></a><a class="row" href="#/broute"><div class="g"><b>우리 기관에서 사고가 났어요</b><span class="muted">신고 경로 한눈에 ›</span></div></a></div>';
@@ -519,6 +547,7 @@ document.addEventListener('click',function(e){
  if(a==='openlogin'){e.preventDefault();S.login=true;S.after='#/';render();return}
  if(a==='login'){e.preventDefault();doLogin(t.getAttribute('data-p'));return}
  if(a==='logout'){e.preventDefault();if(sb)sb.auth.signOut().then(function(){S.user=null;S.mine={};S.admin=false;location.hash='#/';toast('로그아웃했어요.')});return}
+ if(a==='gotab'){S[t.getAttribute('data-k')]=t.getAttribute('data-t');S.more=60;return}
  if(a==='logo'){e.preventDefault();location.hash=t.getAttribute('data-h')||'#/';location.reload();return}
  if(a==='startcta'){if(!need('#/pick')){e.preventDefault()}return}
  if(a==='tgl'){var i=byId(t.getAttribute('data-id'));if(!i)return;if(S.svc.some(function(n){return hit(i,n)}))S.svc=S.svc.filter(function(n){return !hit(i,n)});else S.svc.push(i.name);savePicks();render();return}
