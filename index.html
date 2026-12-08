@@ -126,6 +126,7 @@ textarea{min-height:90px!important}
 .mgrp{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.mgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px;font-size:15px;font-weight:700}.mgrp>summary::-webkit-details-marker{display:none}.mgrp[open]>summary .chev{transform:rotate(180deg)}.chev{transition:transform .15s;color:#9FB3BB}
 .skip{position:absolute;left:-999px}
 .mimg{width:92px;height:auto;display:block;margin:0 auto}
+.pqw{position:relative}.pql{display:none;max-height:300px;overflow:auto;border:1px solid var(--ln,#d5dde0);border-radius:12px;background:#fff;margin-top:6px}.pqw:focus-within .pql{display:block}.pqrow{display:flex;width:100%;align-items:center;justify-content:space-between;gap:10px;padding:13px 14px;border:0;border-bottom:1px solid #eef2f3;background:none;text-align:left;font:inherit;cursor:pointer}.pqrow:last-child{border-bottom:0}.rd{width:22px;height:22px;border-radius:50%;border:2px solid #9fb0b5;display:inline-flex;align-items:center;justify-content:center;color:#fff;font-style:normal;font-size:13px;flex:none}.rd.on{background:var(--ac);border-color:var(--ac)}
 </style>
 </head>
 <body>
@@ -289,9 +290,9 @@ function vPick(){
  return topSm('내 사이트 피해 확인','#/')+'<div class="pg">'+stepBar(1,PST)
  +'<h2 style="margin:6px 0 0;font-size:22px">쓰고 있는 서비스를<br>골라 주세요</h2>'
  +'<div class="sec">많이 찾는 사이트</div><div class="chips">'+pop.map(function(i){return '<button class="chip'+(on(i)?' on':'')+'" data-a="tgl" data-id="'+esc(i.id)+'">'+(on(i)?'✓ ':'')+esc(i.name)+'</button>'}).join('')+'</div>'
- +'<div class="sec">사고가 난 사이트 전체 '+S.inc.length+' · 눌러서 선택</div>'
- +'<input class="inp" id="pq" placeholder="사이트 이름 검색" value="'+esc(S.q)+'" aria-label="사이트 검색">'
- +'<div style="display:grid;gap:6px;max-height:320px;overflow:auto">'+all.slice(0,150).map(function(i){return '<button class="row" data-a="tgl" data-id="'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+'</b><span class="muted">'+dmd(i.date)+' · '+esc(vic(i))+'</span></div><b style="color:var(--ac)">'+(on(i)?'✓':'＋')+'</b></button>'}).join('')+'</div>'
+ +'<div class="sec">사고가 난 사이트 검색</div>'
+ +'<div class="pqw"><input class="inp" id="pq" placeholder="사이트 이름 검색" value="'+esc(S.q)+'" aria-label="사이트 검색" autocomplete="off">'
+ +'<div class="pql">'+all.slice(0,150).map(function(i){var o=on(i);return '<button class="pqrow" data-a="tgl" data-id="'+esc(i.id)+'" aria-pressed="'+o+'"><b>'+esc(i.name)+'</b><i class="rd'+(o?' on':'')+'">'+(o?'✓':'')+'</i></button>'}).join('')+'</div></div>'
  +'<div class="card"><h3>내가 가입한 곳, 이렇게 찾아요</h3><div style="display:grid;gap:8px;font-size:13.5px"><div><b>1.</b> 본인확인 내역 직접 확인<div class="muted">정부 포털의 한 번에 조회·탈퇴(e프라이버시 클린서비스)는 시스템 개편으로 잠시 중단됐어요. 휴대폰은 PASS 앱·통신사, 아이핀은 KCB·NICE·SCI, 카드는 카드사에서 확인해요. <a href="https://www.privacy.go.kr/front/contents/cntntsView.do?contsNo=192" target="_blank" rel="noopener noreferrer">공식 안내 ↗</a></div></div><div><b>2.</b> 네이버·카카오·구글 연결 서비스<div class="muted">간편로그인으로 가입한 곳이 목록으로 나와요</div></div><div><b>3.</b> 메일함 검색<div class="muted">“가입을 환영”, “인증번호”, “welcome”으로 검색</div></div></div></div>'
  +'<div class="card"><h3>내가 가입한 곳, 한 번에 넣기</h3><div class="muted" style="margin-bottom:6px">위 방법으로 찾은 사이트 이름이나 주소를 붙여넣어 주세요</div><textarea class="inp" id="paste" placeholder="예) 쿠팡, 11번가&#10;yes24.com"></textarea><div style="display:flex;gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn sm" data-a="paste">붙여넣은 목록 비교</button><label class="btn sm sec" style="cursor:pointer">텍스트·CSV 파일 올리기<input type="file" id="pfile" accept=".txt,.csv,.tsv,text/plain,text/csv" style="display:none"></label></div><div class="muted" style="margin-top:6px">이 기기 안에서만 비교하고, 목록은 우리 서버로 보내지 않아요. 비밀번호가 들어 있는 파일은 올리지 마세요.</div>'+(S.pmsg?'<div class="muted" role="status" style="color:var(--teal2);margin-top:6px">'+esc(S.pmsg)+'</div>':'')+'</div>'
  +'<a class="btn" href="#/result">'+(S.svc.length?'결과 보기 ('+S.svc.length+'곳)':'결과 보기')+'</a></div>';
@@ -623,6 +624,7 @@ function qRender(t){S.q=t.value;S.more=60;var id=t.id;render();var n=document.ge
 function isTxt(t){return t&&t.tagName&&/^(INPUT|TEXTAREA)$/.test(t.tagName)}
 document.addEventListener('compositionstart',function(e){if(isTxt(e.target))IMEon=true});
 document.addEventListener('compositionend',function(e){var t=e.target;if(!isTxt(t))return;IMEon=false;if(t.id==='pq'||t.id==='lq'){S._pend=0;qRender(t)}else if(S._pend){S._pend=0;render()}});
+document.addEventListener('mousedown',function(e){if(e.target.closest&&e.target.closest('.pqrow'))e.preventDefault()});
 document.addEventListener('input',function(e){var t=e.target;if(t.id==='pq'||t.id==='lq'){if(IMEon||e.isComposing)return;qRender(t)}});
 document.addEventListener('change',function(e){var t=e.target;
  if(t.tagName==='SELECT'&&(t.getAttribute('data-a')==='frange'||t.getAttribute('data-a')==='fstat')){if(t.getAttribute('data-a')==='frange')S.range=t.value;else S.fst=t.value;S.more=60;render();return}
