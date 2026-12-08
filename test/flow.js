@@ -66,7 +66,7 @@ function doShare(i){var text=shareText(i),url=shareUrl(i);
  copy()}
 /* TODO: 카카오톡 전용 공유(카카오 JS SDK, 앱 키 등록 필요) — navigator.share 가 없는 PC 브라우저용. docs/test/README.md 참고 */
 var RELIEF_RULE='개인정보 보호법 시행령 제52조 제1호 가목: 개인정보처리자와 분쟁해결이나 피해보상에 관한 <b>합의가 이루어진</b> 정보주체는 집단분쟁조정 대상에서 제외돼요. 회사 지원금을 받는 것이 \'합의\'에 해당하는지는 수령 조건(합의서·이의 제기 포기 조항)에 따라 달라질 수 있어요. 받기 전에 안내문의 조건을 확인하세요. 법률 판단이 아니에요.';
-function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '';
+function reliefBox(i){var r=extOf(i).companyRelief;if(!r)return '<div class="card" style="border-left:4px solid #F59E0B"><div style="font-size:14px"><b>회사 자체 보상안: 공개된 자료 없음</b></div><div class="muted" style="font-size:12.5px;margin-top:4px">회사가 지원금·쿠폰·보험 가입 등을 안내하면 <b>받기 전에</b> 합의서·이의 제기 포기 조항이 있는지 확인하세요. 피해보상에 관해 회사와 합의한 정보주체는 집단분쟁조정 대상에서 제외될 수 있어요(개인정보 보호법 시행령 제52조 제1호 가목). 확인되는 대로 이 자리에 표시해요. 법률 판단이 아니에요.</div></div>';
  return '<div class="card trelief"><div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="margin:0">회사 자체 지원·보상안</h3><span class="tag">'+esc(r.announced||'')+' 발표</span></div><ul style="margin:8px 0 0;padding-left:18px;font-size:14px">'+(r.items||[]).map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul>'
  +'<div class="twarn"><b>받기 전에 확인</b> 합의서·이의 제기 포기 조항: <b>'+esc(r.agreementClause||'공개된 자료 없음')+'</b><br>'+RELIEF_RULE+'</div>'
  +'<div class="muted" style="font-size:12px;margin-top:6px">출처: '+(r.sources||[]).map(function(x){return '<a href="'+esc(x.u)+'" target="_blank" rel="noopener noreferrer">'+esc(x.n)+' ↗</a>'}).join(' · ')+'</div></div>'}
@@ -134,7 +134,7 @@ function vIncT(id){ /* T3 */
  var tl=(i.timeline||[]).slice().sort(function(a,b){return String(b.d).localeCompare(String(a.d))});
  var h=bar(esc(short(i.name))+ddayChip(i),ROUTES.feed)+'<div class="pg tpad">';
  if(ap)h+='<div class="tgrid" style="margin-bottom:10px"><a class="btn" href="'+ROUTES.appliedOne+esc(i.id)+'">진행 상황 · '+esc(ap.status)+'</a>'+shareBtn(i,'sec')+'</div>';
- h+='<div class="tbig"><div class="muted">예상 보상액'+(es.tier&&es.tier!=='unknown'?' · '+esc(es.tierLabel):'')+'</div><div class="n'+(es.max?'':' na')+'">'+(es.max?'최대 '+E.manwon(es.max):'산정 중')+'</div>'+(es.max&&es.min&&es.min!==es.max?'<div class="muted">비슷한 사례의 1인당 조정안 '+esc(E.manwon(es.min))+'~'+esc(E.manwon(es.max))+'</div>':'')+lkLine(i,'margin-top:6px')
+ h+='<div class="tbig"><div class="muted">예상 보상액'+(es.tier==='T3'?' · 고유식별정보 포함':'')+'</div><div class="n'+(es.max?'':' na')+'">'+(es.max?'최대 '+E.manwon(es.max):'산정 중')+'</div>'+(es.max&&es.min&&es.min!==es.max?'<div class="muted">비슷한 사례의 1인당 조정안 '+esc(E.manwon(es.min))+'~'+esc(E.manwon(es.max))+'</div>':'')+lkLine(i,'margin-top:6px')
   +(es.basis.length?'<details class="tbasis"><summary><span>비슷한 사례 '+es.basis.length+'건 기준</span><span class="chev">⌄</span></summary><ul style="margin:4px 0 0;padding-left:18px">'+es.basis.map(function(c){return '<li>'+esc(c.org)+' '+esc(c.year)+'년 · 1인당 '+esc(E.manwon(c.compensationPerPerson))+' · '+esc(c.channel)+(c.outcome?' · '+esc(c.outcome):'')+'<br><span class="muted">유출 '+esc((c.leakedItems||[]).join('·'))+(c.factors&&c.factors.length?' · '+esc(c.factors.join(', ')):'')+'<br>'+esc(c.source||'')+'</span></li>'}).join('')+'</ul></details>':'<div class="tdis" style="margin-top:6px">비교할 과거 사례가 아직 없어 숫자를 내지 않았어요.</div>')
   +'<div class="tdis" style="margin-top:8px">'+DIS+'</div></div>';
  h+=reliefBox(i);
