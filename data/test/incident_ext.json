@@ -1,5 +1,5 @@
 {
- "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다. applicantCount*는 서버 집계 전까지 로컬 mock 값(flow.js의 applicantCounts()가 유일한 연결 지점).",
+ "_comment": "incidentId → 확장 필드. 기존 data.json은 수정하지 않는다. expectedCompensationMax가 null이면 estimate.js 결과를 쓴다. applicantCount*는 서버 집계 전까지 로컬 mock 값(flow.js의 applicantCounts()가 유일한 연결 지점). deadline: 디데이 기준일(ISO 날짜). 기준은 추후 확정 — 지금은 null이면 표시하지 않음. _mockDeadline=true 인 값은 화면 확인용 임시값.",
  "items": {
   "nhnpayco": {
    "leakedShort": "이름·주소·휴대전화번호·계좌번호·일부 주민등록번호 등",
@@ -7,7 +7,9 @@
    "expectedCompensationBasis": [],
    "applicantCount": 905,
    "applicantCount24h": 75,
-   "_mock": true
+   "_mock": true,
+   "deadline": "2026-12-22",
+   "_mockDeadline": true
   },
   "lezhin": {
    "leakedShort": "회원 ID·생년월일·이름·전화번호·주소 등",
@@ -15,7 +17,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 954,
    "applicantCount24h": 44,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "kepco": {
    "leakedShort": "고객번호·이름·주민등록번호·전화번호·주소·은행 계좌 등",
@@ -23,7 +26,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 489,
    "applicantCount24h": 239,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "hollys": {
    "leakedShort": "아이디·비밀번호·이름·생년월일·전화번호·주소·이메일 등",
@@ -31,7 +35,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 1793,
    "applicantCount24h": 43,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "maldeunsoft": {
    "leakedShort": "아이디·암호화된 비밀번호·휴대전화번호·이메일·주소·성별 등",
@@ -39,7 +44,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 562,
    "applicantCount24h": 252,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "tving": {
    "leakedShort": "ID·일방향 암호화 비밀번호·성명·휴대전화번호·이메일 등",
@@ -47,7 +53,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 409,
    "applicantCount24h": 59,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "gsretail": {
    "leakedShort": "이름·연락처·주소·이메일 등",
@@ -55,7 +62,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 776,
    "applicantCount24h": 26,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "lottecard": {
    "leakedShort": "연계정보·주민등록번호·가상결제코드·내부식별번호 등",
@@ -63,7 +71,9 @@
    "expectedCompensationBasis": [],
    "applicantCount": 486,
    "applicantCount24h": 256,
-   "_mock": true
+   "_mock": true,
+   "deadline": "2026-12-12",
+   "_mockDeadline": true
   },
   "ttareungi": {
    "leakedShort": "아이디·휴대전화 번호·생년월일·성별·체중·이메일·우편번호 등",
@@ -71,7 +81,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 409,
    "applicantCount24h": 219,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "locknlock": {
    "leakedShort": "세부 항목 확인 중",
@@ -79,7 +90,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 1528,
    "applicantCount24h": 78,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "coupang": {
    "leakedShort": "성명·주소·연락처·구매 내역 등",
@@ -87,7 +99,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 733,
    "applicantCount24h": 63,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "dior": {
    "leakedShort": "고객 연락처·구매·선호 정보",
@@ -95,7 +108,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 449,
    "applicantCount24h": 219,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   },
   "louisvuitton": {
    "leakedShort": "이름·연락처 등 (카드·계좌 정보 제외)",
@@ -103,7 +117,8 @@
    "expectedCompensationBasis": [],
    "applicantCount": 1622,
    "applicantCount24h": 212,
-   "_mock": true
+   "_mock": true,
+   "deadline": null
   }
  }
 }

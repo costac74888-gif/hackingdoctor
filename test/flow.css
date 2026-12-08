@@ -4,7 +4,10 @@
 .tcard.done{opacity:.6}
 .tcard .org{font-size:17px;font-weight:900;line-height:1.3}
 .tcard .aff{font-size:13.5px;color:var(--soft);margin-top:2px}
-.tcard .lk{font-size:13px;color:var(--soft);margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard .lk{margin-top:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lk{font-size:13.5px;color:var(--red);font-weight:700}.lk b{font-weight:900;background:#FDECEA;border-radius:6px;padding:0 5px;margin-right:4px;font-size:11.5px}
+.tdday{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:999px;background:#EEF3F5;color:var(--mid);font-size:12px;font-weight:900;vertical-align:2px}.tdday.soon{background:#FDECEA;color:var(--red)}.tdday.over{background:#E5E7EB;color:#6B7280}
+.tsort{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px}.tsort button{flex:none;min-height:36px;padding:0 12px;border-radius:999px;border:1px solid var(--line);background:#fff;font:inherit;font-size:13px;font-weight:700;color:var(--soft)}.tsort button.on{background:var(--ac);border-color:var(--ac);color:#fff}
 .tcard .foot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;flex-wrap:wrap}
 .tcomp{display:inline-flex;align-items:center;gap:6px;background:var(--ac);color:#fff;border-radius:999px;padding:6px 12px;font-weight:900;font-size:14px;white-space:nowrap}
 .tcomp.na{background:#EEF3F5;color:var(--soft);font-weight:700}
@@ -46,3 +49,5 @@
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .tops{display:grid;gap:8px}
 .tops button{min-height:46px}
+.tfirst{display:block;font-size:12.5px;color:var(--mid);font-weight:700;margin-top:2px}
+.tshare{gap:8px}.tsharerow{display:flex;justify-content:flex-end;margin-top:-4px}.tsharerow .btn{min-height:40px;font-size:14px;padding:0 14px}
