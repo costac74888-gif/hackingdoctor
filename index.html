@@ -103,24 +103,10 @@ textarea{min-height:90px!important}
 .fl{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;-webkit-overflow-scrolling:touch}.fl::-webkit-scrollbar{display:none}
 .fchip{flex:none;border:1px solid #C5D5D8;background:#fff;border-radius:999px;padding:9px 14px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}.fchip.on{background:#0B1F2A;color:#fff;border-color:#0B1F2A}
 .frow{display:flex;gap:8px;flex-wrap:wrap;align-items:center}.frow select{min-height:44px;border:1px solid #C5D5D8;border-radius:999px;padding:0 12px;background:#fff;font-size:14px;color:var(--ink)}
-.tbl{display:none;width:100%;border-collapse:collapse;font-size:13.5px;background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.tbl th,.tbl td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}.tbl th{background:#EEF3F8;font-size:12.5px;color:var(--soft)}
 .sw{display:flex;background:#fff;border-radius:12px;padding:3px;border:1px solid var(--line)}
 .sw a{flex:1;text-align:center;padding:10px;border-radius:9px;font-weight:700;text-decoration:none;color:var(--soft)}
 .sw a.on{background:var(--ac);color:#fff}
-.pcnav{display:none}
 .bar .lg{display:flex;align-items:center;gap:10px;min-width:0}.msw{display:flex;background:rgba(255,255,255,.2);border-radius:999px;padding:2px;flex:none}.msw a{text-align:center;padding:6px 11px;border-radius:999px;font-weight:800;font-size:13px;color:#E3F5F2;white-space:nowrap}.msw a.on{background:#fff;color:var(--ac)}
-@media(min-width:900px){
- #app.bw{max-width:1100px}
- #app.bw .pg{padding:20px 28px 60px}
- #app.bw .tbl{display:table}#app.bw .cards{display:none}
- #app.bw .pcnav{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
- #app.bw .pcnav a{padding:8px 14px;border-radius:18px;background:rgba(255,255,255,.14);font-size:14px;font-weight:700}
- #app.bw .top{border-radius:0 0 22px 22px}
- #app.bw .hero{display:none}
- #app.bw .lead{max-width:600px}
- #app.bw h1{max-width:700px}
-}
 .live{display:inline-block;margin-left:8px;padding:1px 8px;border-radius:10px;background:#B42318;color:#fff;font-size:11px;font-weight:900;letter-spacing:.5px;vertical-align:middle}.live:before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#fff;margin-right:5px;animation:lv 1.4s infinite}@keyframes lv{50%{opacity:.25}}
 .pimg{width:120px;height:auto;display:block;margin:0 auto -4px}
 .mgrp{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden}.mgrp>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:10px;min-height:52px;padding:6px 16px;font-size:15px;font-weight:700}.mgrp>summary::-webkit-details-marker{display:none}.mgrp[open]>summary .chev{transform:rotate(180deg)}.chev{transition:transform .15s;color:#9FB3BB}
@@ -234,12 +220,11 @@ function pushBox(){
  return h+'<div class="muted">새 사고가 올라오면 알려 드려요.</div><div style="display:grid;gap:6px;margin-top:8px"><label class="ck"><input type="radio" name="pmode" data-a="pushmode" value="mine"'+(PUSH.mode==='mine'?' checked':'')+'><span>내 서비스·거래처에 해당할 때만</span></label><label class="ck"><input type="radio" name="pmode" data-a="pushmode" value="all"'+(PUSH.mode==='all'?' checked':'')+'><span>모든 새 사고</span></label></div><div style="display:flex;gap:8px;margin-top:10px"><button class="btn sm sec" data-a="pushtest">테스트 알림</button><button class="btn sm sec" data-a="pushoff">끄기</button></div>'+msg+'</div>';
 }
 /* ===== 화면 조각 ===== */
-function pcNav(){return '<div class="pcnav"><a href="#/bhome">해킹사고 현황</a><a href="#/b">거래처 조회</a><a href="#/brespond">사고 대응</a><a href="#/broute">신고 경로</a><a href="#/bconsult">구독 상담</a><a href="#/">개인 화면</a></div>'}
 function newCount(){var st=LS('hd3-bell',0),lim=st||Date.now()-7*DAY,n=0;S.inc.forEach(function(i){if(ts(i)>lim)n++});return n+gnews().length}
 function bellBtn(){var n=S.loaded?newCount():0;return '<a class="hbell" href="#/notice" aria-label="알림'+(n?' '+n+'건':'')+'"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 17V11a6 6 0 0112 0v6l2 2H4z"/><path d="M10 21h4"/></svg>'+(n?'<em>'+(n>9?'9+':n)+'</em>':'')+'</a>'}
 function hdBar(biz,right){return '<div class="bar"><a href="'+(biz?'#/b':'#/')+'" data-a="logo" data-h="'+(biz?'#/b':'#/')+'" style="color:inherit"><b><img src="/icon.svg?v=2" alt="" width="26" height="26" style="vertical-align:-6px;margin-right:6px;border-radius:6px" onerror="this.remove()">해킹닥터'+(biz?' <span style="font-weight:700;font-size:13px;opacity:.85">기업</span>':'')+'</b></a><span style="display:flex;align-items:center">'+(right||'')+bellBtn()+'<a class="ib" href="#/'+(biz?'bmenu':'menu')+'" aria-label="메뉴">☰</a></span></div>'}
-function topBig(h1,lead,right){var biz=S.mode==='b';return '<div class="top">'+hdBar(biz,right)+(biz?pcNav():'')+'<h1>'+h1+'</h1><p class="lead">'+lead+'</p><img class="hero" src="'+(biz?'/img/card-biz.webp':'/img/hero.webp')+'" alt="" width="170" height="150" onerror="this.remove()"></div>'}
-function topSm(title,back){return '<div class="top sm"><a class="ib" href="'+(back||'#/')+'" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'</b><a class="ib" href="#/'+(S.mode==='b'?'bmenu':'menu')+'" aria-label="메뉴">☰</a>'+(S.mode==='b'?pcNav():'')+'</div>'}
+function topBig(h1,lead,right){var biz=S.mode==='b';return '<div class="top">'+hdBar(biz,right)+'<h1>'+h1+'</h1><p class="lead">'+lead+'</p><img class="hero" src="'+(biz?'/img/card-biz.webp':'/img/hero.webp')+'" alt="" width="170" height="150" onerror="this.remove()"></div>'}
+function topSm(title,back){return '<div class="top sm"><a class="ib" href="'+(back||'#/')+'" aria-label="뒤로">‹</a><b style="font-size:17px;flex:1">'+title+'</b><a class="ib" href="#/'+(S.mode==='b'?'bmenu':'menu')+'" aria-label="메뉴">☰</a>'+'</div>'}
 function stepBar(n,labels){return '<div class="steps">'+labels.map(function(l,k){return '<div'+(k+1===n?' class="on"':'')+'><b>'+(k+1)+'</b><span>'+l[0]+'</span><i>'+l[1]+'</i></div>'}).join('')+'</div>'}
 var PST=[['고르기','쓰는 서비스'],['결과','피해 가능 사고'],['참여 의사','함께 요구']];
 var BST=[['거래처 넣기','목록'],['결과','사고 기록'],['구독 상담','알림·데이터']];
@@ -473,12 +458,11 @@ function vBHome(){
  var isMine=function(i){return S.wl.some(function(n){return hit(i,n)})};
  var tab=S.btab,rows=(tab==='mine'?hasn.map(function(x){return x.l[0]}):sorted().slice(0,60)),org=LS('hd3-org','')||'우리 회사';
  var cards=rows.slice(0,30).map(function(i){return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(i.name)+(isMine(i)?'<span class="tag blue">내 거래처</span>':'')+'</b><span class="muted">'+dmd(i.date)+' · '+esc(short(i.summary||'',46))+' · '+esc(vic(i))+'</span></div><span class="go">›</span></a>'}).join('')||'<div class="card muted">'+(tab==='mine'?(S.wl.length?'내 거래처 중 최근 3년 사고 기록이 있는 곳이 없어요.':'아직 넣은 거래처가 없어요. <a href="#/b">거래처 넣기 ›</a>'):'사고가 없어요.')+'</div>';
- var tbl='<table class="tbl"><thead><tr><th>기관·서비스</th><th>사고일</th><th>분류</th><th>피해 규모</th><th>진행</th><th></th></tr></thead><tbody>'+rows.slice(0,60).map(function(i){var s=(i.sources||[])[0];return '<tr><td><b>'+esc(i.name)+'</b>'+(isMine(i)?'<span class="tag blue">내 거래처</span>':'')+'</td><td>'+dfull(i.date)+'</td><td>'+esc(i.sector||'')+'</td><td>'+esc(vic(i))+'</td><td>'+esc((procs(i)[0]&&procs(i)[0].t)||i.status||'')+'</td><td><a href="#/brespond">할 일</a>'+(s&&s.u&&/^https?:/.test(s.u)?' · <a href="'+esc(s.u)+'" target="_blank" rel="noopener noreferrer">출처 ↗</a>':'')+' · <a href="#/inc/'+esc(i.id)+'">상세</a></td></tr>'}).join('')+'</tbody></table>';
  return topBig(esc(org)+' 거래처 해킹사고','','')
  +'<div class="pg"><div class="tiles"><div><b>'+h.length+'</b><span>확인 중</span></div><div><b>'+hasn.length+'</b><span>사고 기록</span></div><div><b>'+neww.length+'</b><span>이번 주 새 사고</span></div></div>'
  +(neww.length?'<div class="sec">새 알림</div>'+neww.map(function(x){var i=x.l[0];return '<a class="row" href="#/inc/'+esc(i.id)+'"><div class="g"><b>'+esc(x.n)+'<span class="tag hot">NEW</span></b><span class="muted">'+esc(short(i.summary||'',50))+'</span></div><span class="go">›</span></a>'}).join(''):'')
  +'<div class="tabs"><button class="'+(tab==='mine'?'on':'')+'" data-a="btab" data-t="mine">내 거래처 사고</button><button class="'+(tab==='all'?'on':'')+'" data-a="btab" data-t="all">전체 사고 목록</button><a class="btn sm sec" style="margin-left:auto;flex:none" href="#/b">+ 거래처 추가</a></div>'
- +'<div class="cards" style="display:grid;gap:8px">'+cards+'</div>'+tbl
+ +'<div class="cards" style="display:grid;gap:8px">'+cards+'</div>'
  +(S.wl.length?'<div class="muted">내 거래처 '+S.wl.length+'곳: '+S.wl.map(function(n,k){return esc(n)+' <a href="#" data-a="bdel" data-k="'+k+'" aria-label="'+esc(n)+' 빼기">×</a>'}).join(', ')+'</div>':'')
  +'<a class="row" href="#/brespond"><div class="g"><b>거래처 사고 대응</b><span class="muted">24시간·72시간 할 일</span></div><span class="go">›</span></a><a class="row" href="#/broute"><div class="g"><b>우리 사고 신고 경로</b></div><span class="go">›</span></a>'
  +'</div>';
@@ -556,7 +540,7 @@ function render(){
  if(BR[r])LSset('hd3-mode','b');else if(r===''||r==='menu'||r==='home'||r==='list'||r==='pick'||r==='result'||r==='join')LSset('hd3-mode','p');
  S.mode=(BR[r]||((r==='alerts'||r==='partner'||r==='inc'||r==='notice')&&LS('hd3-mode','p')==='b'))?'b':'p';
  document.body.className=S.mode==='b'?'b':'';
- $('app').className=(r==='bhome'||r==='b'||r==='bresult')?'bw':'';
+ $('app').className='';
  var meta=document.querySelector('meta[name=theme-color]');if(meta)meta.setAttribute('content',S.mode==='b'?'#1E3A5F':'#0F766E');
  var h;
  if(r==='')h=vStart();else if(r==='pick')h=vPick();else if(r==='result')h=vResult();else if(r==='join')h=vJoin();else if(r==='home')h=vHome();else if(r==='list')h=vList();else if(r==='menu')h=vMenu();else if(r==='partner')h=vPartner();else if(r==='alerts')h=vAlerts();else if(r==='inc')h=vInc(x.id);else if(r==='page')h=vPage(x.id);
