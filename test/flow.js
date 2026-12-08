@@ -11,7 +11,7 @@ function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1
 var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
-var T={mb:[],pc:[],ext:{},st:null,loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new')};
+var T={mb:[],pc:[],ext:{},st:null,loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
 var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','마감순']];
 
 /* ===== 저장소 (서버 연동 지점) ===== */
@@ -79,6 +79,15 @@ function sortList(list,key){var k=key||T.sort,l=list.slice();
  else if(k==='app')l.sort(function(a,b){return applicantCounts(b.id).count-applicantCounts(a.id).count||HD.ts(b)-HD.ts(a)});
  else if(k==='dday')l.sort(function(a,b){var x=ddayOf(a),y=ddayOf(b);if(x==null&&y==null)return HD.ts(b)-HD.ts(a);if(x==null)return 1;if(y==null)return -1;return x-y});
  else l.sort(function(a,b){return firstTs(b)-firstTs(a)||HD.ts(b)-HD.ts(a)});return l}
+var CATS=[['all','전체'],['fin','금융'],['corp','사기업'],['pub','공공기관']];
+function catOf(i){var sc=String(i.sector||''),nm=String(i.name||'');
+ if(/공공|정부|지자체|행정|사법|국가|군|경찰|소방|지방/.test(sc))return 'pub';
+ if(/금융|보험|증권|카드|은행|핀테크|결제|페이|저축|캐피탈|자산운용/.test(sc)||/증권|카드|은행|보험|캐피탈|저축은행|금융/.test(nm))return 'fin';
+ if(/대학교|대학$|대학 |공단|공사$|진흥원|연구원|연구회|시청|구청|도청|군청|교육청|교육지원청|협의회|위원회|재단|부$|청$|처$|원$|공공|국립|시립|도립|병원$/.test(nm))return 'pub';
+ return 'corp'}
+function catBar(){return '<div class="tsort tcat" role="tablist" aria-label="분류">'+CATS.map(function(x){return '<button class="'+((T.cat||'all')===x[0]?'on':'')+'" data-t="cat" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
+function searchBox(){return '<div class="tsearch"><input type="search" id="tq" placeholder="기업·기관명 검색" value="'+esc(T.q||'')+'" autocomplete="off" enterkeyhint="search">'+(T.q?'<button type="button" data-t="qclear" aria-label="지우기">×</button>':'')+'</div>'}
+function filterList(l){var c=T.cat||'all',q=(T.q||'').trim().toLowerCase();return l.filter(function(i){if(c!=='all'&&catOf(i)!==c)return false;if(q&&String(i.name||'').toLowerCase().indexOf(q)<0&&short(i.name).toLowerCase().indexOf(q)<0)return false;return true})}
 function sortBar(){return '<div class="tsort" role="tablist" aria-label="정렬">'+SORTS.map(function(x){return '<button class="'+(T.sort===x[0]?'on':'')+'" data-t="sort" data-k="'+x[0]+'">'+x[1]+'</button>'}).join('')+'</div>'}
 function estOf(i){if(!i)return {max:null,basis:[],confidence:'low'};var x=extOf(i);
  if(Number(x.expectedCompensationMax)>0)return {max:Number(x.expectedCompensationMax),basis:(x.expectedCompensationBasis||[]).map(function(id){return T.pc.filter(function(c){return c.id===id})[0]}).filter(Boolean),confidence:'manual'};
@@ -115,8 +124,8 @@ function vFeed(){ /* T2 */
  h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
   +'<a class="btn sec" href="'+ROUTES.list+'">피해 사건 전체 보기 ('+all.length+'건) ›</a>';
  h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
-function vListT(){var all=sortList(HD.sorted()),n=T.more||30,show=all.slice(0,n);
- return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+sortBar()+'<div class="tlistnote">전체 '+all.length+'건 중 '+Math.min(n,all.length)+'건</div>'+(HD.S.loaded?show.map(function(i){return card(i)}).join('')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
+function vListT(){var tot=HD.sorted().length,all=sortList(filterList(HD.sorted())),n=T.more||30,show=all.slice(0,n);
+ return bar('피해 사건',ROUTES.feed)+'<div class="pg tpad">'+searchBox()+catBar()+sortBar()+'<div class="tlistnote">'+(all.length===tot?'전체 '+tot+'건 중 '+Math.min(n,all.length)+'건':'조건에 맞는 '+all.length+'건(전체 '+tot+'건) 중 '+Math.min(n,all.length)+'건')+'</div>'+(HD.S.loaded?(show.length?show.map(function(i){return card(i)}).join(''):'<div class="card muted">조건에 맞는 사고가 없어요.</div>')+(all.length>n?'<button class="btn sec" data-t="more">더 보기 ('+(all.length-n)+'건 남음)</button>':''):loading())+'<div class="tdis">'+DIS+'</div></div>'+tnav('list')}
 function vIncT(id){ /* T3 */
  var i=HD.byId(id);if(!HD.S.loaded)return bar('사고 상세',ROUTES.feed)+'<div class="pg">'+loading()+'</div>';
  if(!i)return bar('사고 상세',ROUTES.feed)+'<div class="pg"><div class="card">사고를 찾지 못했어요.</div></div>';
@@ -205,9 +214,12 @@ function view(p){var r=p[0]||'',id=p[1]||'';
  return vFeed()}
 
 /* ===== 이벤트 ===== */
+document.addEventListener('input',function(e){if(e.target&&e.target.id==='tq'){var v=e.target.value;clearTimeout(T._qt);T._qt=setTimeout(function(){T.q=v;T.more=30;var el=document.getElementById('tq'),pos=el&&el.selectionStart;HD.render();var n=document.getElementById('tq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}},250)}});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-t]');if(!t)return;var a=t.getAttribute('data-t'),id=t.getAttribute('data-id');
  if(a==='gate'){e.preventDefault();if(!logged()){HD.need(id?ROUTES.inc+id:ROUTES.feed);return}location.hash=id?ROUTES.inc+id:ROUTES.feed;return}
  if(a==='share'){e.preventDefault();e.stopPropagation();var si=HD.byId(id);if(si)doShare(si);return}
+ if(a==='cat'){T.cat=t.getAttribute('data-k');LSset('hd_test_cat',T.cat);T.more=30;HD.render();return}
+ if(a==='qclear'){T.q='';T.more=30;HD.render();return}
  if(a==='sort'){T.sort=t.getAttribute('data-k');LSset('hd_test_sort',T.sort);T.more=30;HD.render();return}
  if(a==='more'){T.more=(T.more||30)+30;HD.render();return}
  if(a==='apply'){T.sheet=id;T.msg='';HD.render();return}
