@@ -67,7 +67,7 @@ function isMobile(){return /Android|iPhone|iPad|iPod/i.test(navigator.userAgent)
 function doShare(i){var text=shareText(i),url=shareUrl(i);
  var copy=function(){var done=function(){HD.toast('공유 문구를 복사했어요. 카톡·SNS에 붙여넣기 하세요.')};
   try{if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){prompt('아래 문구를 복사해 공유하세요',text)})}else prompt('아래 문구를 복사해 공유하세요',text)}catch(e){prompt('아래 문구를 복사해 공유하세요',text)}};
- if(navigator.share&&isMobile()){navigator.share({title:short(i.name)+' 피해 참여',text:text,url:url}).then(function(){HD.toast('공유했어요.')}).catch(function(e){if(!e||e.name!=='AbortError')copy()});return}
+ if(navigator.share){navigator.share({title:short(i.name)+' 피해 참여',text:text,url:url}).then(function(){HD.toast('공유했어요.')}).catch(function(e){if(!e||e.name!=='AbortError')copy()});return}
  copy()}
 /* TODO: 카카오톡 전용 공유(카카오 JS SDK, 앱 키 등록 필요) — navigator.share 가 없는 PC 브라우저용. docs/test/README.md 참고 */
 var RELIEF_RULE='개인정보 보호법 시행령 제52조 제1호 가목: 개인정보처리자와 분쟁해결이나 피해보상에 관한 <b>합의가 이루어진</b> 정보주체는 집단분쟁조정 대상에서 제외돼요. 회사 지원금을 받는 것이 \'합의\'에 해당하는지는 수령 조건(합의서·이의 제기 포기 조항)에 따라 달라질 수 있어요. 받기 전에 안내문의 조건을 확인하세요. 법률 판단이 아니에요.';
@@ -162,25 +162,25 @@ function stageInfo(k){var st=(T.st&&T.st.stages)||[];return st.filter(function(x
 function ymd(ms){var d=new Date(ms+9*3600000);return d.getUTCFullYear()+'.'+('0'+(d.getUTCMonth()+1)).slice(-2)+'.'+('0'+d.getUTCDate()).slice(-2)}
 function ym(ms){return ymd(ms).slice(0,7)}
 function daysSince(iso){return Math.max(0,Math.floor((Date.now()-Date.parse(iso))/86400000))}
-function stageAt(a){return a.stageAt||a.appliedAt}
+function stageAt(a){ /* 단계 시작 시각: 사고 단위(모든 신청자 공통). 서버 incident_stage.stage_at → ext.stageAt → (접수 단계) 사고 등록 시각 → 신청자 기록 */
+ var i=HD.byId(a.incidentId),x=i?extOf(i):{};if(x.stageAt)return x.stageAt;
+ if(stageIdx(a)===0){var o=x.openedAt||a.appliedAt;return Date.parse(o)<Date.parse(a.appliedAt)?o:a.appliedAt}return a.stageAt||a.appliedAt}
 function timeline(a){var cur=stageIdx(a),ds=daysSince(stageAt(a));
  return '<div class="ttl">'+STAGES.map(function(s,k){var si=stageInfo(s),md=si&&si.median_days;var sub='',right='';
   if(k===cur)sub='<em>'+(md>0?ds+'일째 진행 중':'현재 단계')+' · '+HD.dfull(stageAt(a))+'</em>';
   if(k>=cur&&si&&md>0)right='<b class="tmed'+(k===cur?' on':'')+'">중앙값 '+md+'일</b>';
   else if(k<cur)right='<b class="tmed done">완료</b>';
   return '<div class="'+(k<=cur?'d':'')+(k===cur?' cur':'')+'"><i>'+(k<cur?'✓':k+1)+'</i><span><b>'+s+'</b>'+sub+'</span>'+right+'</div>'}).join('')+'</div>'}
-function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Date.parse(stageAt(a)),rows='',tot=0;
+function schedule(a){var st=(T.st&&T.st.stages)||[];if(!st.length)return '';var cur=stageIdx(a),t=Math.max(Date.parse(stageAt(a)),Date.now()),rows='',tot=0;
  st.forEach(function(x,k){var md=x.median_days||0;if(!md&&!x.legal_days)return;if(k>=cur){tot+=md;t+=md*86400000}
-  rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r">'+(md>0?md+'일':'–')+(x.n?'<i>n='+x.n+'</i>':'')+'</td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});
+  rows+='<tr'+(k<cur?' class="done"':(k===cur?' class="cur"':''))+'><td>'+esc(x.label)+' → '+esc(x.next||'종료(수락 여부 통지)')+'</td><td class="r"><b>'+(k<cur?'완료':ym(t))+'</b></td><td class="r muted">'+(x.legal_days?x.legal_days+'일':'–')+'</td></tr>'});
  var S=T.st,pz=S.pause||{},tt=S.totals||{},cs=S.cases||[];
  var ct=cs.map(function(c){var g=c.segments||{},nm=c.name.split(' ('),bd=(c.body||'').indexOf('소비자')>=0?'소비자원':'개인정보위';return '<div class="tcase"><div><b>'+esc(nm[0])+'</b> <span class="tag">'+bd+' '+esc((c.decided||c.opened||c.filed||'').slice(0,4))+'</span></div><div class="muted">신청 '+esc(c.filed||'')+' → 개시 '+esc(c.opened||'–')+' → 결정 '+esc(c.decided||'–')+(g.file_to_decide!=null?' <b>('+g.file_to_decide+'일)</b>':'')+'</div><div style="color:#7F1D1D">'+esc(c.resultNote||'')+(c.award?' · '+esc(c.award):'')+'</div></div>'}).join('');
- return '<div class="card"><h3>예상 완료 일정 <span class="tbadge" style="background:#EEF3F5;color:var(--soft)">중앙값 기준</span></h3><table class="tsched"><thead><tr><th>단계 전이</th><th class="r">예상 완료</th><th class="r">중앙값</th><th class="r">법정 기한</th></tr></thead><tbody>'+rows+'</tbody></table>'
+ return '<div class="card"><h3>예상 완료 일정</h3><table class="tsched"><thead><tr><th>단계 전이</th><th class="r">예상 완료</th><th class="r">법정 기한</th></tr></thead><tbody>'+rows+'</tbody></table>'
  +'<div style="font-size:14px;margin-top:8px"><b>남은 단계 합계 약 '+Math.round(tot/30)+'개월 · 예상 결과 '+ym(t)+'</b></div>'
- +(pz.median_days?'<div class="twarn" style="background:#EEF3F5;color:var(--soft)">⏸ 개인정보위가 이 사고를 조사 중이면 처분이 나올 때까지 조정이 멈춰요. 지금까지 사례에서 약 '+pz.median_days+'일(SKT 70일·쿠팡 123일) 더 걸렸어요.</div>':'')
- +'<details class="tdet"><summary>중앙값 근거: 집단분쟁조정 '+cs.length+'건 공개 일정</summary>'+ct
- +'<div class="tdis">신청→결정 중앙값 '+(tt.file_to_decide?tt.file_to_decide.median_days+'일(n='+tt.file_to_decide.n+')':'–')+' · 신청→결과 확정 '+(tt.file_to_result?tt.file_to_result.median_days+'일(n='+tt.file_to_result.n+')':'–')+'. 단계 중앙값은 구간별로 따로 내서 합이 전체 중앙값과 다를 수 있어요. 일반(개인) 분쟁조정 평균 처리기간은 2025년 22.7일, 2026년 9월까지 26일(개인정보위 국회 제출 자료).</div>'
- +'<div class="tdis">출처: '+cs.map(function(c){return (c.sources||[]).slice(0,1).map(function(u){return '<a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+esc(c.name.split(' (')[0])+' ↗</a>'}).join('')}).join(' · ')+'</div></details>'
- +'<div class="tdis" style="margin-top:8px">중앙값은 공개 일정이 확인되는 사례 기준이라 사례가 쌓이면 바뀝니다. 법정 기한은 연장될 수 있어요. 법률 판단이 아니에요.</div></div>'}
+ +'<div class="twarn" style="background:#EEF3F5;color:var(--soft)">⏸ 개인정보위가 이 사고를 조사 중이면 처분이 나올 때까지 조정이 멈출 수 있어요.</div>'
+
+ +'<div class="tdis" style="margin-top:8px">예상 일정은 공개된 집단분쟁조정 사례의 단계별 소요 기간(중앙값) 기준이라 사례가 쌓이면 바뀔 수 있어요. 법정 기한은 연장될 수 있어요. 법률 판단이 아니에요.</div></div>'}
 function vApplied(id){ /* T4 */
  var apps=applicationRepo.list();
  if(!id){var mine={};apps.forEach(function(a){mine[a.incidentId]=1});
@@ -193,10 +193,7 @@ function vApplied(id){ /* T4 */
  var es=estOf(i),kf=kakaoFriendCheck();
  return bar('참여 완료',ROUTES.feed)+'<div class="pg tpad"><div class="tbig" style="text-align:center"><h2 style="margin:0;font-size:21px">참여 신청이 접수됐어요</h2><div class="muted" style="margin-top:4px">'+esc(short(i.name))+' · '+(es.max?'예상 보상액 최대 '+E.manwon(es.max):'보상액 산정 중')+'</div></div>'
   +'<div class="card"><h3>진행 현황</h3>'+timeline(a)+'<div style="font-size:14px;margin-top:4px"><b>각 단계가 바뀔 때마다 카카오톡으로 알려 드려요</b></div></div>'+schedule(a)
-  +'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3>진행 상황을 카카오톡으로 받으려면</h3><div style="font-size:14px;margin-bottom:8px">해킹닥터 카카오톡 채널을 친구 추가해 주세요. 단계가 바뀔 때마다 이 사고의 진행 상황을 카톡으로 알려 드려요.</div>'
-  +(kf?'<div class="tag ok" style="margin:0 0 8px;font-size:13px;padding:6px 10px">✓ 채널 추가됨 · 카톡으로 알림을 받아요</div>'
-   :'<a class="btn kk" href="'+esc(KAKAO_CHANNEL||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a><button class="btn sm sec" style="margin-top:8px" data-t="kchdone">추가했어요</button>')
-  +'<div class="tdis" style="margin-top:8px">전화번호는 받지 않아요. 채널을 추가하지 않으면 앱 알림(푸시)으로만 알려 드려요.</div></div>'
+  +(kf?'':'<div class="card" style="border:2px solid #FEE500;background:#FFFDF0"><h3 style="margin-bottom:8px">친구 추가하고 진행 상황 카톡으로 알림받기</h3><a class="btn kk" href="'+esc(KAKAO_CHANNEL||'#')+'"'+(KAKAO_CHANNEL?' target="_blank" rel="noopener noreferrer"':'')+' data-t="kch">카카오톡 채널 추가하기</a></div>')
   +'<div class="card" style="border:2px solid var(--ac)"><h3>함께 신청할수록 힘이 커져요</h3><div class="muted" style="margin-bottom:8px">카톡·SNS로 이 사고 참여 링크를 보내 주세요.</div>'+shareBtn(i,'')+'</div>'
   +'<a class="btn" href="'+ROUTES.feed+'">다른 사고도 확인하기</a><div class="tdis">'+DIS+'</div></div>'+tnav('applied')}
 function noticeFeed(){ /* 저장된 알림 + 최근 사고·내 참여 상태로 만든 알림 내역 (3종) */
@@ -236,7 +233,7 @@ function vMeT(){ /* T7 내 정보 */
  if(!on||!u)return h+'<div class="card">'+(on?'테스트 모드라 서버 계정이 없어요. 로그인하면 서버에 저장된 가입 정보가 여기 표시돼요.':'로그인하면 서버에 저장된 가입 정보를 볼 수 있어요.')+'<button class="btn" style="margin-top:10px" data-t="login">로그인</button></div>'+(on?'<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="reset">이 기기의 테스트 데이터 지우기</button></div>':'')+'</div>'+tnav('menu');
  var am=(u&&u.app_metadata)||{},um=(u&&u.user_metadata)||{},prov={kakao:'카카오',google:'구글',email:'이메일'};
  var rows=[['로그인 수단',prov[am.provider]||am.provider||'–'],['이름',um.name||um.full_name||um.preferred_username||'(제공 안 함)'],['이메일',(u&&u.email)||'(수집 안 함)'],['가입일',u&&u.created_at?HD.dfull(u.created_at):'–'],['최근 로그인',u&&u.last_sign_in_at?HD.dfull(u.last_sign_in_at):'–'],['회원 번호',u&&u.id?String(u.id).slice(0,8)+'…':'–']];
- if(!u)rows=[['상태','테스트 로그인(서버 계정 없음)']];
+ if(!u)rows=[['상태','테스트 로그인(서버 계정 없어요)']];
  h+='<div class="card"><h3>서버에 저장된 가입 정보</h3>'+rows.map(function(r){return '<div class="tmrow" style="min-height:44px;padding:6px 0"><span style="flex-direction:row;justify-content:space-between;gap:10px"><small style="font-size:13px">'+esc(r[0])+'</small><b style="font-size:14px;text-align:right">'+esc(r[1])+'</b></span></div>'}).join('')
   +'<div class="tdis" style="margin-top:8px">해킹닥터 서버에는 로그인 계정 정보만 있어요. 전화번호는 받지 않고, 참여 신청·알림 목록은 이 기기에만 저장돼요.</div></div>';
  h+='<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="deltoggle">계정·데이터 삭제(탈퇴)</button></div>';
@@ -279,7 +276,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='read'){notificationRepo.markRead(t.getAttribute('data-n'));return}
  if(a==='sheetclose'){if(t.classList.contains('tsheet')&&e.target!==t)return;T.sheet=null;HD.render();return}
  if(a==='applyok'){var c=document.getElementById('tagree');T.agree=!!(c&&c.checked);if(!T.agree){T.msg='알림 수신에 동의해야 진행 상황을 알려 드릴 수 있어요.';HD.render();return}applicationRepo.add(id);T.sheet=null;T.msg='';location.hash=ROUTES.appliedOne+id;return}
- if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.')}return}
+ if(a==='kch'){if(!KAKAO_CHANNEL){e.preventDefault();HD.toast('카카오톡 채널을 개설한 뒤 연결돼요.');return}LSset(KEY.kch,true);setTimeout(function(){HD.render()},500);return}
  if(a==='kchdone'){LSset(KEY.kch,true);HD.toast('카톡으로 진행 상황을 알려 드릴게요.');HD.render();return}
  if(a==='ui'){LSset(KEY.ui,t.getAttribute('data-v'));HD.render();return}
  if(a==='mock'){LSset(KEY.mock,!LS(KEY.mock,false));HD.render();return}
