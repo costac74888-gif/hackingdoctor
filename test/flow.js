@@ -125,7 +125,8 @@ function vMain(){ /* T1 */
 function vFeed(){ /* T2 */
  var apps=applicationRepo.list(),sum=sumComp(),all=HD.sorted();
  var rec=all.slice(0,10);
- var h='<div class="top">'+bigBar()+'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'테스트 로그인 중')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p></div><div class="pg tpad">';
+ var mb=T.mb||[],tot=mb.reduce(function(a,x){return a+(x.affected||0)},0);
+ var h='<div class="top">'+bigBar()+(apps.length?'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'내 참여 현황')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p>':'<h1>올해만 '+mb.length+'개 기업에서<br>'+(tot?bigNum(tot):'–')+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 건 이상 유출 사고 기준 · 유출 건수 합계</p>')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
  var SL={new:'최초 피해일이 늦은 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'디데이가 가까운 순'};
  h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
@@ -249,7 +250,8 @@ function vSwitch(){ /* T0 운영자 패널 */
 
 /* ===== 라우팅 (index.html이 #/test/… 를 넘긴다) ===== */
 function view(p){var r=p[0]||'',id=p[1]||'';
- if(r===''){if(logged()){location.replace(ROUTES.feed);return ''}return vMain()}
+ if(r===''){location.replace(ROUTES.feed);return ''} /* 로그인 전에도 홈(피드)으로. 옛 랜딩(T1)은 #/test/intro */
+ if(r==='intro')return vMain();
  if(r==='_switch')return vSwitch();
  if(r==='menu')return vMenuT();
  if(r==='me')return vMeT();
