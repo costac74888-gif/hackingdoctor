@@ -4,7 +4,10 @@
 (function(){"use strict";
 var HD=window.HD,E=window.HDEstimate;if(!HD||!E)return;
 var esc=HD.esc,LS=HD.LS,LSset=HD.LSset;
-var KEY={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',kch:'hd_test_kch',watch:'hd_test_watch'};
+var KEY0={apps:'hd_test_apps',notis:'hd_test_notis',set:'hd_test_settings',mock:'hd_test_mocklogin',ui:'hd_ui_variant',kch:'hd_test_kch',watch:'hd_test_watch'};
+/* 참여·알림·관심·카톡 상태는 로그인 사용자별로 분리 저장(로그아웃하면 안 보이고 다시 로그인하면 보임). 서버 연동 후에는 서버 값으로 교체. */
+var KEY={set:KEY0.set,mock:KEY0.mock,ui:KEY0.ui};
+['apps','notis','kch','watch'].forEach(function(k){Object.defineProperty(KEY,k,{get:function(){var u=(window.HD&&HD.S&&HD.S.user)||'';return KEY0[k]+(u?':'+String(u).slice(0,12):'')},enumerable:true})});
 /* 카카오톡 채널 — 개설 뒤 채널 URL(https://pf.kakao.com/_xxxx)을 넣는다. 비어 있으면 안내만 표시. 친구 여부 실제 확인은 카카오 비즈 앱 + '카카오톡 채널 추가 상태 및 내역' 동의항목 승인 뒤 kakaoFriendCheck()에 연결 */
 var KAKAO_CHANNEL='';
 function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1/api/talk/channels 로 교체 */
@@ -275,7 +278,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='gate'){e.preventDefault();if(!logged()){HD.need(id?ROUTES.inc+id:ROUTES.feed);return}location.hash=id?ROUTES.inc+id:ROUTES.feed;return}
  if(a==='share'){e.preventDefault();e.stopPropagation();var si=HD.byId(id);if(si)doShare(si);return}
  if(a==='deltoggle'){T.delOpen=!T.delOpen;HD.S.msg='';HD.render();return}
- if(a==='acctdel2'){var dc=document.getElementById('delc');if(!dc||dc.value.trim()!=='삭제'){HD.S.msg='확인 칸에 “삭제”라고 입력해 주세요.';HD.render();return}var sb=HD.sb&&HD.sb();if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){HD.S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';HD.render();return}Object.keys(KEY).forEach(function(k){try{localStorage.removeItem(KEY[k])}catch(x){}});['hd3-gsig','hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){HD.S.msg='';HD.S.user=null;HD.S.mine={};T.delOpen=false;location.hash='#/page/deleted'})});return}
+ if(a==='acctdel2'){var dc=document.getElementById('delc');if(!dc||dc.value.trim()!=='삭제'){HD.S.msg='확인 칸에 “삭제”라고 입력해 주세요.';HD.render();return}var sb=HD.sb&&HD.sb();if(!sb||!confirm('정말 계정을 삭제할까요? 되돌릴 수 없어요.'))return;sb.rpc('delete_my_account').then(function(r){if(r.error||r.data!==true){HD.S.msg='삭제하지 못했어요. 잠시 뒤 다시 시도해 주세요.';HD.render();return}Object.keys(localStorage).forEach(function(k){if(/^hd_test_/.test(k))try{localStorage.removeItem(k)}catch(x){}});['hd3-gsig','hd-agree','hd-agree-sent'].forEach(function(k){try{localStorage.removeItem(k)}catch(x){}});sb.auth.signOut().finally(function(){HD.S.msg='';HD.S.user=null;HD.S.mine={};T.delOpen=false;location.hash='#/page/deleted'})});return}
  if(a==='nf'){T.nfilter=t.getAttribute('data-k');HD.render();return}
  if(a==='ntoggle'){T.nset=!T.nset;HD.render();return}
  if(a==='cat'){T.cat=t.getAttribute('data-k');LSset('hd_test_cat',T.cat);T.more=30;HD.render();return}
@@ -296,7 +299,7 @@ document.addEventListener('click',function(e){var t=e.target.closest&&e.target.c
  if(a==='mksample'){var inc=HD.sorted().filter(function(i){return !HD.inMed(i)}).slice(0,5);if(inc.length<5){HD.toast('사고 목록을 아직 불러오지 못했어요.');return}var off=[3,30,80,160,250];var l=inc.map(function(i,k){var sa=new Date(Date.now()-[3,5,20,40,10][k]*86400000).toISOString();return {incidentId:i.id,appliedAt:new Date(Date.now()-off[k]*86400000).toISOString(),stageAt:sa,status:STAGES[k]}});LSset(KEY.apps,l);HD.toast('단계별 샘플 5건을 만들었어요. 내 참여에서 확인하세요.');location.hash=ROUTES.applied;return}
  if(a==='mknew'){var i=HD.sorted()[0];if(!i){HD.toast('사고 목록을 아직 불러오지 못했어요.');return}notificationRepo.push({type:'NEW_INCIDENT_PUBLISHED',incidentId:i.id});HD.toast('새 사고 알림을 만들었어요.');return}
  if(a==='mkstatus'){var ap=applicationRepo.list()[0];if(!ap)return;var k=Math.min(STAGES.length-1,stageIdx(ap)+1);applicationRepo.setStatus(ap.incidentId,STAGES[k]);HD.toast('단계를 바꾸고 알림을 만들었어요.');return}
- if(a==='reset'){applicationRepo.clear();notificationRepo.clear();HD.toast('초기화했어요.');return}
+ if(a==='reset'){Object.keys(localStorage).forEach(function(k){if(/^hd_test_(apps|notis|watch|kch)/.test(k))try{localStorage.removeItem(k)}catch(x){}});HD.toast('초기화했어요.');HD.render();return}
 });
 document.addEventListener('change',function(e){var t=e.target;if(t.getAttribute&&t.getAttribute('data-t')==='set'){var s=settings();s[t.getAttribute('data-k')]=!!t.checked;LSset(KEY.set,s);HD.render()}});
 
