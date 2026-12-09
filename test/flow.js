@@ -44,7 +44,7 @@ function sendAlimtalk(ev){ /* TODO: 카카오 알림톡 발송 — 비즈니스 
 function applicantCounts(id){var x=T.ext[id]||{};return {count:x.applicantCount||0,c24:x.applicantCount24h||0}}
 
 /* ===== 공통 ===== */
-function bigNum(n){var eok=Math.floor(n/100000000),rest=n%100000000,cm=Math.round(rest/10000000);if(cm===10){eok++;cm=0}return (eok?eok+'억 ':'')+(cm?cm+'천만 ':'')+'명'}
+function bigNum(n){var eok=Math.floor(n/100000000),rest=n%100000000,cm=Math.round(rest/10000000);if(cm===10){eok++;cm=0}return (eok?eok+'억 ':'')+(cm?cm+'천만 ':'')+'건'}
 function short(n){return String(n||'').split(' (')[0]}
 function logged(){return !!(HD.S.user||LS(KEY.mock,false))}
 function extOf(i){return T.ext[i.id]||{}}
@@ -115,7 +115,7 @@ function sumComp(){var s=0;applicationRepo.list().forEach(function(a){var i=HD.b
 /* ===== 화면 ===== */
 function vMain(){ /* T1 */
  var items=T.mb,orgs=items.length,tot=items.reduce(function(s,x){return s+(x.affected||0)},0);
- var h='<div class="top">'+bigBar()+'<h1>올해만 '+orgs+'개 기업에서<br>'+bigNum(tot)+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 명 이상 유출 사고 기준</p></div><div class="pg">';
+ var h='<div class="top">'+bigBar()+'<h1>올해만 '+orgs+'개 기업에서<br>'+bigNum(tot)+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 건 이상 유출 사고 기준 · 유출 건수 합계</p></div><div class="pg">';
  if(!T.loaded||!HD.S.loaded)h+=loading();
  h+=items.slice(0,6).map(function(m){var i=HD.byId(m.incidentId||m.id)||{id:m.id,name:m.org,victims:m.affected,leaked:m.leakedSummary,date:m.date};var es=Number(m.expectedCompensationMax)>0?{max:m.expectedCompensationMax}:estOf(i);
   return '<a class="tcard" href="'+ROUTES.inc+esc(i.id)+'" data-t="gate" data-id="'+esc(i.id)+'"><div class="org">'+esc(m.org)+ddayChip(i)+'</div>'+firstLine(i)+'<div class="aff">'+esc(m.affectedLabel||HD.vic(i))+'</div><div class="lk"><b>유출</b> '+esc(m.leakedSummary?leakedShort({leaked:m.leakedSummary}):leakedShort(i))+'</div><div class="foot">'+compChip(es)+'<span class="tsub">'+esc(HD.dmd(m.date))+'</span></div></a>'}).join('');
