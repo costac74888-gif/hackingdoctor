@@ -217,7 +217,7 @@ function vNoticeT(){ /* T5 */
  return h+'</div>'+tnav('')}
 function mrowT(h,t,d,right){var ext=/^\//.test(h)&&!/^\/#/.test(h);return '<a class="tmrow" href="'+esc(h)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<i>›</i></a>'}
 function vMenuT(){ /* T6 마이페이지 */
- var u=HD.S.user,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),st=settings();
+ var u=HD.S.userObj,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),st=settings();
  var who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'회원'):(on?'테스트 로그인':'');
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
  h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(on?'카카오·구글 계정으로 로그인됨':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div></div>'+(on?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="gate" data-id="">로그인</button>')+'</div>';
@@ -228,7 +228,7 @@ function vMenuT(){ /* T6 마이페이지 */
  h+='<div class="card tmenu">'+mrowT('#/b','기업·기관 서비스','거래처 사고 조회 · 사고 대응 안내')+(HD.S.admin?mrowT('/admin/','관리자','운영자 전용'):'')+'</div>';
  return h+'<div class="tfoot"><a href="/terms.html" target="_blank" rel="noopener noreferrer">이용약관</a> · <a href="/privacy.html" target="_blank" rel="noopener noreferrer">개인정보처리방침</a><div>운영 빌드리머스 · 대표 조혜성 · 사업자등록번호 301-41-68319</div></div></div>'+tnav('menu')}
 function vMeT(){ /* T7 내 정보 */
- var u=HD.S.user,on=logged();
+ var u=HD.S.userObj,on=logged();
  var h=bar('내 정보',ROUTES.menu)+'<div class="pg tpad">';
  if(!on)return h+'<div class="card">로그인하면 서버에 저장된 가입 정보를 볼 수 있어요.<button class="btn" style="margin-top:10px" data-t="gate" data-id="">로그인</button></div></div>'+tnav('menu');
  var am=(u&&u.app_metadata)||{},um=(u&&u.user_metadata)||{},prov={kakao:'카카오',google:'구글',email:'이메일'};
