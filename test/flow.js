@@ -12,7 +12,7 @@ var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
 var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7,openTest:true},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
-var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','마감순']];
+var SORTS=[['new','최신순'],['vic','피해순'],['comp','예상보상액'],['app','참여자 수'],['dday','마감순']];
 
 /* ===== 저장소 (서버 연동 지점) ===== */
 var applicationRepo={
@@ -84,6 +84,7 @@ function ddayChip(i){var d=ddayOf(i);if(d==null)return '';return '<span class="t
 function sortList(list,key){var k=key||T.sort,l=list.slice();
  if(k==='comp')l.sort(function(a,b){return (estOf(b).max||0)-(estOf(a).max||0)||HD.ts(b)-HD.ts(a)});
  else if(k==='app')l.sort(function(a,b){return applicantCounts(b.id).count-applicantCounts(a.id).count||HD.ts(b)-HD.ts(a)});
+ else if(k==='vic')l.sort(function(a,b){var x=Number(a.victims)||0,y=Number(b.victims)||0;return (y-x)||(HD.ts(b)-HD.ts(a))});
  else if(k==='dday')l.sort(function(a,b){var x=ddayOf(a),y=ddayOf(b);if(x==null&&y==null)return HD.ts(b)-HD.ts(a);if(x==null)return 1;if(y==null)return -1;return x-y});
  else l.sort(function(a,b){return firstTs(b)-firstTs(a)||HD.ts(b)-HD.ts(a)});return l}
 var CATS=[['all','전체'],['fin','금융'],['corp','사기업'],['pub','공공기관']];
@@ -128,7 +129,7 @@ function vFeed(){ /* T2 */
  var mb=T.mb||[],tot=mb.reduce(function(a,x){return a+(x.affected||0)},0);
  var h='<div class="top">'+bigBar()+(apps.length?'<h1 style="font-size:24px">'+(HD.S.user?'반가워요':'내 참여 현황')+'</h1><p class="lead" style="max-width:none">참여 중 '+apps.length+'건 · 예상 보상 합계 '+(sum?'최대 '+E.manwon(sum):'–')+'</p>':'<h1>올해만 '+mb.length+'개 기업에서<br>'+(tot?bigNum(tot):'–')+'의 정보가 털렸어요</h1><p class="lead" style="max-width:none">최근 1년 · 100만 건 이상 유출 사고 기준 · 유출 건수 합계</p>')+'</div><div class="pg tpad">';
  if(!HD.S.loaded||!T.loaded)h+=loading();
- var SL={new:'최초 피해일이 늦은 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'디데이가 가까운 순'};
+ var SL={new:'최초 피해일이 늦은 순',vic:'피해 규모가 큰 순',comp:'예상 보상액이 높은 순',app:'참여 신청이 많은 순',dday:'마감이 가까운 순'};
  h+='<div class="sec">피해 사건</div>'+sortBar()+'<div class="tlistnote">'+esc(SL[T.sort]||SL.new)+' 상위 <b>'+Math.min(5,all.length)+'건</b> · 전체 '+all.length+'건</div>'+sortList(all).slice(0,5).map(function(i){return card(i)}).join('')
   +'<a class="btn sec" href="'+ROUTES.list+'">피해 사건 전체 보기 ('+all.length+'건) ›</a>';
  h+='<div class="tdis">'+DIS+'</div></div>'+tnav('feed');return h}
