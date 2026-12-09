@@ -11,7 +11,7 @@ function kakaoFriendCheck(){return LS(KEY.kch,false)} /* TODO: 카카오 API /v1
 var ROUTES={main:'#/test',feed:'#/test/feed',list:'#/test/list',inc:'#/test/inc/',applied:'#/test/applied',appliedOne:'#/test/applied/',notice:'#/test/notice',sw:'#/test/_switch',menu:'#/test/menu',me:'#/test/me'};
 var STAGES=['접수','모임 성립','조정 신청','조정 진행','조정 결과'];
 var DIS='과거 사례 기반 AI 추정치이며 실제 결과와 다를 수 있어요. 법률 판단이 아니에요.';
-var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
+var T={mb:[],pc:[],ext:{},st:null,cfg:{groupMin:50,deadlineDays:7,openTest:true},loaded:false,sheet:null,agree:true,msg:'',sort:LS('hd_test_sort','new'),cat:LS('hd_test_cat','all'),q:''};
 var SORTS=[['new','최신순'],['comp','보상액 높은순'],['app','참여자 많은순'],['dday','마감순']];
 
 /* ===== 저장소 (서버 연동 지점) ===== */
@@ -46,7 +46,8 @@ function applicantCounts(id){var x=T.ext[id]||{};return {count:x.applicantCount|
 /* ===== 공통 ===== */
 function bigNum(n){var eok=Math.floor(n/100000000),rest=n%100000000,cm=Math.round(rest/10000000);if(cm===10){eok++;cm=0}return (eok?eok+'억 ':'')+(cm?cm+'천만 ':'')+'건'}
 function short(n){return String(n||'').split(' (')[0]}
-function logged(){return !!(HD.S.user||LS(KEY.mock,false))}
+function openTest(){return !!(T.cfg&&T.cfg.openTest)}
+function logged(){return !!(HD.S.user||LS(KEY.mock,false)||openTest())}
 function extOf(i){return T.ext[i.id]||{}}
 var SENS=[[3,/주민\s*등록\s*번호|주민번호|여권|운전면허|면허|신분증|외국인등록|고유식별/],[2,/비밀번호|카드번호|CVC|계좌|인증|CI\b|DI\b|연계정보|건강|진료|병력|의료|처방|민감|장애|환자|이력서|학력|경력|직업|소득|사진|가족|자격|위치|체중|주문|구매|결제/],[1,/주소|생년월일|출생|전화|휴대|연락처|이메일|e-?mail|아이디|ID\b|회원번호|고객번호|성별|이름|성명|나이/i]];
 function sensOf(t){for(var k=0;k<SENS.length;k++)if(SENS[k][1].test(t))return SENS[k][0];return 0}
@@ -218,9 +219,9 @@ function vNoticeT(){ /* T5 */
 function mrowT(h,t,d,right){var ext=/^\//.test(h)&&!/^\/#/.test(h);return '<a class="tmrow" href="'+esc(h)+'"'+(ext?' target="_blank" rel="noopener noreferrer"':'')+'><span><b>'+t+'</b>'+(d?'<small>'+d+'</small>':'')+'</span>'+(right||'')+'<i>›</i></a>'}
 function vMenuT(){ /* T6 마이페이지 */
  var u=HD.S.userObj,on=logged(),apps=applicationRepo.list(),n=notificationRepo.unread(),kf=kakaoFriendCheck(),st=settings();
- var who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'회원'):(on?'테스트 로그인':'');
+ var real=!!HD.S.user,who=u?(u.email?String(u.email).replace(/^(.{2}).*(@.*)$/,'$1***$2'):(u.user_metadata&&(u.user_metadata.name||u.user_metadata.full_name))||'회원'):(on?'테스트 모드':'');
  var h=bar('마이페이지',ROUTES.feed)+'<div class="pg tpad">';
- h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(on?'카카오·구글 계정으로 로그인됨':'로그인하면 참여 신청과 알림을 쓸 수 있어요')+'</div></div>'+(on?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="gate" data-id="">로그인</button>')+'</div>';
+ h+='<div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:10px"><div><b style="font-size:16px">'+(on?esc(who):'로그인하지 않았어요')+'</b><div class="muted" style="font-size:12.5px">'+(real?'카카오·구글 계정으로 로그인됨':(on?'테스트 기간 · 로그인 없이 이용 중(참여 신청은 이 기기에만 저장)':'로그인하면 참여 신청과 알림을 쓸 수 있어요'))+'</div></div>'+(real?'<button class="btn sm sec" data-a="logout">로그아웃</button>':'<button class="btn sm" data-t="login">로그인</button>')+'</div>';
  h+='<div class="card tmenu">'+mrowT(ROUTES.me,'내 정보','서버에 저장된 가입 정보 · 계정 삭제')
   +mrowT(ROUTES.applied,'내 참여','신청한 사고의 진행 상황',apps.length?'<span class="tag ok">'+apps.length+'건</span>':'')
   +mrowT(ROUTES.notice,'알림',NTYPES.map(function(t){return t[1]+' '+(st[t[2]]?'켬':'끔')}).join(' · '),n?'<span class="tag hot">'+n+'</span>':'')
@@ -230,7 +231,7 @@ function vMenuT(){ /* T6 마이페이지 */
 function vMeT(){ /* T7 내 정보 */
  var u=HD.S.userObj,on=logged();
  var h=bar('내 정보',ROUTES.menu)+'<div class="pg tpad">';
- if(!on)return h+'<div class="card">로그인하면 서버에 저장된 가입 정보를 볼 수 있어요.<button class="btn" style="margin-top:10px" data-t="gate" data-id="">로그인</button></div></div>'+tnav('menu');
+ if(!on||!u)return h+'<div class="card">'+(on?'테스트 모드라 서버 계정이 없어요. 로그인하면 서버에 저장된 가입 정보가 여기 표시돼요.':'로그인하면 서버에 저장된 가입 정보를 볼 수 있어요.')+'<button class="btn" style="margin-top:10px" data-t="login">로그인</button></div>'+(on?'<div style="text-align:center;margin-top:14px"><button type="button" class="tlink" data-t="reset">이 기기의 테스트 데이터 지우기</button></div>':'')+'</div>'+tnav('menu');
  var am=(u&&u.app_metadata)||{},um=(u&&u.user_metadata)||{},prov={kakao:'카카오',google:'구글',email:'이메일'};
  var rows=[['로그인 수단',prov[am.provider]||am.provider||'–'],['이름',um.name||um.full_name||um.preferred_username||'(제공 안 함)'],['이메일',(u&&u.email)||'(수집 안 함)'],['가입일',u&&u.created_at?HD.dfull(u.created_at):'–'],['최근 로그인',u&&u.last_sign_in_at?HD.dfull(u.last_sign_in_at):'–'],['회원 번호',u&&u.id?String(u.id).slice(0,8)+'…':'–']];
  if(!u)rows=[['상태','테스트 로그인(서버 계정 없음)']];
@@ -259,6 +260,7 @@ function view(p){var r=p[0]||'',id=p[1]||'';
 /* ===== 이벤트 ===== */
 document.addEventListener('input',function(e){if(e.target&&e.target.id==='tq'){var v=e.target.value;clearTimeout(T._qt);T._qt=setTimeout(function(){T.q=v;T.more=30;var el=document.getElementById('tq'),pos=el&&el.selectionStart;HD.render();var n=document.getElementById('tq');if(n){n.focus();try{n.setSelectionRange(pos,pos)}catch(x){}}},250)}});
 document.addEventListener('click',function(e){var t=e.target.closest&&e.target.closest('[data-t]');if(!t)return;var a=t.getAttribute('data-t'),id=t.getAttribute('data-id');
+ if(a==='login'){HD.need(ROUTES.menu);return}
  if(a==='gate'){e.preventDefault();if(!logged()){HD.need(id?ROUTES.inc+id:ROUTES.feed);return}location.hash=id?ROUTES.inc+id:ROUTES.feed;return}
  if(a==='share'){e.preventDefault();e.stopPropagation();var si=HD.byId(id);if(si)doShare(si);return}
  if(a==='deltoggle'){T.delOpen=!T.delOpen;HD.S.msg='';HD.render();return}
